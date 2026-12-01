@@ -103,6 +103,7 @@ namespace Pulumi.Harness.Platform
         /// Account identifier of the Repository Credentials.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public string? AccountId { get; set; }
 
         /// <summary>
@@ -153,6 +154,7 @@ namespace Pulumi.Harness.Platform
         /// Account identifier of the Repository Credentials.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
@@ -204,6 +206,7 @@ namespace Pulumi.Harness.Platform
         /// <summary>
         /// Account identifier of the Repository Credentials.
         /// </summary>
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public readonly string AccountId;
         /// <summary>
         /// Agent identifier of the Repository Credentials.
@@ -246,7 +249,9 @@ namespace Pulumi.Harness.Platform
 
             string? projectId)
         {
+#pragma warning disable CS0618
             AccountId = accountId;
+#pragma warning restore CS0618
             AgentId = agentId;
             Creds = creds;
             Id = id;

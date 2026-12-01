@@ -39,8 +39,9 @@ namespace Pulumi.Harness.Platform
         ///     {
         ///         var awsVersions = values.Item1;
         ///         var invoke = values.Item2;
-        ///         return .Where(v =&gt; invoke.Result).Select(v =&gt; 
-        ///         {
+        ///         return .Where(v =&gt; {
+        ///             return invoke.Result;
+        ///         }).Select(v =&gt; {
         ///             return v;
         ///         }).ToList();
         ///     });
@@ -83,8 +84,9 @@ namespace Pulumi.Harness.Platform
         ///     {
         ///         var awsVersions = values.Item1;
         ///         var invoke = values.Item2;
-        ///         return .Where(v =&gt; invoke.Result).Select(v =&gt; 
-        ///         {
+        ///         return .Where(v =&gt; {
+        ///             return invoke.Result;
+        ///         }).Select(v =&gt; {
         ///             return v;
         ///         }).ToList();
         ///     });
@@ -127,8 +129,9 @@ namespace Pulumi.Harness.Platform
         ///     {
         ///         var awsVersions = values.Item1;
         ///         var invoke = values.Item2;
-        ///         return .Where(v =&gt; invoke.Result).Select(v =&gt; 
-        ///         {
+        ///         return .Where(v =&gt; {
+        ///             return invoke.Result;
+        ///         }).Select(v =&gt; {
         ///             return v;
         ///         }).ToList();
         ///     });

@@ -103,6 +103,7 @@ namespace Pulumi.Harness.Platform
         /// Account identifier of the GitOps repository.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public string? AccountId { get; set; }
 
         /// <summary>
@@ -141,6 +142,7 @@ namespace Pulumi.Harness.Platform
         /// Account identifier of the GitOps repository.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
@@ -180,6 +182,7 @@ namespace Pulumi.Harness.Platform
         /// <summary>
         /// Account identifier of the GitOps repository.
         /// </summary>
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public readonly string AccountId;
         /// <summary>
         /// Agent identifier of the GitOps repository.
@@ -228,7 +231,9 @@ namespace Pulumi.Harness.Platform
 
             ImmutableArray<Outputs.GetGitopsRepositoryRepoResult> repos)
         {
+#pragma warning disable CS0618
             AccountId = accountId;
+#pragma warning restore CS0618
             AgentId = agentId;
             EnableOci = enableOci;
             Id = id;

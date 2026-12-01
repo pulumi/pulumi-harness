@@ -41,6 +41,7 @@ namespace Pulumi.Harness.Platform
         /// Account identifier of the GitOps Agent where argo project will exist.
         /// </summary>
         [Output("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public Output<string> AccountId { get; private set; } = null!;
 
         /// <summary>
@@ -130,6 +131,7 @@ namespace Pulumi.Harness.Platform
         /// Account identifier of the GitOps Agent where argo project will exist.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
@@ -186,6 +188,7 @@ namespace Pulumi.Harness.Platform
         /// Account identifier of the GitOps Agent where argo project will exist.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>

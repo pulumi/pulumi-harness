@@ -46,6 +46,7 @@ namespace Pulumi.Harness.Platform.Inputs
         /// Enable or disable the monitored service.
         /// </summary>
         [Input("enabled")]
+        [Obsolete(@"enabled field is deprecated")]
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>

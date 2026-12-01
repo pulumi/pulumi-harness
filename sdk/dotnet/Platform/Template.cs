@@ -65,6 +65,7 @@ namespace Pulumi.Harness.Platform
         /// Description of the entity. Description field is deprecated
         /// </summary>
         [Output("description")]
+        [Obsolete(@"description field is deprecated")]
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
@@ -202,6 +203,7 @@ namespace Pulumi.Harness.Platform
         /// Description of the entity. Description field is deprecated
         /// </summary>
         [Input("description")]
+        [Obsolete(@"description field is deprecated")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
@@ -306,6 +308,7 @@ namespace Pulumi.Harness.Platform
         /// Description of the entity. Description field is deprecated
         /// </summary>
         [Input("description")]
+        [Obsolete(@"description field is deprecated")]
         public Input<string>? Description { get; set; }
 
         /// <summary>

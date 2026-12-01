@@ -103,6 +103,7 @@ namespace Pulumi.Harness.Platform
         /// Account identifier of the GitOps agent.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public string? AccountId { get; set; }
 
         /// <summary>
@@ -177,6 +178,7 @@ namespace Pulumi.Harness.Platform
         /// Account identifier of the GitOps agent.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
@@ -252,6 +254,7 @@ namespace Pulumi.Harness.Platform
         /// <summary>
         /// Account identifier of the GitOps agent.
         /// </summary>
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public readonly string AccountId;
         /// <summary>
         /// Argocd settings for the GitOps agent. Values set here will be overridden by the values set in the argocd settings in case of complete installation of agent + argocd. Each param contains as a description about what it will enable.
@@ -324,7 +327,9 @@ namespace Pulumi.Harness.Platform
 
             string yaml)
         {
+#pragma warning disable CS0618
             AccountId = accountId;
+#pragma warning restore CS0618
             ArgocdSettings = argocdSettings;
             CaData = caData;
             Id = id;

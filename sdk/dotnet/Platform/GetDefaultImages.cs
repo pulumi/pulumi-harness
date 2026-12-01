@@ -65,7 +65,7 @@ namespace Pulumi.Harness.Platform
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["ciLiteEngineOverride"] = ciCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images?.LiteEngineTag),
+        ///         ["ciLiteEngineOverride"] = ciCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images["liteEngineTag"]),
         ///     };
         /// });
         /// ```
@@ -110,7 +110,7 @@ namespace Pulumi.Harness.Platform
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["iacmAwsCdkOverride"] = iacmCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images?.IacmAwsCdk),
+        ///         ["iacmAwsCdkOverride"] = iacmCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images["iacmAwsCdk"]),
         ///     };
         /// });
         /// ```
@@ -155,7 +155,7 @@ namespace Pulumi.Harness.Platform
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["idpRegisterCatalogOverride"] = idpCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images?.RegisterCatalog),
+        ///         ["idpRegisterCatalogOverride"] = idpCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images["registerCatalog"]),
         ///     };
         /// });
         /// ```
@@ -217,7 +217,7 @@ namespace Pulumi.Harness.Platform
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["ciLiteEngineOverride"] = ciCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images?.LiteEngineTag),
+        ///         ["ciLiteEngineOverride"] = ciCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images["liteEngineTag"]),
         ///     };
         /// });
         /// ```
@@ -262,7 +262,7 @@ namespace Pulumi.Harness.Platform
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["iacmAwsCdkOverride"] = iacmCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images?.IacmAwsCdk),
+        ///         ["iacmAwsCdkOverride"] = iacmCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images["iacmAwsCdk"]),
         ///     };
         /// });
         /// ```
@@ -307,7 +307,7 @@ namespace Pulumi.Harness.Platform
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["idpRegisterCatalogOverride"] = idpCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images?.RegisterCatalog),
+        ///         ["idpRegisterCatalogOverride"] = idpCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images["registerCatalog"]),
         ///     };
         /// });
         /// ```
@@ -369,7 +369,7 @@ namespace Pulumi.Harness.Platform
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["ciLiteEngineOverride"] = ciCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images?.LiteEngineTag),
+        ///         ["ciLiteEngineOverride"] = ciCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images["liteEngineTag"]),
         ///     };
         /// });
         /// ```
@@ -414,7 +414,7 @@ namespace Pulumi.Harness.Platform
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["iacmAwsCdkOverride"] = iacmCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images?.IacmAwsCdk),
+        ///         ["iacmAwsCdkOverride"] = iacmCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images["iacmAwsCdk"]),
         ///     };
         /// });
         /// ```
@@ -459,7 +459,7 @@ namespace Pulumi.Harness.Platform
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["idpRegisterCatalogOverride"] = idpCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images?.RegisterCatalog),
+        ///         ["idpRegisterCatalogOverride"] = idpCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images["registerCatalog"]),
         ///     };
         /// });
         /// ```

@@ -80,6 +80,7 @@ namespace Pulumi.Harness.Platform
         /// Account Identifier for the GnuPG Key.
         /// </summary>
         [Output("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public Output<string> AccountId { get; private set; } = null!;
 
         /// <summary>
@@ -163,6 +164,7 @@ namespace Pulumi.Harness.Platform
         /// Account Identifier for the GnuPG Key.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
@@ -207,6 +209,7 @@ namespace Pulumi.Harness.Platform
         /// Account Identifier for the GnuPG Key.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>

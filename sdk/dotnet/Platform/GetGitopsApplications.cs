@@ -106,6 +106,7 @@ namespace Pulumi.Harness.Platform
         /// Account identifier of the GitOps application.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public string? AccountId { get; set; }
 
         /// <summary>
@@ -118,6 +119,7 @@ namespace Pulumi.Harness.Platform
         /// Identifier of the GitOps application.
         /// </summary>
         [Input("identifier")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public string? Identifier { get; set; }
 
         /// <summary>
@@ -150,6 +152,7 @@ namespace Pulumi.Harness.Platform
         /// Account identifier of the GitOps application.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
@@ -162,6 +165,7 @@ namespace Pulumi.Harness.Platform
         /// Identifier of the GitOps application.
         /// </summary>
         [Input("identifier")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public Input<string>? Identifier { get; set; }
 
         /// <summary>
@@ -195,6 +199,7 @@ namespace Pulumi.Harness.Platform
         /// <summary>
         /// Account identifier of the GitOps application.
         /// </summary>
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public readonly string AccountId;
         /// <summary>
         /// Agent identifier of the GitOps application.
@@ -215,6 +220,7 @@ namespace Pulumi.Harness.Platform
         /// <summary>
         /// Identifier of the GitOps application.
         /// </summary>
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public readonly string? Identifier;
         /// <summary>
         /// Kind of the GitOps application.
@@ -309,12 +315,16 @@ namespace Pulumi.Harness.Platform
 
             bool validate)
         {
+#pragma warning disable CS0618
             AccountId = accountId;
+#pragma warning restore CS0618
             AgentId = agentId;
             Applications = applications;
             ClusterId = clusterId;
             Id = id;
+#pragma warning disable CS0618
             Identifier = identifier;
+#pragma warning restore CS0618
             Kind = kind;
             Name = name;
             OptionsRemoveExistingFinalizers = optionsRemoveExistingFinalizers;

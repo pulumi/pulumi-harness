@@ -56,28 +56,23 @@ namespace Pulumi.Harness.Autostopping
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["allRules"] = all.Apply(getRulesResult =&gt; getRulesResult.Rules),
-        ///         ["allRuleIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["allRuleIds"] = .Select(r =&gt; {
         ///             return r.Id;
         ///         }).ToList(),
         ///         ["byInstanceKind"] = byInstanceKind.Apply(getRulesResult =&gt; getRulesResult.Rules),
-        ///         ["byInstanceKindIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["byInstanceKindIds"] = .Select(r =&gt; {
         ///             return r.Id;
         ///         }).ToList(),
         ///         ["k8sRules"] = byK8sKind.Apply(getRulesResult =&gt; getRulesResult.Rules),
-        ///         ["k8sRuleIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["k8sRuleIds"] = .Select(r =&gt; {
         ///             return r.Id;
         ///         }).ToList(),
         ///         ["rulesByNamePrefix"] = byNamePrefix.Apply(getRulesResult =&gt; getRulesResult.Rules),
-        ///         ["rulesByNamePrefixIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["rulesByNamePrefixIds"] = .Select(r =&gt; {
         ///             return r.Id;
         ///         }).ToList(),
         ///         ["rulesByNameRegex"] = byNameRegex.Apply(getRulesResult =&gt; getRulesResult.Rules),
-        ///         ["rulesByNameRegexIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["rulesByNameRegexIds"] = .Select(r =&gt; {
         ///             return r.Id;
         ///         }).ToList(),
         ///     };
@@ -132,28 +127,23 @@ namespace Pulumi.Harness.Autostopping
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["allRules"] = all.Apply(getRulesResult =&gt; getRulesResult.Rules),
-        ///         ["allRuleIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["allRuleIds"] = .Select(r =&gt; {
         ///             return r.Id;
         ///         }).ToList(),
         ///         ["byInstanceKind"] = byInstanceKind.Apply(getRulesResult =&gt; getRulesResult.Rules),
-        ///         ["byInstanceKindIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["byInstanceKindIds"] = .Select(r =&gt; {
         ///             return r.Id;
         ///         }).ToList(),
         ///         ["k8sRules"] = byK8sKind.Apply(getRulesResult =&gt; getRulesResult.Rules),
-        ///         ["k8sRuleIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["k8sRuleIds"] = .Select(r =&gt; {
         ///             return r.Id;
         ///         }).ToList(),
         ///         ["rulesByNamePrefix"] = byNamePrefix.Apply(getRulesResult =&gt; getRulesResult.Rules),
-        ///         ["rulesByNamePrefixIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["rulesByNamePrefixIds"] = .Select(r =&gt; {
         ///             return r.Id;
         ///         }).ToList(),
         ///         ["rulesByNameRegex"] = byNameRegex.Apply(getRulesResult =&gt; getRulesResult.Rules),
-        ///         ["rulesByNameRegexIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["rulesByNameRegexIds"] = .Select(r =&gt; {
         ///             return r.Id;
         ///         }).ToList(),
         ///     };
@@ -208,28 +198,23 @@ namespace Pulumi.Harness.Autostopping
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
         ///         ["allRules"] = all.Apply(getRulesResult =&gt; getRulesResult.Rules),
-        ///         ["allRuleIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["allRuleIds"] = .Select(r =&gt; {
         ///             return r.Id;
         ///         }).ToList(),
         ///         ["byInstanceKind"] = byInstanceKind.Apply(getRulesResult =&gt; getRulesResult.Rules),
-        ///         ["byInstanceKindIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["byInstanceKindIds"] = .Select(r =&gt; {
         ///             return r.Id;
         ///         }).ToList(),
         ///         ["k8sRules"] = byK8sKind.Apply(getRulesResult =&gt; getRulesResult.Rules),
-        ///         ["k8sRuleIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["k8sRuleIds"] = .Select(r =&gt; {
         ///             return r.Id;
         ///         }).ToList(),
         ///         ["rulesByNamePrefix"] = byNamePrefix.Apply(getRulesResult =&gt; getRulesResult.Rules),
-        ///         ["rulesByNamePrefixIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["rulesByNamePrefixIds"] = .Select(r =&gt; {
         ///             return r.Id;
         ///         }).ToList(),
         ///         ["rulesByNameRegex"] = byNameRegex.Apply(getRulesResult =&gt; getRulesResult.Rules),
-        ///         ["rulesByNameRegexIds"] = .Select(r =&gt; 
-        ///         {
+        ///         ["rulesByNameRegexIds"] = .Select(r =&gt; {
         ///             return r.Id;
         ///         }).ToList(),
         ///     };

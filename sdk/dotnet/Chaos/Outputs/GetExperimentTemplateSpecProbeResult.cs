@@ -16,6 +16,7 @@ namespace Pulumi.Harness.Chaos.Outputs
         /// <summary>
         /// Deprecated: not part of the experiment template API; use conditions_v2.
         /// </summary>
+        [Obsolete(@"conditions (execute_upon) is not supported by the experiment template API. Use ConditionsV2 instead.")]
         public readonly ImmutableArray<Outputs.GetExperimentTemplateSpecProbeConditionResult> Conditions;
         /// <summary>
         /// Execution conditions (operator + values) gating whether this runs.
@@ -82,7 +83,9 @@ namespace Pulumi.Harness.Chaos.Outputs
 
             int weightage)
         {
+#pragma warning disable CS0618
             Conditions = conditions;
+#pragma warning restore CS0618
             ConditionsV2s = conditionsV2s;
             Duration = duration;
             EnableDataCollection = enableDataCollection;
