@@ -97,6 +97,7 @@ namespace Pulumi.Harness.Platform
         /// Account Identifier for the GnuPG Key.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public string? AccountId { get; set; }
 
         /// <summary>
@@ -147,6 +148,7 @@ namespace Pulumi.Harness.Platform
         /// Account Identifier for the GnuPG Key.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
@@ -198,6 +200,7 @@ namespace Pulumi.Harness.Platform
         /// <summary>
         /// Account Identifier for the GnuPG Key.
         /// </summary>
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public readonly string AccountId;
         /// <summary>
         /// Agent identifier for the GnuPG Key.
@@ -240,7 +243,9 @@ namespace Pulumi.Harness.Platform
 
             ImmutableArray<Outputs.GetGitopsGnupgRequestResult> requests)
         {
+#pragma warning disable CS0618
             AccountId = accountId;
+#pragma warning restore CS0618
             AgentId = agentId;
             Id = id;
             Identifier = identifier;

@@ -26,8 +26,9 @@ namespace Pulumi.Harness.Platform
         /// {
         ///     var all = Harness.Platform.GetInfraProviderSigningKeys.Invoke();
         /// 
-        ///     var hashicorpKey = .Where(key =&gt; key.KeyId == "51852D87348FFC4C").Select(key =&gt; 
-        ///     {
+        ///     var hashicorpKey = .Where(key =&gt; {
+        ///         return key.KeyId == "51852D87348FFC4C";
+        ///     }).Select(key =&gt; {
         ///         return key;
         ///     }).ToList();
         /// 
@@ -56,8 +57,9 @@ namespace Pulumi.Harness.Platform
         /// {
         ///     var all = Harness.Platform.GetInfraProviderSigningKeys.Invoke();
         /// 
-        ///     var hashicorpKey = .Where(key =&gt; key.KeyId == "51852D87348FFC4C").Select(key =&gt; 
-        ///     {
+        ///     var hashicorpKey = .Where(key =&gt; {
+        ///         return key.KeyId == "51852D87348FFC4C";
+        ///     }).Select(key =&gt; {
         ///         return key;
         ///     }).ToList();
         /// 
@@ -86,8 +88,9 @@ namespace Pulumi.Harness.Platform
         /// {
         ///     var all = Harness.Platform.GetInfraProviderSigningKeys.Invoke();
         /// 
-        ///     var hashicorpKey = .Where(key =&gt; key.KeyId == "51852D87348FFC4C").Select(key =&gt; 
-        ///     {
+        ///     var hashicorpKey = .Where(key =&gt; {
+        ///         return key.KeyId == "51852D87348FFC4C";
+        ///     }).Select(key =&gt; {
         ///         return key;
         ///     }).ToList();
         /// 

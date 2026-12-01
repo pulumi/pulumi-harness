@@ -100,6 +100,7 @@ namespace Pulumi.Harness.Platform
     public sealed class GetGitopsClusterArgs : global::Pulumi.InvokeArgs
     {
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public string? AccountId { get; set; }
 
         [Input("agentId", required: true)]
@@ -123,6 +124,7 @@ namespace Pulumi.Harness.Platform
     public sealed class GetGitopsClusterInvokeArgs : global::Pulumi.InvokeArgs
     {
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public Input<string>? AccountId { get; set; }
 
         [Input("agentId", required: true)]
@@ -147,6 +149,7 @@ namespace Pulumi.Harness.Platform
     [OutputType]
     public sealed class GetGitopsClusterResult
     {
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public readonly string AccountId;
         public readonly string AgentId;
         /// <summary>
@@ -174,7 +177,9 @@ namespace Pulumi.Harness.Platform
 
             ImmutableArray<Outputs.GetGitopsClusterRequestResult> requests)
         {
+#pragma warning disable CS0618
             AccountId = accountId;
+#pragma warning restore CS0618
             AgentId = agentId;
             Id = id;
             Identifier = identifier;

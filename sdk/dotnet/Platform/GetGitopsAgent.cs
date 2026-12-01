@@ -37,6 +37,7 @@ namespace Pulumi.Harness.Platform
         /// Account identifier of the GitOps agent.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public string? AccountId { get; set; }
 
         /// <summary>
@@ -75,6 +76,7 @@ namespace Pulumi.Harness.Platform
         /// Account identifier of the GitOps agent.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
@@ -114,6 +116,7 @@ namespace Pulumi.Harness.Platform
         /// <summary>
         /// Account identifier of the GitOps agent.
         /// </summary>
+        [Obsolete(@"This field is deprecated and will be removed in a future release.")]
         public readonly string AccountId;
         /// <summary>
         /// Agent token to be used for authentication of the agent with Harness.
@@ -205,7 +208,9 @@ namespace Pulumi.Harness.Platform
 
             bool? withCredentials)
         {
+#pragma warning disable CS0618
             AccountId = accountId;
+#pragma warning restore CS0618
             AgentToken = agentToken;
             Description = description;
             Id = id;

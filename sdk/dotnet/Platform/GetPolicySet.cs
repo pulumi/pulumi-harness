@@ -306,6 +306,7 @@ namespace Pulumi.Harness.Platform
         /// <summary>
         /// List of policy identifiers / severity for the policyset. Deprecated: use 'policy_references' instead - this field is order-sensitive and the underlying API does not guarantee a stable order for linked policies across reads.
         /// </summary>
+        [Obsolete(@"The 'policies' field is deprecated. Use 'policy_references' instead. This field will be removed in a future version.")]
         public readonly ImmutableArray<Outputs.GetPolicySetPolicyResult> Policies;
         /// <summary>
         /// Set of policy identifiers / severity for the policyset. Order is not significant. Preferred over the deprecated 'policies' field.
@@ -357,7 +358,9 @@ namespace Pulumi.Harness.Platform
             Identifier = identifier;
             Name = name;
             OrgId = orgId;
+#pragma warning disable CS0618
             Policies = policies;
+#pragma warning restore CS0618
             PolicyReferences = policyReferences;
             ProjectId = projectId;
             Tags = tags;

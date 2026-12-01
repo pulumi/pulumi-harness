@@ -41,7 +41,7 @@ namespace Pulumi.Harness.Platform
     /// 
     ///     return new Dictionary&lt;string, object?&gt;
     ///     {
-    ///         ["ciLiteEngineTag"] = ciCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images?.LiteEngineTag),
+    ///         ["ciLiteEngineTag"] = ciCustomer.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images["liteEngineTag"]),
     ///     };
     /// });
     /// ```
@@ -89,7 +89,7 @@ namespace Pulumi.Harness.Platform
     /// 
     ///     return new Dictionary&lt;string, object?&gt;
     ///     {
-    ///         ["iacmAwsCdkTag"] = iacmDefaults.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images?.IacmAwsCdk),
+    ///         ["iacmAwsCdkTag"] = iacmDefaults.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images["iacmAwsCdk"]),
     ///     };
     /// });
     /// ```
@@ -137,7 +137,7 @@ namespace Pulumi.Harness.Platform
     /// 
     ///     return new Dictionary&lt;string, object?&gt;
     ///     {
-    ///         ["idpRegisterCatalogTag"] = idpDefaults.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images?.RegisterCatalog),
+    ///         ["idpRegisterCatalogTag"] = idpDefaults.Apply(getDefaultImagesResult =&gt; getDefaultImagesResult.Images["registerCatalog"]),
     ///     };
     /// });
     /// ```

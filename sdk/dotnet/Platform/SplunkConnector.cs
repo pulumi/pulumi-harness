@@ -214,6 +214,7 @@ namespace Pulumi.Harness.Platform
         /// The reference to the Harness secret containing the Splunk password. Deprecated: Use 'username_password' block instead. To reference a secret at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a secret at the account scope, prefix 'account` to the expression: account.{identifier}.
         /// </summary>
         [Output("passwordRef")]
+        [Obsolete(@"Use 'username_password' authentication block instead")]
         public Output<string?> PasswordRef { get; private set; } = null!;
 
         /// <summary>
@@ -238,6 +239,7 @@ namespace Pulumi.Harness.Platform
         /// The username used for connecting to Splunk. Deprecated: Use 'username_password' block instead.
         /// </summary>
         [Output("username")]
+        [Obsolete(@"Use 'username_password' authentication block instead")]
         public Output<string?> Username { get; private set; } = null!;
 
         /// <summary>
@@ -357,6 +359,7 @@ namespace Pulumi.Harness.Platform
         /// The reference to the Harness secret containing the Splunk password. Deprecated: Use 'username_password' block instead. To reference a secret at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a secret at the account scope, prefix 'account` to the expression: account.{identifier}.
         /// </summary>
         [Input("passwordRef")]
+        [Obsolete(@"Use 'username_password' authentication block instead")]
         public Input<string>? PasswordRef { get; set; }
 
         /// <summary>
@@ -387,6 +390,7 @@ namespace Pulumi.Harness.Platform
         /// The username used for connecting to Splunk. Deprecated: Use 'username_password' block instead.
         /// </summary>
         [Input("username")]
+        [Obsolete(@"Use 'username_password' authentication block instead")]
         public Input<string>? Username { get; set; }
 
         /// <summary>
@@ -467,6 +471,7 @@ namespace Pulumi.Harness.Platform
         /// The reference to the Harness secret containing the Splunk password. Deprecated: Use 'username_password' block instead. To reference a secret at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a secret at the account scope, prefix 'account` to the expression: account.{identifier}.
         /// </summary>
         [Input("passwordRef")]
+        [Obsolete(@"Use 'username_password' authentication block instead")]
         public Input<string>? PasswordRef { get; set; }
 
         /// <summary>
@@ -497,6 +502,7 @@ namespace Pulumi.Harness.Platform
         /// The username used for connecting to Splunk. Deprecated: Use 'username_password' block instead.
         /// </summary>
         [Input("username")]
+        [Obsolete(@"Use 'username_password' authentication block instead")]
         public Input<string>? Username { get; set; }
 
         /// <summary>

@@ -28,6 +28,7 @@ namespace Pulumi.Harness.Platform.Outputs
         /// <summary>
         /// Enable or disable the monitored service.
         /// </summary>
+        [Obsolete(@"enabled field is deprecated")]
         public readonly bool? Enabled;
         /// <summary>
         /// Environment in which the service is deployed.
@@ -103,7 +104,9 @@ namespace Pulumi.Harness.Platform.Outputs
             ChangeSources = changeSources;
             Dependencies = dependencies;
             Description = description;
+#pragma warning disable CS0618
             Enabled = enabled;
+#pragma warning restore CS0618
             EnvironmentRef = environmentRef;
             EnvironmentRefLists = environmentRefLists;
             HealthSources = healthSources;
