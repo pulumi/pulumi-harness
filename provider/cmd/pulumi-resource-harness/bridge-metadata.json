@@ -310,6 +310,14 @@
                     }
                 }
             },
+            "harness_chaos_composite_load_test": {
+                "current": "harness:chaos/compositeLoadTest:CompositeLoadTest",
+                "fields": {
+                    "probe": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
             "harness_chaos_experiment": {
                 "current": "harness:chaos/experiment:Experiment",
                 "fields": {
@@ -734,6 +742,48 @@
                         "maxItemsOne": false
                     },
                     "volumes": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "harness_chaos_load_test": {
+                "current": "harness:chaos/loadTest:LoadTest",
+                "fields": {
+                    "resources": {
+                        "maxItemsOne": true
+                    },
+                    "service_references": {
+                        "maxItemsOne": false
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    },
+                    "template_reference": {
+                        "maxItemsOne": true
+                    },
+                    "variable": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "harness_chaos_load_test_template": {
+                "current": "harness:chaos/loadTestTemplate:LoadTestTemplate",
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    },
+                    "variable": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "harness_chaos_load_test_template_revision": {
+                "current": "harness:chaos/loadTestTemplateRevision:LoadTestTemplateRevision",
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    },
+                    "variable": {
                         "maxItemsOne": false
                     }
                 }
@@ -2884,6 +2934,9 @@
                     }
                 }
             },
+            "harness_platform_gitops_agent_dr_promotion": {
+                "current": "harness:platform/gitopsAgentDrPromotion:GitopsAgentDrPromotion"
+            },
             "harness_platform_gitops_app_project": {
                 "current": "harness:platform/gitopsAppProject:GitopsAppProject",
                 "fields": {
@@ -2912,6 +2965,9 @@
                                                 "maxItemsOne": false
                                             },
                                             "cluster_resource_whitelist": {
+                                                "maxItemsOne": false
+                                            },
+                                            "destination_service_accounts": {
                                                 "maxItemsOne": false
                                             },
                                             "destinations": {
@@ -15191,6 +15247,12 @@
                                 }
                             }
                         }
+                    },
+                    "policy_refs": {
+                        "maxItemsOne": false
+                    },
+                    "scanners": {
+                        "maxItemsOne": false
                     }
                 }
             },
@@ -16302,6 +16364,9 @@
             "harness_platform_triggers": {
                 "current": "harness:platform/triggers:Triggers",
                 "fields": {
+                    "executor_info": {
+                        "maxItemsOne": true
+                    },
                     "tags": {
                         "maxItemsOne": false
                     }
@@ -17124,6 +17189,14 @@
                     }
                 }
             },
+            "harness_chaos_composite_load_test": {
+                "current": "harness:chaos/getCompositeLoadTest:getCompositeLoadTest",
+                "fields": {
+                    "probe": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "harness_chaos_experiment": {
                 "current": "harness:chaos/getExperiment:getExperiment",
                 "fields": {
@@ -17400,6 +17473,48 @@
                         "maxItemsOne": false
                     },
                     "volumes": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "harness_chaos_load_test": {
+                "current": "harness:chaos/getLoadTest:getLoadTest",
+                "fields": {
+                    "resources": {
+                        "maxItemsOne": false
+                    },
+                    "service_references": {
+                        "maxItemsOne": false
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    },
+                    "template_reference": {
+                        "maxItemsOne": false
+                    },
+                    "variable": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "harness_chaos_load_test_template": {
+                "current": "harness:chaos/getLoadTestTemplate:getLoadTestTemplate",
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    },
+                    "variable": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "harness_chaos_load_test_template_revision": {
+                "current": "harness:chaos/getLoadTestTemplateRevision:getLoadTestTemplateRevision",
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    },
+                    "variable": {
                         "maxItemsOne": false
                     }
                 }
@@ -19633,6 +19748,12 @@
                                 }
                             }
                         }
+                    },
+                    "policy_refs": {
+                        "maxItemsOne": false
+                    },
+                    "scanners": {
+                        "maxItemsOne": false
                     }
                 }
             },
@@ -20694,6 +20815,9 @@
             "harness_platform_triggers": {
                 "current": "harness:platform/getTriggers:getTriggers",
                 "fields": {
+                    "executor_info": {
+                        "maxItemsOne": false
+                    },
                     "tags": {
                         "maxItemsOne": false
                     }
