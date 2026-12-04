@@ -118,7 +118,7 @@ namespace Pulumi.Harness.Platform
         private List<Inputs.GetHarRegistryConfigArgs>? _configs;
 
         /// <summary>
-        /// Configuration for the registry
+        /// Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `AuthType` or the `Auth` block. `Source` is also required for UPSTREAM registries.
         /// </summary>
         public List<Inputs.GetHarRegistryConfigArgs> Configs
         {
@@ -162,6 +162,30 @@ namespace Pulumi.Harness.Platform
         [Input("parentRef", required: true)]
         public string ParentRef { get; set; } = null!;
 
+        [Input("policyRefs")]
+        private List<string>? _policyRefs;
+
+        /// <summary>
+        /// Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+        /// </summary>
+        public List<string> PolicyRefs
+        {
+            get => _policyRefs ?? (_policyRefs = new List<string>());
+            set => _policyRefs = value;
+        }
+
+        [Input("scanners")]
+        private List<string>? _scanners;
+
+        /// <summary>
+        /// Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+        /// </summary>
+        public List<string> Scanners
+        {
+            get => _scanners ?? (_scanners = new List<string>());
+            set => _scanners = value;
+        }
+
         /// <summary>
         /// Space reference for the registry
         /// </summary>
@@ -204,7 +228,7 @@ namespace Pulumi.Harness.Platform
         private InputList<Inputs.GetHarRegistryConfigInputArgs>? _configs;
 
         /// <summary>
-        /// Configuration for the registry
+        /// Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `AuthType` or the `Auth` block. `Source` is also required for UPSTREAM registries.
         /// </summary>
         public InputList<Inputs.GetHarRegistryConfigInputArgs> Configs
         {
@@ -248,6 +272,30 @@ namespace Pulumi.Harness.Platform
         [Input("parentRef", required: true)]
         public Input<string> ParentRef { get; set; } = null!;
 
+        [Input("policyRefs")]
+        private InputList<string>? _policyRefs;
+
+        /// <summary>
+        /// Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+        /// </summary>
+        public InputList<string> PolicyRefs
+        {
+            get => _policyRefs ?? (_policyRefs = new InputList<string>());
+            set => _policyRefs = value;
+        }
+
+        [Input("scanners")]
+        private InputList<string>? _scanners;
+
+        /// <summary>
+        /// Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+        /// </summary>
+        public InputList<string> Scanners
+        {
+            get => _scanners ?? (_scanners = new InputList<string>());
+            set => _scanners = value;
+        }
+
         /// <summary>
         /// Space reference for the registry
         /// </summary>
@@ -273,7 +321,7 @@ namespace Pulumi.Harness.Platform
         /// </summary>
         public readonly ImmutableArray<string> BlockedPatterns;
         /// <summary>
-        /// Configuration for the registry
+        /// Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `AuthType` or the `Auth` block. `Source` is also required for UPSTREAM registries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetHarRegistryConfigResult> Configs;
         /// <summary>
@@ -309,6 +357,14 @@ namespace Pulumi.Harness.Platform
         /// </summary>
         public readonly string ParentRef;
         /// <summary>
+        /// Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+        /// </summary>
+        public readonly ImmutableArray<string> PolicyRefs;
+        /// <summary>
+        /// Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+        /// </summary>
+        public readonly ImmutableArray<string> Scanners;
+        /// <summary>
         /// Space reference for the registry
         /// </summary>
         public readonly string SpaceRef;
@@ -341,6 +397,10 @@ namespace Pulumi.Harness.Platform
 
             string parentRef,
 
+            ImmutableArray<string> policyRefs,
+
+            ImmutableArray<string> scanners,
+
             string spaceRef,
 
             string url)
@@ -356,6 +416,8 @@ namespace Pulumi.Harness.Platform
             Metadata = metadata;
             PackageType = packageType;
             ParentRef = parentRef;
+            PolicyRefs = policyRefs;
+            Scanners = scanners;
             SpaceRef = spaceRef;
             Url = url;
         }

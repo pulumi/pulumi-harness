@@ -16,12 +16,12 @@ public final class GetHarRegistryConfigAuth {
     private @Nullable String accessKeyIdentifier;
     private @Nullable String accessKeySecretPath;
     /**
-     * @return Type of authentication (UserPassword, Anonymous)
+     * @return Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
      * 
      */
     private String authType;
     /**
-     * @return Secret identifier for UserPassword auth type
+     * @return Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
      * 
      */
     private @Nullable String secretIdentifier;
@@ -49,14 +49,14 @@ public final class GetHarRegistryConfigAuth {
         return Optional.ofNullable(this.accessKeySecretPath);
     }
     /**
-     * @return Type of authentication (UserPassword, Anonymous)
+     * @return Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
      * 
      */
     public String authType() {
         return this.authType;
     }
     /**
-     * @return Secret identifier for UserPassword auth type
+     * @return Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
      * 
      */
     public Optional<String> secretIdentifier() {

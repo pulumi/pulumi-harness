@@ -21,8 +21,8 @@ import javax.annotation.Nullable;
 /**
  * Resource for creating and managing Harness Registries.
  * 
- * **Note:**
- * &gt; In Harness Artifact Registry, a **Virtual** registry is functionally equivalent to what is commonly referred to as a **Local** registry in other systems.
+ * &gt; **Note:** In Harness Artifact Registry, a **Virtual** registry is functionally equivalent to what is commonly referred to as a **Local** registry in other systems.
+ * 
  * ## Example Usage
  * 
  * <pre>
@@ -393,15 +393,12 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * ### Import Format
+ * The `pulumi import` command can be used, for example:
  * 
- * The import ID format is: `&lt;space_ref&gt;/&lt;identifier&gt;`
- * 
- * Where:
- * - `spaceRef` defines the scope: account, org, or project level
- * - `identifier` is the unique registry identifier
- * 
- * ### Import Examples
+ * !/bin/bash
+ * Import format: &lt;space_ref&gt;/&lt;registry_identifier&gt;
+ * spaceRef defines the scope: account, org, or project level
+ * identifier is the unique registry identifier
  * 
  * Account level: &lt;account_id&gt;/&lt;registry_identifier&gt;
  * Org level: &lt;account_id&gt;/&lt;org_id&gt;/&lt;registry_identifier&gt;
@@ -411,12 +408,9 @@ import javax.annotation.Nullable;
  * $ pulumi import harness:platform/harRegistry:HarRegistry example &lt;space_ref&gt;/&lt;registry_identifier&gt;
  * ```
  * 
- * ### After Import
- * 
- * ```sh
+ * After import:
  * pulumi preview
  * pulumi up
- * ```
  * 
  */
 @ResourceType(type="harness:platform/harRegistry:HarRegistry")
@@ -450,14 +444,14 @@ public class HarRegistry extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.blockedPatterns);
     }
     /**
-     * Configuration for the registry
+     * Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
      * 
      */
     @Export(name="configs", refs={List.class,HarRegistryConfig.class}, tree="[0,1]")
     private Output</* @Nullable */ List<HarRegistryConfig>> configs;
 
     /**
-     * @return Configuration for the registry
+     * @return Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
      * 
      */
     public Output<Optional<List<HarRegistryConfig>>> configs() {
@@ -548,28 +542,56 @@ public class HarRegistry extends com.pulumi.resources.CustomResource {
         return this.packageType;
     }
     /**
-     * Parent reference for the registry (required for creation)
+     * Parent reference for the registry
      * 
      */
     @Export(name="parentRef", refs={String.class}, tree="[0]")
     private Output<String> parentRef;
 
     /**
-     * @return Parent reference for the registry (required for creation)
+     * @return Parent reference for the registry
      * 
      */
     public Output<String> parentRef() {
         return this.parentRef;
     }
     /**
-     * Space reference for the registry (required for creation)
+     * Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+     * 
+     */
+    @Export(name="policyRefs", refs={List.class,String.class}, tree="[0,1]")
+    private Output<List<String>> policyRefs;
+
+    /**
+     * @return Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+     * 
+     */
+    public Output<List<String>> policyRefs() {
+        return this.policyRefs;
+    }
+    /**
+     * Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+     * 
+     */
+    @Export(name="scanners", refs={List.class,String.class}, tree="[0,1]")
+    private Output<List<String>> scanners;
+
+    /**
+     * @return Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+     * 
+     */
+    public Output<List<String>> scanners() {
+        return this.scanners;
+    }
+    /**
+     * Space reference for the registry
      * 
      */
     @Export(name="spaceRef", refs={String.class}, tree="[0]")
     private Output<String> spaceRef;
 
     /**
-     * @return Space reference for the registry (required for creation)
+     * @return Space reference for the registry
      * 
      */
     public Output<String> spaceRef() {

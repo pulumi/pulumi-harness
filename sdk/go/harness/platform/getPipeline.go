@@ -80,6 +80,8 @@ type LookupPipelineResult struct {
 	OrgId string `pulumi:"orgId"`
 	// Unique identifier of the project.
 	ProjectId string `pulumi:"projectId"`
+	// Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+	StoreType string `pulumi:"storeType"`
 	// Tags to associate with the resource.
 	Tags []string `pulumi:"tags"`
 	// If true, returns Pipeline YAML with Templates applied on it.
@@ -161,6 +163,11 @@ func (o LookupPipelineResultOutput) OrgId() pulumi.StringOutput {
 // Unique identifier of the project.
 func (o LookupPipelineResultOutput) ProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPipelineResult) string { return v.ProjectId }).(pulumi.StringOutput)
+}
+
+// Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+func (o LookupPipelineResultOutput) StoreType() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupPipelineResult) string { return v.StoreType }).(pulumi.StringOutput)
 }
 
 // Tags to associate with the resource.

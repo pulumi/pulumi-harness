@@ -13,44 +13,44 @@ import javax.annotation.Nullable;
 @CustomType
 public final class TemplateGitImportDetails {
     /**
-     * @return Name of the branch.
+     * @return Name of the branch. Required when import*from*git is true.
      * 
      */
     private @Nullable String branchName;
     /**
-     * @return Identifier of the Harness Connector used for importing entity from Git To reference a connector at the organization scope, prefix &#39;org&#39; to the expression: org.{identifier}. To reference a connector at the account scope, prefix &#39;account` to the expression: account.{identifier}.
+     * @return Identifier of the Harness Connector used for importing entity from Git. Required when import*from*git is true. To reference a connector at the organization scope, prefix &#39;org&#39; to the expression: org.{identifier}. To reference a connector at the account scope, prefix &#39;account` to the expression: account.{identifier}.
      * 
      */
     private @Nullable String connectorRef;
     /**
-     * @return File path of the Entity in the repository.
+     * @return File path of the Entity in the repository. Required when import*from*git is true.
      * 
      */
     private @Nullable String filePath;
     private @Nullable Boolean isForceImport;
     /**
-     * @return Name of the repository.
+     * @return Name of the repository. Required when import*from*git is true.
      * 
      */
     private @Nullable String repoName;
 
     private TemplateGitImportDetails() {}
     /**
-     * @return Name of the branch.
+     * @return Name of the branch. Required when import*from*git is true.
      * 
      */
     public Optional<String> branchName() {
         return Optional.ofNullable(this.branchName);
     }
     /**
-     * @return Identifier of the Harness Connector used for importing entity from Git To reference a connector at the organization scope, prefix &#39;org&#39; to the expression: org.{identifier}. To reference a connector at the account scope, prefix &#39;account` to the expression: account.{identifier}.
+     * @return Identifier of the Harness Connector used for importing entity from Git. Required when import*from*git is true. To reference a connector at the organization scope, prefix &#39;org&#39; to the expression: org.{identifier}. To reference a connector at the account scope, prefix &#39;account` to the expression: account.{identifier}.
      * 
      */
     public Optional<String> connectorRef() {
         return Optional.ofNullable(this.connectorRef);
     }
     /**
-     * @return File path of the Entity in the repository.
+     * @return File path of the Entity in the repository. Required when import*from*git is true.
      * 
      */
     public Optional<String> filePath() {
@@ -60,7 +60,7 @@ public final class TemplateGitImportDetails {
         return Optional.ofNullable(this.isForceImport);
     }
     /**
-     * @return Name of the repository.
+     * @return Name of the repository. Required when import*from*git is true.
      * 
      */
     public Optional<String> repoName() {

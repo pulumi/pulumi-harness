@@ -171,6 +171,21 @@ public final class PipelineState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+     * 
+     */
+    @Import(name="storeType")
+    private @Nullable Output<String> storeType;
+
+    /**
+     * @return Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+     * 
+     */
+    public Optional<Output<String>> storeType() {
+        return Optional.ofNullable(this.storeType);
+    }
+
+    /**
      * Tags to associate with the resource. These should match the tag value passed in the YAML; if this parameter is null or not passed, the tags specified in YAML should also be null.
      * 
      */
@@ -258,6 +273,7 @@ public final class PipelineState extends com.pulumi.resources.ResourceArgs {
         this.orgId = $.orgId;
         this.pipelineImportRequest = $.pipelineImportRequest;
         this.projectId = $.projectId;
+        this.storeType = $.storeType;
         this.tags = $.tags;
         this.templateApplied = $.templateApplied;
         this.templateAppliedPipelineYaml = $.templateAppliedPipelineYaml;
@@ -491,6 +507,27 @@ public final class PipelineState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder projectId(String projectId) {
             return projectId(Output.of(projectId));
+        }
+
+        /**
+         * @param storeType Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder storeType(@Nullable Output<String> storeType) {
+            $.storeType = storeType;
+            return this;
+        }
+
+        /**
+         * @param storeType Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder storeType(String storeType) {
+            return storeType(Output.of(storeType));
         }
 
         /**

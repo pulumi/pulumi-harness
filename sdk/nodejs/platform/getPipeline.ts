@@ -92,6 +92,10 @@ export interface GetPipelineResult {
      */
     readonly projectId: string;
     /**
+     * Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+     */
+    readonly storeType: string;
+    /**
      * Tags to associate with the resource.
      */
     readonly tags: string[];

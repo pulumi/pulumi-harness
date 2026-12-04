@@ -66,14 +66,14 @@ public final class HarRegistryConfigArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+     * Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
      * 
      */
     @Import(name="firewallMode")
     private @Nullable Output<String> firewallMode;
 
     /**
-     * @return Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+     * @return Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
      * 
      */
     public Optional<Output<String>> firewallMode() {
@@ -111,14 +111,14 @@ public final class HarRegistryConfigArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+     * Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
      * 
      */
     @Import(name="remoteUrlSuffix")
     private @Nullable Output<String> remoteUrlSuffix;
 
     /**
-     * @return Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+     * @return Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
      * 
      */
     public Optional<Output<String>> remoteUrlSuffix() {
@@ -293,7 +293,7 @@ public final class HarRegistryConfigArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param firewallMode Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+         * @param firewallMode Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
          * 
          * @return builder
          * 
@@ -304,7 +304,7 @@ public final class HarRegistryConfigArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param firewallMode Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+         * @param firewallMode Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
          * 
          * @return builder
          * 
@@ -356,7 +356,7 @@ public final class HarRegistryConfigArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param remoteUrlSuffix Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+         * @param remoteUrlSuffix Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
          * 
          * @return builder
          * 
@@ -367,7 +367,7 @@ public final class HarRegistryConfigArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param remoteUrlSuffix Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+         * @param remoteUrlSuffix Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
          * 
          * @return builder
          * 

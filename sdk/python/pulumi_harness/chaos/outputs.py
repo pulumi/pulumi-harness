@@ -32,6 +32,7 @@ __all__ = [
     'ActionTemplateDelayAction',
     'ActionTemplateRunProperties',
     'ActionTemplateVariable',
+    'CompositeLoadTestProbe',
     'ExperimentTemplateDetail',
     'ExperimentTemplateSpec',
     'ExperimentTemplateSpecAction',
@@ -101,6 +102,11 @@ __all__ = [
     'InfrastructureV2Toleration',
     'InfrastructureV2Volume',
     'InfrastructureV2VolumeMount',
+    'LoadTestResources',
+    'LoadTestTemplateReference',
+    'LoadTestTemplateRevisionVariable',
+    'LoadTestTemplateVariable',
+    'LoadTestVariable',
     'OnboardingServiceProbe',
     'PipelineScanCollectedData',
     'PipelineScanCollectedDataError',
@@ -175,6 +181,7 @@ __all__ = [
     'GetActionTemplateDelayActionResult',
     'GetActionTemplateRunPropertiesResult',
     'GetActionTemplateVariableResult',
+    'GetCompositeLoadTestProbeResult',
     'GetExperimentTemplateDetailResult',
     'GetExperimentTemplateSpecResult',
     'GetExperimentTemplateSpecActionResult',
@@ -216,6 +223,11 @@ __all__ = [
     'GetInfrastructureV2TolerationResult',
     'GetInfrastructureV2VolumeResult',
     'GetInfrastructureV2VolumeMountResult',
+    'GetLoadTestResourceResult',
+    'GetLoadTestTemplateReferenceResult',
+    'GetLoadTestTemplateRevisionVariableResult',
+    'GetLoadTestTemplateVariableResult',
+    'GetLoadTestVariableResult',
     'GetPipelineScanCollectedDataResult',
     'GetPipelineScanCollectedDataErrorResult',
     'GetPipelineScanInfrastructureResult',
@@ -1300,6 +1312,65 @@ class ActionTemplateVariable(dict):
         Variable type (e.g., 'string', 'number', 'boolean').
         """
         return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class CompositeLoadTestProbe(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "infraReference":
+            suggest = "infra_reference"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CompositeLoadTestProbe. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CompositeLoadTestProbe.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CompositeLoadTestProbe.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 identity: _builtins.str,
+                 duration: Optional[_builtins.str] = None,
+                 infra_reference: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str identity: Probe identity.
+        :param _builtins.str duration: Probe duration, for example `5m`. Empty leaves the default timeout.
+        :param _builtins.str infra_reference: Infrastructure reference for the probe. Empty leaves the stored step as a runtime input.
+        """
+        pulumi.set(__self__, "identity", identity)
+        if duration is not None:
+            pulumi.set(__self__, "duration", duration)
+        if infra_reference is not None:
+            pulumi.set(__self__, "infra_reference", infra_reference)
+
+    @_builtins.property
+    @pulumi.getter
+    def identity(self) -> _builtins.str:
+        """
+        Probe identity.
+        """
+        return pulumi.get(self, "identity")
+
+    @_builtins.property
+    @pulumi.getter
+    def duration(self) -> Optional[_builtins.str]:
+        """
+        Probe duration, for example `5m`. Empty leaves the default timeout.
+        """
+        return pulumi.get(self, "duration")
+
+    @_builtins.property
+    @pulumi.getter(name="infraReference")
+    def infra_reference(self) -> Optional[_builtins.str]:
+        """
+        Infrastructure reference for the probe. Empty leaves the stored step as a runtime input.
+        """
+        return pulumi.get(self, "infra_reference")
 
 
 @pulumi.output_type
@@ -5878,6 +5949,314 @@ class InfrastructureV2VolumeMount(dict):
         Expanded path within the volume from which the container's volume should be mounted. Behaves similarly to sub*path but environment variable references $(VAR*NAME) are expanded using the container's environment. Mutually exclusive with sub_path.
         """
         return pulumi.get(self, "sub_path_expr")
+
+
+@pulumi.output_type
+class LoadTestResources(dict):
+    def __init__(__self__, *,
+                 limits: Optional[Mapping[str, _builtins.str]] = None,
+                 requests: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        :param Mapping[str, _builtins.str] limits: Resource limits, for example cpu `1` and memory `1Gi`.
+        :param Mapping[str, _builtins.str] requests: Resource requests, for example cpu `500m` and memory `512Mi`.
+        """
+        if limits is not None:
+            pulumi.set(__self__, "limits", limits)
+        if requests is not None:
+            pulumi.set(__self__, "requests", requests)
+
+    @_builtins.property
+    @pulumi.getter
+    def limits(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Resource limits, for example cpu `1` and memory `1Gi`.
+        """
+        return pulumi.get(self, "limits")
+
+    @_builtins.property
+    @pulumi.getter
+    def requests(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Resource requests, for example cpu `500m` and memory `512Mi`.
+        """
+        return pulumi.get(self, "requests")
+
+
+@pulumi.output_type
+class LoadTestTemplateReference(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "hubIdentity":
+            suggest = "hub_identity"
+        elif key == "organizationId":
+            suggest = "organization_id"
+        elif key == "projectId":
+            suggest = "project_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in LoadTestTemplateReference. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        LoadTestTemplateReference.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        LoadTestTemplateReference.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 hub_identity: _builtins.str,
+                 identity: _builtins.str,
+                 revision: _builtins.str,
+                 organization_id: Optional[_builtins.str] = None,
+                 project_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str hub_identity: Chaos hub that holds the template.
+        :param _builtins.str identity: Template identifier.
+        :param _builtins.str revision: Pinned template revision. On create this must be a real revision id. `latest` is rejected on create. After the load test exists, set this to `latest` to sync to the newest revision. Terraform keeps `latest` here and stores the synced id in `template_revision`. To sync a revision published later, set this to `template_revision` and apply, then set it back to `latest`. That does not remove the load test. Any other revision id does.
+        :param _builtins.str organization_id: Organization of the template, when it is not in this project.
+        :param _builtins.str project_id: Project of the template, when it is not in this project.
+        """
+        pulumi.set(__self__, "hub_identity", hub_identity)
+        pulumi.set(__self__, "identity", identity)
+        pulumi.set(__self__, "revision", revision)
+        if organization_id is not None:
+            pulumi.set(__self__, "organization_id", organization_id)
+        if project_id is not None:
+            pulumi.set(__self__, "project_id", project_id)
+
+    @_builtins.property
+    @pulumi.getter(name="hubIdentity")
+    def hub_identity(self) -> _builtins.str:
+        """
+        Chaos hub that holds the template.
+        """
+        return pulumi.get(self, "hub_identity")
+
+    @_builtins.property
+    @pulumi.getter
+    def identity(self) -> _builtins.str:
+        """
+        Template identifier.
+        """
+        return pulumi.get(self, "identity")
+
+    @_builtins.property
+    @pulumi.getter
+    def revision(self) -> _builtins.str:
+        """
+        Pinned template revision. On create this must be a real revision id. `latest` is rejected on create. After the load test exists, set this to `latest` to sync to the newest revision. Terraform keeps `latest` here and stores the synced id in `template_revision`. To sync a revision published later, set this to `template_revision` and apply, then set it back to `latest`. That does not remove the load test. Any other revision id does.
+        """
+        return pulumi.get(self, "revision")
+
+    @_builtins.property
+    @pulumi.getter(name="organizationId")
+    def organization_id(self) -> Optional[_builtins.str]:
+        """
+        Organization of the template, when it is not in this project.
+        """
+        return pulumi.get(self, "organization_id")
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> Optional[_builtins.str]:
+        """
+        Project of the template, when it is not in this project.
+        """
+        return pulumi.get(self, "project_id")
+
+
+@pulumi.output_type
+class LoadTestTemplateRevisionVariable(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 type: _builtins.str,
+                 value: _builtins.str,
+                 description: Optional[_builtins.str] = None,
+                 required: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str name: Variable name.
+        :param _builtins.str type: Variable type. `String` or `Number`.
+        :param _builtins.str value: Variable value.
+        :param _builtins.str description: Variable description.
+        :param _builtins.bool required: Whether a caller must supply this variable.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Variable name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Variable type. `String` or `Number`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Variable value.
+        """
+        return pulumi.get(self, "value")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        Variable description.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> Optional[_builtins.bool]:
+        """
+        Whether a caller must supply this variable.
+        """
+        return pulumi.get(self, "required")
+
+
+@pulumi.output_type
+class LoadTestTemplateVariable(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 type: _builtins.str,
+                 value: _builtins.str,
+                 description: Optional[_builtins.str] = None,
+                 required: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str name: Variable name.
+        :param _builtins.str type: Variable type. `String` or `Number`.
+        :param _builtins.str value: Variable value.
+        :param _builtins.str description: Variable description.
+        :param _builtins.bool required: Whether a caller must supply this variable.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Variable name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Variable type. `String` or `Number`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Variable value.
+        """
+        return pulumi.get(self, "value")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        Variable description.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> Optional[_builtins.bool]:
+        """
+        Whether a caller must supply this variable.
+        """
+        return pulumi.get(self, "required")
+
+
+@pulumi.output_type
+class LoadTestVariable(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 type: _builtins.str,
+                 value: _builtins.str,
+                 description: Optional[_builtins.str] = None,
+                 required: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str name: Variable name.
+        :param _builtins.str type: Variable type. `String` or `Number`.
+        :param _builtins.str value: Variable value. A Number literal is sent as a JSON number. `<+input>` and any other `<+...>` expression stay strings, as do String values.
+        :param _builtins.str description: Variable description.
+        :param _builtins.bool required: Whether a run must supply this variable.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Variable name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Variable type. `String` or `Number`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Variable value. A Number literal is sent as a JSON number. `<+input>` and any other `<+...>` expression stay strings, as do String values.
+        """
+        return pulumi.get(self, "value")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        Variable description.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> Optional[_builtins.bool]:
+        """
+        Whether a run must supply this variable.
+        """
+        return pulumi.get(self, "required")
 
 
 @pulumi.output_type
@@ -10508,6 +10887,48 @@ class GetActionTemplateVariableResult(dict):
 
 
 @pulumi.output_type
+class GetCompositeLoadTestProbeResult(dict):
+    def __init__(__self__, *,
+                 identity: _builtins.str,
+                 duration: Optional[_builtins.str] = None,
+                 infra_reference: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str identity: Probe identity.
+        :param _builtins.str duration: Probe duration. Empty when the pipeline stored the default timeout.
+        :param _builtins.str infra_reference: Infrastructure reference for the probe. Empty when the pipeline stored a runtime input.
+        """
+        pulumi.set(__self__, "identity", identity)
+        if duration is not None:
+            pulumi.set(__self__, "duration", duration)
+        if infra_reference is not None:
+            pulumi.set(__self__, "infra_reference", infra_reference)
+
+    @_builtins.property
+    @pulumi.getter
+    def identity(self) -> _builtins.str:
+        """
+        Probe identity.
+        """
+        return pulumi.get(self, "identity")
+
+    @_builtins.property
+    @pulumi.getter
+    def duration(self) -> Optional[_builtins.str]:
+        """
+        Probe duration. Empty when the pipeline stored the default timeout.
+        """
+        return pulumi.get(self, "duration")
+
+    @_builtins.property
+    @pulumi.getter(name="infraReference")
+    def infra_reference(self) -> Optional[_builtins.str]:
+        """
+        Infrastructure reference for the probe. Empty when the pipeline stored a runtime input.
+        """
+        return pulumi.get(self, "infra_reference")
+
+
+@pulumi.output_type
 class GetExperimentTemplateDetailResult(dict):
     def __init__(__self__, *,
                  hub_reference: _builtins.str,
@@ -12666,6 +13087,293 @@ class GetInfrastructureV2VolumeMountResult(dict):
         Expanded path within the volume from which the container's volume should be mounted. Behaves similarly to sub*path but environment variable references $(VAR*NAME) are expanded using the container's environment. Mutually exclusive with sub_path.
         """
         return pulumi.get(self, "sub_path_expr")
+
+
+@pulumi.output_type
+class GetLoadTestResourceResult(dict):
+    def __init__(__self__, *,
+                 limits: Optional[Mapping[str, _builtins.str]] = None,
+                 requests: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        :param Mapping[str, _builtins.str] limits: Resource limits, for example cpu `1` and memory `1Gi`.
+        :param Mapping[str, _builtins.str] requests: Resource requests, for example cpu `500m` and memory `512Mi`.
+        """
+        if limits is not None:
+            pulumi.set(__self__, "limits", limits)
+        if requests is not None:
+            pulumi.set(__self__, "requests", requests)
+
+    @_builtins.property
+    @pulumi.getter
+    def limits(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Resource limits, for example cpu `1` and memory `1Gi`.
+        """
+        return pulumi.get(self, "limits")
+
+    @_builtins.property
+    @pulumi.getter
+    def requests(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Resource requests, for example cpu `500m` and memory `512Mi`.
+        """
+        return pulumi.get(self, "requests")
+
+
+@pulumi.output_type
+class GetLoadTestTemplateReferenceResult(dict):
+    def __init__(__self__, *,
+                 hub_identity: _builtins.str,
+                 identity: _builtins.str,
+                 revision: _builtins.str,
+                 organization_id: Optional[_builtins.str] = None,
+                 project_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str hub_identity: Chaos hub that holds the template.
+        :param _builtins.str identity: Template identifier.
+        :param _builtins.str revision: Pinned template revision. On create this must be a real revision id. `latest` is rejected on create. After the load test exists, set this to `latest` to sync to the newest revision. Terraform keeps `latest` here and stores the synced id in `template_revision`. To sync a revision published later, set this to `template_revision` and apply, then set it back to `latest`. That does not remove the load test. Any other revision id does.
+        :param _builtins.str organization_id: Organization of the template, when it is not in this project.
+        :param _builtins.str project_id: Project of the template, when it is not in this project.
+        """
+        pulumi.set(__self__, "hub_identity", hub_identity)
+        pulumi.set(__self__, "identity", identity)
+        pulumi.set(__self__, "revision", revision)
+        if organization_id is not None:
+            pulumi.set(__self__, "organization_id", organization_id)
+        if project_id is not None:
+            pulumi.set(__self__, "project_id", project_id)
+
+    @_builtins.property
+    @pulumi.getter(name="hubIdentity")
+    def hub_identity(self) -> _builtins.str:
+        """
+        Chaos hub that holds the template.
+        """
+        return pulumi.get(self, "hub_identity")
+
+    @_builtins.property
+    @pulumi.getter
+    def identity(self) -> _builtins.str:
+        """
+        Template identifier.
+        """
+        return pulumi.get(self, "identity")
+
+    @_builtins.property
+    @pulumi.getter
+    def revision(self) -> _builtins.str:
+        """
+        Pinned template revision. On create this must be a real revision id. `latest` is rejected on create. After the load test exists, set this to `latest` to sync to the newest revision. Terraform keeps `latest` here and stores the synced id in `template_revision`. To sync a revision published later, set this to `template_revision` and apply, then set it back to `latest`. That does not remove the load test. Any other revision id does.
+        """
+        return pulumi.get(self, "revision")
+
+    @_builtins.property
+    @pulumi.getter(name="organizationId")
+    def organization_id(self) -> Optional[_builtins.str]:
+        """
+        Organization of the template, when it is not in this project.
+        """
+        return pulumi.get(self, "organization_id")
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> Optional[_builtins.str]:
+        """
+        Project of the template, when it is not in this project.
+        """
+        return pulumi.get(self, "project_id")
+
+
+@pulumi.output_type
+class GetLoadTestTemplateRevisionVariableResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 type: _builtins.str,
+                 value: _builtins.str,
+                 description: Optional[_builtins.str] = None,
+                 required: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str name: Variable name.
+        :param _builtins.str type: Variable type. `String` or `Number`.
+        :param _builtins.str value: Variable value.
+        :param _builtins.str description: Variable description.
+        :param _builtins.bool required: Whether a caller must supply this variable.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Variable name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Variable type. `String` or `Number`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Variable value.
+        """
+        return pulumi.get(self, "value")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        Variable description.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> Optional[_builtins.bool]:
+        """
+        Whether a caller must supply this variable.
+        """
+        return pulumi.get(self, "required")
+
+
+@pulumi.output_type
+class GetLoadTestTemplateVariableResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 type: _builtins.str,
+                 value: _builtins.str,
+                 description: Optional[_builtins.str] = None,
+                 required: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str name: Variable name.
+        :param _builtins.str type: Variable type. `String` or `Number`.
+        :param _builtins.str value: Variable value.
+        :param _builtins.str description: Variable description.
+        :param _builtins.bool required: Whether a caller must supply this variable.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Variable name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Variable type. `String` or `Number`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Variable value.
+        """
+        return pulumi.get(self, "value")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        Variable description.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> Optional[_builtins.bool]:
+        """
+        Whether a caller must supply this variable.
+        """
+        return pulumi.get(self, "required")
+
+
+@pulumi.output_type
+class GetLoadTestVariableResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 type: _builtins.str,
+                 value: _builtins.str,
+                 description: Optional[_builtins.str] = None,
+                 required: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str name: Variable name.
+        :param _builtins.str type: Variable type. `String` or `Number`.
+        :param _builtins.str value: Variable value. A Number literal is sent as a JSON number. `<+input>` and any other `<+...>` expression stay strings, as do String values.
+        :param _builtins.str description: Variable description.
+        :param _builtins.bool required: Whether a run must supply this variable.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Variable name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Variable type. `String` or `Number`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Variable value. A Number literal is sent as a JSON number. `<+input>` and any other `<+...>` expression stay strings, as do String values.
+        """
+        return pulumi.get(self, "value")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        Variable description.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> Optional[_builtins.bool]:
+        """
+        Whether a run must supply this variable.
+        """
+        return pulumi.get(self, "required")
 
 
 @pulumi.output_type

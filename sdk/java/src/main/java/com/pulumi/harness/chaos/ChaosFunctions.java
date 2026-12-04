@@ -11,6 +11,8 @@ import com.pulumi.deployment.InvokeOutputOptions;
 import com.pulumi.harness.Utilities;
 import com.pulumi.harness.chaos.inputs.GetActionTemplateArgs;
 import com.pulumi.harness.chaos.inputs.GetActionTemplatePlainArgs;
+import com.pulumi.harness.chaos.inputs.GetCompositeLoadTestArgs;
+import com.pulumi.harness.chaos.inputs.GetCompositeLoadTestPlainArgs;
 import com.pulumi.harness.chaos.inputs.GetExperimentArgs;
 import com.pulumi.harness.chaos.inputs.GetExperimentPlainArgs;
 import com.pulumi.harness.chaos.inputs.GetExperimentTemplateArgs;
@@ -27,6 +29,12 @@ import com.pulumi.harness.chaos.inputs.GetInfrastructureScanArgs;
 import com.pulumi.harness.chaos.inputs.GetInfrastructureScanPlainArgs;
 import com.pulumi.harness.chaos.inputs.GetInfrastructureV2Args;
 import com.pulumi.harness.chaos.inputs.GetInfrastructureV2PlainArgs;
+import com.pulumi.harness.chaos.inputs.GetLoadTestArgs;
+import com.pulumi.harness.chaos.inputs.GetLoadTestPlainArgs;
+import com.pulumi.harness.chaos.inputs.GetLoadTestTemplateArgs;
+import com.pulumi.harness.chaos.inputs.GetLoadTestTemplatePlainArgs;
+import com.pulumi.harness.chaos.inputs.GetLoadTestTemplateRevisionArgs;
+import com.pulumi.harness.chaos.inputs.GetLoadTestTemplateRevisionPlainArgs;
 import com.pulumi.harness.chaos.inputs.GetPipelineScanArgs;
 import com.pulumi.harness.chaos.inputs.GetPipelineScanPlainArgs;
 import com.pulumi.harness.chaos.inputs.GetProbeTemplateArgs;
@@ -40,6 +48,7 @@ import com.pulumi.harness.chaos.inputs.GetSecurityGovernanceRulePlainArgs;
 import com.pulumi.harness.chaos.inputs.GetSecurityGovernanceRuleV3Args;
 import com.pulumi.harness.chaos.inputs.GetSecurityGovernanceRuleV3PlainArgs;
 import com.pulumi.harness.chaos.outputs.GetActionTemplateResult;
+import com.pulumi.harness.chaos.outputs.GetCompositeLoadTestResult;
 import com.pulumi.harness.chaos.outputs.GetExperimentResult;
 import com.pulumi.harness.chaos.outputs.GetExperimentTemplateResult;
 import com.pulumi.harness.chaos.outputs.GetFaultTemplateResult;
@@ -48,6 +57,9 @@ import com.pulumi.harness.chaos.outputs.GetHubV2Result;
 import com.pulumi.harness.chaos.outputs.GetImageRegistryResult;
 import com.pulumi.harness.chaos.outputs.GetInfrastructureScanResult;
 import com.pulumi.harness.chaos.outputs.GetInfrastructureV2Result;
+import com.pulumi.harness.chaos.outputs.GetLoadTestResult;
+import com.pulumi.harness.chaos.outputs.GetLoadTestTemplateResult;
+import com.pulumi.harness.chaos.outputs.GetLoadTestTemplateRevisionResult;
 import com.pulumi.harness.chaos.outputs.GetPipelineScanResult;
 import com.pulumi.harness.chaos.outputs.GetProbeTemplateResult;
 import com.pulumi.harness.chaos.outputs.GetSecurityGovernanceConditionResult;
@@ -276,6 +288,216 @@ public final class ChaosFunctions {
      */
     public static CompletableFuture<GetActionTemplateResult> getActionTemplatePlain(GetActionTemplatePlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("harness:chaos/getActionTemplate:getActionTemplate", TypeShape.of(GetActionTemplateResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for a Harness composite load test. Reads the pipeline stored for the stage id. The Terraform id is that stage identifier. `pipelineIdentifier` is `{identifier}_pipeline`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetCompositeLoadTestArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var checkout = ChaosFunctions.getCompositeLoadTest(GetCompositeLoadTestArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .identifier("checkout")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCompositeLoadTestResult> getCompositeLoadTest(GetCompositeLoadTestArgs args) {
+        return getCompositeLoadTest(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for a Harness composite load test. Reads the pipeline stored for the stage id. The Terraform id is that stage identifier. `pipelineIdentifier` is `{identifier}_pipeline`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetCompositeLoadTestArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var checkout = ChaosFunctions.getCompositeLoadTest(GetCompositeLoadTestArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .identifier("checkout")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetCompositeLoadTestResult> getCompositeLoadTestPlain(GetCompositeLoadTestPlainArgs args) {
+        return getCompositeLoadTestPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for a Harness composite load test. Reads the pipeline stored for the stage id. The Terraform id is that stage identifier. `pipelineIdentifier` is `{identifier}_pipeline`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetCompositeLoadTestArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var checkout = ChaosFunctions.getCompositeLoadTest(GetCompositeLoadTestArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .identifier("checkout")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCompositeLoadTestResult> getCompositeLoadTest(GetCompositeLoadTestArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("harness:chaos/getCompositeLoadTest:getCompositeLoadTest", TypeShape.of(GetCompositeLoadTestResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for a Harness composite load test. Reads the pipeline stored for the stage id. The Terraform id is that stage identifier. `pipelineIdentifier` is `{identifier}_pipeline`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetCompositeLoadTestArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var checkout = ChaosFunctions.getCompositeLoadTest(GetCompositeLoadTestArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .identifier("checkout")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCompositeLoadTestResult> getCompositeLoadTest(GetCompositeLoadTestArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("harness:chaos/getCompositeLoadTest:getCompositeLoadTest", TypeShape.of(GetCompositeLoadTestResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for a Harness composite load test. Reads the pipeline stored for the stage id. The Terraform id is that stage identifier. `pipelineIdentifier` is `{identifier}_pipeline`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetCompositeLoadTestArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var checkout = ChaosFunctions.getCompositeLoadTest(GetCompositeLoadTestArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .identifier("checkout")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetCompositeLoadTestResult> getCompositeLoadTestPlain(GetCompositeLoadTestPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("harness:chaos/getCompositeLoadTest:getCompositeLoadTest", TypeShape.of(GetCompositeLoadTestResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Data source for looking up chaos experiments
@@ -2468,6 +2690,651 @@ public final class ChaosFunctions {
      */
     public static CompletableFuture<GetInfrastructureV2Result> getInfrastructureV2Plain(GetInfrastructureV2PlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("harness:chaos/getInfrastructureV2:getInfrastructureV2", TypeShape.of(GetInfrastructureV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for reading an existing Harness load test definition, including a JMeter test and a REFERENCE import.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetLoadTestArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = ChaosFunctions.getLoadTest(GetLoadTestArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .identifier("checkout_k6")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadTestResult> getLoadTest(GetLoadTestArgs args) {
+        return getLoadTest(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for reading an existing Harness load test definition, including a JMeter test and a REFERENCE import.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetLoadTestArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = ChaosFunctions.getLoadTest(GetLoadTestArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .identifier("checkout_k6")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoadTestResult> getLoadTestPlain(GetLoadTestPlainArgs args) {
+        return getLoadTestPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for reading an existing Harness load test definition, including a JMeter test and a REFERENCE import.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetLoadTestArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = ChaosFunctions.getLoadTest(GetLoadTestArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .identifier("checkout_k6")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadTestResult> getLoadTest(GetLoadTestArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("harness:chaos/getLoadTest:getLoadTest", TypeShape.of(GetLoadTestResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for reading an existing Harness load test definition, including a JMeter test and a REFERENCE import.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetLoadTestArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = ChaosFunctions.getLoadTest(GetLoadTestArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .identifier("checkout_k6")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadTestResult> getLoadTest(GetLoadTestArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("harness:chaos/getLoadTest:getLoadTest", TypeShape.of(GetLoadTestResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for reading an existing Harness load test definition, including a JMeter test and a REFERENCE import.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetLoadTestArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = ChaosFunctions.getLoadTest(GetLoadTestArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .identifier("checkout_k6")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoadTestResult> getLoadTestPlain(GetLoadTestPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("harness:chaos/getLoadTest:getLoadTest", TypeShape.of(GetLoadTestResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for a Harness load test hub template. Reads the latest revision. Leave `orgId` and `projectId` empty for an account hub, or set only `orgId` for an organization hub.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetLoadTestTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var checkout = ChaosFunctions.getLoadTestTemplate(GetLoadTestTemplateArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .hubIdentity("hub")
+     *             .identifier("checkout")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadTestTemplateResult> getLoadTestTemplate(GetLoadTestTemplateArgs args) {
+        return getLoadTestTemplate(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for a Harness load test hub template. Reads the latest revision. Leave `orgId` and `projectId` empty for an account hub, or set only `orgId` for an organization hub.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetLoadTestTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var checkout = ChaosFunctions.getLoadTestTemplate(GetLoadTestTemplateArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .hubIdentity("hub")
+     *             .identifier("checkout")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoadTestTemplateResult> getLoadTestTemplatePlain(GetLoadTestTemplatePlainArgs args) {
+        return getLoadTestTemplatePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for a Harness load test hub template. Reads the latest revision. Leave `orgId` and `projectId` empty for an account hub, or set only `orgId` for an organization hub.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetLoadTestTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var checkout = ChaosFunctions.getLoadTestTemplate(GetLoadTestTemplateArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .hubIdentity("hub")
+     *             .identifier("checkout")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadTestTemplateResult> getLoadTestTemplate(GetLoadTestTemplateArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("harness:chaos/getLoadTestTemplate:getLoadTestTemplate", TypeShape.of(GetLoadTestTemplateResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for a Harness load test hub template. Reads the latest revision. Leave `orgId` and `projectId` empty for an account hub, or set only `orgId` for an organization hub.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetLoadTestTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var checkout = ChaosFunctions.getLoadTestTemplate(GetLoadTestTemplateArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .hubIdentity("hub")
+     *             .identifier("checkout")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadTestTemplateResult> getLoadTestTemplate(GetLoadTestTemplateArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("harness:chaos/getLoadTestTemplate:getLoadTestTemplate", TypeShape.of(GetLoadTestTemplateResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for a Harness load test hub template. Reads the latest revision. Leave `orgId` and `projectId` empty for an account hub, or set only `orgId` for an organization hub.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetLoadTestTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var checkout = ChaosFunctions.getLoadTestTemplate(GetLoadTestTemplateArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .hubIdentity("hub")
+     *             .identifier("checkout")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoadTestTemplateResult> getLoadTestTemplatePlain(GetLoadTestTemplatePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("harness:chaos/getLoadTestTemplate:getLoadTestTemplate", TypeShape.of(GetLoadTestTemplateResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for one revision of a Harness load test hub template. Leave `orgId` and `projectId` empty for an account hub, or set only `orgId` for an organization hub.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetLoadTestTemplateRevisionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var v2 = ChaosFunctions.getLoadTestTemplateRevision(GetLoadTestTemplateRevisionArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .hubIdentity("hub")
+     *             .templateIdentity("checkout")
+     *             .revision("2")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadTestTemplateRevisionResult> getLoadTestTemplateRevision(GetLoadTestTemplateRevisionArgs args) {
+        return getLoadTestTemplateRevision(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for one revision of a Harness load test hub template. Leave `orgId` and `projectId` empty for an account hub, or set only `orgId` for an organization hub.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetLoadTestTemplateRevisionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var v2 = ChaosFunctions.getLoadTestTemplateRevision(GetLoadTestTemplateRevisionArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .hubIdentity("hub")
+     *             .templateIdentity("checkout")
+     *             .revision("2")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoadTestTemplateRevisionResult> getLoadTestTemplateRevisionPlain(GetLoadTestTemplateRevisionPlainArgs args) {
+        return getLoadTestTemplateRevisionPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for one revision of a Harness load test hub template. Leave `orgId` and `projectId` empty for an account hub, or set only `orgId` for an organization hub.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetLoadTestTemplateRevisionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var v2 = ChaosFunctions.getLoadTestTemplateRevision(GetLoadTestTemplateRevisionArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .hubIdentity("hub")
+     *             .templateIdentity("checkout")
+     *             .revision("2")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadTestTemplateRevisionResult> getLoadTestTemplateRevision(GetLoadTestTemplateRevisionArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("harness:chaos/getLoadTestTemplateRevision:getLoadTestTemplateRevision", TypeShape.of(GetLoadTestTemplateRevisionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for one revision of a Harness load test hub template. Leave `orgId` and `projectId` empty for an account hub, or set only `orgId` for an organization hub.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetLoadTestTemplateRevisionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var v2 = ChaosFunctions.getLoadTestTemplateRevision(GetLoadTestTemplateRevisionArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .hubIdentity("hub")
+     *             .templateIdentity("checkout")
+     *             .revision("2")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadTestTemplateRevisionResult> getLoadTestTemplateRevision(GetLoadTestTemplateRevisionArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("harness:chaos/getLoadTestTemplateRevision:getLoadTestTemplateRevision", TypeShape.of(GetLoadTestTemplateRevisionResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for one revision of a Harness load test hub template. Leave `orgId` and `projectId` empty for an account hub, or set only `orgId` for an organization hub.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.chaos.ChaosFunctions;
+     * import com.pulumi.harness.chaos.inputs.GetLoadTestTemplateRevisionArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var v2 = ChaosFunctions.getLoadTestTemplateRevision(GetLoadTestTemplateRevisionArgs.builder()
+     *             .orgId("default")
+     *             .projectId("demo")
+     *             .hubIdentity("hub")
+     *             .templateIdentity("checkout")
+     *             .revision("2")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoadTestTemplateRevisionResult> getLoadTestTemplateRevisionPlain(GetLoadTestTemplateRevisionPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("harness:chaos/getLoadTestTemplateRevision:getLoadTestTemplateRevision", TypeShape.of(GetLoadTestTemplateRevisionResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Data source for reading an existing Harness Chaos pipeline scan and the risks it produced.

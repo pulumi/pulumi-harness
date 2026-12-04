@@ -1717,6 +1717,21 @@ export namespace chaos {
         value: pulumi.Input<string>;
     }
 
+    export interface CompositeLoadTestProbe {
+        /**
+         * Probe duration, for example `5m`. Empty leaves the default timeout.
+         */
+        duration?: pulumi.Input<string | undefined>;
+        /**
+         * Probe identity.
+         */
+        identity: pulumi.Input<string>;
+        /**
+         * Infrastructure reference for the probe. Empty leaves the stored step as a runtime input.
+         */
+        infraReference?: pulumi.Input<string | undefined>;
+    }
+
     export interface ExperimentTemplateDetail {
         /**
          * Hub reference where template resides
@@ -5032,6 +5047,109 @@ export namespace chaos {
          * Expanded path within the volume from which the container's volume should be mounted. Behaves similarly to sub*path but environment variable references $(VAR*NAME) are expanded using the container's environment. Mutually exclusive with sub_path.
          */
         subPathExpr?: pulumi.Input<string | undefined>;
+    }
+
+    export interface LoadTestResources {
+        /**
+         * Resource limits, for example cpu `1` and memory `1Gi`.
+         */
+        limits?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        /**
+         * Resource requests, for example cpu `500m` and memory `512Mi`.
+         */
+        requests?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    }
+
+    export interface LoadTestTemplateReference {
+        /**
+         * Chaos hub that holds the template.
+         */
+        hubIdentity: pulumi.Input<string>;
+        /**
+         * Template identifier.
+         */
+        identity: pulumi.Input<string>;
+        /**
+         * Organization of the template, when it is not in this project.
+         */
+        organizationId?: pulumi.Input<string | undefined>;
+        /**
+         * Project of the template, when it is not in this project.
+         */
+        projectId?: pulumi.Input<string | undefined>;
+        /**
+         * Pinned template revision. On create this must be a real revision id. `latest` is rejected on create. After the load test exists, set this to `latest` to sync to the newest revision. Terraform keeps `latest` here and stores the synced id in `templateRevision`. To sync a revision published later, set this to `templateRevision` and apply, then set it back to `latest`. That does not remove the load test. Any other revision id does.
+         */
+        revision: pulumi.Input<string>;
+    }
+
+    export interface LoadTestTemplateRevisionVariable {
+        /**
+         * Variable description.
+         */
+        description?: pulumi.Input<string | undefined>;
+        /**
+         * Variable name.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * Whether a caller must supply this variable.
+         */
+        required?: pulumi.Input<boolean | undefined>;
+        /**
+         * Variable type. `String` or `Number`.
+         */
+        type: pulumi.Input<string>;
+        /**
+         * Variable value.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface LoadTestTemplateVariable {
+        /**
+         * Variable description.
+         */
+        description?: pulumi.Input<string | undefined>;
+        /**
+         * Variable name.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * Whether a caller must supply this variable.
+         */
+        required?: pulumi.Input<boolean | undefined>;
+        /**
+         * Variable type. `String` or `Number`.
+         */
+        type: pulumi.Input<string>;
+        /**
+         * Variable value.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface LoadTestVariable {
+        /**
+         * Variable description.
+         */
+        description?: pulumi.Input<string | undefined>;
+        /**
+         * Variable name.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * Whether a run must supply this variable.
+         */
+        required?: pulumi.Input<boolean | undefined>;
+        /**
+         * Variable type. `String` or `Number`.
+         */
+        type: pulumi.Input<string>;
+        /**
+         * Variable value. A Number literal is sent as a JSON number. `<+input>` and any other `<+...>` expression stay strings, as do String values.
+         */
+        value: pulumi.Input<string>;
     }
 
     export interface OnboardingServiceProbe {
@@ -8637,11 +8755,11 @@ export namespace platform {
          */
         auths?: inputs.platform.GetHarRegistryConfigAuth[];
         /**
-         * Debian-specific configuration, applicable only when packageType is DEBIAN and config.type is VIRTUAL
+         * Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
          */
         debianConfig?: inputs.platform.GetHarRegistryConfigDebianConfig;
         /**
-         * Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+         * Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
          */
         firewallMode?: string;
         /**
@@ -8653,7 +8771,7 @@ export namespace platform {
          */
         negativeCacheTtl?: number;
         /**
-         * Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+         * Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
          */
         remoteUrlSuffix?: string;
         /**
@@ -8684,11 +8802,11 @@ export namespace platform {
          */
         auths?: pulumi.Input<pulumi.Input<inputs.platform.GetHarRegistryConfigAuthArgs>[] | undefined>;
         /**
-         * Debian-specific configuration, applicable only when packageType is DEBIAN and config.type is VIRTUAL
+         * Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
          */
         debianConfig?: pulumi.Input<inputs.platform.GetHarRegistryConfigDebianConfigArgs | undefined>;
         /**
-         * Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+         * Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
          */
         firewallMode?: pulumi.Input<string | undefined>;
         /**
@@ -8700,7 +8818,7 @@ export namespace platform {
          */
         negativeCacheTtl?: pulumi.Input<number | undefined>;
         /**
-         * Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+         * Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
          */
         remoteUrlSuffix?: pulumi.Input<string | undefined>;
         /**
@@ -8726,11 +8844,11 @@ export namespace platform {
         accessKeyIdentifier?: string;
         accessKeySecretPath?: string;
         /**
-         * Type of authentication (UserPassword, Anonymous)
+         * Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
          */
         authType: string;
         /**
-         * Secret identifier for UserPassword auth type
+         * Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
          */
         secretIdentifier?: string;
         secretKeyIdentifier?: string;
@@ -8750,11 +8868,11 @@ export namespace platform {
         accessKeyIdentifier?: pulumi.Input<string | undefined>;
         accessKeySecretPath?: pulumi.Input<string | undefined>;
         /**
-         * Type of authentication (UserPassword, Anonymous)
+         * Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
          */
         authType: pulumi.Input<string>;
         /**
-         * Secret identifier for UserPassword auth type
+         * Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
          */
         secretIdentifier?: pulumi.Input<string | undefined>;
         secretKeyIdentifier?: pulumi.Input<string | undefined>;
@@ -9187,7 +9305,7 @@ export namespace platform {
          */
         repoName?: string;
         /**
-         * Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+         * Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level storeType attribute; kept here for backward compatibility.
          */
         storeType?: string;
     }
@@ -9230,7 +9348,7 @@ export namespace platform {
          */
         repoName?: pulumi.Input<string | undefined>;
         /**
-         * Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+         * Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level storeType attribute; kept here for backward compatibility.
          */
         storeType?: pulumi.Input<string | undefined>;
     }
@@ -11331,6 +11449,10 @@ export namespace platform {
          */
         description?: pulumi.Input<string | undefined>;
         /**
+         * Service accounts impersonated for application syncs to each destination. Maps to Argo CD spec.destinationServiceAccounts.
+         */
+        destinationServiceAccounts?: pulumi.Input<pulumi.Input<inputs.platform.GitopsAppProjectProjectSpecDestinationServiceAccount>[] | undefined>;
+        /**
          * Allowed destinations for applications in this Argo project.
          */
         destinations?: pulumi.Input<pulumi.Input<inputs.platform.GitopsAppProjectProjectSpecDestination>[] | undefined>;
@@ -11405,6 +11527,21 @@ export namespace platform {
         namespace?: pulumi.Input<string | undefined>;
         /**
          * Server URL of the destination cluster.
+         */
+        server?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GitopsAppProjectProjectSpecDestinationServiceAccount {
+        /**
+         * Service account impersonated during the sync operation.
+         */
+        defaultServiceAccount?: pulumi.Input<string | undefined>;
+        /**
+         * Target namespace for the application's resources. Glob patterns are supported.
+         */
+        namespace?: pulumi.Input<string | undefined>;
+        /**
+         * URL of the destination cluster API server. Glob patterns are supported.
          */
         server?: pulumi.Input<string | undefined>;
     }
@@ -37925,7 +38062,7 @@ export namespace platform {
          */
         debianConfig?: pulumi.Input<inputs.platform.HarRegistryConfigDebianConfig | undefined>;
         /**
-         * Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+         * Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
          */
         firewallMode?: pulumi.Input<string | undefined>;
         /**
@@ -37937,7 +38074,7 @@ export namespace platform {
          */
         negativeCacheTtl?: pulumi.Input<number | undefined>;
         /**
-         * Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+         * Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
          */
         remoteUrlSuffix?: pulumi.Input<string | undefined>;
         /**
@@ -37963,11 +38100,11 @@ export namespace platform {
         accessKeyIdentifier?: pulumi.Input<string | undefined>;
         accessKeySecretPath?: pulumi.Input<string | undefined>;
         /**
-         * Type of authentication (UserPassword, Anonymous)
+         * Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
          */
         authType: pulumi.Input<string>;
         /**
-         * Secret identifier for UserPassword auth type
+         * Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
          */
         secretIdentifier?: pulumi.Input<string | undefined>;
         secretKeyIdentifier?: pulumi.Input<string | undefined>;
@@ -37977,7 +38114,7 @@ export namespace platform {
          */
         secretSpacePath?: pulumi.Input<string | undefined>;
         /**
-         * Username for UserPassword auth type
+         * User name for UserPassword auth type
          */
         userName?: pulumi.Input<string | undefined>;
     }
@@ -40782,20 +40919,20 @@ export namespace platform {
 
     export interface TemplateGitImportDetails {
         /**
-         * Name of the branch.
+         * Name of the branch. Required when import*from*git is true.
          */
         branchName?: pulumi.Input<string | undefined>;
         /**
-         * Identifier of the Harness Connector used for importing entity from Git To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
+         * Identifier of the Harness Connector used for importing entity from Git. Required when import*from*git is true. To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
          */
         connectorRef?: pulumi.Input<string | undefined>;
         /**
-         * File path of the Entity in the repository.
+         * File path of the Entity in the repository. Required when import*from*git is true.
          */
         filePath?: pulumi.Input<string | undefined>;
         isForceImport?: pulumi.Input<boolean | undefined>;
         /**
-         * Name of the repository.
+         * Name of the repository. Required when import*from*git is true.
          */
         repoName?: pulumi.Input<string | undefined>;
     }
@@ -40827,6 +40964,25 @@ export namespace platform {
          * Reference to a secret containing the API token to use for authentication. To reference a secret at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a secret at the account scope, prefix 'account` to the expression: account.{identifier}.
          */
         apiTokenRef: pulumi.Input<string>;
+    }
+
+    export interface TriggersExecutorInfo {
+        /**
+         * Identifier of the executor principal. For `USER` type, this is the user's UUID (obtain from the Harness user list API). For `SERVICE_ACCOUNT` type, this is the service account identifier string (e.g. `sa005`).
+         */
+        identifier: pulumi.Input<string>;
+        /**
+         * Org identifier of the `SERVICE_ACCOUNT` executor. Set for org-scoped or project-scoped service accounts. Omit for account-level service accounts.
+         */
+        orgId?: pulumi.Input<string | undefined>;
+        /**
+         * Project identifier of the `SERVICE_ACCOUNT` executor. Set for project-scoped service accounts. Omit for account-level or org-level service accounts.
+         */
+        projectId?: pulumi.Input<string | undefined>;
+        /**
+         * Type of principal that executes the pipeline when this trigger fires. Valid values: `USER`, `SERVICE_ACCOUNT`.
+         */
+        type: pulumi.Input<string>;
     }
 
     export interface UserRoleBinding {

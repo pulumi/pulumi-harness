@@ -237,6 +237,10 @@ export class Pipeline extends pulumi.CustomResource {
      */
     declare public readonly projectId: pulumi.Output<string>;
     /**
+     * Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+     */
+    declare public /*out*/ readonly storeType: pulumi.Output<string>;
+    /**
      * Tags to associate with the resource. These should match the tag value passed in the YAML; if this parameter is null or not passed, the tags specified in YAML should also be null.
      */
     declare public readonly tags: pulumi.Output<string[] | undefined>;
@@ -280,6 +284,7 @@ export class Pipeline extends pulumi.CustomResource {
             resourceInputs["orgId"] = state?.orgId;
             resourceInputs["pipelineImportRequest"] = state?.pipelineImportRequest;
             resourceInputs["projectId"] = state?.projectId;
+            resourceInputs["storeType"] = state?.storeType;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["templateApplied"] = state?.templateApplied;
             resourceInputs["templateAppliedPipelineYaml"] = state?.templateAppliedPipelineYaml;
@@ -311,6 +316,7 @@ export class Pipeline extends pulumi.CustomResource {
             resourceInputs["templateAppliedPipelineYaml"] = args?.templateAppliedPipelineYaml;
             resourceInputs["yaml"] = args?.yaml;
             resourceInputs["yamlVersion"] = args?.yamlVersion;
+            resourceInputs["storeType"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Pipeline.__pulumiType, name, resourceInputs, opts);
@@ -361,6 +367,10 @@ export interface PipelineState {
      * Unique identifier of the project.
      */
     projectId?: pulumi.Input<string | undefined>;
+    /**
+     * Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+     */
+    storeType?: pulumi.Input<string | undefined>;
     /**
      * Tags to associate with the resource. These should match the tag value passed in the YAML; if this parameter is null or not passed, the tags specified in YAML should also be null.
      */

@@ -7,6 +7,7 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.harness.platform.outputs.GitopsAppProjectProjectSpecClusterResourceBlacklist;
 import com.pulumi.harness.platform.outputs.GitopsAppProjectProjectSpecClusterResourceWhitelist;
 import com.pulumi.harness.platform.outputs.GitopsAppProjectProjectSpecDestination;
+import com.pulumi.harness.platform.outputs.GitopsAppProjectProjectSpecDestinationServiceAccount;
 import com.pulumi.harness.platform.outputs.GitopsAppProjectProjectSpecNamespaceResourceBlacklist;
 import com.pulumi.harness.platform.outputs.GitopsAppProjectProjectSpecNamespaceResourceWhitelist;
 import com.pulumi.harness.platform.outputs.GitopsAppProjectProjectSpecOrphanedResource;
@@ -37,6 +38,11 @@ public final class GitopsAppProjectProjectSpec {
      * 
      */
     private @Nullable String description;
+    /**
+     * @return Service accounts impersonated for application syncs to each destination. Maps to Argo CD spec.destinationServiceAccounts.
+     * 
+     */
+    private @Nullable List<GitopsAppProjectProjectSpecDestinationServiceAccount> destinationServiceAccounts;
     /**
      * @return Allowed destinations for applications in this Argo project.
      * 
@@ -109,6 +115,13 @@ public final class GitopsAppProjectProjectSpec {
      */
     public Optional<String> description() {
         return Optional.ofNullable(this.description);
+    }
+    /**
+     * @return Service accounts impersonated for application syncs to each destination. Maps to Argo CD spec.destinationServiceAccounts.
+     * 
+     */
+    public List<GitopsAppProjectProjectSpecDestinationServiceAccount> destinationServiceAccounts() {
+        return this.destinationServiceAccounts == null ? List.of() : this.destinationServiceAccounts;
     }
     /**
      * @return Allowed destinations for applications in this Argo project.
@@ -193,6 +206,7 @@ public final class GitopsAppProjectProjectSpec {
         private @Nullable List<GitopsAppProjectProjectSpecClusterResourceBlacklist> clusterResourceBlacklists;
         private @Nullable List<GitopsAppProjectProjectSpecClusterResourceWhitelist> clusterResourceWhitelists;
         private @Nullable String description;
+        private @Nullable List<GitopsAppProjectProjectSpecDestinationServiceAccount> destinationServiceAccounts;
         private @Nullable List<GitopsAppProjectProjectSpecDestination> destinations;
         private @Nullable List<GitopsAppProjectProjectSpecNamespaceResourceBlacklist> namespaceResourceBlacklists;
         private @Nullable List<GitopsAppProjectProjectSpecNamespaceResourceWhitelist> namespaceResourceWhitelists;
@@ -209,6 +223,7 @@ public final class GitopsAppProjectProjectSpec {
     	      this.clusterResourceBlacklists = defaults.clusterResourceBlacklists;
     	      this.clusterResourceWhitelists = defaults.clusterResourceWhitelists;
     	      this.description = defaults.description;
+    	      this.destinationServiceAccounts = defaults.destinationServiceAccounts;
     	      this.destinations = defaults.destinations;
     	      this.namespaceResourceBlacklists = defaults.namespaceResourceBlacklists;
     	      this.namespaceResourceWhitelists = defaults.namespaceResourceWhitelists;
@@ -244,6 +259,15 @@ public final class GitopsAppProjectProjectSpec {
 
             this.description = description;
             return this;
+        }
+        @CustomType.Setter
+        public Builder destinationServiceAccounts(@Nullable List<GitopsAppProjectProjectSpecDestinationServiceAccount> destinationServiceAccounts) {
+
+            this.destinationServiceAccounts = destinationServiceAccounts;
+            return this;
+        }
+        public Builder destinationServiceAccounts(GitopsAppProjectProjectSpecDestinationServiceAccount... destinationServiceAccounts) {
+            return destinationServiceAccounts(List.of(destinationServiceAccounts));
         }
         @CustomType.Setter
         public Builder destinations(@Nullable List<GitopsAppProjectProjectSpecDestination> destinations) {
@@ -337,6 +361,7 @@ public final class GitopsAppProjectProjectSpec {
             _resultValue.clusterResourceBlacklists = clusterResourceBlacklists;
             _resultValue.clusterResourceWhitelists = clusterResourceWhitelists;
             _resultValue.description = description;
+            _resultValue.destinationServiceAccounts = destinationServiceAccounts;
             _resultValue.destinations = destinations;
             _resultValue.namespaceResourceBlacklists = namespaceResourceBlacklists;
             _resultValue.namespaceResourceWhitelists = namespaceResourceWhitelists;

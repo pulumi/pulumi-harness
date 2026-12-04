@@ -27,12 +27,12 @@ public final class GetHarRegistryConfig {
      */
     private @Nullable List<GetHarRegistryConfigAuth> auths;
     /**
-     * @return Debian-specific configuration, applicable only when packageType is DEBIAN and config.type is VIRTUAL
+     * @return Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
      * 
      */
     private @Nullable GetHarRegistryConfigDebianConfig debianConfig;
     /**
-     * @return Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+     * @return Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
      * 
      */
     private String firewallMode;
@@ -47,7 +47,7 @@ public final class GetHarRegistryConfig {
      */
     private @Nullable Integer negativeCacheTtl;
     /**
-     * @return Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+     * @return Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
      * 
      */
     private @Nullable String remoteUrlSuffix;
@@ -88,14 +88,14 @@ public final class GetHarRegistryConfig {
         return this.auths == null ? List.of() : this.auths;
     }
     /**
-     * @return Debian-specific configuration, applicable only when packageType is DEBIAN and config.type is VIRTUAL
+     * @return Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
      * 
      */
     public Optional<GetHarRegistryConfigDebianConfig> debianConfig() {
         return Optional.ofNullable(this.debianConfig);
     }
     /**
-     * @return Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+     * @return Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
      * 
      */
     public String firewallMode() {
@@ -116,7 +116,7 @@ public final class GetHarRegistryConfig {
         return Optional.ofNullable(this.negativeCacheTtl);
     }
     /**
-     * @return Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+     * @return Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
      * 
      */
     public Optional<String> remoteUrlSuffix() {

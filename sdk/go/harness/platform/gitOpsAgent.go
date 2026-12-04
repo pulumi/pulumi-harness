@@ -79,10 +79,16 @@ type GitOpsAgent struct {
 	//
 	// Deprecated: This field is deprecated and will be removed in a future release.
 	AccountId pulumi.StringOutput `pulumi:"accountId"`
-	// Agent token to be used for authentication of the agent with Harness.
+	// Agent token to be used for authentication of the agent with Harness. Not populated when `skipAgentTokenInState` is `true`; use the `harnessPlatformGitopsAgentToken` ephemeral resource to read it instead.
 	AgentToken pulumi.StringOutput `pulumi:"agentToken"`
 	// Description of the GitOps agent.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
+	// Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+	DisasterRecoveryIdentifier pulumi.StringPtrOutput `pulumi:"disasterRecoveryIdentifier"`
+	// The live Disaster Recovery role of this agent node as reported by the server. Populated by Read/Import only.
+	DisasterRecoveryLiveType pulumi.StringOutput `pulumi:"disasterRecoveryLiveType"`
+	// Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: "PRIMARY" "SECONDARY"
+	DisasterRecoveryType pulumi.StringPtrOutput `pulumi:"disasterRecoveryType"`
 	// Identifier of the GitOps agent.
 	Identifier pulumi.StringOutput `pulumi:"identifier"`
 	// Metadata of the agent.
@@ -97,11 +103,19 @@ type GitOpsAgent struct {
 	PrefixedIdentifier pulumi.StringOutput `pulumi:"prefixedIdentifier"`
 	// Project identifier of the GitOps agent.
 	ProjectId pulumi.StringPtrOutput `pulumi:"projectId"`
+	// When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harnessPlatformGitopsAgentToken` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `tokenRotation`.
+	SkipAgentTokenInState pulumi.BoolPtrOutput `pulumi:"skipAgentTokenInState"`
 	// Tags for the GitOps agents. These can be used to search or filter the GitOps agents.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
+	// Counts how many times the agent's credentials were regenerated through `tokenRotation`. It is unknown during a plan that creates the agent or rotates its token, which lets the `generation` input of the `harnessPlatformGitopsAgentToken` ephemeral resource defer the read until after the apply.
+	TokenGeneration pulumi.IntOutput `pulumi:"tokenGeneration"`
+	// Rotation counter. Changing this value (increment it by convention) regenerates the agent's credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skipAgentTokenInState` is `true`; read it with the `harnessPlatformGitopsAgentToken` ephemeral resource.
+	TokenRotation pulumi.IntPtrOutput `pulumi:"tokenRotation"`
 	// Use `MANAGED_ARGO_PROVIDER` for agents in your cluster (recommended). `HOSTED_ARGO_PROVIDER` is for Harness-hosted agents and is not customer-provisioned.
 	// Enum: "AGENT*TYPE*UNSET" "MANAGED*ARGO*PROVIDER" "HOSTED*ARGO*PROVIDER"
 	Type pulumi.StringOutput `pulumi:"type"`
+	// UUID of the GitOps agent. Shared by every Disaster Recovery sibling under the same identifier.
+	Uuid pulumi.StringOutput `pulumi:"uuid"`
 }
 
 // NewGitOpsAgent registers a new resource with the given unique name, arguments, and options.
@@ -148,10 +162,16 @@ type gitOpsAgentState struct {
 	//
 	// Deprecated: This field is deprecated and will be removed in a future release.
 	AccountId *string `pulumi:"accountId"`
-	// Agent token to be used for authentication of the agent with Harness.
+	// Agent token to be used for authentication of the agent with Harness. Not populated when `skipAgentTokenInState` is `true`; use the `harnessPlatformGitopsAgentToken` ephemeral resource to read it instead.
 	AgentToken *string `pulumi:"agentToken"`
 	// Description of the GitOps agent.
 	Description *string `pulumi:"description"`
+	// Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+	DisasterRecoveryIdentifier *string `pulumi:"disasterRecoveryIdentifier"`
+	// The live Disaster Recovery role of this agent node as reported by the server. Populated by Read/Import only.
+	DisasterRecoveryLiveType *string `pulumi:"disasterRecoveryLiveType"`
+	// Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: "PRIMARY" "SECONDARY"
+	DisasterRecoveryType *string `pulumi:"disasterRecoveryType"`
 	// Identifier of the GitOps agent.
 	Identifier *string `pulumi:"identifier"`
 	// Metadata of the agent.
@@ -166,11 +186,19 @@ type gitOpsAgentState struct {
 	PrefixedIdentifier *string `pulumi:"prefixedIdentifier"`
 	// Project identifier of the GitOps agent.
 	ProjectId *string `pulumi:"projectId"`
+	// When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harnessPlatformGitopsAgentToken` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `tokenRotation`.
+	SkipAgentTokenInState *bool `pulumi:"skipAgentTokenInState"`
 	// Tags for the GitOps agents. These can be used to search or filter the GitOps agents.
 	Tags map[string]string `pulumi:"tags"`
+	// Counts how many times the agent's credentials were regenerated through `tokenRotation`. It is unknown during a plan that creates the agent or rotates its token, which lets the `generation` input of the `harnessPlatformGitopsAgentToken` ephemeral resource defer the read until after the apply.
+	TokenGeneration *int `pulumi:"tokenGeneration"`
+	// Rotation counter. Changing this value (increment it by convention) regenerates the agent's credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skipAgentTokenInState` is `true`; read it with the `harnessPlatformGitopsAgentToken` ephemeral resource.
+	TokenRotation *int `pulumi:"tokenRotation"`
 	// Use `MANAGED_ARGO_PROVIDER` for agents in your cluster (recommended). `HOSTED_ARGO_PROVIDER` is for Harness-hosted agents and is not customer-provisioned.
 	// Enum: "AGENT*TYPE*UNSET" "MANAGED*ARGO*PROVIDER" "HOSTED*ARGO*PROVIDER"
 	Type *string `pulumi:"type"`
+	// UUID of the GitOps agent. Shared by every Disaster Recovery sibling under the same identifier.
+	Uuid *string `pulumi:"uuid"`
 }
 
 type GitOpsAgentState struct {
@@ -178,10 +206,16 @@ type GitOpsAgentState struct {
 	//
 	// Deprecated: This field is deprecated and will be removed in a future release.
 	AccountId pulumi.StringPtrInput
-	// Agent token to be used for authentication of the agent with Harness.
+	// Agent token to be used for authentication of the agent with Harness. Not populated when `skipAgentTokenInState` is `true`; use the `harnessPlatformGitopsAgentToken` ephemeral resource to read it instead.
 	AgentToken pulumi.StringPtrInput
 	// Description of the GitOps agent.
 	Description pulumi.StringPtrInput
+	// Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+	DisasterRecoveryIdentifier pulumi.StringPtrInput
+	// The live Disaster Recovery role of this agent node as reported by the server. Populated by Read/Import only.
+	DisasterRecoveryLiveType pulumi.StringPtrInput
+	// Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: "PRIMARY" "SECONDARY"
+	DisasterRecoveryType pulumi.StringPtrInput
 	// Identifier of the GitOps agent.
 	Identifier pulumi.StringPtrInput
 	// Metadata of the agent.
@@ -196,11 +230,19 @@ type GitOpsAgentState struct {
 	PrefixedIdentifier pulumi.StringPtrInput
 	// Project identifier of the GitOps agent.
 	ProjectId pulumi.StringPtrInput
+	// When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harnessPlatformGitopsAgentToken` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `tokenRotation`.
+	SkipAgentTokenInState pulumi.BoolPtrInput
 	// Tags for the GitOps agents. These can be used to search or filter the GitOps agents.
 	Tags pulumi.StringMapInput
+	// Counts how many times the agent's credentials were regenerated through `tokenRotation`. It is unknown during a plan that creates the agent or rotates its token, which lets the `generation` input of the `harnessPlatformGitopsAgentToken` ephemeral resource defer the read until after the apply.
+	TokenGeneration pulumi.IntPtrInput
+	// Rotation counter. Changing this value (increment it by convention) regenerates the agent's credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skipAgentTokenInState` is `true`; read it with the `harnessPlatformGitopsAgentToken` ephemeral resource.
+	TokenRotation pulumi.IntPtrInput
 	// Use `MANAGED_ARGO_PROVIDER` for agents in your cluster (recommended). `HOSTED_ARGO_PROVIDER` is for Harness-hosted agents and is not customer-provisioned.
 	// Enum: "AGENT*TYPE*UNSET" "MANAGED*ARGO*PROVIDER" "HOSTED*ARGO*PROVIDER"
 	Type pulumi.StringPtrInput
+	// UUID of the GitOps agent. Shared by every Disaster Recovery sibling under the same identifier.
+	Uuid pulumi.StringPtrInput
 }
 
 func (GitOpsAgentState) ElementType() reflect.Type {
@@ -220,6 +262,10 @@ type gitOpsAgentArgs struct {
 	AccountId *string `pulumi:"accountId"`
 	// Description of the GitOps agent.
 	Description *string `pulumi:"description"`
+	// Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+	DisasterRecoveryIdentifier *string `pulumi:"disasterRecoveryIdentifier"`
+	// Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: "PRIMARY" "SECONDARY"
+	DisasterRecoveryType *string `pulumi:"disasterRecoveryType"`
 	// Identifier of the GitOps agent.
 	Identifier string `pulumi:"identifier"`
 	// Metadata of the agent.
@@ -232,8 +278,12 @@ type gitOpsAgentArgs struct {
 	OrgId *string `pulumi:"orgId"`
 	// Project identifier of the GitOps agent.
 	ProjectId *string `pulumi:"projectId"`
+	// When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harnessPlatformGitopsAgentToken` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `tokenRotation`.
+	SkipAgentTokenInState *bool `pulumi:"skipAgentTokenInState"`
 	// Tags for the GitOps agents. These can be used to search or filter the GitOps agents.
 	Tags map[string]string `pulumi:"tags"`
+	// Rotation counter. Changing this value (increment it by convention) regenerates the agent's credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skipAgentTokenInState` is `true`; read it with the `harnessPlatformGitopsAgentToken` ephemeral resource.
+	TokenRotation *int `pulumi:"tokenRotation"`
 	// Use `MANAGED_ARGO_PROVIDER` for agents in your cluster (recommended). `HOSTED_ARGO_PROVIDER` is for Harness-hosted agents and is not customer-provisioned.
 	// Enum: "AGENT*TYPE*UNSET" "MANAGED*ARGO*PROVIDER" "HOSTED*ARGO*PROVIDER"
 	Type string `pulumi:"type"`
@@ -247,6 +297,10 @@ type GitOpsAgentArgs struct {
 	AccountId pulumi.StringPtrInput
 	// Description of the GitOps agent.
 	Description pulumi.StringPtrInput
+	// Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+	DisasterRecoveryIdentifier pulumi.StringPtrInput
+	// Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: "PRIMARY" "SECONDARY"
+	DisasterRecoveryType pulumi.StringPtrInput
 	// Identifier of the GitOps agent.
 	Identifier pulumi.StringInput
 	// Metadata of the agent.
@@ -259,8 +313,12 @@ type GitOpsAgentArgs struct {
 	OrgId pulumi.StringPtrInput
 	// Project identifier of the GitOps agent.
 	ProjectId pulumi.StringPtrInput
+	// When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harnessPlatformGitopsAgentToken` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `tokenRotation`.
+	SkipAgentTokenInState pulumi.BoolPtrInput
 	// Tags for the GitOps agents. These can be used to search or filter the GitOps agents.
 	Tags pulumi.StringMapInput
+	// Rotation counter. Changing this value (increment it by convention) regenerates the agent's credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skipAgentTokenInState` is `true`; read it with the `harnessPlatformGitopsAgentToken` ephemeral resource.
+	TokenRotation pulumi.IntPtrInput
 	// Use `MANAGED_ARGO_PROVIDER` for agents in your cluster (recommended). `HOSTED_ARGO_PROVIDER` is for Harness-hosted agents and is not customer-provisioned.
 	// Enum: "AGENT*TYPE*UNSET" "MANAGED*ARGO*PROVIDER" "HOSTED*ARGO*PROVIDER"
 	Type pulumi.StringInput
@@ -360,7 +418,7 @@ func (o GitOpsAgentOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *GitOpsAgent) pulumi.StringOutput { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// Agent token to be used for authentication of the agent with Harness.
+// Agent token to be used for authentication of the agent with Harness. Not populated when `skipAgentTokenInState` is `true`; use the `harnessPlatformGitopsAgentToken` ephemeral resource to read it instead.
 func (o GitOpsAgentOutput) AgentToken() pulumi.StringOutput {
 	return o.ApplyT(func(v *GitOpsAgent) pulumi.StringOutput { return v.AgentToken }).(pulumi.StringOutput)
 }
@@ -368,6 +426,21 @@ func (o GitOpsAgentOutput) AgentToken() pulumi.StringOutput {
 // Description of the GitOps agent.
 func (o GitOpsAgentOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GitOpsAgent) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+func (o GitOpsAgentOutput) DisasterRecoveryIdentifier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GitOpsAgent) pulumi.StringPtrOutput { return v.DisasterRecoveryIdentifier }).(pulumi.StringPtrOutput)
+}
+
+// The live Disaster Recovery role of this agent node as reported by the server. Populated by Read/Import only.
+func (o GitOpsAgentOutput) DisasterRecoveryLiveType() pulumi.StringOutput {
+	return o.ApplyT(func(v *GitOpsAgent) pulumi.StringOutput { return v.DisasterRecoveryLiveType }).(pulumi.StringOutput)
+}
+
+// Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: "PRIMARY" "SECONDARY"
+func (o GitOpsAgentOutput) DisasterRecoveryType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GitOpsAgent) pulumi.StringPtrOutput { return v.DisasterRecoveryType }).(pulumi.StringPtrOutput)
 }
 
 // Identifier of the GitOps agent.
@@ -405,15 +478,35 @@ func (o GitOpsAgentOutput) ProjectId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GitOpsAgent) pulumi.StringPtrOutput { return v.ProjectId }).(pulumi.StringPtrOutput)
 }
 
+// When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harnessPlatformGitopsAgentToken` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `tokenRotation`.
+func (o GitOpsAgentOutput) SkipAgentTokenInState() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GitOpsAgent) pulumi.BoolPtrOutput { return v.SkipAgentTokenInState }).(pulumi.BoolPtrOutput)
+}
+
 // Tags for the GitOps agents. These can be used to search or filter the GitOps agents.
 func (o GitOpsAgentOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *GitOpsAgent) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
+}
+
+// Counts how many times the agent's credentials were regenerated through `tokenRotation`. It is unknown during a plan that creates the agent or rotates its token, which lets the `generation` input of the `harnessPlatformGitopsAgentToken` ephemeral resource defer the read until after the apply.
+func (o GitOpsAgentOutput) TokenGeneration() pulumi.IntOutput {
+	return o.ApplyT(func(v *GitOpsAgent) pulumi.IntOutput { return v.TokenGeneration }).(pulumi.IntOutput)
+}
+
+// Rotation counter. Changing this value (increment it by convention) regenerates the agent's credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skipAgentTokenInState` is `true`; read it with the `harnessPlatformGitopsAgentToken` ephemeral resource.
+func (o GitOpsAgentOutput) TokenRotation() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GitOpsAgent) pulumi.IntPtrOutput { return v.TokenRotation }).(pulumi.IntPtrOutput)
 }
 
 // Use `MANAGED_ARGO_PROVIDER` for agents in your cluster (recommended). `HOSTED_ARGO_PROVIDER` is for Harness-hosted agents and is not customer-provisioned.
 // Enum: "AGENT*TYPE*UNSET" "MANAGED*ARGO*PROVIDER" "HOSTED*ARGO*PROVIDER"
 func (o GitOpsAgentOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *GitOpsAgent) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
+}
+
+// UUID of the GitOps agent. Shared by every Disaster Recovery sibling under the same identifier.
+func (o GitOpsAgentOutput) Uuid() pulumi.StringOutput {
+	return o.ApplyT(func(v *GitOpsAgent) pulumi.StringOutput { return v.Uuid }).(pulumi.StringOutput)
 }
 
 type GitOpsAgentArrayOutput struct{ *pulumi.OutputState }

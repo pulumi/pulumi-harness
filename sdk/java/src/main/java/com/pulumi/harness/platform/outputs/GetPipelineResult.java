@@ -51,6 +51,11 @@ public final class GetPipelineResult {
      */
     private String projectId;
     /**
+     * @return Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+     * 
+     */
+    private String storeType;
+    /**
      * @return Tags to associate with the resource.
      * 
      */
@@ -122,6 +127,13 @@ public final class GetPipelineResult {
         return this.projectId;
     }
     /**
+     * @return Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+     * 
+     */
+    public String storeType() {
+        return this.storeType;
+    }
+    /**
      * @return Tags to associate with the resource.
      * 
      */
@@ -166,6 +178,7 @@ public final class GetPipelineResult {
         private @Nullable String name;
         private String orgId;
         private String projectId;
+        private String storeType;
         private List<String> tags;
         private Boolean templateApplied;
         private String templateAppliedPipelineYaml;
@@ -180,6 +193,7 @@ public final class GetPipelineResult {
     	      this.name = defaults.name;
     	      this.orgId = defaults.orgId;
     	      this.projectId = defaults.projectId;
+    	      this.storeType = defaults.storeType;
     	      this.tags = defaults.tags;
     	      this.templateApplied = defaults.templateApplied;
     	      this.templateAppliedPipelineYaml = defaults.templateAppliedPipelineYaml;
@@ -237,6 +251,14 @@ public final class GetPipelineResult {
             return this;
         }
         @CustomType.Setter
+        public Builder storeType(String storeType) {
+            if (storeType == null) {
+              throw new MissingRequiredPropertyException("GetPipelineResult", "storeType");
+            }
+            this.storeType = storeType;
+            return this;
+        }
+        @CustomType.Setter
         public Builder tags(List<String> tags) {
             if (tags == null) {
               throw new MissingRequiredPropertyException("GetPipelineResult", "tags");
@@ -280,6 +302,7 @@ public final class GetPipelineResult {
             _resultValue.name = name;
             _resultValue.orgId = orgId;
             _resultValue.projectId = projectId;
+            _resultValue.storeType = storeType;
             _resultValue.tags = tags;
             _resultValue.templateApplied = templateApplied;
             _resultValue.templateAppliedPipelineYaml = templateAppliedPipelineYaml;

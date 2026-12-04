@@ -13,6 +13,200 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetSecretWinrmKerberoTgtKeyTabFilePathSpec struct {
+	// Path to the key tab file.
+	KeyPath string `pulumi:"keyPath"`
+}
+
+// GetSecretWinrmKerberoTgtKeyTabFilePathSpecInput is an input type that accepts GetSecretWinrmKerberoTgtKeyTabFilePathSpecArgs and GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput values.
+// You can construct a concrete instance of `GetSecretWinrmKerberoTgtKeyTabFilePathSpecInput` via:
+//
+//	GetSecretWinrmKerberoTgtKeyTabFilePathSpecArgs{...}
+type GetSecretWinrmKerberoTgtKeyTabFilePathSpecInput interface {
+	pulumi.Input
+
+	ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput() GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput
+	ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecOutputWithContext(context.Context) GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput
+}
+
+type GetSecretWinrmKerberoTgtKeyTabFilePathSpecArgs struct {
+	// Path to the key tab file.
+	KeyPath pulumi.StringInput `pulumi:"keyPath"`
+}
+
+func (GetSecretWinrmKerberoTgtKeyTabFilePathSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecretWinrmKerberoTgtKeyTabFilePathSpec)(nil)).Elem()
+}
+
+func (i GetSecretWinrmKerberoTgtKeyTabFilePathSpecArgs) ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput() GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput {
+	return i.ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecOutputWithContext(context.Background())
+}
+
+func (i GetSecretWinrmKerberoTgtKeyTabFilePathSpecArgs) ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecOutputWithContext(ctx context.Context) GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput)
+}
+
+// GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayInput is an input type that accepts GetSecretWinrmKerberoTgtKeyTabFilePathSpecArray and GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput values.
+// You can construct a concrete instance of `GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayInput` via:
+//
+//	GetSecretWinrmKerberoTgtKeyTabFilePathSpecArray{ GetSecretWinrmKerberoTgtKeyTabFilePathSpecArgs{...} }
+type GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayInput interface {
+	pulumi.Input
+
+	ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput() GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput
+	ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutputWithContext(context.Context) GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput
+}
+
+type GetSecretWinrmKerberoTgtKeyTabFilePathSpecArray []GetSecretWinrmKerberoTgtKeyTabFilePathSpecInput
+
+func (GetSecretWinrmKerberoTgtKeyTabFilePathSpecArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecretWinrmKerberoTgtKeyTabFilePathSpec)(nil)).Elem()
+}
+
+func (i GetSecretWinrmKerberoTgtKeyTabFilePathSpecArray) ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput() GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput {
+	return i.ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutputWithContext(context.Background())
+}
+
+func (i GetSecretWinrmKerberoTgtKeyTabFilePathSpecArray) ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutputWithContext(ctx context.Context) GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput)
+}
+
+type GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput struct{ *pulumi.OutputState }
+
+func (GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecretWinrmKerberoTgtKeyTabFilePathSpec)(nil)).Elem()
+}
+
+func (o GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput) ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput() GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput {
+	return o
+}
+
+func (o GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput) ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecOutputWithContext(ctx context.Context) GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput {
+	return o
+}
+
+// Path to the key tab file.
+func (o GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput) KeyPath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecretWinrmKerberoTgtKeyTabFilePathSpec) string { return v.KeyPath }).(pulumi.StringOutput)
+}
+
+type GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecretWinrmKerberoTgtKeyTabFilePathSpec)(nil)).Elem()
+}
+
+func (o GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput) ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput() GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput {
+	return o
+}
+
+func (o GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput) ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutputWithContext(ctx context.Context) GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput {
+	return o
+}
+
+func (o GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput) Index(i pulumi.IntInput) GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecretWinrmKerberoTgtKeyTabFilePathSpec {
+		return vs[0].([]GetSecretWinrmKerberoTgtKeyTabFilePathSpec)[vs[1].(int)]
+	}).(GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput)
+}
+
+type GetSecretWinrmKerberoTgtPasswordSpec struct {
+	// Reference to a secret containing the password.
+	PasswordRef string `pulumi:"passwordRef"`
+}
+
+// GetSecretWinrmKerberoTgtPasswordSpecInput is an input type that accepts GetSecretWinrmKerberoTgtPasswordSpecArgs and GetSecretWinrmKerberoTgtPasswordSpecOutput values.
+// You can construct a concrete instance of `GetSecretWinrmKerberoTgtPasswordSpecInput` via:
+//
+//	GetSecretWinrmKerberoTgtPasswordSpecArgs{...}
+type GetSecretWinrmKerberoTgtPasswordSpecInput interface {
+	pulumi.Input
+
+	ToGetSecretWinrmKerberoTgtPasswordSpecOutput() GetSecretWinrmKerberoTgtPasswordSpecOutput
+	ToGetSecretWinrmKerberoTgtPasswordSpecOutputWithContext(context.Context) GetSecretWinrmKerberoTgtPasswordSpecOutput
+}
+
+type GetSecretWinrmKerberoTgtPasswordSpecArgs struct {
+	// Reference to a secret containing the password.
+	PasswordRef pulumi.StringInput `pulumi:"passwordRef"`
+}
+
+func (GetSecretWinrmKerberoTgtPasswordSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecretWinrmKerberoTgtPasswordSpec)(nil)).Elem()
+}
+
+func (i GetSecretWinrmKerberoTgtPasswordSpecArgs) ToGetSecretWinrmKerberoTgtPasswordSpecOutput() GetSecretWinrmKerberoTgtPasswordSpecOutput {
+	return i.ToGetSecretWinrmKerberoTgtPasswordSpecOutputWithContext(context.Background())
+}
+
+func (i GetSecretWinrmKerberoTgtPasswordSpecArgs) ToGetSecretWinrmKerberoTgtPasswordSpecOutputWithContext(ctx context.Context) GetSecretWinrmKerberoTgtPasswordSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecretWinrmKerberoTgtPasswordSpecOutput)
+}
+
+// GetSecretWinrmKerberoTgtPasswordSpecArrayInput is an input type that accepts GetSecretWinrmKerberoTgtPasswordSpecArray and GetSecretWinrmKerberoTgtPasswordSpecArrayOutput values.
+// You can construct a concrete instance of `GetSecretWinrmKerberoTgtPasswordSpecArrayInput` via:
+//
+//	GetSecretWinrmKerberoTgtPasswordSpecArray{ GetSecretWinrmKerberoTgtPasswordSpecArgs{...} }
+type GetSecretWinrmKerberoTgtPasswordSpecArrayInput interface {
+	pulumi.Input
+
+	ToGetSecretWinrmKerberoTgtPasswordSpecArrayOutput() GetSecretWinrmKerberoTgtPasswordSpecArrayOutput
+	ToGetSecretWinrmKerberoTgtPasswordSpecArrayOutputWithContext(context.Context) GetSecretWinrmKerberoTgtPasswordSpecArrayOutput
+}
+
+type GetSecretWinrmKerberoTgtPasswordSpecArray []GetSecretWinrmKerberoTgtPasswordSpecInput
+
+func (GetSecretWinrmKerberoTgtPasswordSpecArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecretWinrmKerberoTgtPasswordSpec)(nil)).Elem()
+}
+
+func (i GetSecretWinrmKerberoTgtPasswordSpecArray) ToGetSecretWinrmKerberoTgtPasswordSpecArrayOutput() GetSecretWinrmKerberoTgtPasswordSpecArrayOutput {
+	return i.ToGetSecretWinrmKerberoTgtPasswordSpecArrayOutputWithContext(context.Background())
+}
+
+func (i GetSecretWinrmKerberoTgtPasswordSpecArray) ToGetSecretWinrmKerberoTgtPasswordSpecArrayOutputWithContext(ctx context.Context) GetSecretWinrmKerberoTgtPasswordSpecArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecretWinrmKerberoTgtPasswordSpecArrayOutput)
+}
+
+type GetSecretWinrmKerberoTgtPasswordSpecOutput struct{ *pulumi.OutputState }
+
+func (GetSecretWinrmKerberoTgtPasswordSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecretWinrmKerberoTgtPasswordSpec)(nil)).Elem()
+}
+
+func (o GetSecretWinrmKerberoTgtPasswordSpecOutput) ToGetSecretWinrmKerberoTgtPasswordSpecOutput() GetSecretWinrmKerberoTgtPasswordSpecOutput {
+	return o
+}
+
+func (o GetSecretWinrmKerberoTgtPasswordSpecOutput) ToGetSecretWinrmKerberoTgtPasswordSpecOutputWithContext(ctx context.Context) GetSecretWinrmKerberoTgtPasswordSpecOutput {
+	return o
+}
+
+// Reference to a secret containing the password.
+func (o GetSecretWinrmKerberoTgtPasswordSpecOutput) PasswordRef() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecretWinrmKerberoTgtPasswordSpec) string { return v.PasswordRef }).(pulumi.StringOutput)
+}
+
+type GetSecretWinrmKerberoTgtPasswordSpecArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSecretWinrmKerberoTgtPasswordSpecArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecretWinrmKerberoTgtPasswordSpec)(nil)).Elem()
+}
+
+func (o GetSecretWinrmKerberoTgtPasswordSpecArrayOutput) ToGetSecretWinrmKerberoTgtPasswordSpecArrayOutput() GetSecretWinrmKerberoTgtPasswordSpecArrayOutput {
+	return o
+}
+
+func (o GetSecretWinrmKerberoTgtPasswordSpecArrayOutput) ToGetSecretWinrmKerberoTgtPasswordSpecArrayOutputWithContext(ctx context.Context) GetSecretWinrmKerberoTgtPasswordSpecArrayOutput {
+	return o
+}
+
+func (o GetSecretWinrmKerberoTgtPasswordSpecArrayOutput) Index(i pulumi.IntInput) GetSecretWinrmKerberoTgtPasswordSpecOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecretWinrmKerberoTgtPasswordSpec {
+		return vs[0].([]GetSecretWinrmKerberoTgtPasswordSpec)[vs[1].(int)]
+	}).(GetSecretWinrmKerberoTgtPasswordSpecOutput)
+}
+
 type GetSecretWinrmNtlm struct {
 	// Domain name for NTLM authentication.
 	Domain string `pulumi:"domain"`
@@ -2437,6 +2631,130 @@ func (o GetTerraformCloudConnectorCredentialApiTokenArrayOutput) Index(i pulumi.
 	}).(GetTerraformCloudConnectorCredentialApiTokenOutput)
 }
 
+type GetTriggersExecutorInfo struct {
+	// Unique identifier of the resource.
+	Identifier string `pulumi:"identifier"`
+	// Unique identifier of the organization.
+	OrgId string `pulumi:"orgId"`
+	// Unique identifier of the project.
+	ProjectId string `pulumi:"projectId"`
+	// Type of principal that executes the pipeline when this trigger fires.
+	Type string `pulumi:"type"`
+}
+
+// GetTriggersExecutorInfoInput is an input type that accepts GetTriggersExecutorInfoArgs and GetTriggersExecutorInfoOutput values.
+// You can construct a concrete instance of `GetTriggersExecutorInfoInput` via:
+//
+//	GetTriggersExecutorInfoArgs{...}
+type GetTriggersExecutorInfoInput interface {
+	pulumi.Input
+
+	ToGetTriggersExecutorInfoOutput() GetTriggersExecutorInfoOutput
+	ToGetTriggersExecutorInfoOutputWithContext(context.Context) GetTriggersExecutorInfoOutput
+}
+
+type GetTriggersExecutorInfoArgs struct {
+	// Unique identifier of the resource.
+	Identifier pulumi.StringInput `pulumi:"identifier"`
+	// Unique identifier of the organization.
+	OrgId pulumi.StringInput `pulumi:"orgId"`
+	// Unique identifier of the project.
+	ProjectId pulumi.StringInput `pulumi:"projectId"`
+	// Type of principal that executes the pipeline when this trigger fires.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetTriggersExecutorInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTriggersExecutorInfo)(nil)).Elem()
+}
+
+func (i GetTriggersExecutorInfoArgs) ToGetTriggersExecutorInfoOutput() GetTriggersExecutorInfoOutput {
+	return i.ToGetTriggersExecutorInfoOutputWithContext(context.Background())
+}
+
+func (i GetTriggersExecutorInfoArgs) ToGetTriggersExecutorInfoOutputWithContext(ctx context.Context) GetTriggersExecutorInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTriggersExecutorInfoOutput)
+}
+
+// GetTriggersExecutorInfoArrayInput is an input type that accepts GetTriggersExecutorInfoArray and GetTriggersExecutorInfoArrayOutput values.
+// You can construct a concrete instance of `GetTriggersExecutorInfoArrayInput` via:
+//
+//	GetTriggersExecutorInfoArray{ GetTriggersExecutorInfoArgs{...} }
+type GetTriggersExecutorInfoArrayInput interface {
+	pulumi.Input
+
+	ToGetTriggersExecutorInfoArrayOutput() GetTriggersExecutorInfoArrayOutput
+	ToGetTriggersExecutorInfoArrayOutputWithContext(context.Context) GetTriggersExecutorInfoArrayOutput
+}
+
+type GetTriggersExecutorInfoArray []GetTriggersExecutorInfoInput
+
+func (GetTriggersExecutorInfoArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTriggersExecutorInfo)(nil)).Elem()
+}
+
+func (i GetTriggersExecutorInfoArray) ToGetTriggersExecutorInfoArrayOutput() GetTriggersExecutorInfoArrayOutput {
+	return i.ToGetTriggersExecutorInfoArrayOutputWithContext(context.Background())
+}
+
+func (i GetTriggersExecutorInfoArray) ToGetTriggersExecutorInfoArrayOutputWithContext(ctx context.Context) GetTriggersExecutorInfoArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTriggersExecutorInfoArrayOutput)
+}
+
+type GetTriggersExecutorInfoOutput struct{ *pulumi.OutputState }
+
+func (GetTriggersExecutorInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTriggersExecutorInfo)(nil)).Elem()
+}
+
+func (o GetTriggersExecutorInfoOutput) ToGetTriggersExecutorInfoOutput() GetTriggersExecutorInfoOutput {
+	return o
+}
+
+func (o GetTriggersExecutorInfoOutput) ToGetTriggersExecutorInfoOutputWithContext(ctx context.Context) GetTriggersExecutorInfoOutput {
+	return o
+}
+
+// Unique identifier of the resource.
+func (o GetTriggersExecutorInfoOutput) Identifier() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTriggersExecutorInfo) string { return v.Identifier }).(pulumi.StringOutput)
+}
+
+// Unique identifier of the organization.
+func (o GetTriggersExecutorInfoOutput) OrgId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTriggersExecutorInfo) string { return v.OrgId }).(pulumi.StringOutput)
+}
+
+// Unique identifier of the project.
+func (o GetTriggersExecutorInfoOutput) ProjectId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTriggersExecutorInfo) string { return v.ProjectId }).(pulumi.StringOutput)
+}
+
+// Type of principal that executes the pipeline when this trigger fires.
+func (o GetTriggersExecutorInfoOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTriggersExecutorInfo) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetTriggersExecutorInfoArrayOutput struct{ *pulumi.OutputState }
+
+func (GetTriggersExecutorInfoArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTriggersExecutorInfo)(nil)).Elem()
+}
+
+func (o GetTriggersExecutorInfoArrayOutput) ToGetTriggersExecutorInfoArrayOutput() GetTriggersExecutorInfoArrayOutput {
+	return o
+}
+
+func (o GetTriggersExecutorInfoArrayOutput) ToGetTriggersExecutorInfoArrayOutputWithContext(ctx context.Context) GetTriggersExecutorInfoArrayOutput {
+	return o
+}
+
+func (o GetTriggersExecutorInfoArrayOutput) Index(i pulumi.IntInput) GetTriggersExecutorInfoOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetTriggersExecutorInfo {
+		return vs[0].([]GetTriggersExecutorInfo)[vs[1].(int)]
+	}).(GetTriggersExecutorInfoOutput)
+}
+
 type GetUsergroupNotificationConfig struct {
 	// Group email.
 	GroupEmail string `pulumi:"groupEmail"`
@@ -3421,6 +3739,10 @@ func (o GetWorkspacesWorkspaceArrayOutput) Index(i pulumi.IntInput) GetWorkspace
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretWinrmKerberoTgtKeyTabFilePathSpecInput)(nil)).Elem(), GetSecretWinrmKerberoTgtKeyTabFilePathSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayInput)(nil)).Elem(), GetSecretWinrmKerberoTgtKeyTabFilePathSpecArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretWinrmKerberoTgtPasswordSpecInput)(nil)).Elem(), GetSecretWinrmKerberoTgtPasswordSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretWinrmKerberoTgtPasswordSpecArrayInput)(nil)).Elem(), GetSecretWinrmKerberoTgtPasswordSpecArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretWinrmNtlmInput)(nil)).Elem(), GetSecretWinrmNtlmArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretWinrmNtlmArrayInput)(nil)).Elem(), GetSecretWinrmNtlmArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceGitDetailsInput)(nil)).Elem(), GetServiceGitDetailsArgs{})
@@ -3459,6 +3781,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTerraformCloudConnectorCredentialArrayInput)(nil)).Elem(), GetTerraformCloudConnectorCredentialArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTerraformCloudConnectorCredentialApiTokenInput)(nil)).Elem(), GetTerraformCloudConnectorCredentialApiTokenArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTerraformCloudConnectorCredentialApiTokenArrayInput)(nil)).Elem(), GetTerraformCloudConnectorCredentialApiTokenArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTriggersExecutorInfoInput)(nil)).Elem(), GetTriggersExecutorInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTriggersExecutorInfoArrayInput)(nil)).Elem(), GetTriggersExecutorInfoArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUsergroupNotificationConfigInput)(nil)).Elem(), GetUsergroupNotificationConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUsergroupNotificationConfigArrayInput)(nil)).Elem(), GetUsergroupNotificationConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVariablesSpecInput)(nil)).Elem(), GetVariablesSpecArgs{})
@@ -3475,6 +3799,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceTerraformVariableFileArrayInput)(nil)).Elem(), GetWorkspaceTerraformVariableFileArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspacesWorkspaceInput)(nil)).Elem(), GetWorkspacesWorkspaceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspacesWorkspaceArrayInput)(nil)).Elem(), GetWorkspacesWorkspaceArray{})
+	pulumi.RegisterOutputType(GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput{})
+	pulumi.RegisterOutputType(GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput{})
+	pulumi.RegisterOutputType(GetSecretWinrmKerberoTgtPasswordSpecOutput{})
+	pulumi.RegisterOutputType(GetSecretWinrmKerberoTgtPasswordSpecArrayOutput{})
 	pulumi.RegisterOutputType(GetSecretWinrmNtlmOutput{})
 	pulumi.RegisterOutputType(GetSecretWinrmNtlmArrayOutput{})
 	pulumi.RegisterOutputType(GetServiceGitDetailsOutput{})
@@ -3513,6 +3841,8 @@ func init() {
 	pulumi.RegisterOutputType(GetTerraformCloudConnectorCredentialArrayOutput{})
 	pulumi.RegisterOutputType(GetTerraformCloudConnectorCredentialApiTokenOutput{})
 	pulumi.RegisterOutputType(GetTerraformCloudConnectorCredentialApiTokenArrayOutput{})
+	pulumi.RegisterOutputType(GetTriggersExecutorInfoOutput{})
+	pulumi.RegisterOutputType(GetTriggersExecutorInfoArrayOutput{})
 	pulumi.RegisterOutputType(GetUsergroupNotificationConfigOutput{})
 	pulumi.RegisterOutputType(GetUsergroupNotificationConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetVariablesSpecOutput{})

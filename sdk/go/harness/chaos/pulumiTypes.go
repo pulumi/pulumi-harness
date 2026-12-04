@@ -2709,6 +2709,181 @@ func (o ActionTemplateVariableArrayOutput) Index(i pulumi.IntInput) ActionTempla
 	}).(ActionTemplateVariableOutput)
 }
 
+type CompositeLoadTestProbe struct {
+	// Probe duration, for example `5m`. Empty leaves the default timeout.
+	Duration *string `pulumi:"duration"`
+	// Probe identity.
+	Identity string `pulumi:"identity"`
+	// Infrastructure reference for the probe. Empty leaves the stored step as a runtime input.
+	InfraReference *string `pulumi:"infraReference"`
+}
+
+// CompositeLoadTestProbeInput is an input type that accepts CompositeLoadTestProbeArgs and CompositeLoadTestProbeOutput values.
+// You can construct a concrete instance of `CompositeLoadTestProbeInput` via:
+//
+//	CompositeLoadTestProbeArgs{...}
+type CompositeLoadTestProbeInput interface {
+	pulumi.Input
+
+	ToCompositeLoadTestProbeOutput() CompositeLoadTestProbeOutput
+	ToCompositeLoadTestProbeOutputWithContext(context.Context) CompositeLoadTestProbeOutput
+}
+
+type CompositeLoadTestProbeArgs struct {
+	// Probe duration, for example `5m`. Empty leaves the default timeout.
+	Duration pulumi.StringPtrInput `pulumi:"duration"`
+	// Probe identity.
+	Identity pulumi.StringInput `pulumi:"identity"`
+	// Infrastructure reference for the probe. Empty leaves the stored step as a runtime input.
+	InfraReference pulumi.StringPtrInput `pulumi:"infraReference"`
+}
+
+func (CompositeLoadTestProbeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompositeLoadTestProbe)(nil)).Elem()
+}
+
+func (i CompositeLoadTestProbeArgs) ToCompositeLoadTestProbeOutput() CompositeLoadTestProbeOutput {
+	return i.ToCompositeLoadTestProbeOutputWithContext(context.Background())
+}
+
+func (i CompositeLoadTestProbeArgs) ToCompositeLoadTestProbeOutputWithContext(ctx context.Context) CompositeLoadTestProbeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompositeLoadTestProbeOutput)
+}
+
+func (i CompositeLoadTestProbeArgs) ToCompositeLoadTestProbePtrOutput() CompositeLoadTestProbePtrOutput {
+	return i.ToCompositeLoadTestProbePtrOutputWithContext(context.Background())
+}
+
+func (i CompositeLoadTestProbeArgs) ToCompositeLoadTestProbePtrOutputWithContext(ctx context.Context) CompositeLoadTestProbePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompositeLoadTestProbeOutput).ToCompositeLoadTestProbePtrOutputWithContext(ctx)
+}
+
+// CompositeLoadTestProbePtrInput is an input type that accepts CompositeLoadTestProbeArgs, CompositeLoadTestProbePtr and CompositeLoadTestProbePtrOutput values.
+// You can construct a concrete instance of `CompositeLoadTestProbePtrInput` via:
+//
+//	        CompositeLoadTestProbeArgs{...}
+//
+//	or:
+//
+//	        nil
+type CompositeLoadTestProbePtrInput interface {
+	pulumi.Input
+
+	ToCompositeLoadTestProbePtrOutput() CompositeLoadTestProbePtrOutput
+	ToCompositeLoadTestProbePtrOutputWithContext(context.Context) CompositeLoadTestProbePtrOutput
+}
+
+type compositeLoadTestProbePtrType CompositeLoadTestProbeArgs
+
+func CompositeLoadTestProbePtr(v *CompositeLoadTestProbeArgs) CompositeLoadTestProbePtrInput {
+	return (*compositeLoadTestProbePtrType)(v)
+}
+
+func (*compositeLoadTestProbePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompositeLoadTestProbe)(nil)).Elem()
+}
+
+func (i *compositeLoadTestProbePtrType) ToCompositeLoadTestProbePtrOutput() CompositeLoadTestProbePtrOutput {
+	return i.ToCompositeLoadTestProbePtrOutputWithContext(context.Background())
+}
+
+func (i *compositeLoadTestProbePtrType) ToCompositeLoadTestProbePtrOutputWithContext(ctx context.Context) CompositeLoadTestProbePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CompositeLoadTestProbePtrOutput)
+}
+
+type CompositeLoadTestProbeOutput struct{ *pulumi.OutputState }
+
+func (CompositeLoadTestProbeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CompositeLoadTestProbe)(nil)).Elem()
+}
+
+func (o CompositeLoadTestProbeOutput) ToCompositeLoadTestProbeOutput() CompositeLoadTestProbeOutput {
+	return o
+}
+
+func (o CompositeLoadTestProbeOutput) ToCompositeLoadTestProbeOutputWithContext(ctx context.Context) CompositeLoadTestProbeOutput {
+	return o
+}
+
+func (o CompositeLoadTestProbeOutput) ToCompositeLoadTestProbePtrOutput() CompositeLoadTestProbePtrOutput {
+	return o.ToCompositeLoadTestProbePtrOutputWithContext(context.Background())
+}
+
+func (o CompositeLoadTestProbeOutput) ToCompositeLoadTestProbePtrOutputWithContext(ctx context.Context) CompositeLoadTestProbePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CompositeLoadTestProbe) *CompositeLoadTestProbe {
+		return &v
+	}).(CompositeLoadTestProbePtrOutput)
+}
+
+// Probe duration, for example `5m`. Empty leaves the default timeout.
+func (o CompositeLoadTestProbeOutput) Duration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CompositeLoadTestProbe) *string { return v.Duration }).(pulumi.StringPtrOutput)
+}
+
+// Probe identity.
+func (o CompositeLoadTestProbeOutput) Identity() pulumi.StringOutput {
+	return o.ApplyT(func(v CompositeLoadTestProbe) string { return v.Identity }).(pulumi.StringOutput)
+}
+
+// Infrastructure reference for the probe. Empty leaves the stored step as a runtime input.
+func (o CompositeLoadTestProbeOutput) InfraReference() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CompositeLoadTestProbe) *string { return v.InfraReference }).(pulumi.StringPtrOutput)
+}
+
+type CompositeLoadTestProbePtrOutput struct{ *pulumi.OutputState }
+
+func (CompositeLoadTestProbePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CompositeLoadTestProbe)(nil)).Elem()
+}
+
+func (o CompositeLoadTestProbePtrOutput) ToCompositeLoadTestProbePtrOutput() CompositeLoadTestProbePtrOutput {
+	return o
+}
+
+func (o CompositeLoadTestProbePtrOutput) ToCompositeLoadTestProbePtrOutputWithContext(ctx context.Context) CompositeLoadTestProbePtrOutput {
+	return o
+}
+
+func (o CompositeLoadTestProbePtrOutput) Elem() CompositeLoadTestProbeOutput {
+	return o.ApplyT(func(v *CompositeLoadTestProbe) CompositeLoadTestProbe {
+		if v != nil {
+			return *v
+		}
+		var ret CompositeLoadTestProbe
+		return ret
+	}).(CompositeLoadTestProbeOutput)
+}
+
+// Probe duration, for example `5m`. Empty leaves the default timeout.
+func (o CompositeLoadTestProbePtrOutput) Duration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompositeLoadTestProbe) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Duration
+	}).(pulumi.StringPtrOutput)
+}
+
+// Probe identity.
+func (o CompositeLoadTestProbePtrOutput) Identity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompositeLoadTestProbe) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Identity
+	}).(pulumi.StringPtrOutput)
+}
+
+// Infrastructure reference for the probe. Empty leaves the stored step as a runtime input.
+func (o CompositeLoadTestProbePtrOutput) InfraReference() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CompositeLoadTestProbe) *string {
+		if v == nil {
+			return nil
+		}
+		return v.InfraReference
+	}).(pulumi.StringPtrOutput)
+}
+
 type ExperimentTemplateDetail struct {
 	// Hub reference where template resides
 	HubReference *string `pulumi:"hubReference"`
@@ -13318,6 +13493,774 @@ func (o InfrastructureV2VolumeMountArrayOutput) Index(i pulumi.IntInput) Infrast
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InfrastructureV2VolumeMount {
 		return vs[0].([]InfrastructureV2VolumeMount)[vs[1].(int)]
 	}).(InfrastructureV2VolumeMountOutput)
+}
+
+type LoadTestResources struct {
+	// Resource limits, for example cpu `1` and memory `1Gi`.
+	Limits map[string]string `pulumi:"limits"`
+	// Resource requests, for example cpu `500m` and memory `512Mi`.
+	Requests map[string]string `pulumi:"requests"`
+}
+
+// LoadTestResourcesInput is an input type that accepts LoadTestResourcesArgs and LoadTestResourcesOutput values.
+// You can construct a concrete instance of `LoadTestResourcesInput` via:
+//
+//	LoadTestResourcesArgs{...}
+type LoadTestResourcesInput interface {
+	pulumi.Input
+
+	ToLoadTestResourcesOutput() LoadTestResourcesOutput
+	ToLoadTestResourcesOutputWithContext(context.Context) LoadTestResourcesOutput
+}
+
+type LoadTestResourcesArgs struct {
+	// Resource limits, for example cpu `1` and memory `1Gi`.
+	Limits pulumi.StringMapInput `pulumi:"limits"`
+	// Resource requests, for example cpu `500m` and memory `512Mi`.
+	Requests pulumi.StringMapInput `pulumi:"requests"`
+}
+
+func (LoadTestResourcesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadTestResources)(nil)).Elem()
+}
+
+func (i LoadTestResourcesArgs) ToLoadTestResourcesOutput() LoadTestResourcesOutput {
+	return i.ToLoadTestResourcesOutputWithContext(context.Background())
+}
+
+func (i LoadTestResourcesArgs) ToLoadTestResourcesOutputWithContext(ctx context.Context) LoadTestResourcesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadTestResourcesOutput)
+}
+
+func (i LoadTestResourcesArgs) ToLoadTestResourcesPtrOutput() LoadTestResourcesPtrOutput {
+	return i.ToLoadTestResourcesPtrOutputWithContext(context.Background())
+}
+
+func (i LoadTestResourcesArgs) ToLoadTestResourcesPtrOutputWithContext(ctx context.Context) LoadTestResourcesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadTestResourcesOutput).ToLoadTestResourcesPtrOutputWithContext(ctx)
+}
+
+// LoadTestResourcesPtrInput is an input type that accepts LoadTestResourcesArgs, LoadTestResourcesPtr and LoadTestResourcesPtrOutput values.
+// You can construct a concrete instance of `LoadTestResourcesPtrInput` via:
+//
+//	        LoadTestResourcesArgs{...}
+//
+//	or:
+//
+//	        nil
+type LoadTestResourcesPtrInput interface {
+	pulumi.Input
+
+	ToLoadTestResourcesPtrOutput() LoadTestResourcesPtrOutput
+	ToLoadTestResourcesPtrOutputWithContext(context.Context) LoadTestResourcesPtrOutput
+}
+
+type loadTestResourcesPtrType LoadTestResourcesArgs
+
+func LoadTestResourcesPtr(v *LoadTestResourcesArgs) LoadTestResourcesPtrInput {
+	return (*loadTestResourcesPtrType)(v)
+}
+
+func (*loadTestResourcesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadTestResources)(nil)).Elem()
+}
+
+func (i *loadTestResourcesPtrType) ToLoadTestResourcesPtrOutput() LoadTestResourcesPtrOutput {
+	return i.ToLoadTestResourcesPtrOutputWithContext(context.Background())
+}
+
+func (i *loadTestResourcesPtrType) ToLoadTestResourcesPtrOutputWithContext(ctx context.Context) LoadTestResourcesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadTestResourcesPtrOutput)
+}
+
+type LoadTestResourcesOutput struct{ *pulumi.OutputState }
+
+func (LoadTestResourcesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadTestResources)(nil)).Elem()
+}
+
+func (o LoadTestResourcesOutput) ToLoadTestResourcesOutput() LoadTestResourcesOutput {
+	return o
+}
+
+func (o LoadTestResourcesOutput) ToLoadTestResourcesOutputWithContext(ctx context.Context) LoadTestResourcesOutput {
+	return o
+}
+
+func (o LoadTestResourcesOutput) ToLoadTestResourcesPtrOutput() LoadTestResourcesPtrOutput {
+	return o.ToLoadTestResourcesPtrOutputWithContext(context.Background())
+}
+
+func (o LoadTestResourcesOutput) ToLoadTestResourcesPtrOutputWithContext(ctx context.Context) LoadTestResourcesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoadTestResources) *LoadTestResources {
+		return &v
+	}).(LoadTestResourcesPtrOutput)
+}
+
+// Resource limits, for example cpu `1` and memory `1Gi`.
+func (o LoadTestResourcesOutput) Limits() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LoadTestResources) map[string]string { return v.Limits }).(pulumi.StringMapOutput)
+}
+
+// Resource requests, for example cpu `500m` and memory `512Mi`.
+func (o LoadTestResourcesOutput) Requests() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LoadTestResources) map[string]string { return v.Requests }).(pulumi.StringMapOutput)
+}
+
+type LoadTestResourcesPtrOutput struct{ *pulumi.OutputState }
+
+func (LoadTestResourcesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadTestResources)(nil)).Elem()
+}
+
+func (o LoadTestResourcesPtrOutput) ToLoadTestResourcesPtrOutput() LoadTestResourcesPtrOutput {
+	return o
+}
+
+func (o LoadTestResourcesPtrOutput) ToLoadTestResourcesPtrOutputWithContext(ctx context.Context) LoadTestResourcesPtrOutput {
+	return o
+}
+
+func (o LoadTestResourcesPtrOutput) Elem() LoadTestResourcesOutput {
+	return o.ApplyT(func(v *LoadTestResources) LoadTestResources {
+		if v != nil {
+			return *v
+		}
+		var ret LoadTestResources
+		return ret
+	}).(LoadTestResourcesOutput)
+}
+
+// Resource limits, for example cpu `1` and memory `1Gi`.
+func (o LoadTestResourcesPtrOutput) Limits() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *LoadTestResources) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.Limits
+	}).(pulumi.StringMapOutput)
+}
+
+// Resource requests, for example cpu `500m` and memory `512Mi`.
+func (o LoadTestResourcesPtrOutput) Requests() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *LoadTestResources) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.Requests
+	}).(pulumi.StringMapOutput)
+}
+
+type LoadTestTemplateReference struct {
+	// Chaos hub that holds the template.
+	HubIdentity string `pulumi:"hubIdentity"`
+	// Template identifier.
+	Identity string `pulumi:"identity"`
+	// Organization of the template, when it is not in this project.
+	OrganizationId *string `pulumi:"organizationId"`
+	// Project of the template, when it is not in this project.
+	ProjectId *string `pulumi:"projectId"`
+	// Pinned template revision. On create this must be a real revision id. `latest` is rejected on create. After the load test exists, set this to `latest` to sync to the newest revision. Terraform keeps `latest` here and stores the synced id in `templateRevision`. To sync a revision published later, set this to `templateRevision` and apply, then set it back to `latest`. That does not remove the load test. Any other revision id does.
+	Revision string `pulumi:"revision"`
+}
+
+// LoadTestTemplateReferenceInput is an input type that accepts LoadTestTemplateReferenceArgs and LoadTestTemplateReferenceOutput values.
+// You can construct a concrete instance of `LoadTestTemplateReferenceInput` via:
+//
+//	LoadTestTemplateReferenceArgs{...}
+type LoadTestTemplateReferenceInput interface {
+	pulumi.Input
+
+	ToLoadTestTemplateReferenceOutput() LoadTestTemplateReferenceOutput
+	ToLoadTestTemplateReferenceOutputWithContext(context.Context) LoadTestTemplateReferenceOutput
+}
+
+type LoadTestTemplateReferenceArgs struct {
+	// Chaos hub that holds the template.
+	HubIdentity pulumi.StringInput `pulumi:"hubIdentity"`
+	// Template identifier.
+	Identity pulumi.StringInput `pulumi:"identity"`
+	// Organization of the template, when it is not in this project.
+	OrganizationId pulumi.StringPtrInput `pulumi:"organizationId"`
+	// Project of the template, when it is not in this project.
+	ProjectId pulumi.StringPtrInput `pulumi:"projectId"`
+	// Pinned template revision. On create this must be a real revision id. `latest` is rejected on create. After the load test exists, set this to `latest` to sync to the newest revision. Terraform keeps `latest` here and stores the synced id in `templateRevision`. To sync a revision published later, set this to `templateRevision` and apply, then set it back to `latest`. That does not remove the load test. Any other revision id does.
+	Revision pulumi.StringInput `pulumi:"revision"`
+}
+
+func (LoadTestTemplateReferenceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadTestTemplateReference)(nil)).Elem()
+}
+
+func (i LoadTestTemplateReferenceArgs) ToLoadTestTemplateReferenceOutput() LoadTestTemplateReferenceOutput {
+	return i.ToLoadTestTemplateReferenceOutputWithContext(context.Background())
+}
+
+func (i LoadTestTemplateReferenceArgs) ToLoadTestTemplateReferenceOutputWithContext(ctx context.Context) LoadTestTemplateReferenceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadTestTemplateReferenceOutput)
+}
+
+func (i LoadTestTemplateReferenceArgs) ToLoadTestTemplateReferencePtrOutput() LoadTestTemplateReferencePtrOutput {
+	return i.ToLoadTestTemplateReferencePtrOutputWithContext(context.Background())
+}
+
+func (i LoadTestTemplateReferenceArgs) ToLoadTestTemplateReferencePtrOutputWithContext(ctx context.Context) LoadTestTemplateReferencePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadTestTemplateReferenceOutput).ToLoadTestTemplateReferencePtrOutputWithContext(ctx)
+}
+
+// LoadTestTemplateReferencePtrInput is an input type that accepts LoadTestTemplateReferenceArgs, LoadTestTemplateReferencePtr and LoadTestTemplateReferencePtrOutput values.
+// You can construct a concrete instance of `LoadTestTemplateReferencePtrInput` via:
+//
+//	        LoadTestTemplateReferenceArgs{...}
+//
+//	or:
+//
+//	        nil
+type LoadTestTemplateReferencePtrInput interface {
+	pulumi.Input
+
+	ToLoadTestTemplateReferencePtrOutput() LoadTestTemplateReferencePtrOutput
+	ToLoadTestTemplateReferencePtrOutputWithContext(context.Context) LoadTestTemplateReferencePtrOutput
+}
+
+type loadTestTemplateReferencePtrType LoadTestTemplateReferenceArgs
+
+func LoadTestTemplateReferencePtr(v *LoadTestTemplateReferenceArgs) LoadTestTemplateReferencePtrInput {
+	return (*loadTestTemplateReferencePtrType)(v)
+}
+
+func (*loadTestTemplateReferencePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadTestTemplateReference)(nil)).Elem()
+}
+
+func (i *loadTestTemplateReferencePtrType) ToLoadTestTemplateReferencePtrOutput() LoadTestTemplateReferencePtrOutput {
+	return i.ToLoadTestTemplateReferencePtrOutputWithContext(context.Background())
+}
+
+func (i *loadTestTemplateReferencePtrType) ToLoadTestTemplateReferencePtrOutputWithContext(ctx context.Context) LoadTestTemplateReferencePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadTestTemplateReferencePtrOutput)
+}
+
+type LoadTestTemplateReferenceOutput struct{ *pulumi.OutputState }
+
+func (LoadTestTemplateReferenceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadTestTemplateReference)(nil)).Elem()
+}
+
+func (o LoadTestTemplateReferenceOutput) ToLoadTestTemplateReferenceOutput() LoadTestTemplateReferenceOutput {
+	return o
+}
+
+func (o LoadTestTemplateReferenceOutput) ToLoadTestTemplateReferenceOutputWithContext(ctx context.Context) LoadTestTemplateReferenceOutput {
+	return o
+}
+
+func (o LoadTestTemplateReferenceOutput) ToLoadTestTemplateReferencePtrOutput() LoadTestTemplateReferencePtrOutput {
+	return o.ToLoadTestTemplateReferencePtrOutputWithContext(context.Background())
+}
+
+func (o LoadTestTemplateReferenceOutput) ToLoadTestTemplateReferencePtrOutputWithContext(ctx context.Context) LoadTestTemplateReferencePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoadTestTemplateReference) *LoadTestTemplateReference {
+		return &v
+	}).(LoadTestTemplateReferencePtrOutput)
+}
+
+// Chaos hub that holds the template.
+func (o LoadTestTemplateReferenceOutput) HubIdentity() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadTestTemplateReference) string { return v.HubIdentity }).(pulumi.StringOutput)
+}
+
+// Template identifier.
+func (o LoadTestTemplateReferenceOutput) Identity() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadTestTemplateReference) string { return v.Identity }).(pulumi.StringOutput)
+}
+
+// Organization of the template, when it is not in this project.
+func (o LoadTestTemplateReferenceOutput) OrganizationId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadTestTemplateReference) *string { return v.OrganizationId }).(pulumi.StringPtrOutput)
+}
+
+// Project of the template, when it is not in this project.
+func (o LoadTestTemplateReferenceOutput) ProjectId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadTestTemplateReference) *string { return v.ProjectId }).(pulumi.StringPtrOutput)
+}
+
+// Pinned template revision. On create this must be a real revision id. `latest` is rejected on create. After the load test exists, set this to `latest` to sync to the newest revision. Terraform keeps `latest` here and stores the synced id in `templateRevision`. To sync a revision published later, set this to `templateRevision` and apply, then set it back to `latest`. That does not remove the load test. Any other revision id does.
+func (o LoadTestTemplateReferenceOutput) Revision() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadTestTemplateReference) string { return v.Revision }).(pulumi.StringOutput)
+}
+
+type LoadTestTemplateReferencePtrOutput struct{ *pulumi.OutputState }
+
+func (LoadTestTemplateReferencePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadTestTemplateReference)(nil)).Elem()
+}
+
+func (o LoadTestTemplateReferencePtrOutput) ToLoadTestTemplateReferencePtrOutput() LoadTestTemplateReferencePtrOutput {
+	return o
+}
+
+func (o LoadTestTemplateReferencePtrOutput) ToLoadTestTemplateReferencePtrOutputWithContext(ctx context.Context) LoadTestTemplateReferencePtrOutput {
+	return o
+}
+
+func (o LoadTestTemplateReferencePtrOutput) Elem() LoadTestTemplateReferenceOutput {
+	return o.ApplyT(func(v *LoadTestTemplateReference) LoadTestTemplateReference {
+		if v != nil {
+			return *v
+		}
+		var ret LoadTestTemplateReference
+		return ret
+	}).(LoadTestTemplateReferenceOutput)
+}
+
+// Chaos hub that holds the template.
+func (o LoadTestTemplateReferencePtrOutput) HubIdentity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadTestTemplateReference) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.HubIdentity
+	}).(pulumi.StringPtrOutput)
+}
+
+// Template identifier.
+func (o LoadTestTemplateReferencePtrOutput) Identity() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadTestTemplateReference) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Identity
+	}).(pulumi.StringPtrOutput)
+}
+
+// Organization of the template, when it is not in this project.
+func (o LoadTestTemplateReferencePtrOutput) OrganizationId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadTestTemplateReference) *string {
+		if v == nil {
+			return nil
+		}
+		return v.OrganizationId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Project of the template, when it is not in this project.
+func (o LoadTestTemplateReferencePtrOutput) ProjectId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadTestTemplateReference) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ProjectId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Pinned template revision. On create this must be a real revision id. `latest` is rejected on create. After the load test exists, set this to `latest` to sync to the newest revision. Terraform keeps `latest` here and stores the synced id in `templateRevision`. To sync a revision published later, set this to `templateRevision` and apply, then set it back to `latest`. That does not remove the load test. Any other revision id does.
+func (o LoadTestTemplateReferencePtrOutput) Revision() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadTestTemplateReference) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Revision
+	}).(pulumi.StringPtrOutput)
+}
+
+type LoadTestTemplateRevisionVariable struct {
+	// Variable description.
+	Description *string `pulumi:"description"`
+	// Variable name.
+	Name string `pulumi:"name"`
+	// Whether a caller must supply this variable.
+	Required *bool `pulumi:"required"`
+	// Variable type. `String` or `Number`.
+	Type string `pulumi:"type"`
+	// Variable value.
+	Value string `pulumi:"value"`
+}
+
+// LoadTestTemplateRevisionVariableInput is an input type that accepts LoadTestTemplateRevisionVariableArgs and LoadTestTemplateRevisionVariableOutput values.
+// You can construct a concrete instance of `LoadTestTemplateRevisionVariableInput` via:
+//
+//	LoadTestTemplateRevisionVariableArgs{...}
+type LoadTestTemplateRevisionVariableInput interface {
+	pulumi.Input
+
+	ToLoadTestTemplateRevisionVariableOutput() LoadTestTemplateRevisionVariableOutput
+	ToLoadTestTemplateRevisionVariableOutputWithContext(context.Context) LoadTestTemplateRevisionVariableOutput
+}
+
+type LoadTestTemplateRevisionVariableArgs struct {
+	// Variable description.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Variable name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Whether a caller must supply this variable.
+	Required pulumi.BoolPtrInput `pulumi:"required"`
+	// Variable type. `String` or `Number`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// Variable value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (LoadTestTemplateRevisionVariableArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadTestTemplateRevisionVariable)(nil)).Elem()
+}
+
+func (i LoadTestTemplateRevisionVariableArgs) ToLoadTestTemplateRevisionVariableOutput() LoadTestTemplateRevisionVariableOutput {
+	return i.ToLoadTestTemplateRevisionVariableOutputWithContext(context.Background())
+}
+
+func (i LoadTestTemplateRevisionVariableArgs) ToLoadTestTemplateRevisionVariableOutputWithContext(ctx context.Context) LoadTestTemplateRevisionVariableOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadTestTemplateRevisionVariableOutput)
+}
+
+// LoadTestTemplateRevisionVariableArrayInput is an input type that accepts LoadTestTemplateRevisionVariableArray and LoadTestTemplateRevisionVariableArrayOutput values.
+// You can construct a concrete instance of `LoadTestTemplateRevisionVariableArrayInput` via:
+//
+//	LoadTestTemplateRevisionVariableArray{ LoadTestTemplateRevisionVariableArgs{...} }
+type LoadTestTemplateRevisionVariableArrayInput interface {
+	pulumi.Input
+
+	ToLoadTestTemplateRevisionVariableArrayOutput() LoadTestTemplateRevisionVariableArrayOutput
+	ToLoadTestTemplateRevisionVariableArrayOutputWithContext(context.Context) LoadTestTemplateRevisionVariableArrayOutput
+}
+
+type LoadTestTemplateRevisionVariableArray []LoadTestTemplateRevisionVariableInput
+
+func (LoadTestTemplateRevisionVariableArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadTestTemplateRevisionVariable)(nil)).Elem()
+}
+
+func (i LoadTestTemplateRevisionVariableArray) ToLoadTestTemplateRevisionVariableArrayOutput() LoadTestTemplateRevisionVariableArrayOutput {
+	return i.ToLoadTestTemplateRevisionVariableArrayOutputWithContext(context.Background())
+}
+
+func (i LoadTestTemplateRevisionVariableArray) ToLoadTestTemplateRevisionVariableArrayOutputWithContext(ctx context.Context) LoadTestTemplateRevisionVariableArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadTestTemplateRevisionVariableArrayOutput)
+}
+
+type LoadTestTemplateRevisionVariableOutput struct{ *pulumi.OutputState }
+
+func (LoadTestTemplateRevisionVariableOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadTestTemplateRevisionVariable)(nil)).Elem()
+}
+
+func (o LoadTestTemplateRevisionVariableOutput) ToLoadTestTemplateRevisionVariableOutput() LoadTestTemplateRevisionVariableOutput {
+	return o
+}
+
+func (o LoadTestTemplateRevisionVariableOutput) ToLoadTestTemplateRevisionVariableOutputWithContext(ctx context.Context) LoadTestTemplateRevisionVariableOutput {
+	return o
+}
+
+// Variable description.
+func (o LoadTestTemplateRevisionVariableOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadTestTemplateRevisionVariable) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Variable name.
+func (o LoadTestTemplateRevisionVariableOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadTestTemplateRevisionVariable) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Whether a caller must supply this variable.
+func (o LoadTestTemplateRevisionVariableOutput) Required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v LoadTestTemplateRevisionVariable) *bool { return v.Required }).(pulumi.BoolPtrOutput)
+}
+
+// Variable type. `String` or `Number`.
+func (o LoadTestTemplateRevisionVariableOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadTestTemplateRevisionVariable) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// Variable value.
+func (o LoadTestTemplateRevisionVariableOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadTestTemplateRevisionVariable) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type LoadTestTemplateRevisionVariableArrayOutput struct{ *pulumi.OutputState }
+
+func (LoadTestTemplateRevisionVariableArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadTestTemplateRevisionVariable)(nil)).Elem()
+}
+
+func (o LoadTestTemplateRevisionVariableArrayOutput) ToLoadTestTemplateRevisionVariableArrayOutput() LoadTestTemplateRevisionVariableArrayOutput {
+	return o
+}
+
+func (o LoadTestTemplateRevisionVariableArrayOutput) ToLoadTestTemplateRevisionVariableArrayOutputWithContext(ctx context.Context) LoadTestTemplateRevisionVariableArrayOutput {
+	return o
+}
+
+func (o LoadTestTemplateRevisionVariableArrayOutput) Index(i pulumi.IntInput) LoadTestTemplateRevisionVariableOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoadTestTemplateRevisionVariable {
+		return vs[0].([]LoadTestTemplateRevisionVariable)[vs[1].(int)]
+	}).(LoadTestTemplateRevisionVariableOutput)
+}
+
+type LoadTestTemplateVariable struct {
+	// Variable description.
+	Description *string `pulumi:"description"`
+	// Variable name.
+	Name string `pulumi:"name"`
+	// Whether a caller must supply this variable.
+	Required *bool `pulumi:"required"`
+	// Variable type. `String` or `Number`.
+	Type string `pulumi:"type"`
+	// Variable value.
+	Value string `pulumi:"value"`
+}
+
+// LoadTestTemplateVariableInput is an input type that accepts LoadTestTemplateVariableArgs and LoadTestTemplateVariableOutput values.
+// You can construct a concrete instance of `LoadTestTemplateVariableInput` via:
+//
+//	LoadTestTemplateVariableArgs{...}
+type LoadTestTemplateVariableInput interface {
+	pulumi.Input
+
+	ToLoadTestTemplateVariableOutput() LoadTestTemplateVariableOutput
+	ToLoadTestTemplateVariableOutputWithContext(context.Context) LoadTestTemplateVariableOutput
+}
+
+type LoadTestTemplateVariableArgs struct {
+	// Variable description.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Variable name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Whether a caller must supply this variable.
+	Required pulumi.BoolPtrInput `pulumi:"required"`
+	// Variable type. `String` or `Number`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// Variable value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (LoadTestTemplateVariableArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadTestTemplateVariable)(nil)).Elem()
+}
+
+func (i LoadTestTemplateVariableArgs) ToLoadTestTemplateVariableOutput() LoadTestTemplateVariableOutput {
+	return i.ToLoadTestTemplateVariableOutputWithContext(context.Background())
+}
+
+func (i LoadTestTemplateVariableArgs) ToLoadTestTemplateVariableOutputWithContext(ctx context.Context) LoadTestTemplateVariableOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadTestTemplateVariableOutput)
+}
+
+// LoadTestTemplateVariableArrayInput is an input type that accepts LoadTestTemplateVariableArray and LoadTestTemplateVariableArrayOutput values.
+// You can construct a concrete instance of `LoadTestTemplateVariableArrayInput` via:
+//
+//	LoadTestTemplateVariableArray{ LoadTestTemplateVariableArgs{...} }
+type LoadTestTemplateVariableArrayInput interface {
+	pulumi.Input
+
+	ToLoadTestTemplateVariableArrayOutput() LoadTestTemplateVariableArrayOutput
+	ToLoadTestTemplateVariableArrayOutputWithContext(context.Context) LoadTestTemplateVariableArrayOutput
+}
+
+type LoadTestTemplateVariableArray []LoadTestTemplateVariableInput
+
+func (LoadTestTemplateVariableArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadTestTemplateVariable)(nil)).Elem()
+}
+
+func (i LoadTestTemplateVariableArray) ToLoadTestTemplateVariableArrayOutput() LoadTestTemplateVariableArrayOutput {
+	return i.ToLoadTestTemplateVariableArrayOutputWithContext(context.Background())
+}
+
+func (i LoadTestTemplateVariableArray) ToLoadTestTemplateVariableArrayOutputWithContext(ctx context.Context) LoadTestTemplateVariableArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadTestTemplateVariableArrayOutput)
+}
+
+type LoadTestTemplateVariableOutput struct{ *pulumi.OutputState }
+
+func (LoadTestTemplateVariableOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadTestTemplateVariable)(nil)).Elem()
+}
+
+func (o LoadTestTemplateVariableOutput) ToLoadTestTemplateVariableOutput() LoadTestTemplateVariableOutput {
+	return o
+}
+
+func (o LoadTestTemplateVariableOutput) ToLoadTestTemplateVariableOutputWithContext(ctx context.Context) LoadTestTemplateVariableOutput {
+	return o
+}
+
+// Variable description.
+func (o LoadTestTemplateVariableOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadTestTemplateVariable) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Variable name.
+func (o LoadTestTemplateVariableOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadTestTemplateVariable) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Whether a caller must supply this variable.
+func (o LoadTestTemplateVariableOutput) Required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v LoadTestTemplateVariable) *bool { return v.Required }).(pulumi.BoolPtrOutput)
+}
+
+// Variable type. `String` or `Number`.
+func (o LoadTestTemplateVariableOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadTestTemplateVariable) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// Variable value.
+func (o LoadTestTemplateVariableOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadTestTemplateVariable) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type LoadTestTemplateVariableArrayOutput struct{ *pulumi.OutputState }
+
+func (LoadTestTemplateVariableArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadTestTemplateVariable)(nil)).Elem()
+}
+
+func (o LoadTestTemplateVariableArrayOutput) ToLoadTestTemplateVariableArrayOutput() LoadTestTemplateVariableArrayOutput {
+	return o
+}
+
+func (o LoadTestTemplateVariableArrayOutput) ToLoadTestTemplateVariableArrayOutputWithContext(ctx context.Context) LoadTestTemplateVariableArrayOutput {
+	return o
+}
+
+func (o LoadTestTemplateVariableArrayOutput) Index(i pulumi.IntInput) LoadTestTemplateVariableOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoadTestTemplateVariable {
+		return vs[0].([]LoadTestTemplateVariable)[vs[1].(int)]
+	}).(LoadTestTemplateVariableOutput)
+}
+
+type LoadTestVariable struct {
+	// Variable description.
+	Description *string `pulumi:"description"`
+	// Variable name.
+	Name string `pulumi:"name"`
+	// Whether a run must supply this variable.
+	Required *bool `pulumi:"required"`
+	// Variable type. `String` or `Number`.
+	Type string `pulumi:"type"`
+	// Variable value. A Number literal is sent as a JSON number. `<+input>` and any other `<+...>` expression stay strings, as do String values.
+	Value string `pulumi:"value"`
+}
+
+// LoadTestVariableInput is an input type that accepts LoadTestVariableArgs and LoadTestVariableOutput values.
+// You can construct a concrete instance of `LoadTestVariableInput` via:
+//
+//	LoadTestVariableArgs{...}
+type LoadTestVariableInput interface {
+	pulumi.Input
+
+	ToLoadTestVariableOutput() LoadTestVariableOutput
+	ToLoadTestVariableOutputWithContext(context.Context) LoadTestVariableOutput
+}
+
+type LoadTestVariableArgs struct {
+	// Variable description.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Variable name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Whether a run must supply this variable.
+	Required pulumi.BoolPtrInput `pulumi:"required"`
+	// Variable type. `String` or `Number`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// Variable value. A Number literal is sent as a JSON number. `<+input>` and any other `<+...>` expression stay strings, as do String values.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (LoadTestVariableArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadTestVariable)(nil)).Elem()
+}
+
+func (i LoadTestVariableArgs) ToLoadTestVariableOutput() LoadTestVariableOutput {
+	return i.ToLoadTestVariableOutputWithContext(context.Background())
+}
+
+func (i LoadTestVariableArgs) ToLoadTestVariableOutputWithContext(ctx context.Context) LoadTestVariableOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadTestVariableOutput)
+}
+
+// LoadTestVariableArrayInput is an input type that accepts LoadTestVariableArray and LoadTestVariableArrayOutput values.
+// You can construct a concrete instance of `LoadTestVariableArrayInput` via:
+//
+//	LoadTestVariableArray{ LoadTestVariableArgs{...} }
+type LoadTestVariableArrayInput interface {
+	pulumi.Input
+
+	ToLoadTestVariableArrayOutput() LoadTestVariableArrayOutput
+	ToLoadTestVariableArrayOutputWithContext(context.Context) LoadTestVariableArrayOutput
+}
+
+type LoadTestVariableArray []LoadTestVariableInput
+
+func (LoadTestVariableArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadTestVariable)(nil)).Elem()
+}
+
+func (i LoadTestVariableArray) ToLoadTestVariableArrayOutput() LoadTestVariableArrayOutput {
+	return i.ToLoadTestVariableArrayOutputWithContext(context.Background())
+}
+
+func (i LoadTestVariableArray) ToLoadTestVariableArrayOutputWithContext(ctx context.Context) LoadTestVariableArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadTestVariableArrayOutput)
+}
+
+type LoadTestVariableOutput struct{ *pulumi.OutputState }
+
+func (LoadTestVariableOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadTestVariable)(nil)).Elem()
+}
+
+func (o LoadTestVariableOutput) ToLoadTestVariableOutput() LoadTestVariableOutput {
+	return o
+}
+
+func (o LoadTestVariableOutput) ToLoadTestVariableOutputWithContext(ctx context.Context) LoadTestVariableOutput {
+	return o
+}
+
+// Variable description.
+func (o LoadTestVariableOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadTestVariable) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Variable name.
+func (o LoadTestVariableOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadTestVariable) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Whether a run must supply this variable.
+func (o LoadTestVariableOutput) Required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v LoadTestVariable) *bool { return v.Required }).(pulumi.BoolPtrOutput)
+}
+
+// Variable type. `String` or `Number`.
+func (o LoadTestVariableOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadTestVariable) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// Variable value. A Number literal is sent as a JSON number. `<+input>` and any other `<+...>` expression stay strings, as do String values.
+func (o LoadTestVariableOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v LoadTestVariable) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type LoadTestVariableArrayOutput struct{ *pulumi.OutputState }
+
+func (LoadTestVariableArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadTestVariable)(nil)).Elem()
+}
+
+func (o LoadTestVariableArrayOutput) ToLoadTestVariableArrayOutput() LoadTestVariableArrayOutput {
+	return o
+}
+
+func (o LoadTestVariableArrayOutput) ToLoadTestVariableArrayOutputWithContext(ctx context.Context) LoadTestVariableArrayOutput {
+	return o
+}
+
+func (o LoadTestVariableArrayOutput) Index(i pulumi.IntInput) LoadTestVariableOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoadTestVariable {
+		return vs[0].([]LoadTestVariable)[vs[1].(int)]
+	}).(LoadTestVariableOutput)
 }
 
 type OnboardingServiceProbe struct {
@@ -25564,6 +26507,121 @@ func (o GetActionTemplateVariableArrayOutput) Index(i pulumi.IntInput) GetAction
 	}).(GetActionTemplateVariableOutput)
 }
 
+type GetCompositeLoadTestProbe struct {
+	// Probe duration. Empty when the pipeline stored the default timeout.
+	Duration *string `pulumi:"duration"`
+	// Probe identity.
+	Identity string `pulumi:"identity"`
+	// Infrastructure reference for the probe. Empty when the pipeline stored a runtime input.
+	InfraReference *string `pulumi:"infraReference"`
+}
+
+// GetCompositeLoadTestProbeInput is an input type that accepts GetCompositeLoadTestProbeArgs and GetCompositeLoadTestProbeOutput values.
+// You can construct a concrete instance of `GetCompositeLoadTestProbeInput` via:
+//
+//	GetCompositeLoadTestProbeArgs{...}
+type GetCompositeLoadTestProbeInput interface {
+	pulumi.Input
+
+	ToGetCompositeLoadTestProbeOutput() GetCompositeLoadTestProbeOutput
+	ToGetCompositeLoadTestProbeOutputWithContext(context.Context) GetCompositeLoadTestProbeOutput
+}
+
+type GetCompositeLoadTestProbeArgs struct {
+	// Probe duration. Empty when the pipeline stored the default timeout.
+	Duration pulumi.StringPtrInput `pulumi:"duration"`
+	// Probe identity.
+	Identity pulumi.StringInput `pulumi:"identity"`
+	// Infrastructure reference for the probe. Empty when the pipeline stored a runtime input.
+	InfraReference pulumi.StringPtrInput `pulumi:"infraReference"`
+}
+
+func (GetCompositeLoadTestProbeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCompositeLoadTestProbe)(nil)).Elem()
+}
+
+func (i GetCompositeLoadTestProbeArgs) ToGetCompositeLoadTestProbeOutput() GetCompositeLoadTestProbeOutput {
+	return i.ToGetCompositeLoadTestProbeOutputWithContext(context.Background())
+}
+
+func (i GetCompositeLoadTestProbeArgs) ToGetCompositeLoadTestProbeOutputWithContext(ctx context.Context) GetCompositeLoadTestProbeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCompositeLoadTestProbeOutput)
+}
+
+// GetCompositeLoadTestProbeArrayInput is an input type that accepts GetCompositeLoadTestProbeArray and GetCompositeLoadTestProbeArrayOutput values.
+// You can construct a concrete instance of `GetCompositeLoadTestProbeArrayInput` via:
+//
+//	GetCompositeLoadTestProbeArray{ GetCompositeLoadTestProbeArgs{...} }
+type GetCompositeLoadTestProbeArrayInput interface {
+	pulumi.Input
+
+	ToGetCompositeLoadTestProbeArrayOutput() GetCompositeLoadTestProbeArrayOutput
+	ToGetCompositeLoadTestProbeArrayOutputWithContext(context.Context) GetCompositeLoadTestProbeArrayOutput
+}
+
+type GetCompositeLoadTestProbeArray []GetCompositeLoadTestProbeInput
+
+func (GetCompositeLoadTestProbeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCompositeLoadTestProbe)(nil)).Elem()
+}
+
+func (i GetCompositeLoadTestProbeArray) ToGetCompositeLoadTestProbeArrayOutput() GetCompositeLoadTestProbeArrayOutput {
+	return i.ToGetCompositeLoadTestProbeArrayOutputWithContext(context.Background())
+}
+
+func (i GetCompositeLoadTestProbeArray) ToGetCompositeLoadTestProbeArrayOutputWithContext(ctx context.Context) GetCompositeLoadTestProbeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCompositeLoadTestProbeArrayOutput)
+}
+
+type GetCompositeLoadTestProbeOutput struct{ *pulumi.OutputState }
+
+func (GetCompositeLoadTestProbeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCompositeLoadTestProbe)(nil)).Elem()
+}
+
+func (o GetCompositeLoadTestProbeOutput) ToGetCompositeLoadTestProbeOutput() GetCompositeLoadTestProbeOutput {
+	return o
+}
+
+func (o GetCompositeLoadTestProbeOutput) ToGetCompositeLoadTestProbeOutputWithContext(ctx context.Context) GetCompositeLoadTestProbeOutput {
+	return o
+}
+
+// Probe duration. Empty when the pipeline stored the default timeout.
+func (o GetCompositeLoadTestProbeOutput) Duration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetCompositeLoadTestProbe) *string { return v.Duration }).(pulumi.StringPtrOutput)
+}
+
+// Probe identity.
+func (o GetCompositeLoadTestProbeOutput) Identity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCompositeLoadTestProbe) string { return v.Identity }).(pulumi.StringOutput)
+}
+
+// Infrastructure reference for the probe. Empty when the pipeline stored a runtime input.
+func (o GetCompositeLoadTestProbeOutput) InfraReference() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetCompositeLoadTestProbe) *string { return v.InfraReference }).(pulumi.StringPtrOutput)
+}
+
+type GetCompositeLoadTestProbeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCompositeLoadTestProbeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCompositeLoadTestProbe)(nil)).Elem()
+}
+
+func (o GetCompositeLoadTestProbeArrayOutput) ToGetCompositeLoadTestProbeArrayOutput() GetCompositeLoadTestProbeArrayOutput {
+	return o
+}
+
+func (o GetCompositeLoadTestProbeArrayOutput) ToGetCompositeLoadTestProbeArrayOutputWithContext(ctx context.Context) GetCompositeLoadTestProbeArrayOutput {
+	return o
+}
+
+func (o GetCompositeLoadTestProbeArrayOutput) Index(i pulumi.IntInput) GetCompositeLoadTestProbeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCompositeLoadTestProbe {
+		return vs[0].([]GetCompositeLoadTestProbe)[vs[1].(int)]
+	}).(GetCompositeLoadTestProbeOutput)
+}
+
 type GetExperimentTemplateDetail struct {
 	// Hub reference
 	HubReference string `pulumi:"hubReference"`
@@ -31004,6 +32062,644 @@ func (o GetInfrastructureV2VolumeMountArrayOutput) Index(i pulumi.IntInput) GetI
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInfrastructureV2VolumeMount {
 		return vs[0].([]GetInfrastructureV2VolumeMount)[vs[1].(int)]
 	}).(GetInfrastructureV2VolumeMountOutput)
+}
+
+type GetLoadTestResource struct {
+	// Resource limits, for example cpu `1` and memory `1Gi`.
+	Limits map[string]string `pulumi:"limits"`
+	// Resource requests, for example cpu `500m` and memory `512Mi`.
+	Requests map[string]string `pulumi:"requests"`
+}
+
+// GetLoadTestResourceInput is an input type that accepts GetLoadTestResourceArgs and GetLoadTestResourceOutput values.
+// You can construct a concrete instance of `GetLoadTestResourceInput` via:
+//
+//	GetLoadTestResourceArgs{...}
+type GetLoadTestResourceInput interface {
+	pulumi.Input
+
+	ToGetLoadTestResourceOutput() GetLoadTestResourceOutput
+	ToGetLoadTestResourceOutputWithContext(context.Context) GetLoadTestResourceOutput
+}
+
+type GetLoadTestResourceArgs struct {
+	// Resource limits, for example cpu `1` and memory `1Gi`.
+	Limits pulumi.StringMapInput `pulumi:"limits"`
+	// Resource requests, for example cpu `500m` and memory `512Mi`.
+	Requests pulumi.StringMapInput `pulumi:"requests"`
+}
+
+func (GetLoadTestResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadTestResource)(nil)).Elem()
+}
+
+func (i GetLoadTestResourceArgs) ToGetLoadTestResourceOutput() GetLoadTestResourceOutput {
+	return i.ToGetLoadTestResourceOutputWithContext(context.Background())
+}
+
+func (i GetLoadTestResourceArgs) ToGetLoadTestResourceOutputWithContext(ctx context.Context) GetLoadTestResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadTestResourceOutput)
+}
+
+// GetLoadTestResourceArrayInput is an input type that accepts GetLoadTestResourceArray and GetLoadTestResourceArrayOutput values.
+// You can construct a concrete instance of `GetLoadTestResourceArrayInput` via:
+//
+//	GetLoadTestResourceArray{ GetLoadTestResourceArgs{...} }
+type GetLoadTestResourceArrayInput interface {
+	pulumi.Input
+
+	ToGetLoadTestResourceArrayOutput() GetLoadTestResourceArrayOutput
+	ToGetLoadTestResourceArrayOutputWithContext(context.Context) GetLoadTestResourceArrayOutput
+}
+
+type GetLoadTestResourceArray []GetLoadTestResourceInput
+
+func (GetLoadTestResourceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadTestResource)(nil)).Elem()
+}
+
+func (i GetLoadTestResourceArray) ToGetLoadTestResourceArrayOutput() GetLoadTestResourceArrayOutput {
+	return i.ToGetLoadTestResourceArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoadTestResourceArray) ToGetLoadTestResourceArrayOutputWithContext(ctx context.Context) GetLoadTestResourceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadTestResourceArrayOutput)
+}
+
+type GetLoadTestResourceOutput struct{ *pulumi.OutputState }
+
+func (GetLoadTestResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadTestResource)(nil)).Elem()
+}
+
+func (o GetLoadTestResourceOutput) ToGetLoadTestResourceOutput() GetLoadTestResourceOutput {
+	return o
+}
+
+func (o GetLoadTestResourceOutput) ToGetLoadTestResourceOutputWithContext(ctx context.Context) GetLoadTestResourceOutput {
+	return o
+}
+
+// Resource limits, for example cpu `1` and memory `1Gi`.
+func (o GetLoadTestResourceOutput) Limits() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetLoadTestResource) map[string]string { return v.Limits }).(pulumi.StringMapOutput)
+}
+
+// Resource requests, for example cpu `500m` and memory `512Mi`.
+func (o GetLoadTestResourceOutput) Requests() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetLoadTestResource) map[string]string { return v.Requests }).(pulumi.StringMapOutput)
+}
+
+type GetLoadTestResourceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoadTestResourceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadTestResource)(nil)).Elem()
+}
+
+func (o GetLoadTestResourceArrayOutput) ToGetLoadTestResourceArrayOutput() GetLoadTestResourceArrayOutput {
+	return o
+}
+
+func (o GetLoadTestResourceArrayOutput) ToGetLoadTestResourceArrayOutputWithContext(ctx context.Context) GetLoadTestResourceArrayOutput {
+	return o
+}
+
+func (o GetLoadTestResourceArrayOutput) Index(i pulumi.IntInput) GetLoadTestResourceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadTestResource {
+		return vs[0].([]GetLoadTestResource)[vs[1].(int)]
+	}).(GetLoadTestResourceOutput)
+}
+
+type GetLoadTestTemplateReference struct {
+	// Chaos hub that holds the template.
+	HubIdentity string `pulumi:"hubIdentity"`
+	// Template identifier.
+	Identity string `pulumi:"identity"`
+	// Organization of the template, when it is not in this project.
+	OrganizationId *string `pulumi:"organizationId"`
+	// Project of the template, when it is not in this project.
+	ProjectId *string `pulumi:"projectId"`
+	// Pinned template revision. On create this must be a real revision id. `latest` is rejected on create. After the load test exists, set this to `latest` to sync to the newest revision. Terraform keeps `latest` here and stores the synced id in `templateRevision`. To sync a revision published later, set this to `templateRevision` and apply, then set it back to `latest`. That does not remove the load test. Any other revision id does.
+	Revision string `pulumi:"revision"`
+}
+
+// GetLoadTestTemplateReferenceInput is an input type that accepts GetLoadTestTemplateReferenceArgs and GetLoadTestTemplateReferenceOutput values.
+// You can construct a concrete instance of `GetLoadTestTemplateReferenceInput` via:
+//
+//	GetLoadTestTemplateReferenceArgs{...}
+type GetLoadTestTemplateReferenceInput interface {
+	pulumi.Input
+
+	ToGetLoadTestTemplateReferenceOutput() GetLoadTestTemplateReferenceOutput
+	ToGetLoadTestTemplateReferenceOutputWithContext(context.Context) GetLoadTestTemplateReferenceOutput
+}
+
+type GetLoadTestTemplateReferenceArgs struct {
+	// Chaos hub that holds the template.
+	HubIdentity pulumi.StringInput `pulumi:"hubIdentity"`
+	// Template identifier.
+	Identity pulumi.StringInput `pulumi:"identity"`
+	// Organization of the template, when it is not in this project.
+	OrganizationId pulumi.StringPtrInput `pulumi:"organizationId"`
+	// Project of the template, when it is not in this project.
+	ProjectId pulumi.StringPtrInput `pulumi:"projectId"`
+	// Pinned template revision. On create this must be a real revision id. `latest` is rejected on create. After the load test exists, set this to `latest` to sync to the newest revision. Terraform keeps `latest` here and stores the synced id in `templateRevision`. To sync a revision published later, set this to `templateRevision` and apply, then set it back to `latest`. That does not remove the load test. Any other revision id does.
+	Revision pulumi.StringInput `pulumi:"revision"`
+}
+
+func (GetLoadTestTemplateReferenceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadTestTemplateReference)(nil)).Elem()
+}
+
+func (i GetLoadTestTemplateReferenceArgs) ToGetLoadTestTemplateReferenceOutput() GetLoadTestTemplateReferenceOutput {
+	return i.ToGetLoadTestTemplateReferenceOutputWithContext(context.Background())
+}
+
+func (i GetLoadTestTemplateReferenceArgs) ToGetLoadTestTemplateReferenceOutputWithContext(ctx context.Context) GetLoadTestTemplateReferenceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadTestTemplateReferenceOutput)
+}
+
+// GetLoadTestTemplateReferenceArrayInput is an input type that accepts GetLoadTestTemplateReferenceArray and GetLoadTestTemplateReferenceArrayOutput values.
+// You can construct a concrete instance of `GetLoadTestTemplateReferenceArrayInput` via:
+//
+//	GetLoadTestTemplateReferenceArray{ GetLoadTestTemplateReferenceArgs{...} }
+type GetLoadTestTemplateReferenceArrayInput interface {
+	pulumi.Input
+
+	ToGetLoadTestTemplateReferenceArrayOutput() GetLoadTestTemplateReferenceArrayOutput
+	ToGetLoadTestTemplateReferenceArrayOutputWithContext(context.Context) GetLoadTestTemplateReferenceArrayOutput
+}
+
+type GetLoadTestTemplateReferenceArray []GetLoadTestTemplateReferenceInput
+
+func (GetLoadTestTemplateReferenceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadTestTemplateReference)(nil)).Elem()
+}
+
+func (i GetLoadTestTemplateReferenceArray) ToGetLoadTestTemplateReferenceArrayOutput() GetLoadTestTemplateReferenceArrayOutput {
+	return i.ToGetLoadTestTemplateReferenceArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoadTestTemplateReferenceArray) ToGetLoadTestTemplateReferenceArrayOutputWithContext(ctx context.Context) GetLoadTestTemplateReferenceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadTestTemplateReferenceArrayOutput)
+}
+
+type GetLoadTestTemplateReferenceOutput struct{ *pulumi.OutputState }
+
+func (GetLoadTestTemplateReferenceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadTestTemplateReference)(nil)).Elem()
+}
+
+func (o GetLoadTestTemplateReferenceOutput) ToGetLoadTestTemplateReferenceOutput() GetLoadTestTemplateReferenceOutput {
+	return o
+}
+
+func (o GetLoadTestTemplateReferenceOutput) ToGetLoadTestTemplateReferenceOutputWithContext(ctx context.Context) GetLoadTestTemplateReferenceOutput {
+	return o
+}
+
+// Chaos hub that holds the template.
+func (o GetLoadTestTemplateReferenceOutput) HubIdentity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadTestTemplateReference) string { return v.HubIdentity }).(pulumi.StringOutput)
+}
+
+// Template identifier.
+func (o GetLoadTestTemplateReferenceOutput) Identity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadTestTemplateReference) string { return v.Identity }).(pulumi.StringOutput)
+}
+
+// Organization of the template, when it is not in this project.
+func (o GetLoadTestTemplateReferenceOutput) OrganizationId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetLoadTestTemplateReference) *string { return v.OrganizationId }).(pulumi.StringPtrOutput)
+}
+
+// Project of the template, when it is not in this project.
+func (o GetLoadTestTemplateReferenceOutput) ProjectId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetLoadTestTemplateReference) *string { return v.ProjectId }).(pulumi.StringPtrOutput)
+}
+
+// Pinned template revision. On create this must be a real revision id. `latest` is rejected on create. After the load test exists, set this to `latest` to sync to the newest revision. Terraform keeps `latest` here and stores the synced id in `templateRevision`. To sync a revision published later, set this to `templateRevision` and apply, then set it back to `latest`. That does not remove the load test. Any other revision id does.
+func (o GetLoadTestTemplateReferenceOutput) Revision() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadTestTemplateReference) string { return v.Revision }).(pulumi.StringOutput)
+}
+
+type GetLoadTestTemplateReferenceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoadTestTemplateReferenceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadTestTemplateReference)(nil)).Elem()
+}
+
+func (o GetLoadTestTemplateReferenceArrayOutput) ToGetLoadTestTemplateReferenceArrayOutput() GetLoadTestTemplateReferenceArrayOutput {
+	return o
+}
+
+func (o GetLoadTestTemplateReferenceArrayOutput) ToGetLoadTestTemplateReferenceArrayOutputWithContext(ctx context.Context) GetLoadTestTemplateReferenceArrayOutput {
+	return o
+}
+
+func (o GetLoadTestTemplateReferenceArrayOutput) Index(i pulumi.IntInput) GetLoadTestTemplateReferenceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadTestTemplateReference {
+		return vs[0].([]GetLoadTestTemplateReference)[vs[1].(int)]
+	}).(GetLoadTestTemplateReferenceOutput)
+}
+
+type GetLoadTestTemplateRevisionVariable struct {
+	// Variable description.
+	Description *string `pulumi:"description"`
+	// Variable name.
+	Name string `pulumi:"name"`
+	// Whether a caller must supply this variable.
+	Required *bool `pulumi:"required"`
+	// Variable type. `String` or `Number`.
+	Type string `pulumi:"type"`
+	// Variable value.
+	Value string `pulumi:"value"`
+}
+
+// GetLoadTestTemplateRevisionVariableInput is an input type that accepts GetLoadTestTemplateRevisionVariableArgs and GetLoadTestTemplateRevisionVariableOutput values.
+// You can construct a concrete instance of `GetLoadTestTemplateRevisionVariableInput` via:
+//
+//	GetLoadTestTemplateRevisionVariableArgs{...}
+type GetLoadTestTemplateRevisionVariableInput interface {
+	pulumi.Input
+
+	ToGetLoadTestTemplateRevisionVariableOutput() GetLoadTestTemplateRevisionVariableOutput
+	ToGetLoadTestTemplateRevisionVariableOutputWithContext(context.Context) GetLoadTestTemplateRevisionVariableOutput
+}
+
+type GetLoadTestTemplateRevisionVariableArgs struct {
+	// Variable description.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Variable name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Whether a caller must supply this variable.
+	Required pulumi.BoolPtrInput `pulumi:"required"`
+	// Variable type. `String` or `Number`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// Variable value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetLoadTestTemplateRevisionVariableArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadTestTemplateRevisionVariable)(nil)).Elem()
+}
+
+func (i GetLoadTestTemplateRevisionVariableArgs) ToGetLoadTestTemplateRevisionVariableOutput() GetLoadTestTemplateRevisionVariableOutput {
+	return i.ToGetLoadTestTemplateRevisionVariableOutputWithContext(context.Background())
+}
+
+func (i GetLoadTestTemplateRevisionVariableArgs) ToGetLoadTestTemplateRevisionVariableOutputWithContext(ctx context.Context) GetLoadTestTemplateRevisionVariableOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadTestTemplateRevisionVariableOutput)
+}
+
+// GetLoadTestTemplateRevisionVariableArrayInput is an input type that accepts GetLoadTestTemplateRevisionVariableArray and GetLoadTestTemplateRevisionVariableArrayOutput values.
+// You can construct a concrete instance of `GetLoadTestTemplateRevisionVariableArrayInput` via:
+//
+//	GetLoadTestTemplateRevisionVariableArray{ GetLoadTestTemplateRevisionVariableArgs{...} }
+type GetLoadTestTemplateRevisionVariableArrayInput interface {
+	pulumi.Input
+
+	ToGetLoadTestTemplateRevisionVariableArrayOutput() GetLoadTestTemplateRevisionVariableArrayOutput
+	ToGetLoadTestTemplateRevisionVariableArrayOutputWithContext(context.Context) GetLoadTestTemplateRevisionVariableArrayOutput
+}
+
+type GetLoadTestTemplateRevisionVariableArray []GetLoadTestTemplateRevisionVariableInput
+
+func (GetLoadTestTemplateRevisionVariableArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadTestTemplateRevisionVariable)(nil)).Elem()
+}
+
+func (i GetLoadTestTemplateRevisionVariableArray) ToGetLoadTestTemplateRevisionVariableArrayOutput() GetLoadTestTemplateRevisionVariableArrayOutput {
+	return i.ToGetLoadTestTemplateRevisionVariableArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoadTestTemplateRevisionVariableArray) ToGetLoadTestTemplateRevisionVariableArrayOutputWithContext(ctx context.Context) GetLoadTestTemplateRevisionVariableArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadTestTemplateRevisionVariableArrayOutput)
+}
+
+type GetLoadTestTemplateRevisionVariableOutput struct{ *pulumi.OutputState }
+
+func (GetLoadTestTemplateRevisionVariableOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadTestTemplateRevisionVariable)(nil)).Elem()
+}
+
+func (o GetLoadTestTemplateRevisionVariableOutput) ToGetLoadTestTemplateRevisionVariableOutput() GetLoadTestTemplateRevisionVariableOutput {
+	return o
+}
+
+func (o GetLoadTestTemplateRevisionVariableOutput) ToGetLoadTestTemplateRevisionVariableOutputWithContext(ctx context.Context) GetLoadTestTemplateRevisionVariableOutput {
+	return o
+}
+
+// Variable description.
+func (o GetLoadTestTemplateRevisionVariableOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetLoadTestTemplateRevisionVariable) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Variable name.
+func (o GetLoadTestTemplateRevisionVariableOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadTestTemplateRevisionVariable) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Whether a caller must supply this variable.
+func (o GetLoadTestTemplateRevisionVariableOutput) Required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetLoadTestTemplateRevisionVariable) *bool { return v.Required }).(pulumi.BoolPtrOutput)
+}
+
+// Variable type. `String` or `Number`.
+func (o GetLoadTestTemplateRevisionVariableOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadTestTemplateRevisionVariable) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// Variable value.
+func (o GetLoadTestTemplateRevisionVariableOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadTestTemplateRevisionVariable) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetLoadTestTemplateRevisionVariableArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoadTestTemplateRevisionVariableArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadTestTemplateRevisionVariable)(nil)).Elem()
+}
+
+func (o GetLoadTestTemplateRevisionVariableArrayOutput) ToGetLoadTestTemplateRevisionVariableArrayOutput() GetLoadTestTemplateRevisionVariableArrayOutput {
+	return o
+}
+
+func (o GetLoadTestTemplateRevisionVariableArrayOutput) ToGetLoadTestTemplateRevisionVariableArrayOutputWithContext(ctx context.Context) GetLoadTestTemplateRevisionVariableArrayOutput {
+	return o
+}
+
+func (o GetLoadTestTemplateRevisionVariableArrayOutput) Index(i pulumi.IntInput) GetLoadTestTemplateRevisionVariableOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadTestTemplateRevisionVariable {
+		return vs[0].([]GetLoadTestTemplateRevisionVariable)[vs[1].(int)]
+	}).(GetLoadTestTemplateRevisionVariableOutput)
+}
+
+type GetLoadTestTemplateVariable struct {
+	// Variable description.
+	Description *string `pulumi:"description"`
+	// Variable name.
+	Name string `pulumi:"name"`
+	// Whether a caller must supply this variable.
+	Required *bool `pulumi:"required"`
+	// Variable type. `String` or `Number`.
+	Type string `pulumi:"type"`
+	// Variable value.
+	Value string `pulumi:"value"`
+}
+
+// GetLoadTestTemplateVariableInput is an input type that accepts GetLoadTestTemplateVariableArgs and GetLoadTestTemplateVariableOutput values.
+// You can construct a concrete instance of `GetLoadTestTemplateVariableInput` via:
+//
+//	GetLoadTestTemplateVariableArgs{...}
+type GetLoadTestTemplateVariableInput interface {
+	pulumi.Input
+
+	ToGetLoadTestTemplateVariableOutput() GetLoadTestTemplateVariableOutput
+	ToGetLoadTestTemplateVariableOutputWithContext(context.Context) GetLoadTestTemplateVariableOutput
+}
+
+type GetLoadTestTemplateVariableArgs struct {
+	// Variable description.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Variable name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Whether a caller must supply this variable.
+	Required pulumi.BoolPtrInput `pulumi:"required"`
+	// Variable type. `String` or `Number`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// Variable value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetLoadTestTemplateVariableArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadTestTemplateVariable)(nil)).Elem()
+}
+
+func (i GetLoadTestTemplateVariableArgs) ToGetLoadTestTemplateVariableOutput() GetLoadTestTemplateVariableOutput {
+	return i.ToGetLoadTestTemplateVariableOutputWithContext(context.Background())
+}
+
+func (i GetLoadTestTemplateVariableArgs) ToGetLoadTestTemplateVariableOutputWithContext(ctx context.Context) GetLoadTestTemplateVariableOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadTestTemplateVariableOutput)
+}
+
+// GetLoadTestTemplateVariableArrayInput is an input type that accepts GetLoadTestTemplateVariableArray and GetLoadTestTemplateVariableArrayOutput values.
+// You can construct a concrete instance of `GetLoadTestTemplateVariableArrayInput` via:
+//
+//	GetLoadTestTemplateVariableArray{ GetLoadTestTemplateVariableArgs{...} }
+type GetLoadTestTemplateVariableArrayInput interface {
+	pulumi.Input
+
+	ToGetLoadTestTemplateVariableArrayOutput() GetLoadTestTemplateVariableArrayOutput
+	ToGetLoadTestTemplateVariableArrayOutputWithContext(context.Context) GetLoadTestTemplateVariableArrayOutput
+}
+
+type GetLoadTestTemplateVariableArray []GetLoadTestTemplateVariableInput
+
+func (GetLoadTestTemplateVariableArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadTestTemplateVariable)(nil)).Elem()
+}
+
+func (i GetLoadTestTemplateVariableArray) ToGetLoadTestTemplateVariableArrayOutput() GetLoadTestTemplateVariableArrayOutput {
+	return i.ToGetLoadTestTemplateVariableArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoadTestTemplateVariableArray) ToGetLoadTestTemplateVariableArrayOutputWithContext(ctx context.Context) GetLoadTestTemplateVariableArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadTestTemplateVariableArrayOutput)
+}
+
+type GetLoadTestTemplateVariableOutput struct{ *pulumi.OutputState }
+
+func (GetLoadTestTemplateVariableOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadTestTemplateVariable)(nil)).Elem()
+}
+
+func (o GetLoadTestTemplateVariableOutput) ToGetLoadTestTemplateVariableOutput() GetLoadTestTemplateVariableOutput {
+	return o
+}
+
+func (o GetLoadTestTemplateVariableOutput) ToGetLoadTestTemplateVariableOutputWithContext(ctx context.Context) GetLoadTestTemplateVariableOutput {
+	return o
+}
+
+// Variable description.
+func (o GetLoadTestTemplateVariableOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetLoadTestTemplateVariable) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Variable name.
+func (o GetLoadTestTemplateVariableOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadTestTemplateVariable) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Whether a caller must supply this variable.
+func (o GetLoadTestTemplateVariableOutput) Required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetLoadTestTemplateVariable) *bool { return v.Required }).(pulumi.BoolPtrOutput)
+}
+
+// Variable type. `String` or `Number`.
+func (o GetLoadTestTemplateVariableOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadTestTemplateVariable) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// Variable value.
+func (o GetLoadTestTemplateVariableOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadTestTemplateVariable) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetLoadTestTemplateVariableArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoadTestTemplateVariableArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadTestTemplateVariable)(nil)).Elem()
+}
+
+func (o GetLoadTestTemplateVariableArrayOutput) ToGetLoadTestTemplateVariableArrayOutput() GetLoadTestTemplateVariableArrayOutput {
+	return o
+}
+
+func (o GetLoadTestTemplateVariableArrayOutput) ToGetLoadTestTemplateVariableArrayOutputWithContext(ctx context.Context) GetLoadTestTemplateVariableArrayOutput {
+	return o
+}
+
+func (o GetLoadTestTemplateVariableArrayOutput) Index(i pulumi.IntInput) GetLoadTestTemplateVariableOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadTestTemplateVariable {
+		return vs[0].([]GetLoadTestTemplateVariable)[vs[1].(int)]
+	}).(GetLoadTestTemplateVariableOutput)
+}
+
+type GetLoadTestVariable struct {
+	// Variable description.
+	Description *string `pulumi:"description"`
+	// Variable name.
+	Name string `pulumi:"name"`
+	// Whether a run must supply this variable.
+	Required *bool `pulumi:"required"`
+	// Variable type. `String` or `Number`.
+	Type string `pulumi:"type"`
+	// Variable value. A Number literal is sent as a JSON number. `<+input>` and any other `<+...>` expression stay strings, as do String values.
+	Value string `pulumi:"value"`
+}
+
+// GetLoadTestVariableInput is an input type that accepts GetLoadTestVariableArgs and GetLoadTestVariableOutput values.
+// You can construct a concrete instance of `GetLoadTestVariableInput` via:
+//
+//	GetLoadTestVariableArgs{...}
+type GetLoadTestVariableInput interface {
+	pulumi.Input
+
+	ToGetLoadTestVariableOutput() GetLoadTestVariableOutput
+	ToGetLoadTestVariableOutputWithContext(context.Context) GetLoadTestVariableOutput
+}
+
+type GetLoadTestVariableArgs struct {
+	// Variable description.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Variable name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Whether a run must supply this variable.
+	Required pulumi.BoolPtrInput `pulumi:"required"`
+	// Variable type. `String` or `Number`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// Variable value. A Number literal is sent as a JSON number. `<+input>` and any other `<+...>` expression stay strings, as do String values.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetLoadTestVariableArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadTestVariable)(nil)).Elem()
+}
+
+func (i GetLoadTestVariableArgs) ToGetLoadTestVariableOutput() GetLoadTestVariableOutput {
+	return i.ToGetLoadTestVariableOutputWithContext(context.Background())
+}
+
+func (i GetLoadTestVariableArgs) ToGetLoadTestVariableOutputWithContext(ctx context.Context) GetLoadTestVariableOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadTestVariableOutput)
+}
+
+// GetLoadTestVariableArrayInput is an input type that accepts GetLoadTestVariableArray and GetLoadTestVariableArrayOutput values.
+// You can construct a concrete instance of `GetLoadTestVariableArrayInput` via:
+//
+//	GetLoadTestVariableArray{ GetLoadTestVariableArgs{...} }
+type GetLoadTestVariableArrayInput interface {
+	pulumi.Input
+
+	ToGetLoadTestVariableArrayOutput() GetLoadTestVariableArrayOutput
+	ToGetLoadTestVariableArrayOutputWithContext(context.Context) GetLoadTestVariableArrayOutput
+}
+
+type GetLoadTestVariableArray []GetLoadTestVariableInput
+
+func (GetLoadTestVariableArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadTestVariable)(nil)).Elem()
+}
+
+func (i GetLoadTestVariableArray) ToGetLoadTestVariableArrayOutput() GetLoadTestVariableArrayOutput {
+	return i.ToGetLoadTestVariableArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoadTestVariableArray) ToGetLoadTestVariableArrayOutputWithContext(ctx context.Context) GetLoadTestVariableArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadTestVariableArrayOutput)
+}
+
+type GetLoadTestVariableOutput struct{ *pulumi.OutputState }
+
+func (GetLoadTestVariableOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadTestVariable)(nil)).Elem()
+}
+
+func (o GetLoadTestVariableOutput) ToGetLoadTestVariableOutput() GetLoadTestVariableOutput {
+	return o
+}
+
+func (o GetLoadTestVariableOutput) ToGetLoadTestVariableOutputWithContext(ctx context.Context) GetLoadTestVariableOutput {
+	return o
+}
+
+// Variable description.
+func (o GetLoadTestVariableOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetLoadTestVariable) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Variable name.
+func (o GetLoadTestVariableOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadTestVariable) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Whether a run must supply this variable.
+func (o GetLoadTestVariableOutput) Required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetLoadTestVariable) *bool { return v.Required }).(pulumi.BoolPtrOutput)
+}
+
+// Variable type. `String` or `Number`.
+func (o GetLoadTestVariableOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadTestVariable) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// Variable value. A Number literal is sent as a JSON number. `<+input>` and any other `<+...>` expression stay strings, as do String values.
+func (o GetLoadTestVariableOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadTestVariable) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetLoadTestVariableArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoadTestVariableArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadTestVariable)(nil)).Elem()
+}
+
+func (o GetLoadTestVariableArrayOutput) ToGetLoadTestVariableArrayOutput() GetLoadTestVariableArrayOutput {
+	return o
+}
+
+func (o GetLoadTestVariableArrayOutput) ToGetLoadTestVariableArrayOutputWithContext(ctx context.Context) GetLoadTestVariableArrayOutput {
+	return o
+}
+
+func (o GetLoadTestVariableArrayOutput) Index(i pulumi.IntInput) GetLoadTestVariableOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadTestVariable {
+		return vs[0].([]GetLoadTestVariable)[vs[1].(int)]
+	}).(GetLoadTestVariableOutput)
 }
 
 type GetPipelineScanCollectedData struct {
@@ -38585,6 +40281,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ActionTemplateRunPropertiesPtrInput)(nil)).Elem(), ActionTemplateRunPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ActionTemplateVariableInput)(nil)).Elem(), ActionTemplateVariableArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ActionTemplateVariableArrayInput)(nil)).Elem(), ActionTemplateVariableArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompositeLoadTestProbeInput)(nil)).Elem(), CompositeLoadTestProbeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CompositeLoadTestProbePtrInput)(nil)).Elem(), CompositeLoadTestProbeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentTemplateDetailInput)(nil)).Elem(), ExperimentTemplateDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentTemplateDetailArrayInput)(nil)).Elem(), ExperimentTemplateDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentTemplateSpecInput)(nil)).Elem(), ExperimentTemplateSpecArgs{})
@@ -38723,6 +40421,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*InfrastructureV2VolumeArrayInput)(nil)).Elem(), InfrastructureV2VolumeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InfrastructureV2VolumeMountInput)(nil)).Elem(), InfrastructureV2VolumeMountArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InfrastructureV2VolumeMountArrayInput)(nil)).Elem(), InfrastructureV2VolumeMountArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadTestResourcesInput)(nil)).Elem(), LoadTestResourcesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadTestResourcesPtrInput)(nil)).Elem(), LoadTestResourcesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadTestTemplateReferenceInput)(nil)).Elem(), LoadTestTemplateReferenceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadTestTemplateReferencePtrInput)(nil)).Elem(), LoadTestTemplateReferenceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadTestTemplateRevisionVariableInput)(nil)).Elem(), LoadTestTemplateRevisionVariableArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadTestTemplateRevisionVariableArrayInput)(nil)).Elem(), LoadTestTemplateRevisionVariableArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadTestTemplateVariableInput)(nil)).Elem(), LoadTestTemplateVariableArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadTestTemplateVariableArrayInput)(nil)).Elem(), LoadTestTemplateVariableArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadTestVariableInput)(nil)).Elem(), LoadTestVariableArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadTestVariableArrayInput)(nil)).Elem(), LoadTestVariableArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnboardingServiceProbeInput)(nil)).Elem(), OnboardingServiceProbeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OnboardingServiceProbeArrayInput)(nil)).Elem(), OnboardingServiceProbeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PipelineScanCollectedDataInput)(nil)).Elem(), PipelineScanCollectedDataArgs{})
@@ -38871,6 +40579,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetActionTemplateRunPropertiesPtrInput)(nil)).Elem(), GetActionTemplateRunPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetActionTemplateVariableInput)(nil)).Elem(), GetActionTemplateVariableArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetActionTemplateVariableArrayInput)(nil)).Elem(), GetActionTemplateVariableArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCompositeLoadTestProbeInput)(nil)).Elem(), GetCompositeLoadTestProbeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCompositeLoadTestProbeArrayInput)(nil)).Elem(), GetCompositeLoadTestProbeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetExperimentTemplateDetailInput)(nil)).Elem(), GetExperimentTemplateDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetExperimentTemplateDetailArrayInput)(nil)).Elem(), GetExperimentTemplateDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetExperimentTemplateSpecInput)(nil)).Elem(), GetExperimentTemplateSpecArgs{})
@@ -38953,6 +40663,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInfrastructureV2VolumeArrayInput)(nil)).Elem(), GetInfrastructureV2VolumeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInfrastructureV2VolumeMountInput)(nil)).Elem(), GetInfrastructureV2VolumeMountArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInfrastructureV2VolumeMountArrayInput)(nil)).Elem(), GetInfrastructureV2VolumeMountArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadTestResourceInput)(nil)).Elem(), GetLoadTestResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadTestResourceArrayInput)(nil)).Elem(), GetLoadTestResourceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadTestTemplateReferenceInput)(nil)).Elem(), GetLoadTestTemplateReferenceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadTestTemplateReferenceArrayInput)(nil)).Elem(), GetLoadTestTemplateReferenceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadTestTemplateRevisionVariableInput)(nil)).Elem(), GetLoadTestTemplateRevisionVariableArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadTestTemplateRevisionVariableArrayInput)(nil)).Elem(), GetLoadTestTemplateRevisionVariableArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadTestTemplateVariableInput)(nil)).Elem(), GetLoadTestTemplateVariableArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadTestTemplateVariableArrayInput)(nil)).Elem(), GetLoadTestTemplateVariableArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadTestVariableInput)(nil)).Elem(), GetLoadTestVariableArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadTestVariableArrayInput)(nil)).Elem(), GetLoadTestVariableArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPipelineScanCollectedDataInput)(nil)).Elem(), GetPipelineScanCollectedDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPipelineScanCollectedDataArrayInput)(nil)).Elem(), GetPipelineScanCollectedDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPipelineScanCollectedDataErrorInput)(nil)).Elem(), GetPipelineScanCollectedDataErrorArgs{})
@@ -39091,6 +40811,8 @@ func init() {
 	pulumi.RegisterOutputType(ActionTemplateRunPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(ActionTemplateVariableOutput{})
 	pulumi.RegisterOutputType(ActionTemplateVariableArrayOutput{})
+	pulumi.RegisterOutputType(CompositeLoadTestProbeOutput{})
+	pulumi.RegisterOutputType(CompositeLoadTestProbePtrOutput{})
 	pulumi.RegisterOutputType(ExperimentTemplateDetailOutput{})
 	pulumi.RegisterOutputType(ExperimentTemplateDetailArrayOutput{})
 	pulumi.RegisterOutputType(ExperimentTemplateSpecOutput{})
@@ -39229,6 +40951,16 @@ func init() {
 	pulumi.RegisterOutputType(InfrastructureV2VolumeArrayOutput{})
 	pulumi.RegisterOutputType(InfrastructureV2VolumeMountOutput{})
 	pulumi.RegisterOutputType(InfrastructureV2VolumeMountArrayOutput{})
+	pulumi.RegisterOutputType(LoadTestResourcesOutput{})
+	pulumi.RegisterOutputType(LoadTestResourcesPtrOutput{})
+	pulumi.RegisterOutputType(LoadTestTemplateReferenceOutput{})
+	pulumi.RegisterOutputType(LoadTestTemplateReferencePtrOutput{})
+	pulumi.RegisterOutputType(LoadTestTemplateRevisionVariableOutput{})
+	pulumi.RegisterOutputType(LoadTestTemplateRevisionVariableArrayOutput{})
+	pulumi.RegisterOutputType(LoadTestTemplateVariableOutput{})
+	pulumi.RegisterOutputType(LoadTestTemplateVariableArrayOutput{})
+	pulumi.RegisterOutputType(LoadTestVariableOutput{})
+	pulumi.RegisterOutputType(LoadTestVariableArrayOutput{})
 	pulumi.RegisterOutputType(OnboardingServiceProbeOutput{})
 	pulumi.RegisterOutputType(OnboardingServiceProbeArrayOutput{})
 	pulumi.RegisterOutputType(PipelineScanCollectedDataOutput{})
@@ -39377,6 +41109,8 @@ func init() {
 	pulumi.RegisterOutputType(GetActionTemplateRunPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(GetActionTemplateVariableOutput{})
 	pulumi.RegisterOutputType(GetActionTemplateVariableArrayOutput{})
+	pulumi.RegisterOutputType(GetCompositeLoadTestProbeOutput{})
+	pulumi.RegisterOutputType(GetCompositeLoadTestProbeArrayOutput{})
 	pulumi.RegisterOutputType(GetExperimentTemplateDetailOutput{})
 	pulumi.RegisterOutputType(GetExperimentTemplateDetailArrayOutput{})
 	pulumi.RegisterOutputType(GetExperimentTemplateSpecOutput{})
@@ -39459,6 +41193,16 @@ func init() {
 	pulumi.RegisterOutputType(GetInfrastructureV2VolumeArrayOutput{})
 	pulumi.RegisterOutputType(GetInfrastructureV2VolumeMountOutput{})
 	pulumi.RegisterOutputType(GetInfrastructureV2VolumeMountArrayOutput{})
+	pulumi.RegisterOutputType(GetLoadTestResourceOutput{})
+	pulumi.RegisterOutputType(GetLoadTestResourceArrayOutput{})
+	pulumi.RegisterOutputType(GetLoadTestTemplateReferenceOutput{})
+	pulumi.RegisterOutputType(GetLoadTestTemplateReferenceArrayOutput{})
+	pulumi.RegisterOutputType(GetLoadTestTemplateRevisionVariableOutput{})
+	pulumi.RegisterOutputType(GetLoadTestTemplateRevisionVariableArrayOutput{})
+	pulumi.RegisterOutputType(GetLoadTestTemplateVariableOutput{})
+	pulumi.RegisterOutputType(GetLoadTestTemplateVariableArrayOutput{})
+	pulumi.RegisterOutputType(GetLoadTestVariableOutput{})
+	pulumi.RegisterOutputType(GetLoadTestVariableArrayOutput{})
 	pulumi.RegisterOutputType(GetPipelineScanCollectedDataOutput{})
 	pulumi.RegisterOutputType(GetPipelineScanCollectedDataArrayOutput{})
 	pulumi.RegisterOutputType(GetPipelineScanCollectedDataErrorOutput{})

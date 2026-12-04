@@ -150,14 +150,14 @@ public final class GetPipelineGitDetails extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+     * Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level storeType attribute; kept here for backward compatibility.
      * 
      */
     @Import(name="storeType", required=true)
     private String storeType;
 
     /**
-     * @return Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+     * @return Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level storeType attribute; kept here for backward compatibility.
      * 
      */
     public String storeType() {
@@ -297,7 +297,7 @@ public final class GetPipelineGitDetails extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param storeType Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+         * @param storeType Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level storeType attribute; kept here for backward compatibility.
          * 
          * @return builder
          * 

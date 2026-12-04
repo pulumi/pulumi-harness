@@ -12,8 +12,8 @@ namespace Pulumi.Harness.Platform
     /// <summary>
     /// Resource for creating and managing Harness Registries.
     /// 
-    /// **Note:**
-    /// &gt; In Harness Artifact Registry, a **Virtual** registry is functionally equivalent to what is commonly referred to as a **Local** registry in other systems.
+    /// &gt; **Note:** In Harness Artifact Registry, a **Virtual** registry is functionally equivalent to what is commonly referred to as a **Local** registry in other systems.
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp
@@ -500,15 +500,12 @@ namespace Pulumi.Harness.Platform
     /// 
     /// ## Import
     /// 
-    /// ### Import Format
+    /// The `pulumi import` command can be used, for example:
     /// 
-    /// The import ID format is: `&lt;space_ref&gt;/&lt;identifier&gt;`
-    /// 
-    /// Where:
-    /// - `SpaceRef` defines the scope: account, org, or project level
-    /// - `Identifier` is the unique registry identifier
-    /// 
-    /// ### Import Examples
+    /// !/bin/bash
+    /// Import format: &lt;space_ref&gt;/&lt;registry_identifier&gt;
+    /// SpaceRef defines the scope: account, org, or project level
+    /// identifier is the unique registry identifier
     /// 
     /// Account level: &lt;account_id&gt;/&lt;registry_identifier&gt;
     /// Org level: &lt;account_id&gt;/&lt;org_id&gt;/&lt;registry_identifier&gt;
@@ -518,12 +515,9 @@ namespace Pulumi.Harness.Platform
     /// $ pulumi import harness:platform/harRegistry:HarRegistry example &lt;space_ref&gt;/&lt;registry_identifier&gt;
     /// ```
     /// 
-    /// ### After Import
-    /// 
-    /// ```sh
+    /// After import:
     /// pulumi preview
     /// pulumi up
-    /// ```
     /// </summary>
     [HarnessResourceType("harness:platform/harRegistry:HarRegistry")]
     public partial class HarRegistry : global::Pulumi.CustomResource
@@ -541,7 +535,7 @@ namespace Pulumi.Harness.Platform
         public Output<ImmutableArray<string>> BlockedPatterns { get; private set; } = null!;
 
         /// <summary>
-        /// Configuration for the registry
+        /// Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `AuthType` or the `Auth` block. `Source` is also required for UPSTREAM registries.
         /// </summary>
         [Output("configs")]
         public Output<ImmutableArray<Outputs.HarRegistryConfig>> Configs { get; private set; } = null!;
@@ -583,13 +577,25 @@ namespace Pulumi.Harness.Platform
         public Output<string> PackageType { get; private set; } = null!;
 
         /// <summary>
-        /// Parent reference for the registry (required for creation)
+        /// Parent reference for the registry
         /// </summary>
         [Output("parentRef")]
         public Output<string> ParentRef { get; private set; } = null!;
 
         /// <summary>
-        /// Space reference for the registry (required for creation)
+        /// Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+        /// </summary>
+        [Output("policyRefs")]
+        public Output<ImmutableArray<string>> PolicyRefs { get; private set; } = null!;
+
+        /// <summary>
+        /// Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+        /// </summary>
+        [Output("scanners")]
+        public Output<ImmutableArray<string>> Scanners { get; private set; } = null!;
+
+        /// <summary>
+        /// Space reference for the registry
         /// </summary>
         [Output("spaceRef")]
         public Output<string> SpaceRef { get; private set; } = null!;
@@ -675,7 +681,7 @@ namespace Pulumi.Harness.Platform
         private InputList<Inputs.HarRegistryConfigArgs>? _configs;
 
         /// <summary>
-        /// Configuration for the registry
+        /// Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `AuthType` or the `Auth` block. `Source` is also required for UPSTREAM registries.
         /// </summary>
         public InputList<Inputs.HarRegistryConfigArgs> Configs
         {
@@ -720,13 +726,37 @@ namespace Pulumi.Harness.Platform
         public Input<string> PackageType { get; set; } = null!;
 
         /// <summary>
-        /// Parent reference for the registry (required for creation)
+        /// Parent reference for the registry
         /// </summary>
         [Input("parentRef", required: true)]
         public Input<string> ParentRef { get; set; } = null!;
 
+        [Input("policyRefs")]
+        private InputList<string>? _policyRefs;
+
         /// <summary>
-        /// Space reference for the registry (required for creation)
+        /// Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+        /// </summary>
+        public InputList<string> PolicyRefs
+        {
+            get => _policyRefs ?? (_policyRefs = new InputList<string>());
+            set => _policyRefs = value;
+        }
+
+        [Input("scanners")]
+        private InputList<string>? _scanners;
+
+        /// <summary>
+        /// Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+        /// </summary>
+        public InputList<string> Scanners
+        {
+            get => _scanners ?? (_scanners = new InputList<string>());
+            set => _scanners = value;
+        }
+
+        /// <summary>
+        /// Space reference for the registry
         /// </summary>
         [Input("spaceRef", required: true)]
         public Input<string> SpaceRef { get; set; } = null!;
@@ -767,7 +797,7 @@ namespace Pulumi.Harness.Platform
         private InputList<Inputs.HarRegistryConfigGetArgs>? _configs;
 
         /// <summary>
-        /// Configuration for the registry
+        /// Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `AuthType` or the `Auth` block. `Source` is also required for UPSTREAM registries.
         /// </summary>
         public InputList<Inputs.HarRegistryConfigGetArgs> Configs
         {
@@ -818,13 +848,37 @@ namespace Pulumi.Harness.Platform
         public Input<string>? PackageType { get; set; }
 
         /// <summary>
-        /// Parent reference for the registry (required for creation)
+        /// Parent reference for the registry
         /// </summary>
         [Input("parentRef")]
         public Input<string>? ParentRef { get; set; }
 
+        [Input("policyRefs")]
+        private InputList<string>? _policyRefs;
+
         /// <summary>
-        /// Space reference for the registry (required for creation)
+        /// Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+        /// </summary>
+        public InputList<string> PolicyRefs
+        {
+            get => _policyRefs ?? (_policyRefs = new InputList<string>());
+            set => _policyRefs = value;
+        }
+
+        [Input("scanners")]
+        private InputList<string>? _scanners;
+
+        /// <summary>
+        /// Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+        /// </summary>
+        public InputList<string> Scanners
+        {
+            get => _scanners ?? (_scanners = new InputList<string>());
+            set => _scanners = value;
+        }
+
+        /// <summary>
+        /// Space reference for the registry
         /// </summary>
         [Input("spaceRef")]
         public Input<string>? SpaceRef { get; set; }

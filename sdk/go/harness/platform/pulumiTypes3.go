@@ -13,6 +13,116 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfo struct {
+	// Name of the information.
+	Name *string `pulumi:"name"`
+	// Value of the information.
+	Value *string `pulumi:"value"`
+}
+
+// GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoInput is an input type that accepts GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArgs and GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput values.
+// You can construct a concrete instance of `GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoInput` via:
+//
+//	GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArgs{...}
+type GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoInput interface {
+	pulumi.Input
+
+	ToGitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput() GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput
+	ToGitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutputWithContext(context.Context) GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput
+}
+
+type GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArgs struct {
+	// Name of the information.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Value of the information.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfo)(nil)).Elem()
+}
+
+func (i GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArgs) ToGitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput() GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput {
+	return i.ToGitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutputWithContext(context.Background())
+}
+
+func (i GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArgs) ToGitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutputWithContext(ctx context.Context) GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput)
+}
+
+// GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayInput is an input type that accepts GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArray and GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput values.
+// You can construct a concrete instance of `GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayInput` via:
+//
+//	GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArray{ GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArgs{...} }
+type GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayInput interface {
+	pulumi.Input
+
+	ToGitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput() GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput
+	ToGitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutputWithContext(context.Context) GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput
+}
+
+type GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArray []GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoInput
+
+func (GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfo)(nil)).Elem()
+}
+
+func (i GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArray) ToGitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput() GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput {
+	return i.ToGitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutputWithContext(context.Background())
+}
+
+func (i GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArray) ToGitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutputWithContext(ctx context.Context) GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput)
+}
+
+type GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput struct{ *pulumi.OutputState }
+
+func (GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfo)(nil)).Elem()
+}
+
+func (o GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput) ToGitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput() GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput {
+	return o
+}
+
+func (o GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput) ToGitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutputWithContext(ctx context.Context) GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput {
+	return o
+}
+
+// Name of the information.
+func (o GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfo) *string {
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Value of the information.
+func (o GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfo) *string {
+		return v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+type GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput struct{ *pulumi.OutputState }
+
+func (GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfo)(nil)).Elem()
+}
+
+func (o GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput) ToGitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput() GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput {
+	return o
+}
+
+func (o GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput) ToGitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutputWithContext(ctx context.Context) GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput {
+	return o
+}
+
+func (o GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput) Index(i pulumi.IntInput) GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfo {
+		return vs[0].([]GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfo)[vs[1].(int)]
+	}).(GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput)
+}
+
 type GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecSource struct {
 	// Helm chart name. Must be specified for applications sourced from a Helm repo.
 	Chart *string `pulumi:"chart"`
@@ -8666,13 +8776,13 @@ type HarRegistryConfig struct {
 	Auths []HarRegistryConfigAuth `pulumi:"auths"`
 	// Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
 	DebianConfig *HarRegistryConfigDebianConfig `pulumi:"debianConfig"`
-	// Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+	// Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
 	FirewallMode *string `pulumi:"firewallMode"`
 	// Time-to-live in seconds for cached FOUND metadata entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
 	MetadataCacheTtl *int `pulumi:"metadataCacheTtl"`
 	// Time-to-live in seconds for cached NOT_FOUND entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
 	NegativeCacheTtl *int `pulumi:"negativeCacheTtl"`
-	// Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+	// Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
 	RemoteUrlSuffix *string `pulumi:"remoteUrlSuffix"`
 	// Upstream source. Every package type accepts `Custom` (which requires `config.url`). Package types with a built-in default source, which resolves the remote URL for you: `ALPINE` → `Alpine`, `CARGO` → `Crates`, `COMPOSER` → `Packagist`, `CONAN` → `ConanCenter`, `CONDA` → `Anaconda`, `CRAN` → `CRAN`, `DART` → `Pubdev`, `DOCKER` → `Dockerhub` or `AwsEcr`, `GO` → `GoProxy`, `HELM_HTTP` → `HelmChartRepo`, `MAVEN` → `MavenCentral`, `NPM` → `NpmJs`, `NUGET` → `NugetOrg`, `PUPPET` → `PuppetForge`, `PYTHON` → `PyPi`, `RUBY` → `RubyGems`, `TERRAFORM` → `TerraformRegistry`, `WOLFI` → `Wolfi`. `APM`, `DEBIAN`, `GENERIC`, `HELM`, `HUGGINGFACE`, `RAW`, `RPM` and `SWIFT` support `Custom` only, and `TERRAFORM_BACKEND` does not support UPSTREAM registries.
 	Source *string `pulumi:"source"`
@@ -8702,13 +8812,13 @@ type HarRegistryConfigArgs struct {
 	Auths HarRegistryConfigAuthArrayInput `pulumi:"auths"`
 	// Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
 	DebianConfig HarRegistryConfigDebianConfigPtrInput `pulumi:"debianConfig"`
-	// Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+	// Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
 	FirewallMode pulumi.StringPtrInput `pulumi:"firewallMode"`
 	// Time-to-live in seconds for cached FOUND metadata entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
 	MetadataCacheTtl pulumi.IntPtrInput `pulumi:"metadataCacheTtl"`
 	// Time-to-live in seconds for cached NOT_FOUND entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
 	NegativeCacheTtl pulumi.IntPtrInput `pulumi:"negativeCacheTtl"`
-	// Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+	// Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
 	RemoteUrlSuffix pulumi.StringPtrInput `pulumi:"remoteUrlSuffix"`
 	// Upstream source. Every package type accepts `Custom` (which requires `config.url`). Package types with a built-in default source, which resolves the remote URL for you: `ALPINE` → `Alpine`, `CARGO` → `Crates`, `COMPOSER` → `Packagist`, `CONAN` → `ConanCenter`, `CONDA` → `Anaconda`, `CRAN` → `CRAN`, `DART` → `Pubdev`, `DOCKER` → `Dockerhub` or `AwsEcr`, `GO` → `GoProxy`, `HELM_HTTP` → `HelmChartRepo`, `MAVEN` → `MavenCentral`, `NPM` → `NpmJs`, `NUGET` → `NugetOrg`, `PUPPET` → `PuppetForge`, `PYTHON` → `PyPi`, `RUBY` → `RubyGems`, `TERRAFORM` → `TerraformRegistry`, `WOLFI` → `Wolfi`. `APM`, `DEBIAN`, `GENERIC`, `HELM`, `HUGGINGFACE`, `RAW`, `RPM` and `SWIFT` support `Custom` only, and `TERRAFORM_BACKEND` does not support UPSTREAM registries.
 	Source pulumi.StringPtrInput `pulumi:"source"`
@@ -8786,7 +8896,7 @@ func (o HarRegistryConfigOutput) DebianConfig() HarRegistryConfigDebianConfigPtr
 	return o.ApplyT(func(v HarRegistryConfig) *HarRegistryConfigDebianConfig { return v.DebianConfig }).(HarRegistryConfigDebianConfigPtrOutput)
 }
 
-// Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+// Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
 func (o HarRegistryConfigOutput) FirewallMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v HarRegistryConfig) *string { return v.FirewallMode }).(pulumi.StringPtrOutput)
 }
@@ -8801,7 +8911,7 @@ func (o HarRegistryConfigOutput) NegativeCacheTtl() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v HarRegistryConfig) *int { return v.NegativeCacheTtl }).(pulumi.IntPtrOutput)
 }
 
-// Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+// Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
 func (o HarRegistryConfigOutput) RemoteUrlSuffix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v HarRegistryConfig) *string { return v.RemoteUrlSuffix }).(pulumi.StringPtrOutput)
 }
@@ -8850,15 +8960,15 @@ type HarRegistryConfigAuth struct {
 	AccessKey           *string `pulumi:"accessKey"`
 	AccessKeyIdentifier *string `pulumi:"accessKeyIdentifier"`
 	AccessKeySecretPath *string `pulumi:"accessKeySecretPath"`
-	// Type of authentication (UserPassword, Anonymous)
+	// Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
 	AuthType string `pulumi:"authType"`
-	// Secret identifier for UserPassword auth type
+	// Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
 	SecretIdentifier    *string `pulumi:"secretIdentifier"`
 	SecretKeyIdentifier *string `pulumi:"secretKeyIdentifier"`
 	SecretKeySecretPath *string `pulumi:"secretKeySecretPath"`
 	// Secret space path for UserPassword auth type
 	SecretSpacePath *string `pulumi:"secretSpacePath"`
-	// Username for UserPassword auth type
+	// User name for UserPassword auth type
 	UserName *string `pulumi:"userName"`
 }
 
@@ -8877,15 +8987,15 @@ type HarRegistryConfigAuthArgs struct {
 	AccessKey           pulumi.StringPtrInput `pulumi:"accessKey"`
 	AccessKeyIdentifier pulumi.StringPtrInput `pulumi:"accessKeyIdentifier"`
 	AccessKeySecretPath pulumi.StringPtrInput `pulumi:"accessKeySecretPath"`
-	// Type of authentication (UserPassword, Anonymous)
+	// Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
 	AuthType pulumi.StringInput `pulumi:"authType"`
-	// Secret identifier for UserPassword auth type
+	// Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
 	SecretIdentifier    pulumi.StringPtrInput `pulumi:"secretIdentifier"`
 	SecretKeyIdentifier pulumi.StringPtrInput `pulumi:"secretKeyIdentifier"`
 	SecretKeySecretPath pulumi.StringPtrInput `pulumi:"secretKeySecretPath"`
 	// Secret space path for UserPassword auth type
 	SecretSpacePath pulumi.StringPtrInput `pulumi:"secretSpacePath"`
-	// Username for UserPassword auth type
+	// User name for UserPassword auth type
 	UserName pulumi.StringPtrInput `pulumi:"userName"`
 }
 
@@ -8952,12 +9062,12 @@ func (o HarRegistryConfigAuthOutput) AccessKeySecretPath() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v HarRegistryConfigAuth) *string { return v.AccessKeySecretPath }).(pulumi.StringPtrOutput)
 }
 
-// Type of authentication (UserPassword, Anonymous)
+// Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
 func (o HarRegistryConfigAuthOutput) AuthType() pulumi.StringOutput {
 	return o.ApplyT(func(v HarRegistryConfigAuth) string { return v.AuthType }).(pulumi.StringOutput)
 }
 
-// Secret identifier for UserPassword auth type
+// Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
 func (o HarRegistryConfigAuthOutput) SecretIdentifier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v HarRegistryConfigAuth) *string { return v.SecretIdentifier }).(pulumi.StringPtrOutput)
 }
@@ -8975,7 +9085,7 @@ func (o HarRegistryConfigAuthOutput) SecretSpacePath() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v HarRegistryConfigAuth) *string { return v.SecretSpacePath }).(pulumi.StringPtrOutput)
 }
 
-// Username for UserPassword auth type
+// User name for UserPassword auth type
 func (o HarRegistryConfigAuthOutput) UserName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v HarRegistryConfigAuth) *string { return v.UserName }).(pulumi.StringPtrOutput)
 }
@@ -34844,14 +34954,14 @@ func (o TemplateGitDetailsPtrOutput) StoreType() pulumi.StringPtrOutput {
 }
 
 type TemplateGitImportDetails struct {
-	// Name of the branch.
+	// Name of the branch. Required when import*from*git is true.
 	BranchName *string `pulumi:"branchName"`
-	// Identifier of the Harness Connector used for importing entity from Git To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
+	// Identifier of the Harness Connector used for importing entity from Git. Required when import*from*git is true. To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
 	ConnectorRef *string `pulumi:"connectorRef"`
-	// File path of the Entity in the repository.
+	// File path of the Entity in the repository. Required when import*from*git is true.
 	FilePath      *string `pulumi:"filePath"`
 	IsForceImport *bool   `pulumi:"isForceImport"`
-	// Name of the repository.
+	// Name of the repository. Required when import*from*git is true.
 	RepoName *string `pulumi:"repoName"`
 }
 
@@ -34867,14 +34977,14 @@ type TemplateGitImportDetailsInput interface {
 }
 
 type TemplateGitImportDetailsArgs struct {
-	// Name of the branch.
+	// Name of the branch. Required when import*from*git is true.
 	BranchName pulumi.StringPtrInput `pulumi:"branchName"`
-	// Identifier of the Harness Connector used for importing entity from Git To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
+	// Identifier of the Harness Connector used for importing entity from Git. Required when import*from*git is true. To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
 	ConnectorRef pulumi.StringPtrInput `pulumi:"connectorRef"`
-	// File path of the Entity in the repository.
+	// File path of the Entity in the repository. Required when import*from*git is true.
 	FilePath      pulumi.StringPtrInput `pulumi:"filePath"`
 	IsForceImport pulumi.BoolPtrInput   `pulumi:"isForceImport"`
-	// Name of the repository.
+	// Name of the repository. Required when import*from*git is true.
 	RepoName pulumi.StringPtrInput `pulumi:"repoName"`
 }
 
@@ -34955,17 +35065,17 @@ func (o TemplateGitImportDetailsOutput) ToTemplateGitImportDetailsPtrOutputWithC
 	}).(TemplateGitImportDetailsPtrOutput)
 }
 
-// Name of the branch.
+// Name of the branch. Required when import*from*git is true.
 func (o TemplateGitImportDetailsOutput) BranchName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TemplateGitImportDetails) *string { return v.BranchName }).(pulumi.StringPtrOutput)
 }
 
-// Identifier of the Harness Connector used for importing entity from Git To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
+// Identifier of the Harness Connector used for importing entity from Git. Required when import*from*git is true. To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
 func (o TemplateGitImportDetailsOutput) ConnectorRef() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TemplateGitImportDetails) *string { return v.ConnectorRef }).(pulumi.StringPtrOutput)
 }
 
-// File path of the Entity in the repository.
+// File path of the Entity in the repository. Required when import*from*git is true.
 func (o TemplateGitImportDetailsOutput) FilePath() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TemplateGitImportDetails) *string { return v.FilePath }).(pulumi.StringPtrOutput)
 }
@@ -34974,7 +35084,7 @@ func (o TemplateGitImportDetailsOutput) IsForceImport() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v TemplateGitImportDetails) *bool { return v.IsForceImport }).(pulumi.BoolPtrOutput)
 }
 
-// Name of the repository.
+// Name of the repository. Required when import*from*git is true.
 func (o TemplateGitImportDetailsOutput) RepoName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TemplateGitImportDetails) *string { return v.RepoName }).(pulumi.StringPtrOutput)
 }
@@ -35003,7 +35113,7 @@ func (o TemplateGitImportDetailsPtrOutput) Elem() TemplateGitImportDetailsOutput
 	}).(TemplateGitImportDetailsOutput)
 }
 
-// Name of the branch.
+// Name of the branch. Required when import*from*git is true.
 func (o TemplateGitImportDetailsPtrOutput) BranchName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TemplateGitImportDetails) *string {
 		if v == nil {
@@ -35013,7 +35123,7 @@ func (o TemplateGitImportDetailsPtrOutput) BranchName() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Identifier of the Harness Connector used for importing entity from Git To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
+// Identifier of the Harness Connector used for importing entity from Git. Required when import*from*git is true. To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
 func (o TemplateGitImportDetailsPtrOutput) ConnectorRef() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TemplateGitImportDetails) *string {
 		if v == nil {
@@ -35023,7 +35133,7 @@ func (o TemplateGitImportDetailsPtrOutput) ConnectorRef() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// File path of the Entity in the repository.
+// File path of the Entity in the repository. Required when import*from*git is true.
 func (o TemplateGitImportDetailsPtrOutput) FilePath() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TemplateGitImportDetails) *string {
 		if v == nil {
@@ -35042,7 +35152,7 @@ func (o TemplateGitImportDetailsPtrOutput) IsForceImport() pulumi.BoolPtrOutput 
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Name of the repository.
+// Name of the repository. Required when import*from*git is true.
 func (o TemplateGitImportDetailsPtrOutput) RepoName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TemplateGitImportDetails) *string {
 		if v == nil {
@@ -35500,6 +35610,200 @@ func (o TerraformCloudConnectorCredentialsApiTokenPtrOutput) ApiTokenRef() pulum
 			return nil
 		}
 		return &v.ApiTokenRef
+	}).(pulumi.StringPtrOutput)
+}
+
+type TriggersExecutorInfo struct {
+	// Identifier of the executor principal. For `USER` type, this is the user's UUID (obtain from the Harness user list API). For `SERVICE_ACCOUNT` type, this is the service account identifier string (e.g. `sa005`).
+	Identifier string `pulumi:"identifier"`
+	// Org identifier of the `SERVICE_ACCOUNT` executor. Set for org-scoped or project-scoped service accounts. Omit for account-level service accounts.
+	OrgId *string `pulumi:"orgId"`
+	// Project identifier of the `SERVICE_ACCOUNT` executor. Set for project-scoped service accounts. Omit for account-level or org-level service accounts.
+	ProjectId *string `pulumi:"projectId"`
+	// Type of principal that executes the pipeline when this trigger fires. Valid values: `USER`, `SERVICE_ACCOUNT`.
+	Type string `pulumi:"type"`
+}
+
+// TriggersExecutorInfoInput is an input type that accepts TriggersExecutorInfoArgs and TriggersExecutorInfoOutput values.
+// You can construct a concrete instance of `TriggersExecutorInfoInput` via:
+//
+//	TriggersExecutorInfoArgs{...}
+type TriggersExecutorInfoInput interface {
+	pulumi.Input
+
+	ToTriggersExecutorInfoOutput() TriggersExecutorInfoOutput
+	ToTriggersExecutorInfoOutputWithContext(context.Context) TriggersExecutorInfoOutput
+}
+
+type TriggersExecutorInfoArgs struct {
+	// Identifier of the executor principal. For `USER` type, this is the user's UUID (obtain from the Harness user list API). For `SERVICE_ACCOUNT` type, this is the service account identifier string (e.g. `sa005`).
+	Identifier pulumi.StringInput `pulumi:"identifier"`
+	// Org identifier of the `SERVICE_ACCOUNT` executor. Set for org-scoped or project-scoped service accounts. Omit for account-level service accounts.
+	OrgId pulumi.StringPtrInput `pulumi:"orgId"`
+	// Project identifier of the `SERVICE_ACCOUNT` executor. Set for project-scoped service accounts. Omit for account-level or org-level service accounts.
+	ProjectId pulumi.StringPtrInput `pulumi:"projectId"`
+	// Type of principal that executes the pipeline when this trigger fires. Valid values: `USER`, `SERVICE_ACCOUNT`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (TriggersExecutorInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TriggersExecutorInfo)(nil)).Elem()
+}
+
+func (i TriggersExecutorInfoArgs) ToTriggersExecutorInfoOutput() TriggersExecutorInfoOutput {
+	return i.ToTriggersExecutorInfoOutputWithContext(context.Background())
+}
+
+func (i TriggersExecutorInfoArgs) ToTriggersExecutorInfoOutputWithContext(ctx context.Context) TriggersExecutorInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TriggersExecutorInfoOutput)
+}
+
+func (i TriggersExecutorInfoArgs) ToTriggersExecutorInfoPtrOutput() TriggersExecutorInfoPtrOutput {
+	return i.ToTriggersExecutorInfoPtrOutputWithContext(context.Background())
+}
+
+func (i TriggersExecutorInfoArgs) ToTriggersExecutorInfoPtrOutputWithContext(ctx context.Context) TriggersExecutorInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TriggersExecutorInfoOutput).ToTriggersExecutorInfoPtrOutputWithContext(ctx)
+}
+
+// TriggersExecutorInfoPtrInput is an input type that accepts TriggersExecutorInfoArgs, TriggersExecutorInfoPtr and TriggersExecutorInfoPtrOutput values.
+// You can construct a concrete instance of `TriggersExecutorInfoPtrInput` via:
+//
+//	        TriggersExecutorInfoArgs{...}
+//
+//	or:
+//
+//	        nil
+type TriggersExecutorInfoPtrInput interface {
+	pulumi.Input
+
+	ToTriggersExecutorInfoPtrOutput() TriggersExecutorInfoPtrOutput
+	ToTriggersExecutorInfoPtrOutputWithContext(context.Context) TriggersExecutorInfoPtrOutput
+}
+
+type triggersExecutorInfoPtrType TriggersExecutorInfoArgs
+
+func TriggersExecutorInfoPtr(v *TriggersExecutorInfoArgs) TriggersExecutorInfoPtrInput {
+	return (*triggersExecutorInfoPtrType)(v)
+}
+
+func (*triggersExecutorInfoPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TriggersExecutorInfo)(nil)).Elem()
+}
+
+func (i *triggersExecutorInfoPtrType) ToTriggersExecutorInfoPtrOutput() TriggersExecutorInfoPtrOutput {
+	return i.ToTriggersExecutorInfoPtrOutputWithContext(context.Background())
+}
+
+func (i *triggersExecutorInfoPtrType) ToTriggersExecutorInfoPtrOutputWithContext(ctx context.Context) TriggersExecutorInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TriggersExecutorInfoPtrOutput)
+}
+
+type TriggersExecutorInfoOutput struct{ *pulumi.OutputState }
+
+func (TriggersExecutorInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TriggersExecutorInfo)(nil)).Elem()
+}
+
+func (o TriggersExecutorInfoOutput) ToTriggersExecutorInfoOutput() TriggersExecutorInfoOutput {
+	return o
+}
+
+func (o TriggersExecutorInfoOutput) ToTriggersExecutorInfoOutputWithContext(ctx context.Context) TriggersExecutorInfoOutput {
+	return o
+}
+
+func (o TriggersExecutorInfoOutput) ToTriggersExecutorInfoPtrOutput() TriggersExecutorInfoPtrOutput {
+	return o.ToTriggersExecutorInfoPtrOutputWithContext(context.Background())
+}
+
+func (o TriggersExecutorInfoOutput) ToTriggersExecutorInfoPtrOutputWithContext(ctx context.Context) TriggersExecutorInfoPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TriggersExecutorInfo) *TriggersExecutorInfo {
+		return &v
+	}).(TriggersExecutorInfoPtrOutput)
+}
+
+// Identifier of the executor principal. For `USER` type, this is the user's UUID (obtain from the Harness user list API). For `SERVICE_ACCOUNT` type, this is the service account identifier string (e.g. `sa005`).
+func (o TriggersExecutorInfoOutput) Identifier() pulumi.StringOutput {
+	return o.ApplyT(func(v TriggersExecutorInfo) string { return v.Identifier }).(pulumi.StringOutput)
+}
+
+// Org identifier of the `SERVICE_ACCOUNT` executor. Set for org-scoped or project-scoped service accounts. Omit for account-level service accounts.
+func (o TriggersExecutorInfoOutput) OrgId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TriggersExecutorInfo) *string { return v.OrgId }).(pulumi.StringPtrOutput)
+}
+
+// Project identifier of the `SERVICE_ACCOUNT` executor. Set for project-scoped service accounts. Omit for account-level or org-level service accounts.
+func (o TriggersExecutorInfoOutput) ProjectId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TriggersExecutorInfo) *string { return v.ProjectId }).(pulumi.StringPtrOutput)
+}
+
+// Type of principal that executes the pipeline when this trigger fires. Valid values: `USER`, `SERVICE_ACCOUNT`.
+func (o TriggersExecutorInfoOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v TriggersExecutorInfo) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type TriggersExecutorInfoPtrOutput struct{ *pulumi.OutputState }
+
+func (TriggersExecutorInfoPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TriggersExecutorInfo)(nil)).Elem()
+}
+
+func (o TriggersExecutorInfoPtrOutput) ToTriggersExecutorInfoPtrOutput() TriggersExecutorInfoPtrOutput {
+	return o
+}
+
+func (o TriggersExecutorInfoPtrOutput) ToTriggersExecutorInfoPtrOutputWithContext(ctx context.Context) TriggersExecutorInfoPtrOutput {
+	return o
+}
+
+func (o TriggersExecutorInfoPtrOutput) Elem() TriggersExecutorInfoOutput {
+	return o.ApplyT(func(v *TriggersExecutorInfo) TriggersExecutorInfo {
+		if v != nil {
+			return *v
+		}
+		var ret TriggersExecutorInfo
+		return ret
+	}).(TriggersExecutorInfoOutput)
+}
+
+// Identifier of the executor principal. For `USER` type, this is the user's UUID (obtain from the Harness user list API). For `SERVICE_ACCOUNT` type, this is the service account identifier string (e.g. `sa005`).
+func (o TriggersExecutorInfoPtrOutput) Identifier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TriggersExecutorInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Identifier
+	}).(pulumi.StringPtrOutput)
+}
+
+// Org identifier of the `SERVICE_ACCOUNT` executor. Set for org-scoped or project-scoped service accounts. Omit for account-level service accounts.
+func (o TriggersExecutorInfoPtrOutput) OrgId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TriggersExecutorInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.OrgId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Project identifier of the `SERVICE_ACCOUNT` executor. Set for project-scoped service accounts. Omit for account-level or org-level service accounts.
+func (o TriggersExecutorInfoPtrOutput) ProjectId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TriggersExecutorInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ProjectId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Type of principal that executes the pipeline when this trigger fires. Valid values: `USER`, `SERVICE_ACCOUNT`.
+func (o TriggersExecutorInfoPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TriggersExecutorInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -54532,15 +54836,15 @@ type GetHarRegistryConfig struct {
 	AuthType *string `pulumi:"authType"`
 	// Authentication configuration for UPSTREAM registry type
 	Auths []GetHarRegistryConfigAuth `pulumi:"auths"`
-	// Debian-specific configuration, applicable only when packageType is DEBIAN and config.type is VIRTUAL
+	// Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
 	DebianConfig *GetHarRegistryConfigDebianConfig `pulumi:"debianConfig"`
-	// Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+	// Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
 	FirewallMode string `pulumi:"firewallMode"`
 	// Time-to-live in seconds for cached FOUND metadata entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
 	MetadataCacheTtl *int `pulumi:"metadataCacheTtl"`
 	// Time-to-live in seconds for cached NOT_FOUND entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
 	NegativeCacheTtl *int `pulumi:"negativeCacheTtl"`
-	// Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+	// Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
 	RemoteUrlSuffix *string `pulumi:"remoteUrlSuffix"`
 	// Upstream source. Every package type accepts `Custom` (which requires `config.url`). Package types with a built-in default source, which resolves the remote URL for you: `ALPINE` → `Alpine`, `CARGO` → `Crates`, `COMPOSER` → `Packagist`, `CONAN` → `ConanCenter`, `CONDA` → `Anaconda`, `CRAN` → `CRAN`, `DART` → `Pubdev`, `DOCKER` → `Dockerhub` or `AwsEcr`, `GO` → `GoProxy`, `HELM_HTTP` → `HelmChartRepo`, `MAVEN` → `MavenCentral`, `NPM` → `NpmJs`, `NUGET` → `NugetOrg`, `PUPPET` → `PuppetForge`, `PYTHON` → `PyPi`, `RUBY` → `RubyGems`, `TERRAFORM` → `TerraformRegistry`, `WOLFI` → `Wolfi`. `APM`, `DEBIAN`, `GENERIC`, `HELM`, `HUGGINGFACE`, `RAW`, `RPM` and `SWIFT` support `Custom` only, and `TERRAFORM_BACKEND` does not support UPSTREAM registries.
 	Source *string `pulumi:"source"`
@@ -54568,15 +54872,15 @@ type GetHarRegistryConfigArgs struct {
 	AuthType pulumi.StringPtrInput `pulumi:"authType"`
 	// Authentication configuration for UPSTREAM registry type
 	Auths GetHarRegistryConfigAuthArrayInput `pulumi:"auths"`
-	// Debian-specific configuration, applicable only when packageType is DEBIAN and config.type is VIRTUAL
+	// Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
 	DebianConfig GetHarRegistryConfigDebianConfigPtrInput `pulumi:"debianConfig"`
-	// Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+	// Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
 	FirewallMode pulumi.StringInput `pulumi:"firewallMode"`
 	// Time-to-live in seconds for cached FOUND metadata entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
 	MetadataCacheTtl pulumi.IntPtrInput `pulumi:"metadataCacheTtl"`
 	// Time-to-live in seconds for cached NOT_FOUND entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
 	NegativeCacheTtl pulumi.IntPtrInput `pulumi:"negativeCacheTtl"`
-	// Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+	// Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
 	RemoteUrlSuffix pulumi.StringPtrInput `pulumi:"remoteUrlSuffix"`
 	// Upstream source. Every package type accepts `Custom` (which requires `config.url`). Package types with a built-in default source, which resolves the remote URL for you: `ALPINE` → `Alpine`, `CARGO` → `Crates`, `COMPOSER` → `Packagist`, `CONAN` → `ConanCenter`, `CONDA` → `Anaconda`, `CRAN` → `CRAN`, `DART` → `Pubdev`, `DOCKER` → `Dockerhub` or `AwsEcr`, `GO` → `GoProxy`, `HELM_HTTP` → `HelmChartRepo`, `MAVEN` → `MavenCentral`, `NPM` → `NpmJs`, `NUGET` → `NugetOrg`, `PUPPET` → `PuppetForge`, `PYTHON` → `PyPi`, `RUBY` → `RubyGems`, `TERRAFORM` → `TerraformRegistry`, `WOLFI` → `Wolfi`. `APM`, `DEBIAN`, `GENERIC`, `HELM`, `HUGGINGFACE`, `RAW`, `RPM` and `SWIFT` support `Custom` only, and `TERRAFORM_BACKEND` does not support UPSTREAM registries.
 	Source pulumi.StringPtrInput `pulumi:"source"`
@@ -54649,12 +54953,12 @@ func (o GetHarRegistryConfigOutput) Auths() GetHarRegistryConfigAuthArrayOutput 
 	return o.ApplyT(func(v GetHarRegistryConfig) []GetHarRegistryConfigAuth { return v.Auths }).(GetHarRegistryConfigAuthArrayOutput)
 }
 
-// Debian-specific configuration, applicable only when packageType is DEBIAN and config.type is VIRTUAL
+// Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
 func (o GetHarRegistryConfigOutput) DebianConfig() GetHarRegistryConfigDebianConfigPtrOutput {
 	return o.ApplyT(func(v GetHarRegistryConfig) *GetHarRegistryConfigDebianConfig { return v.DebianConfig }).(GetHarRegistryConfigDebianConfigPtrOutput)
 }
 
-// Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+// Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
 func (o GetHarRegistryConfigOutput) FirewallMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHarRegistryConfig) string { return v.FirewallMode }).(pulumi.StringOutput)
 }
@@ -54669,7 +54973,7 @@ func (o GetHarRegistryConfigOutput) NegativeCacheTtl() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetHarRegistryConfig) *int { return v.NegativeCacheTtl }).(pulumi.IntPtrOutput)
 }
 
-// Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+// Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
 func (o GetHarRegistryConfigOutput) RemoteUrlSuffix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHarRegistryConfig) *string { return v.RemoteUrlSuffix }).(pulumi.StringPtrOutput)
 }
@@ -54718,9 +55022,9 @@ type GetHarRegistryConfigAuth struct {
 	AccessKey           *string `pulumi:"accessKey"`
 	AccessKeyIdentifier *string `pulumi:"accessKeyIdentifier"`
 	AccessKeySecretPath *string `pulumi:"accessKeySecretPath"`
-	// Type of authentication (UserPassword, Anonymous)
+	// Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
 	AuthType string `pulumi:"authType"`
-	// Secret identifier for UserPassword auth type
+	// Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
 	SecretIdentifier    *string `pulumi:"secretIdentifier"`
 	SecretKeyIdentifier *string `pulumi:"secretKeyIdentifier"`
 	SecretKeySecretPath *string `pulumi:"secretKeySecretPath"`
@@ -54745,9 +55049,9 @@ type GetHarRegistryConfigAuthArgs struct {
 	AccessKey           pulumi.StringPtrInput `pulumi:"accessKey"`
 	AccessKeyIdentifier pulumi.StringPtrInput `pulumi:"accessKeyIdentifier"`
 	AccessKeySecretPath pulumi.StringPtrInput `pulumi:"accessKeySecretPath"`
-	// Type of authentication (UserPassword, Anonymous)
+	// Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
 	AuthType pulumi.StringInput `pulumi:"authType"`
-	// Secret identifier for UserPassword auth type
+	// Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
 	SecretIdentifier    pulumi.StringPtrInput `pulumi:"secretIdentifier"`
 	SecretKeyIdentifier pulumi.StringPtrInput `pulumi:"secretKeyIdentifier"`
 	SecretKeySecretPath pulumi.StringPtrInput `pulumi:"secretKeySecretPath"`
@@ -54820,12 +55124,12 @@ func (o GetHarRegistryConfigAuthOutput) AccessKeySecretPath() pulumi.StringPtrOu
 	return o.ApplyT(func(v GetHarRegistryConfigAuth) *string { return v.AccessKeySecretPath }).(pulumi.StringPtrOutput)
 }
 
-// Type of authentication (UserPassword, Anonymous)
+// Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
 func (o GetHarRegistryConfigAuthOutput) AuthType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHarRegistryConfigAuth) string { return v.AuthType }).(pulumi.StringOutput)
 }
 
-// Secret identifier for UserPassword auth type
+// Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
 func (o GetHarRegistryConfigAuthOutput) SecretIdentifier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHarRegistryConfigAuth) *string { return v.SecretIdentifier }).(pulumi.StringPtrOutput)
 }
@@ -67418,7 +67722,7 @@ type GetPipelineGitDetails struct {
 	LastObjectId string `pulumi:"lastObjectId"`
 	// Name of the repository. Set this when reading a remote pipeline.
 	RepoName string `pulumi:"repoName"`
-	// Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+	// Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level storeType attribute; kept here for backward compatibility.
 	StoreType string `pulumi:"storeType"`
 }
 
@@ -67452,7 +67756,7 @@ type GetPipelineGitDetailsArgs struct {
 	LastObjectId pulumi.StringInput `pulumi:"lastObjectId"`
 	// Name of the repository. Set this when reading a remote pipeline.
 	RepoName pulumi.StringInput `pulumi:"repoName"`
-	// Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+	// Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level storeType attribute; kept here for backward compatibility.
 	StoreType pulumi.StringInput `pulumi:"storeType"`
 }
 
@@ -67578,7 +67882,7 @@ func (o GetPipelineGitDetailsOutput) RepoName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPipelineGitDetails) string { return v.RepoName }).(pulumi.StringOutput)
 }
 
-// Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+// Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level storeType attribute; kept here for backward compatibility.
 func (o GetPipelineGitDetailsOutput) StoreType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPipelineGitDetails) string { return v.StoreType }).(pulumi.StringOutput)
 }
@@ -67697,7 +68001,7 @@ func (o GetPipelineGitDetailsPtrOutput) RepoName() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+// Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level storeType attribute; kept here for backward compatibility.
 func (o GetPipelineGitDetailsPtrOutput) StoreType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetPipelineGitDetails) *string {
 		if v == nil {
@@ -70847,201 +71151,9 @@ func (o GetSecretWinrmKerberoArrayOutput) Index(i pulumi.IntInput) GetSecretWinr
 	}).(GetSecretWinrmKerberoOutput)
 }
 
-type GetSecretWinrmKerberoTgtKeyTabFilePathSpec struct {
-	// Path to the key tab file.
-	KeyPath string `pulumi:"keyPath"`
-}
-
-// GetSecretWinrmKerberoTgtKeyTabFilePathSpecInput is an input type that accepts GetSecretWinrmKerberoTgtKeyTabFilePathSpecArgs and GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput values.
-// You can construct a concrete instance of `GetSecretWinrmKerberoTgtKeyTabFilePathSpecInput` via:
-//
-//	GetSecretWinrmKerberoTgtKeyTabFilePathSpecArgs{...}
-type GetSecretWinrmKerberoTgtKeyTabFilePathSpecInput interface {
-	pulumi.Input
-
-	ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput() GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput
-	ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecOutputWithContext(context.Context) GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput
-}
-
-type GetSecretWinrmKerberoTgtKeyTabFilePathSpecArgs struct {
-	// Path to the key tab file.
-	KeyPath pulumi.StringInput `pulumi:"keyPath"`
-}
-
-func (GetSecretWinrmKerberoTgtKeyTabFilePathSpecArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretWinrmKerberoTgtKeyTabFilePathSpec)(nil)).Elem()
-}
-
-func (i GetSecretWinrmKerberoTgtKeyTabFilePathSpecArgs) ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput() GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput {
-	return i.ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecOutputWithContext(context.Background())
-}
-
-func (i GetSecretWinrmKerberoTgtKeyTabFilePathSpecArgs) ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecOutputWithContext(ctx context.Context) GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput)
-}
-
-// GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayInput is an input type that accepts GetSecretWinrmKerberoTgtKeyTabFilePathSpecArray and GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput values.
-// You can construct a concrete instance of `GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayInput` via:
-//
-//	GetSecretWinrmKerberoTgtKeyTabFilePathSpecArray{ GetSecretWinrmKerberoTgtKeyTabFilePathSpecArgs{...} }
-type GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayInput interface {
-	pulumi.Input
-
-	ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput() GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput
-	ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutputWithContext(context.Context) GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput
-}
-
-type GetSecretWinrmKerberoTgtKeyTabFilePathSpecArray []GetSecretWinrmKerberoTgtKeyTabFilePathSpecInput
-
-func (GetSecretWinrmKerberoTgtKeyTabFilePathSpecArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretWinrmKerberoTgtKeyTabFilePathSpec)(nil)).Elem()
-}
-
-func (i GetSecretWinrmKerberoTgtKeyTabFilePathSpecArray) ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput() GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput {
-	return i.ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecretWinrmKerberoTgtKeyTabFilePathSpecArray) ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutputWithContext(ctx context.Context) GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput)
-}
-
-type GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput struct{ *pulumi.OutputState }
-
-func (GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretWinrmKerberoTgtKeyTabFilePathSpec)(nil)).Elem()
-}
-
-func (o GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput) ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput() GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput {
-	return o
-}
-
-func (o GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput) ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecOutputWithContext(ctx context.Context) GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput {
-	return o
-}
-
-// Path to the key tab file.
-func (o GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput) KeyPath() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretWinrmKerberoTgtKeyTabFilePathSpec) string { return v.KeyPath }).(pulumi.StringOutput)
-}
-
-type GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretWinrmKerberoTgtKeyTabFilePathSpec)(nil)).Elem()
-}
-
-func (o GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput) ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput() GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput {
-	return o
-}
-
-func (o GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput) ToGetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutputWithContext(ctx context.Context) GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput {
-	return o
-}
-
-func (o GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput) Index(i pulumi.IntInput) GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecretWinrmKerberoTgtKeyTabFilePathSpec {
-		return vs[0].([]GetSecretWinrmKerberoTgtKeyTabFilePathSpec)[vs[1].(int)]
-	}).(GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput)
-}
-
-type GetSecretWinrmKerberoTgtPasswordSpec struct {
-	// Reference to a secret containing the password.
-	PasswordRef string `pulumi:"passwordRef"`
-}
-
-// GetSecretWinrmKerberoTgtPasswordSpecInput is an input type that accepts GetSecretWinrmKerberoTgtPasswordSpecArgs and GetSecretWinrmKerberoTgtPasswordSpecOutput values.
-// You can construct a concrete instance of `GetSecretWinrmKerberoTgtPasswordSpecInput` via:
-//
-//	GetSecretWinrmKerberoTgtPasswordSpecArgs{...}
-type GetSecretWinrmKerberoTgtPasswordSpecInput interface {
-	pulumi.Input
-
-	ToGetSecretWinrmKerberoTgtPasswordSpecOutput() GetSecretWinrmKerberoTgtPasswordSpecOutput
-	ToGetSecretWinrmKerberoTgtPasswordSpecOutputWithContext(context.Context) GetSecretWinrmKerberoTgtPasswordSpecOutput
-}
-
-type GetSecretWinrmKerberoTgtPasswordSpecArgs struct {
-	// Reference to a secret containing the password.
-	PasswordRef pulumi.StringInput `pulumi:"passwordRef"`
-}
-
-func (GetSecretWinrmKerberoTgtPasswordSpecArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretWinrmKerberoTgtPasswordSpec)(nil)).Elem()
-}
-
-func (i GetSecretWinrmKerberoTgtPasswordSpecArgs) ToGetSecretWinrmKerberoTgtPasswordSpecOutput() GetSecretWinrmKerberoTgtPasswordSpecOutput {
-	return i.ToGetSecretWinrmKerberoTgtPasswordSpecOutputWithContext(context.Background())
-}
-
-func (i GetSecretWinrmKerberoTgtPasswordSpecArgs) ToGetSecretWinrmKerberoTgtPasswordSpecOutputWithContext(ctx context.Context) GetSecretWinrmKerberoTgtPasswordSpecOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretWinrmKerberoTgtPasswordSpecOutput)
-}
-
-// GetSecretWinrmKerberoTgtPasswordSpecArrayInput is an input type that accepts GetSecretWinrmKerberoTgtPasswordSpecArray and GetSecretWinrmKerberoTgtPasswordSpecArrayOutput values.
-// You can construct a concrete instance of `GetSecretWinrmKerberoTgtPasswordSpecArrayInput` via:
-//
-//	GetSecretWinrmKerberoTgtPasswordSpecArray{ GetSecretWinrmKerberoTgtPasswordSpecArgs{...} }
-type GetSecretWinrmKerberoTgtPasswordSpecArrayInput interface {
-	pulumi.Input
-
-	ToGetSecretWinrmKerberoTgtPasswordSpecArrayOutput() GetSecretWinrmKerberoTgtPasswordSpecArrayOutput
-	ToGetSecretWinrmKerberoTgtPasswordSpecArrayOutputWithContext(context.Context) GetSecretWinrmKerberoTgtPasswordSpecArrayOutput
-}
-
-type GetSecretWinrmKerberoTgtPasswordSpecArray []GetSecretWinrmKerberoTgtPasswordSpecInput
-
-func (GetSecretWinrmKerberoTgtPasswordSpecArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretWinrmKerberoTgtPasswordSpec)(nil)).Elem()
-}
-
-func (i GetSecretWinrmKerberoTgtPasswordSpecArray) ToGetSecretWinrmKerberoTgtPasswordSpecArrayOutput() GetSecretWinrmKerberoTgtPasswordSpecArrayOutput {
-	return i.ToGetSecretWinrmKerberoTgtPasswordSpecArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecretWinrmKerberoTgtPasswordSpecArray) ToGetSecretWinrmKerberoTgtPasswordSpecArrayOutputWithContext(ctx context.Context) GetSecretWinrmKerberoTgtPasswordSpecArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretWinrmKerberoTgtPasswordSpecArrayOutput)
-}
-
-type GetSecretWinrmKerberoTgtPasswordSpecOutput struct{ *pulumi.OutputState }
-
-func (GetSecretWinrmKerberoTgtPasswordSpecOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretWinrmKerberoTgtPasswordSpec)(nil)).Elem()
-}
-
-func (o GetSecretWinrmKerberoTgtPasswordSpecOutput) ToGetSecretWinrmKerberoTgtPasswordSpecOutput() GetSecretWinrmKerberoTgtPasswordSpecOutput {
-	return o
-}
-
-func (o GetSecretWinrmKerberoTgtPasswordSpecOutput) ToGetSecretWinrmKerberoTgtPasswordSpecOutputWithContext(ctx context.Context) GetSecretWinrmKerberoTgtPasswordSpecOutput {
-	return o
-}
-
-// Reference to a secret containing the password.
-func (o GetSecretWinrmKerberoTgtPasswordSpecOutput) PasswordRef() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretWinrmKerberoTgtPasswordSpec) string { return v.PasswordRef }).(pulumi.StringOutput)
-}
-
-type GetSecretWinrmKerberoTgtPasswordSpecArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecretWinrmKerberoTgtPasswordSpecArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretWinrmKerberoTgtPasswordSpec)(nil)).Elem()
-}
-
-func (o GetSecretWinrmKerberoTgtPasswordSpecArrayOutput) ToGetSecretWinrmKerberoTgtPasswordSpecArrayOutput() GetSecretWinrmKerberoTgtPasswordSpecArrayOutput {
-	return o
-}
-
-func (o GetSecretWinrmKerberoTgtPasswordSpecArrayOutput) ToGetSecretWinrmKerberoTgtPasswordSpecArrayOutputWithContext(ctx context.Context) GetSecretWinrmKerberoTgtPasswordSpecArrayOutput {
-	return o
-}
-
-func (o GetSecretWinrmKerberoTgtPasswordSpecArrayOutput) Index(i pulumi.IntInput) GetSecretWinrmKerberoTgtPasswordSpecOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecretWinrmKerberoTgtPasswordSpec {
-		return vs[0].([]GetSecretWinrmKerberoTgtPasswordSpec)[vs[1].(int)]
-	}).(GetSecretWinrmKerberoTgtPasswordSpecOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoInput)(nil)).Elem(), GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayInput)(nil)).Elem(), GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecSourceInput)(nil)).Elem(), GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecSourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecSourceArrayInput)(nil)).Elem(), GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecSourceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecSourceDirectoryInput)(nil)).Elem(), GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecSourceDirectoryArgs{})
@@ -71464,6 +71576,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TerraformCloudConnectorCredentialsPtrInput)(nil)).Elem(), TerraformCloudConnectorCredentialsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TerraformCloudConnectorCredentialsApiTokenInput)(nil)).Elem(), TerraformCloudConnectorCredentialsApiTokenArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TerraformCloudConnectorCredentialsApiTokenPtrInput)(nil)).Elem(), TerraformCloudConnectorCredentialsApiTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TriggersExecutorInfoInput)(nil)).Elem(), TriggersExecutorInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TriggersExecutorInfoPtrInput)(nil)).Elem(), TriggersExecutorInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserRoleBindingInput)(nil)).Elem(), UserRoleBindingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserRoleBindingArrayInput)(nil)).Elem(), UserRoleBindingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UsergroupNotificationConfigInput)(nil)).Elem(), UsergroupNotificationConfigArgs{})
@@ -72031,10 +72145,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretTextAdditionalMetadataValueArrayInput)(nil)).Elem(), GetSecretTextAdditionalMetadataValueArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretWinrmKerberoInput)(nil)).Elem(), GetSecretWinrmKerberoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretWinrmKerberoArrayInput)(nil)).Elem(), GetSecretWinrmKerberoArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretWinrmKerberoTgtKeyTabFilePathSpecInput)(nil)).Elem(), GetSecretWinrmKerberoTgtKeyTabFilePathSpecArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayInput)(nil)).Elem(), GetSecretWinrmKerberoTgtKeyTabFilePathSpecArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretWinrmKerberoTgtPasswordSpecInput)(nil)).Elem(), GetSecretWinrmKerberoTgtPasswordSpecArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretWinrmKerberoTgtPasswordSpecArrayInput)(nil)).Elem(), GetSecretWinrmKerberoTgtPasswordSpecArray{})
+	pulumi.RegisterOutputType(GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput{})
+	pulumi.RegisterOutputType(GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput{})
 	pulumi.RegisterOutputType(GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecSourceOutput{})
 	pulumi.RegisterOutputType(GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecSourceArrayOutput{})
 	pulumi.RegisterOutputType(GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecSourceDirectoryOutput{})
@@ -72457,6 +72569,8 @@ func init() {
 	pulumi.RegisterOutputType(TerraformCloudConnectorCredentialsPtrOutput{})
 	pulumi.RegisterOutputType(TerraformCloudConnectorCredentialsApiTokenOutput{})
 	pulumi.RegisterOutputType(TerraformCloudConnectorCredentialsApiTokenPtrOutput{})
+	pulumi.RegisterOutputType(TriggersExecutorInfoOutput{})
+	pulumi.RegisterOutputType(TriggersExecutorInfoPtrOutput{})
 	pulumi.RegisterOutputType(UserRoleBindingOutput{})
 	pulumi.RegisterOutputType(UserRoleBindingArrayOutput{})
 	pulumi.RegisterOutputType(UsergroupNotificationConfigOutput{})
@@ -73024,8 +73138,4 @@ func init() {
 	pulumi.RegisterOutputType(GetSecretTextAdditionalMetadataValueArrayOutput{})
 	pulumi.RegisterOutputType(GetSecretWinrmKerberoOutput{})
 	pulumi.RegisterOutputType(GetSecretWinrmKerberoArrayOutput{})
-	pulumi.RegisterOutputType(GetSecretWinrmKerberoTgtKeyTabFilePathSpecOutput{})
-	pulumi.RegisterOutputType(GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput{})
-	pulumi.RegisterOutputType(GetSecretWinrmKerberoTgtPasswordSpecOutput{})
-	pulumi.RegisterOutputType(GetSecretWinrmKerberoTgtPasswordSpecArrayOutput{})
 }

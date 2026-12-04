@@ -45,8 +45,8 @@ class TemplateArgs:
         :param pulumi.Input[_builtins.str] description: Description of the entity. Description field is deprecated
         :param pulumi.Input[_builtins.bool] force_delete: Enable this flag for force deletion of template. It will delete the Harness entity even if your pipelines or other entities reference it
         :param pulumi.Input['TemplateGitDetailsArgs'] git_details: Contains parameters related to creating an Entity for Git Experience.
-        :param pulumi.Input['TemplateGitImportDetailsArgs'] git_import_details: Contains Git Information for importing entities from Git
-        :param pulumi.Input[_builtins.bool] import_from_git: Flag to set if importing from Git
+        :param pulumi.Input['TemplateGitImportDetailsArgs'] git_import_details: Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
+        :param pulumi.Input[_builtins.bool] import_from_git: Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
         :param pulumi.Input[_builtins.bool] is_stable: True if given version for template to be set as stable.
         :param pulumi.Input[_builtins.str] name: Name of the Variable
         :param pulumi.Input[_builtins.str] org_id: Organization Identifier for the Entity
@@ -164,7 +164,7 @@ class TemplateArgs:
     @pulumi.getter(name="gitImportDetails")
     def git_import_details(self) -> pulumi.Input[Optional['TemplateGitImportDetailsArgs']]:
         """
-        Contains Git Information for importing entities from Git
+        Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
         """
         return pulumi.get(self, "git_import_details")
 
@@ -176,7 +176,7 @@ class TemplateArgs:
     @pulumi.getter(name="importFromGit")
     def import_from_git(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Flag to set if importing from Git
+        Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
         """
         return pulumi.get(self, "import_from_git")
 
@@ -294,9 +294,9 @@ class _TemplateState:
         :param pulumi.Input[_builtins.str] description: Description of the entity. Description field is deprecated
         :param pulumi.Input[_builtins.bool] force_delete: Enable this flag for force deletion of template. It will delete the Harness entity even if your pipelines or other entities reference it
         :param pulumi.Input['TemplateGitDetailsArgs'] git_details: Contains parameters related to creating an Entity for Git Experience.
-        :param pulumi.Input['TemplateGitImportDetailsArgs'] git_import_details: Contains Git Information for importing entities from Git
+        :param pulumi.Input['TemplateGitImportDetailsArgs'] git_import_details: Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
         :param pulumi.Input[_builtins.str] identifier: Unique identifier of the resource
-        :param pulumi.Input[_builtins.bool] import_from_git: Flag to set if importing from Git
+        :param pulumi.Input[_builtins.bool] import_from_git: Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
         :param pulumi.Input[_builtins.bool] is_stable: True if given version for template to be set as stable.
         :param pulumi.Input[_builtins.str] name: Name of the Variable
         :param pulumi.Input[_builtins.str] org_id: Organization Identifier for the Entity
@@ -393,7 +393,7 @@ class _TemplateState:
     @pulumi.getter(name="gitImportDetails")
     def git_import_details(self) -> pulumi.Input[Optional['TemplateGitImportDetailsArgs']]:
         """
-        Contains Git Information for importing entities from Git
+        Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
         """
         return pulumi.get(self, "git_import_details")
 
@@ -417,7 +417,7 @@ class _TemplateState:
     @pulumi.getter(name="importFromGit")
     def import_from_git(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Flag to set if importing from Git
+        Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
         """
         return pulumi.get(self, "import_from_git")
 
@@ -594,9 +594,9 @@ class Template(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Description of the entity. Description field is deprecated
         :param pulumi.Input[_builtins.bool] force_delete: Enable this flag for force deletion of template. It will delete the Harness entity even if your pipelines or other entities reference it
         :param pulumi.Input[Union['TemplateGitDetailsArgs', 'TemplateGitDetailsArgsDict', 'outputs.TemplateGitDetails']] git_details: Contains parameters related to creating an Entity for Git Experience.
-        :param pulumi.Input[Union['TemplateGitImportDetailsArgs', 'TemplateGitImportDetailsArgsDict', 'outputs.TemplateGitImportDetails']] git_import_details: Contains Git Information for importing entities from Git
+        :param pulumi.Input[Union['TemplateGitImportDetailsArgs', 'TemplateGitImportDetailsArgsDict', 'outputs.TemplateGitImportDetails']] git_import_details: Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
         :param pulumi.Input[_builtins.str] identifier: Unique identifier of the resource
-        :param pulumi.Input[_builtins.bool] import_from_git: Flag to set if importing from Git
+        :param pulumi.Input[_builtins.bool] import_from_git: Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
         :param pulumi.Input[_builtins.bool] is_stable: True if given version for template to be set as stable.
         :param pulumi.Input[_builtins.str] name: Name of the Variable
         :param pulumi.Input[_builtins.str] org_id: Organization Identifier for the Entity
@@ -750,9 +750,9 @@ class Template(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Description of the entity. Description field is deprecated
         :param pulumi.Input[_builtins.bool] force_delete: Enable this flag for force deletion of template. It will delete the Harness entity even if your pipelines or other entities reference it
         :param pulumi.Input[Union['TemplateGitDetailsArgs', 'TemplateGitDetailsArgsDict', 'outputs.TemplateGitDetails']] git_details: Contains parameters related to creating an Entity for Git Experience.
-        :param pulumi.Input[Union['TemplateGitImportDetailsArgs', 'TemplateGitImportDetailsArgsDict', 'outputs.TemplateGitImportDetails']] git_import_details: Contains Git Information for importing entities from Git
+        :param pulumi.Input[Union['TemplateGitImportDetailsArgs', 'TemplateGitImportDetailsArgsDict', 'outputs.TemplateGitImportDetails']] git_import_details: Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
         :param pulumi.Input[_builtins.str] identifier: Unique identifier of the resource
-        :param pulumi.Input[_builtins.bool] import_from_git: Flag to set if importing from Git
+        :param pulumi.Input[_builtins.bool] import_from_git: Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
         :param pulumi.Input[_builtins.bool] is_stable: True if given version for template to be set as stable.
         :param pulumi.Input[_builtins.str] name: Name of the Variable
         :param pulumi.Input[_builtins.str] org_id: Organization Identifier for the Entity
@@ -856,7 +856,7 @@ class Template(pulumi.CustomResource):
     @pulumi.getter(name="gitImportDetails")
     def git_import_details(self) -> pulumi.Output[Optional['outputs.TemplateGitImportDetails']]:
         """
-        Contains Git Information for importing entities from Git
+        Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
         """
         return pulumi.get(self, "git_import_details")
 
@@ -872,7 +872,7 @@ class Template(pulumi.CustomResource):
     @pulumi.getter(name="importFromGit")
     def import_from_git(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Flag to set if importing from Git
+        Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
         """
         return pulumi.get(self, "import_from_git")
 

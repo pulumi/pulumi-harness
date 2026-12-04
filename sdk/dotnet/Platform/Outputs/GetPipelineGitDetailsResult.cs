@@ -50,7 +50,7 @@ namespace Pulumi.Harness.Platform.Outputs
         /// </summary>
         public readonly string RepoName;
         /// <summary>
-        /// Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+        /// Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level StoreType attribute; kept here for backward compatibility.
         /// </summary>
         public readonly string StoreType;
 

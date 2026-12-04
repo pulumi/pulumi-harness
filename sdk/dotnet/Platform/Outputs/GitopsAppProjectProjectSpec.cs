@@ -26,6 +26,10 @@ namespace Pulumi.Harness.Platform.Outputs
         /// </summary>
         public readonly string? Description;
         /// <summary>
+        /// Service accounts impersonated for application syncs to each destination. Maps to Argo CD spec.destinationServiceAccounts.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GitopsAppProjectProjectSpecDestinationServiceAccount> DestinationServiceAccounts;
+        /// <summary>
         /// Allowed destinations for applications in this Argo project.
         /// </summary>
         public readonly ImmutableArray<Outputs.GitopsAppProjectProjectSpecDestination> Destinations;
@@ -74,6 +78,8 @@ namespace Pulumi.Harness.Platform.Outputs
 
             string? description,
 
+            ImmutableArray<Outputs.GitopsAppProjectProjectSpecDestinationServiceAccount> destinationServiceAccounts,
+
             ImmutableArray<Outputs.GitopsAppProjectProjectSpecDestination> destinations,
 
             ImmutableArray<Outputs.GitopsAppProjectProjectSpecNamespaceResourceBlacklist> namespaceResourceBlacklists,
@@ -97,6 +103,7 @@ namespace Pulumi.Harness.Platform.Outputs
             ClusterResourceBlacklists = clusterResourceBlacklists;
             ClusterResourceWhitelists = clusterResourceWhitelists;
             Description = description;
+            DestinationServiceAccounts = destinationServiceAccounts;
             Destinations = destinations;
             NamespaceResourceBlacklists = namespaceResourceBlacklists;
             NamespaceResourceWhitelists = namespaceResourceWhitelists;

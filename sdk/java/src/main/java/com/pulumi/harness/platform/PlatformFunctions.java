@@ -27319,6 +27319,8 @@ public final class PlatformFunctions {
     /**
      * Data source for retrieving a Harness trigger.
      * 
+     * The `executorInfo` attribute is always populated from the Harness server when an executor has been assigned to the trigger. If no executor is set on the server, `executorInfo` is empty.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -27350,6 +27352,7 @@ public final class PlatformFunctions {
      *             .targetId("pipeline_id")
      *             .build());
      * 
+     *         ctx.export("executorType", example.executorInfos().size() > 0 ? example.executorInfos()[0].type() : "none");
      *     }
      * }
      * }
@@ -27362,6 +27365,8 @@ public final class PlatformFunctions {
     /**
      * Data source for retrieving a Harness trigger.
      * 
+     * The `executorInfo` attribute is always populated from the Harness server when an executor has been assigned to the trigger. If no executor is set on the server, `executorInfo` is empty.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -27393,6 +27398,7 @@ public final class PlatformFunctions {
      *             .targetId("pipeline_id")
      *             .build());
      * 
+     *         ctx.export("executorType", example.executorInfos().size() > 0 ? example.executorInfos()[0].type() : "none");
      *     }
      * }
      * }
@@ -27405,6 +27411,8 @@ public final class PlatformFunctions {
     /**
      * Data source for retrieving a Harness trigger.
      * 
+     * The `executorInfo` attribute is always populated from the Harness server when an executor has been assigned to the trigger. If no executor is set on the server, `executorInfo` is empty.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -27436,6 +27444,7 @@ public final class PlatformFunctions {
      *             .targetId("pipeline_id")
      *             .build());
      * 
+     *         ctx.export("executorType", example.executorInfos().size() > 0 ? example.executorInfos()[0].type() : "none");
      *     }
      * }
      * }
@@ -27448,6 +27457,8 @@ public final class PlatformFunctions {
     /**
      * Data source for retrieving a Harness trigger.
      * 
+     * The `executorInfo` attribute is always populated from the Harness server when an executor has been assigned to the trigger. If no executor is set on the server, `executorInfo` is empty.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -27479,6 +27490,7 @@ public final class PlatformFunctions {
      *             .targetId("pipeline_id")
      *             .build());
      * 
+     *         ctx.export("executorType", example.executorInfos().size() > 0 ? example.executorInfos()[0].type() : "none");
      *     }
      * }
      * }
@@ -27491,6 +27503,8 @@ public final class PlatformFunctions {
     /**
      * Data source for retrieving a Harness trigger.
      * 
+     * The `executorInfo` attribute is always populated from the Harness server when an executor has been assigned to the trigger. If no executor is set on the server, `executorInfo` is empty.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -27522,6 +27536,7 @@ public final class PlatformFunctions {
      *             .targetId("pipeline_id")
      *             .build());
      * 
+     *         ctx.export("executorType", example.executorInfos().size() > 0 ? example.executorInfos()[0].type() : "none");
      *     }
      * }
      * }

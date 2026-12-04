@@ -107,7 +107,7 @@ export class Template extends pulumi.CustomResource {
      */
     declare public readonly gitDetails: pulumi.Output<outputs.platform.TemplateGitDetails>;
     /**
-     * Contains Git Information for importing entities from Git
+     * Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
      */
     declare public readonly gitImportDetails: pulumi.Output<outputs.platform.TemplateGitImportDetails | undefined>;
     /**
@@ -115,7 +115,7 @@ export class Template extends pulumi.CustomResource {
      */
     declare public readonly identifier: pulumi.Output<string>;
     /**
-     * Flag to set if importing from Git
+     * Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
      */
     declare public readonly importFromGit: pulumi.Output<boolean | undefined>;
     /**
@@ -231,7 +231,7 @@ export interface TemplateState {
      */
     gitDetails?: pulumi.Input<inputs.platform.TemplateGitDetails | undefined>;
     /**
-     * Contains Git Information for importing entities from Git
+     * Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
      */
     gitImportDetails?: pulumi.Input<inputs.platform.TemplateGitImportDetails | undefined>;
     /**
@@ -239,7 +239,7 @@ export interface TemplateState {
      */
     identifier?: pulumi.Input<string | undefined>;
     /**
-     * Flag to set if importing from Git
+     * Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
      */
     importFromGit?: pulumi.Input<boolean | undefined>;
     /**
@@ -299,7 +299,7 @@ export interface TemplateArgs {
      */
     gitDetails?: pulumi.Input<inputs.platform.TemplateGitDetails | undefined>;
     /**
-     * Contains Git Information for importing entities from Git
+     * Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
      */
     gitImportDetails?: pulumi.Input<inputs.platform.TemplateGitImportDetails | undefined>;
     /**
@@ -307,7 +307,7 @@ export interface TemplateArgs {
      */
     identifier: pulumi.Input<string>;
     /**
-     * Flag to set if importing from Git
+     * Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
      */
     importFromGit?: pulumi.Input<boolean | undefined>;
     /**

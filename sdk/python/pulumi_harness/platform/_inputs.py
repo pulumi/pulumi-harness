@@ -345,6 +345,8 @@ __all__ = [
     'GitopsAppProjectProjectSpecClusterResourceWhitelistArgsDict',
     'GitopsAppProjectProjectSpecDestinationArgs',
     'GitopsAppProjectProjectSpecDestinationArgsDict',
+    'GitopsAppProjectProjectSpecDestinationServiceAccountArgs',
+    'GitopsAppProjectProjectSpecDestinationServiceAccountArgsDict',
     'GitopsAppProjectProjectSpecNamespaceResourceBlacklistArgs',
     'GitopsAppProjectProjectSpecNamespaceResourceBlacklistArgsDict',
     'GitopsAppProjectProjectSpecNamespaceResourceWhitelistArgs',
@@ -3437,6 +3439,8 @@ __all__ = [
     'TerraformCloudConnectorCredentialsArgsDict',
     'TerraformCloudConnectorCredentialsApiTokenArgs',
     'TerraformCloudConnectorCredentialsApiTokenArgsDict',
+    'TriggersExecutorInfoArgs',
+    'TriggersExecutorInfoArgsDict',
     'UserRoleBindingArgs',
     'UserRoleBindingArgsDict',
     'UsergroupNotificationConfigArgs',
@@ -16533,6 +16537,10 @@ class GitopsAppProjectProjectSpecArgsDict(TypedDict):
     """
     Description of the Argo project.
     """
+    destination_service_accounts: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GitopsAppProjectProjectSpecDestinationServiceAccountArgsDict']]]]]
+    """
+    Service accounts impersonated for application syncs to each destination. Maps to Argo CD spec.destinationServiceAccounts.
+    """
     destinations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GitopsAppProjectProjectSpecDestinationArgsDict']]]]]
     """
     Allowed destinations for applications in this Argo project.
@@ -16580,6 +16588,7 @@ class GitopsAppProjectProjectSpecArgs:
                  cluster_resource_blacklists: pulumi.Input[Optional[Sequence[pulumi.Input['GitopsAppProjectProjectSpecClusterResourceBlacklistArgs']]]] = None,
                  cluster_resource_whitelists: pulumi.Input[Optional[Sequence[pulumi.Input['GitopsAppProjectProjectSpecClusterResourceWhitelistArgs']]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 destination_service_accounts: pulumi.Input[Optional[Sequence[pulumi.Input['GitopsAppProjectProjectSpecDestinationServiceAccountArgs']]]] = None,
                  destinations: pulumi.Input[Optional[Sequence[pulumi.Input['GitopsAppProjectProjectSpecDestinationArgs']]]] = None,
                  namespace_resource_blacklists: pulumi.Input[Optional[Sequence[pulumi.Input['GitopsAppProjectProjectSpecNamespaceResourceBlacklistArgs']]]] = None,
                  namespace_resource_whitelists: pulumi.Input[Optional[Sequence[pulumi.Input['GitopsAppProjectProjectSpecNamespaceResourceWhitelistArgs']]]] = None,
@@ -16594,6 +16603,7 @@ class GitopsAppProjectProjectSpecArgs:
         :param pulumi.Input[Sequence[pulumi.Input['GitopsAppProjectProjectSpecClusterResourceBlacklistArgs']]] cluster_resource_blacklists: Cluster resource blacklist for the GitOps project.
         :param pulumi.Input[Sequence[pulumi.Input['GitopsAppProjectProjectSpecClusterResourceWhitelistArgs']]] cluster_resource_whitelists: Cluster resource whitelist for the Argo project.
         :param pulumi.Input[_builtins.str] description: Description of the Argo project.
+        :param pulumi.Input[Sequence[pulumi.Input['GitopsAppProjectProjectSpecDestinationServiceAccountArgs']]] destination_service_accounts: Service accounts impersonated for application syncs to each destination. Maps to Argo CD spec.destinationServiceAccounts.
         :param pulumi.Input[Sequence[pulumi.Input['GitopsAppProjectProjectSpecDestinationArgs']]] destinations: Allowed destinations for applications in this Argo project.
         :param pulumi.Input[Sequence[pulumi.Input['GitopsAppProjectProjectSpecNamespaceResourceBlacklistArgs']]] namespace_resource_blacklists: Namespace resource blacklist for the Argo project.
         :param pulumi.Input[Sequence[pulumi.Input['GitopsAppProjectProjectSpecNamespaceResourceWhitelistArgs']]] namespace_resource_whitelists: Namespace resource whitelist for the GitOps project.
@@ -16611,6 +16621,8 @@ class GitopsAppProjectProjectSpecArgs:
             pulumi.set(__self__, "cluster_resource_whitelists", cluster_resource_whitelists)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if destination_service_accounts is not None:
+            pulumi.set(__self__, "destination_service_accounts", destination_service_accounts)
         if destinations is not None:
             pulumi.set(__self__, "destinations", destinations)
         if namespace_resource_blacklists is not None:
@@ -16667,6 +16679,18 @@ class GitopsAppProjectProjectSpecArgs:
     @description.setter
     def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="destinationServiceAccounts")
+    def destination_service_accounts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GitopsAppProjectProjectSpecDestinationServiceAccountArgs']]]]:
+        """
+        Service accounts impersonated for application syncs to each destination. Maps to Argo CD spec.destinationServiceAccounts.
+        """
+        return pulumi.get(self, "destination_service_accounts")
+
+    @destination_service_accounts.setter
+    def destination_service_accounts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GitopsAppProjectProjectSpecDestinationServiceAccountArgs']]]]):
+        pulumi.set(self, "destination_service_accounts", value)
 
     @_builtins.property
     @pulumi.getter
@@ -16948,6 +16972,75 @@ class GitopsAppProjectProjectSpecDestinationArgs:
     def server(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Server URL of the destination cluster.
+        """
+        return pulumi.get(self, "server")
+
+    @server.setter
+    def server(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "server", value)
+
+
+class GitopsAppProjectProjectSpecDestinationServiceAccountArgsDict(TypedDict):
+    default_service_account: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Service account impersonated during the sync operation.
+    """
+    namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Target namespace for the application's resources. Glob patterns are supported.
+    """
+    server: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    URL of the destination cluster API server. Glob patterns are supported.
+    """
+
+@pulumi.input_type
+class GitopsAppProjectProjectSpecDestinationServiceAccountArgs:
+    def __init__(__self__, *,
+                 default_service_account: pulumi.Input[Optional[_builtins.str]] = None,
+                 namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                 server: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] default_service_account: Service account impersonated during the sync operation.
+        :param pulumi.Input[_builtins.str] namespace: Target namespace for the application's resources. Glob patterns are supported.
+        :param pulumi.Input[_builtins.str] server: URL of the destination cluster API server. Glob patterns are supported.
+        """
+        if default_service_account is not None:
+            pulumi.set(__self__, "default_service_account", default_service_account)
+        if namespace is not None:
+            pulumi.set(__self__, "namespace", namespace)
+        if server is not None:
+            pulumi.set(__self__, "server", server)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultServiceAccount")
+    def default_service_account(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Service account impersonated during the sync operation.
+        """
+        return pulumi.get(self, "default_service_account")
+
+    @default_service_account.setter
+    def default_service_account(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_service_account", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Target namespace for the application's resources. Glob patterns are supported.
+        """
+        return pulumi.get(self, "namespace")
+
+    @namespace.setter
+    def namespace(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "namespace", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def server(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        URL of the destination cluster API server. Glob patterns are supported.
         """
         return pulumi.get(self, "server")
 
@@ -140720,7 +140813,7 @@ class HarRegistryConfigArgsDict(TypedDict):
     """
     firewall_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+    Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
     """
     metadata_cache_ttl: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -140732,7 +140825,7 @@ class HarRegistryConfigArgsDict(TypedDict):
     """
     remote_url_suffix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+    Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
     """
     source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -140766,10 +140859,10 @@ class HarRegistryConfigArgs:
         :param pulumi.Input[_builtins.str] auth_type: Type of authentication for UPSTREAM registry type (UserPassword, Anonymous, AccessKeySecretKey)
         :param pulumi.Input[Sequence[pulumi.Input['HarRegistryConfigAuthArgs']]] auths: Authentication configuration for UPSTREAM registry type
         :param pulumi.Input['HarRegistryConfigDebianConfigArgs'] debian_config: Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
-        :param pulumi.Input[_builtins.str] firewall_mode: Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+        :param pulumi.Input[_builtins.str] firewall_mode: Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
         :param pulumi.Input[_builtins.int] metadata_cache_ttl: Time-to-live in seconds for cached FOUND metadata entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
         :param pulumi.Input[_builtins.int] negative_cache_ttl: Time-to-live in seconds for cached NOT_FOUND entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
-        :param pulumi.Input[_builtins.str] remote_url_suffix: Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+        :param pulumi.Input[_builtins.str] remote_url_suffix: Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
         :param pulumi.Input[_builtins.str] source: Upstream source. Every package type accepts `Custom` (which requires `config.url`). Package types with a built-in default source, which resolves the remote URL for you: `ALPINE` → `Alpine`, `CARGO` → `Crates`, `COMPOSER` → `Packagist`, `CONAN` → `ConanCenter`, `CONDA` → `Anaconda`, `CRAN` → `CRAN`, `DART` → `Pubdev`, `DOCKER` → `Dockerhub` or `AwsEcr`, `GO` → `GoProxy`, `HELM_HTTP` → `HelmChartRepo`, `MAVEN` → `MavenCentral`, `NPM` → `NpmJs`, `NUGET` → `NugetOrg`, `PUPPET` → `PuppetForge`, `PYTHON` → `PyPi`, `RUBY` → `RubyGems`, `TERRAFORM` → `TerraformRegistry`, `WOLFI` → `Wolfi`. `APM`, `DEBIAN`, `GENERIC`, `HELM`, `HUGGINGFACE`, `RAW`, `RPM` and `SWIFT` support `Custom` only, and `TERRAFORM_BACKEND` does not support UPSTREAM registries.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] upstream_proxies: List of upstream proxies for VIRTUAL registry type
         :param pulumi.Input[_builtins.str] url: URL of the upstream (required if type=UPSTREAM & package_type=HELM)
@@ -140848,7 +140941,7 @@ class HarRegistryConfigArgs:
     @pulumi.getter(name="firewallMode")
     def firewall_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+        Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
         """
         return pulumi.get(self, "firewall_mode")
 
@@ -140884,7 +140977,7 @@ class HarRegistryConfigArgs:
     @pulumi.getter(name="remoteUrlSuffix")
     def remote_url_suffix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+        Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
         """
         return pulumi.get(self, "remote_url_suffix")
 
@@ -140932,14 +141025,14 @@ class HarRegistryConfigArgs:
 class HarRegistryConfigAuthArgsDict(TypedDict):
     auth_type: pulumi.Input[_builtins.str]
     """
-    Type of authentication (UserPassword, Anonymous)
+    Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
     """
     access_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     access_key_identifier: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     access_key_secret_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     secret_identifier: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Secret identifier for UserPassword auth type
+    Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
     """
     secret_key_identifier: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     secret_key_secret_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -140949,7 +141042,7 @@ class HarRegistryConfigAuthArgsDict(TypedDict):
     """
     user_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Username for UserPassword auth type
+    User name for UserPassword auth type
     """
 
 @pulumi.input_type
@@ -140965,10 +141058,10 @@ class HarRegistryConfigAuthArgs:
                  secret_space_path: pulumi.Input[Optional[_builtins.str]] = None,
                  user_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] auth_type: Type of authentication (UserPassword, Anonymous)
-        :param pulumi.Input[_builtins.str] secret_identifier: Secret identifier for UserPassword auth type
+        :param pulumi.Input[_builtins.str] auth_type: Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
+        :param pulumi.Input[_builtins.str] secret_identifier: Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
         :param pulumi.Input[_builtins.str] secret_space_path: Secret space path for UserPassword auth type
-        :param pulumi.Input[_builtins.str] user_name: Username for UserPassword auth type
+        :param pulumi.Input[_builtins.str] user_name: User name for UserPassword auth type
         """
         pulumi.set(__self__, "auth_type", auth_type)
         if access_key is not None:
@@ -140992,7 +141085,7 @@ class HarRegistryConfigAuthArgs:
     @pulumi.getter(name="authType")
     def auth_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Type of authentication (UserPassword, Anonymous)
+        Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
         """
         return pulumi.get(self, "auth_type")
 
@@ -141031,7 +141124,7 @@ class HarRegistryConfigAuthArgs:
     @pulumi.getter(name="secretIdentifier")
     def secret_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Secret identifier for UserPassword auth type
+        Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
         """
         return pulumi.get(self, "secret_identifier")
 
@@ -141073,7 +141166,7 @@ class HarRegistryConfigAuthArgs:
     @pulumi.getter(name="userName")
     def user_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Username for UserPassword auth type
+        User name for UserPassword auth type
         """
         return pulumi.get(self, "user_name")
 
@@ -154095,20 +154188,20 @@ class TemplateGitDetailsArgs:
 class TemplateGitImportDetailsArgsDict(TypedDict):
     branch_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Name of the branch.
+    Name of the branch. Required when import*from*git is true.
     """
     connector_ref: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Identifier of the Harness Connector used for importing entity from Git To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
+    Identifier of the Harness Connector used for importing entity from Git. Required when import*from*git is true. To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
     """
     file_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    File path of the Entity in the repository.
+    File path of the Entity in the repository. Required when import*from*git is true.
     """
     is_force_import: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     repo_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Name of the repository.
+    Name of the repository. Required when import*from*git is true.
     """
 
 @pulumi.input_type
@@ -154120,10 +154213,10 @@ class TemplateGitImportDetailsArgs:
                  is_force_import: pulumi.Input[Optional[_builtins.bool]] = None,
                  repo_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] branch_name: Name of the branch.
-        :param pulumi.Input[_builtins.str] connector_ref: Identifier of the Harness Connector used for importing entity from Git To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
-        :param pulumi.Input[_builtins.str] file_path: File path of the Entity in the repository.
-        :param pulumi.Input[_builtins.str] repo_name: Name of the repository.
+        :param pulumi.Input[_builtins.str] branch_name: Name of the branch. Required when import*from*git is true.
+        :param pulumi.Input[_builtins.str] connector_ref: Identifier of the Harness Connector used for importing entity from Git. Required when import*from*git is true. To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
+        :param pulumi.Input[_builtins.str] file_path: File path of the Entity in the repository. Required when import*from*git is true.
+        :param pulumi.Input[_builtins.str] repo_name: Name of the repository. Required when import*from*git is true.
         """
         if branch_name is not None:
             pulumi.set(__self__, "branch_name", branch_name)
@@ -154140,7 +154233,7 @@ class TemplateGitImportDetailsArgs:
     @pulumi.getter(name="branchName")
     def branch_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the branch.
+        Name of the branch. Required when import*from*git is true.
         """
         return pulumi.get(self, "branch_name")
 
@@ -154152,7 +154245,7 @@ class TemplateGitImportDetailsArgs:
     @pulumi.getter(name="connectorRef")
     def connector_ref(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Identifier of the Harness Connector used for importing entity from Git To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
+        Identifier of the Harness Connector used for importing entity from Git. Required when import*from*git is true. To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
         """
         return pulumi.get(self, "connector_ref")
 
@@ -154164,7 +154257,7 @@ class TemplateGitImportDetailsArgs:
     @pulumi.getter(name="filePath")
     def file_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        File path of the Entity in the repository.
+        File path of the Entity in the repository. Required when import*from*git is true.
         """
         return pulumi.get(self, "file_path")
 
@@ -154185,7 +154278,7 @@ class TemplateGitImportDetailsArgs:
     @pulumi.getter(name="repoName")
     def repo_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the repository.
+        Name of the repository. Required when import*from*git is true.
         """
         return pulumi.get(self, "repo_name")
 
@@ -154317,6 +154410,93 @@ class TerraformCloudConnectorCredentialsApiTokenArgs:
     @api_token_ref.setter
     def api_token_ref(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "api_token_ref", value)
+
+
+class TriggersExecutorInfoArgsDict(TypedDict):
+    identifier: pulumi.Input[_builtins.str]
+    """
+    Identifier of the executor principal. For `USER` type, this is the user's UUID (obtain from the Harness user list API). For `SERVICE_ACCOUNT` type, this is the service account identifier string (e.g. `sa005`).
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Type of principal that executes the pipeline when this trigger fires. Valid values: `USER`, `SERVICE_ACCOUNT`.
+    """
+    org_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Org identifier of the `SERVICE_ACCOUNT` executor. Set for org-scoped or project-scoped service accounts. Omit for account-level service accounts.
+    """
+    project_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Project identifier of the `SERVICE_ACCOUNT` executor. Set for project-scoped service accounts. Omit for account-level or org-level service accounts.
+    """
+
+@pulumi.input_type
+class TriggersExecutorInfoArgs:
+    def __init__(__self__, *,
+                 identifier: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] identifier: Identifier of the executor principal. For `USER` type, this is the user's UUID (obtain from the Harness user list API). For `SERVICE_ACCOUNT` type, this is the service account identifier string (e.g. `sa005`).
+        :param pulumi.Input[_builtins.str] type: Type of principal that executes the pipeline when this trigger fires. Valid values: `USER`, `SERVICE_ACCOUNT`.
+        :param pulumi.Input[_builtins.str] org_id: Org identifier of the `SERVICE_ACCOUNT` executor. Set for org-scoped or project-scoped service accounts. Omit for account-level service accounts.
+        :param pulumi.Input[_builtins.str] project_id: Project identifier of the `SERVICE_ACCOUNT` executor. Set for project-scoped service accounts. Omit for account-level or org-level service accounts.
+        """
+        pulumi.set(__self__, "identifier", identifier)
+        pulumi.set(__self__, "type", type)
+        if org_id is not None:
+            pulumi.set(__self__, "org_id", org_id)
+        if project_id is not None:
+            pulumi.set(__self__, "project_id", project_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> pulumi.Input[_builtins.str]:
+        """
+        Identifier of the executor principal. For `USER` type, this is the user's UUID (obtain from the Harness user list API). For `SERVICE_ACCOUNT` type, this is the service account identifier string (e.g. `sa005`).
+        """
+        return pulumi.get(self, "identifier")
+
+    @identifier.setter
+    def identifier(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "identifier", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Type of principal that executes the pipeline when this trigger fires. Valid values: `USER`, `SERVICE_ACCOUNT`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="orgId")
+    def org_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Org identifier of the `SERVICE_ACCOUNT` executor. Set for org-scoped or project-scoped service accounts. Omit for account-level service accounts.
+        """
+        return pulumi.get(self, "org_id")
+
+    @org_id.setter
+    def org_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "org_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Project identifier of the `SERVICE_ACCOUNT` executor. Set for project-scoped service accounts. Omit for account-level or org-level service accounts.
+        """
+        return pulumi.get(self, "project_id")
+
+    @project_id.setter
+    def project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "project_id", value)
 
 
 class UserRoleBindingArgsDict(TypedDict):
@@ -156513,7 +156693,7 @@ class GetGitopsRepoCredCredArgs:
 class GetHarRegistryConfigArgsDict(TypedDict):
     firewall_mode: _builtins.str
     """
-    Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+    Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
     """
     type: _builtins.str
     """
@@ -156529,7 +156709,7 @@ class GetHarRegistryConfigArgsDict(TypedDict):
     """
     debian_config: NotRequired['GetHarRegistryConfigDebianConfigArgsDict']
     """
-    Debian-specific configuration, applicable only when package_type is DEBIAN and config.type is VIRTUAL
+    Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
     """
     metadata_cache_ttl: NotRequired[_builtins.int]
     """
@@ -156541,7 +156721,7 @@ class GetHarRegistryConfigArgsDict(TypedDict):
     """
     remote_url_suffix: NotRequired[_builtins.str]
     """
-    Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+    Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
     """
     source: NotRequired[_builtins.str]
     """
@@ -156571,14 +156751,14 @@ class GetHarRegistryConfigArgs:
                  upstream_proxies: Optional[Sequence[_builtins.str]] = None,
                  url: Optional[_builtins.str] = None):
         """
-        :param _builtins.str firewall_mode: Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+        :param _builtins.str firewall_mode: Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
         :param _builtins.str type: Type of registry (VIRTUAL or UPSTREAM)
         :param _builtins.str auth_type: Type of authentication for UPSTREAM registry type (UserPassword, Anonymous, AccessKeySecretKey)
         :param Sequence['GetHarRegistryConfigAuthArgs'] auths: Authentication configuration for UPSTREAM registry type
-        :param 'GetHarRegistryConfigDebianConfigArgs' debian_config: Debian-specific configuration, applicable only when package_type is DEBIAN and config.type is VIRTUAL
+        :param 'GetHarRegistryConfigDebianConfigArgs' debian_config: Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
         :param _builtins.int metadata_cache_ttl: Time-to-live in seconds for cached FOUND metadata entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
         :param _builtins.int negative_cache_ttl: Time-to-live in seconds for cached NOT_FOUND entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
-        :param _builtins.str remote_url_suffix: Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+        :param _builtins.str remote_url_suffix: Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
         :param _builtins.str source: Upstream source. Every package type accepts `Custom` (which requires `config.url`). Package types with a built-in default source, which resolves the remote URL for you: `ALPINE` → `Alpine`, `CARGO` → `Crates`, `COMPOSER` → `Packagist`, `CONAN` → `ConanCenter`, `CONDA` → `Anaconda`, `CRAN` → `CRAN`, `DART` → `Pubdev`, `DOCKER` → `Dockerhub` or `AwsEcr`, `GO` → `GoProxy`, `HELM_HTTP` → `HelmChartRepo`, `MAVEN` → `MavenCentral`, `NPM` → `NpmJs`, `NUGET` → `NugetOrg`, `PUPPET` → `PuppetForge`, `PYTHON` → `PyPi`, `RUBY` → `RubyGems`, `TERRAFORM` → `TerraformRegistry`, `WOLFI` → `Wolfi`. `APM`, `DEBIAN`, `GENERIC`, `HELM`, `HUGGINGFACE`, `RAW`, `RPM` and `SWIFT` support `Custom` only, and `TERRAFORM_BACKEND` does not support UPSTREAM registries.
         :param Sequence[_builtins.str] upstream_proxies: List of upstream proxies for VIRTUAL registry type
         :param _builtins.str url: URL of the upstream (required if type=UPSTREAM & package_type=HELM)
@@ -156608,7 +156788,7 @@ class GetHarRegistryConfigArgs:
     @pulumi.getter(name="firewallMode")
     def firewall_mode(self) -> _builtins.str:
         """
-        Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+        Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
         """
         return pulumi.get(self, "firewall_mode")
 
@@ -156656,7 +156836,7 @@ class GetHarRegistryConfigArgs:
     @pulumi.getter(name="debianConfig")
     def debian_config(self) -> Optional['GetHarRegistryConfigDebianConfigArgs']:
         """
-        Debian-specific configuration, applicable only when package_type is DEBIAN and config.type is VIRTUAL
+        Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
         """
         return pulumi.get(self, "debian_config")
 
@@ -156692,7 +156872,7 @@ class GetHarRegistryConfigArgs:
     @pulumi.getter(name="remoteUrlSuffix")
     def remote_url_suffix(self) -> Optional[_builtins.str]:
         """
-        Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+        Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
         """
         return pulumi.get(self, "remote_url_suffix")
 
@@ -156740,14 +156920,14 @@ class GetHarRegistryConfigArgs:
 class GetHarRegistryConfigAuthArgsDict(TypedDict):
     auth_type: _builtins.str
     """
-    Type of authentication (UserPassword, Anonymous)
+    Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
     """
     access_key: NotRequired[_builtins.str]
     access_key_identifier: NotRequired[_builtins.str]
     access_key_secret_path: NotRequired[_builtins.str]
     secret_identifier: NotRequired[_builtins.str]
     """
-    Secret identifier for UserPassword auth type
+    Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
     """
     secret_key_identifier: NotRequired[_builtins.str]
     secret_key_secret_path: NotRequired[_builtins.str]
@@ -156773,8 +156953,8 @@ class GetHarRegistryConfigAuthArgs:
                  secret_space_path: Optional[_builtins.str] = None,
                  user_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str auth_type: Type of authentication (UserPassword, Anonymous)
-        :param _builtins.str secret_identifier: Secret identifier for UserPassword auth type
+        :param _builtins.str auth_type: Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
+        :param _builtins.str secret_identifier: Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
         :param _builtins.str secret_space_path: Secret space path for UserPassword auth type
         :param _builtins.str user_name: User name for UserPassword auth type
         """
@@ -156800,7 +156980,7 @@ class GetHarRegistryConfigAuthArgs:
     @pulumi.getter(name="authType")
     def auth_type(self) -> _builtins.str:
         """
-        Type of authentication (UserPassword, Anonymous)
+        Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
         """
         return pulumi.get(self, "auth_type")
 
@@ -156839,7 +157019,7 @@ class GetHarRegistryConfigAuthArgs:
     @pulumi.getter(name="secretIdentifier")
     def secret_identifier(self) -> Optional[_builtins.str]:
         """
-        Secret identifier for UserPassword auth type
+        Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
         """
         return pulumi.get(self, "secret_identifier")
 
@@ -157868,7 +158048,7 @@ class GetPipelineGitDetailsArgsDict(TypedDict):
     """
     store_type: _builtins.str
     """
-    Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+    Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level store_type attribute; kept here for backward compatibility.
     """
 
 @pulumi.input_type
@@ -157894,7 +158074,7 @@ class GetPipelineGitDetailsArgs:
         :param _builtins.str last_commit_id: Last commit identifier (for Git Repositories other than Github). To be provided only when updating Pipeline.
         :param _builtins.str last_object_id: Last object identifier (for Github). To be provided only when updating Pipeline.
         :param _builtins.str repo_name: Name of the repository. Set this when reading a remote pipeline.
-        :param _builtins.str store_type: Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+        :param _builtins.str store_type: Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level store_type attribute; kept here for backward compatibility.
         """
         pulumi.set(__self__, "base_branch", base_branch)
         pulumi.set(__self__, "branch_name", branch_name)
@@ -158019,7 +158199,7 @@ class GetPipelineGitDetailsArgs:
     @pulumi.getter(name="storeType")
     def store_type(self) -> _builtins.str:
         """
-        Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+        Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level store_type attribute; kept here for backward compatibility.
         """
         return pulumi.get(self, "store_type")
 

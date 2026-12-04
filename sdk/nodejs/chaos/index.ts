@@ -10,6 +10,11 @@ export type ActionTemplate = import("./actionTemplate").ActionTemplate;
 export const ActionTemplate: typeof import("./actionTemplate").ActionTemplate = null as any;
 utilities.lazyLoad(exports, ["ActionTemplate"], () => require("./actionTemplate"));
 
+export { CompositeLoadTestArgs, CompositeLoadTestState } from "./compositeLoadTest";
+export type CompositeLoadTest = import("./compositeLoadTest").CompositeLoadTest;
+export const CompositeLoadTest: typeof import("./compositeLoadTest").CompositeLoadTest = null as any;
+utilities.lazyLoad(exports, ["CompositeLoadTest"], () => require("./compositeLoadTest"));
+
 export { ExperimentArgs, ExperimentState } from "./experiment";
 export type Experiment = import("./experiment").Experiment;
 export const Experiment: typeof import("./experiment").Experiment = null as any;
@@ -29,6 +34,11 @@ export { GetActionTemplateArgs, GetActionTemplateResult, GetActionTemplateOutput
 export const getActionTemplate: typeof import("./getActionTemplate").getActionTemplate = null as any;
 export const getActionTemplateOutput: typeof import("./getActionTemplate").getActionTemplateOutput = null as any;
 utilities.lazyLoad(exports, ["getActionTemplate","getActionTemplateOutput"], () => require("./getActionTemplate"));
+
+export { GetCompositeLoadTestArgs, GetCompositeLoadTestResult, GetCompositeLoadTestOutputArgs } from "./getCompositeLoadTest";
+export const getCompositeLoadTest: typeof import("./getCompositeLoadTest").getCompositeLoadTest = null as any;
+export const getCompositeLoadTestOutput: typeof import("./getCompositeLoadTest").getCompositeLoadTestOutput = null as any;
+utilities.lazyLoad(exports, ["getCompositeLoadTest","getCompositeLoadTestOutput"], () => require("./getCompositeLoadTest"));
 
 export { GetExperimentArgs, GetExperimentResult, GetExperimentOutputArgs } from "./getExperiment";
 export const getExperiment: typeof import("./getExperiment").getExperiment = null as any;
@@ -69,6 +79,21 @@ export { GetInfrastructureV2Args, GetInfrastructureV2Result, GetInfrastructureV2
 export const getInfrastructureV2: typeof import("./getInfrastructureV2").getInfrastructureV2 = null as any;
 export const getInfrastructureV2Output: typeof import("./getInfrastructureV2").getInfrastructureV2Output = null as any;
 utilities.lazyLoad(exports, ["getInfrastructureV2","getInfrastructureV2Output"], () => require("./getInfrastructureV2"));
+
+export { GetLoadTestArgs, GetLoadTestResult, GetLoadTestOutputArgs } from "./getLoadTest";
+export const getLoadTest: typeof import("./getLoadTest").getLoadTest = null as any;
+export const getLoadTestOutput: typeof import("./getLoadTest").getLoadTestOutput = null as any;
+utilities.lazyLoad(exports, ["getLoadTest","getLoadTestOutput"], () => require("./getLoadTest"));
+
+export { GetLoadTestTemplateArgs, GetLoadTestTemplateResult, GetLoadTestTemplateOutputArgs } from "./getLoadTestTemplate";
+export const getLoadTestTemplate: typeof import("./getLoadTestTemplate").getLoadTestTemplate = null as any;
+export const getLoadTestTemplateOutput: typeof import("./getLoadTestTemplate").getLoadTestTemplateOutput = null as any;
+utilities.lazyLoad(exports, ["getLoadTestTemplate","getLoadTestTemplateOutput"], () => require("./getLoadTestTemplate"));
+
+export { GetLoadTestTemplateRevisionArgs, GetLoadTestTemplateRevisionResult, GetLoadTestTemplateRevisionOutputArgs } from "./getLoadTestTemplateRevision";
+export const getLoadTestTemplateRevision: typeof import("./getLoadTestTemplateRevision").getLoadTestTemplateRevision = null as any;
+export const getLoadTestTemplateRevisionOutput: typeof import("./getLoadTestTemplateRevision").getLoadTestTemplateRevisionOutput = null as any;
+utilities.lazyLoad(exports, ["getLoadTestTemplateRevision","getLoadTestTemplateRevisionOutput"], () => require("./getLoadTestTemplateRevision"));
 
 export { GetPipelineScanArgs, GetPipelineScanResult, GetPipelineScanOutputArgs } from "./getPipelineScan";
 export const getPipelineScan: typeof import("./getPipelineScan").getPipelineScan = null as any;
@@ -130,6 +155,21 @@ export type InfrastructureV2 = import("./infrastructureV2").InfrastructureV2;
 export const InfrastructureV2: typeof import("./infrastructureV2").InfrastructureV2 = null as any;
 utilities.lazyLoad(exports, ["InfrastructureV2"], () => require("./infrastructureV2"));
 
+export { LoadTestArgs, LoadTestState } from "./loadTest";
+export type LoadTest = import("./loadTest").LoadTest;
+export const LoadTest: typeof import("./loadTest").LoadTest = null as any;
+utilities.lazyLoad(exports, ["LoadTest"], () => require("./loadTest"));
+
+export { LoadTestTemplateArgs, LoadTestTemplateState } from "./loadTestTemplate";
+export type LoadTestTemplate = import("./loadTestTemplate").LoadTestTemplate;
+export const LoadTestTemplate: typeof import("./loadTestTemplate").LoadTestTemplate = null as any;
+utilities.lazyLoad(exports, ["LoadTestTemplate"], () => require("./loadTestTemplate"));
+
+export { LoadTestTemplateRevisionArgs, LoadTestTemplateRevisionState } from "./loadTestTemplateRevision";
+export type LoadTestTemplateRevision = import("./loadTestTemplateRevision").LoadTestTemplateRevision;
+export const LoadTestTemplateRevision: typeof import("./loadTestTemplateRevision").LoadTestTemplateRevision = null as any;
+utilities.lazyLoad(exports, ["LoadTestTemplateRevision"], () => require("./loadTestTemplateRevision"));
+
 export { OnboardingServiceArgs, OnboardingServiceState } from "./onboardingService";
 export type OnboardingService = import("./onboardingService").OnboardingService;
 export const OnboardingService: typeof import("./onboardingService").OnboardingService = null as any;
@@ -177,6 +217,8 @@ const _module = {
         switch (type) {
             case "harness:chaos/actionTemplate:ActionTemplate":
                 return new ActionTemplate(name, <any>undefined, { urn })
+            case "harness:chaos/compositeLoadTest:CompositeLoadTest":
+                return new CompositeLoadTest(name, <any>undefined, { urn })
             case "harness:chaos/experiment:Experiment":
                 return new Experiment(name, <any>undefined, { urn })
             case "harness:chaos/experimentTemplate:ExperimentTemplate":
@@ -195,6 +237,12 @@ const _module = {
                 return new InfrastructureScan(name, <any>undefined, { urn })
             case "harness:chaos/infrastructureV2:InfrastructureV2":
                 return new InfrastructureV2(name, <any>undefined, { urn })
+            case "harness:chaos/loadTest:LoadTest":
+                return new LoadTest(name, <any>undefined, { urn })
+            case "harness:chaos/loadTestTemplate:LoadTestTemplate":
+                return new LoadTestTemplate(name, <any>undefined, { urn })
+            case "harness:chaos/loadTestTemplateRevision:LoadTestTemplateRevision":
+                return new LoadTestTemplateRevision(name, <any>undefined, { urn })
             case "harness:chaos/onboardingService:OnboardingService":
                 return new OnboardingService(name, <any>undefined, { urn })
             case "harness:chaos/pipelineScan:PipelineScan":
@@ -217,6 +265,7 @@ const _module = {
     },
 };
 pulumi.runtime.registerResourceModule("harness", "chaos/actionTemplate", _module)
+pulumi.runtime.registerResourceModule("harness", "chaos/compositeLoadTest", _module)
 pulumi.runtime.registerResourceModule("harness", "chaos/experiment", _module)
 pulumi.runtime.registerResourceModule("harness", "chaos/experimentTemplate", _module)
 pulumi.runtime.registerResourceModule("harness", "chaos/faultTemplate", _module)
@@ -226,6 +275,9 @@ pulumi.runtime.registerResourceModule("harness", "chaos/hubV2", _module)
 pulumi.runtime.registerResourceModule("harness", "chaos/imageRegistry", _module)
 pulumi.runtime.registerResourceModule("harness", "chaos/infrastructureScan", _module)
 pulumi.runtime.registerResourceModule("harness", "chaos/infrastructureV2", _module)
+pulumi.runtime.registerResourceModule("harness", "chaos/loadTest", _module)
+pulumi.runtime.registerResourceModule("harness", "chaos/loadTestTemplate", _module)
+pulumi.runtime.registerResourceModule("harness", "chaos/loadTestTemplateRevision", _module)
 pulumi.runtime.registerResourceModule("harness", "chaos/onboardingService", _module)
 pulumi.runtime.registerResourceModule("harness", "chaos/pipelineScan", _module)
 pulumi.runtime.registerResourceModule("harness", "chaos/probeTemplate", _module)

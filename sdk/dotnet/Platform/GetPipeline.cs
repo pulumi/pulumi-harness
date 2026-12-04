@@ -200,6 +200,10 @@ namespace Pulumi.Harness.Platform
         /// </summary>
         public readonly string ProjectId;
         /// <summary>
+        /// Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+        /// </summary>
+        public readonly string StoreType;
+        /// <summary>
         /// Tags to associate with the resource.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
@@ -232,6 +236,8 @@ namespace Pulumi.Harness.Platform
 
             string projectId,
 
+            string storeType,
+
             ImmutableArray<string> tags,
 
             bool templateApplied,
@@ -247,6 +253,7 @@ namespace Pulumi.Harness.Platform
             Name = name;
             OrgId = orgId;
             ProjectId = projectId;
+            StoreType = storeType;
             Tags = tags;
             TemplateApplied = templateApplied;
             TemplateAppliedPipelineYaml = templateAppliedPipelineYaml;

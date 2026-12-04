@@ -62,6 +62,8 @@ type GetGitopsAgentDeployYamlArgs struct {
 	ArgocdSettings *GetGitopsAgentDeployYamlArgocdSettings `pulumi:"argocdSettings"`
 	// CA data of the GitOps agent, base64 encoded content of ca chain.
 	CaData *string `pulumi:"caData"`
+	// Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+	DisasterRecoveryIdentifier *string `pulumi:"disasterRecoveryIdentifier"`
 	// Identifier of the GitOps agent.
 	Identifier string `pulumi:"identifier"`
 	// The kubernetes namespace where the agent is installed.
@@ -88,6 +90,8 @@ type GetGitopsAgentDeployYamlResult struct {
 	ArgocdSettings *GetGitopsAgentDeployYamlArgocdSettings `pulumi:"argocdSettings"`
 	// CA data of the GitOps agent, base64 encoded content of ca chain.
 	CaData *string `pulumi:"caData"`
+	// Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+	DisasterRecoveryIdentifier *string `pulumi:"disasterRecoveryIdentifier"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
 	// Identifier of the GitOps agent.
@@ -123,6 +127,8 @@ type GetGitopsAgentDeployYamlOutputArgs struct {
 	ArgocdSettings GetGitopsAgentDeployYamlArgocdSettingsPtrInput `pulumi:"argocdSettings"`
 	// CA data of the GitOps agent, base64 encoded content of ca chain.
 	CaData pulumi.StringPtrInput `pulumi:"caData"`
+	// Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+	DisasterRecoveryIdentifier pulumi.StringPtrInput `pulumi:"disasterRecoveryIdentifier"`
 	// Identifier of the GitOps agent.
 	Identifier pulumi.StringInput `pulumi:"identifier"`
 	// The kubernetes namespace where the agent is installed.
@@ -175,6 +181,11 @@ func (o GetGitopsAgentDeployYamlResultOutput) ArgocdSettings() GetGitopsAgentDep
 // CA data of the GitOps agent, base64 encoded content of ca chain.
 func (o GetGitopsAgentDeployYamlResultOutput) CaData() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGitopsAgentDeployYamlResult) *string { return v.CaData }).(pulumi.StringPtrOutput)
+}
+
+// Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+func (o GetGitopsAgentDeployYamlResultOutput) DisasterRecoveryIdentifier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetGitopsAgentDeployYamlResult) *string { return v.DisasterRecoveryIdentifier }).(pulumi.StringPtrOutput)
 }
 
 // The provider-assigned unique ID for this managed resource.

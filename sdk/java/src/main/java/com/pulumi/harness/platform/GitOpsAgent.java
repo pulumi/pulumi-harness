@@ -11,6 +11,8 @@ import com.pulumi.harness.Utilities;
 import com.pulumi.harness.platform.GitOpsAgentArgs;
 import com.pulumi.harness.platform.inputs.GitOpsAgentState;
 import com.pulumi.harness.platform.outputs.GitOpsAgentMetadata;
+import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -106,14 +108,14 @@ public class GitOpsAgent extends com.pulumi.resources.CustomResource {
         return this.accountId;
     }
     /**
-     * Agent token to be used for authentication of the agent with Harness.
+     * Agent token to be used for authentication of the agent with Harness. Not populated when `skipAgentTokenInState` is `true`; use the `harnessPlatformGitopsAgentToken` ephemeral resource to read it instead.
      * 
      */
     @Export(name="agentToken", refs={String.class}, tree="[0]")
     private Output<String> agentToken;
 
     /**
-     * @return Agent token to be used for authentication of the agent with Harness.
+     * @return Agent token to be used for authentication of the agent with Harness. Not populated when `skipAgentTokenInState` is `true`; use the `harnessPlatformGitopsAgentToken` ephemeral resource to read it instead.
      * 
      */
     public Output<String> agentToken() {
@@ -132,6 +134,48 @@ public class GitOpsAgent extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<String>> description() {
         return Codegen.optional(this.description);
+    }
+    /**
+     * Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+     * 
+     */
+    @Export(name="disasterRecoveryIdentifier", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> disasterRecoveryIdentifier;
+
+    /**
+     * @return Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+     * 
+     */
+    public Output<Optional<String>> disasterRecoveryIdentifier() {
+        return Codegen.optional(this.disasterRecoveryIdentifier);
+    }
+    /**
+     * The live Disaster Recovery role of this agent node as reported by the server. Populated by Read/Import only.
+     * 
+     */
+    @Export(name="disasterRecoveryLiveType", refs={String.class}, tree="[0]")
+    private Output<String> disasterRecoveryLiveType;
+
+    /**
+     * @return The live Disaster Recovery role of this agent node as reported by the server. Populated by Read/Import only.
+     * 
+     */
+    public Output<String> disasterRecoveryLiveType() {
+        return this.disasterRecoveryLiveType;
+    }
+    /**
+     * Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: &#34;PRIMARY&#34; &#34;SECONDARY&#34;
+     * 
+     */
+    @Export(name="disasterRecoveryType", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> disasterRecoveryType;
+
+    /**
+     * @return Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: &#34;PRIMARY&#34; &#34;SECONDARY&#34;
+     * 
+     */
+    public Output<Optional<String>> disasterRecoveryType() {
+        return Codegen.optional(this.disasterRecoveryType);
     }
     /**
      * Identifier of the GitOps agent.
@@ -232,6 +276,20 @@ public class GitOpsAgent extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.projectId);
     }
     /**
+     * When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harnessPlatformGitopsAgentToken` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `tokenRotation`.
+     * 
+     */
+    @Export(name="skipAgentTokenInState", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> skipAgentTokenInState;
+
+    /**
+     * @return When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harnessPlatformGitopsAgentToken` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `tokenRotation`.
+     * 
+     */
+    public Output<Optional<Boolean>> skipAgentTokenInState() {
+        return Codegen.optional(this.skipAgentTokenInState);
+    }
+    /**
      * Tags for the GitOps agents. These can be used to search or filter the GitOps agents.
      * 
      */
@@ -244,6 +302,34 @@ public class GitOpsAgent extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<Map<String,String>>> tags() {
         return Codegen.optional(this.tags);
+    }
+    /**
+     * Counts how many times the agent&#39;s credentials were regenerated through `tokenRotation`. It is unknown during a plan that creates the agent or rotates its token, which lets the `generation` input of the `harnessPlatformGitopsAgentToken` ephemeral resource defer the read until after the apply.
+     * 
+     */
+    @Export(name="tokenGeneration", refs={Integer.class}, tree="[0]")
+    private Output<Integer> tokenGeneration;
+
+    /**
+     * @return Counts how many times the agent&#39;s credentials were regenerated through `tokenRotation`. It is unknown during a plan that creates the agent or rotates its token, which lets the `generation` input of the `harnessPlatformGitopsAgentToken` ephemeral resource defer the read until after the apply.
+     * 
+     */
+    public Output<Integer> tokenGeneration() {
+        return this.tokenGeneration;
+    }
+    /**
+     * Rotation counter. Changing this value (increment it by convention) regenerates the agent&#39;s credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skipAgentTokenInState` is `true`; read it with the `harnessPlatformGitopsAgentToken` ephemeral resource.
+     * 
+     */
+    @Export(name="tokenRotation", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> tokenRotation;
+
+    /**
+     * @return Rotation counter. Changing this value (increment it by convention) regenerates the agent&#39;s credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skipAgentTokenInState` is `true`; read it with the `harnessPlatformGitopsAgentToken` ephemeral resource.
+     * 
+     */
+    public Output<Optional<Integer>> tokenRotation() {
+        return Codegen.optional(this.tokenRotation);
     }
     /**
      * Use `MANAGED_ARGO_PROVIDER` for agents in your cluster (recommended). `HOSTED_ARGO_PROVIDER` is for Harness-hosted agents and is not customer-provisioned.
@@ -260,6 +346,20 @@ public class GitOpsAgent extends com.pulumi.resources.CustomResource {
      */
     public Output<String> type() {
         return this.type;
+    }
+    /**
+     * UUID of the GitOps agent. Shared by every Disaster Recovery sibling under the same identifier.
+     * 
+     */
+    @Export(name="uuid", refs={String.class}, tree="[0]")
+    private Output<String> uuid;
+
+    /**
+     * @return UUID of the GitOps agent. Shared by every Disaster Recovery sibling under the same identifier.
+     * 
+     */
+    public Output<String> uuid() {
+        return this.uuid;
     }
 
     /**

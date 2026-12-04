@@ -16,6 +16,8 @@ import (
 //
 // ## Example Usage
 //
+// ### Trigger without executor identity (v1 API)
+//
 // ```go
 // package main
 //
@@ -77,6 +79,283 @@ import (
 //
 // ```
 //
+// ### Trigger with SERVICE_ACCOUNT executor identity — project-scoped (v2 API)
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-harness/sdk/go/harness/platform"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := platform.NewTriggers(ctx, "example_sa", &platform.TriggersArgs{
+//				ExecutorInfo: &platform.TriggersExecutorInfoArgs{
+//					Type:       pulumi.String("SERVICE_ACCOUNT"),
+//					Identifier: pulumi.String("sa005"),
+//					OrgId:      pulumi.String("orgIdentifier"),
+//					ProjectId:  pulumi.String("projectIdentifier"),
+//				},
+//				Identifier: pulumi.String("identifier"),
+//				OrgId:      pulumi.String("orgIdentifier"),
+//				ProjectId:  pulumi.String("projectIdentifier"),
+//				Name:       pulumi.String("name"),
+//				TargetId:   pulumi.String("pipelineIdentifier"),
+//				Yaml: pulumi.String(`trigger:
+//	  name: name
+//	  identifier: identifier
+//	  enabled: true
+//	  orgIdentifier: orgIdentifier
+//	  projectIdentifier: projectIdentifier
+//	  pipelineIdentifier: pipelineIdentifier
+//	  source:
+//	    type: Webhook
+//	    spec:
+//	      type: Github
+//	      spec:
+//	        type: Push
+//	        spec:
+//	          connectorRef: account.myConnector
+//	          repoName: myrepo
+//	          actions: []
+//
+// `),
+//
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Trigger with SERVICE_ACCOUNT executor identity — org-scoped
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-harness/sdk/go/harness/platform"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := platform.NewTriggers(ctx, "example_sa_org", &platform.TriggersArgs{
+//				ExecutorInfo: &platform.TriggersExecutorInfoArgs{
+//					Type:       pulumi.String("SERVICE_ACCOUNT"),
+//					Identifier: pulumi.String("myOrgSA"),
+//					OrgId:      pulumi.String("orgIdentifier"),
+//				},
+//				Identifier: pulumi.String("identifier"),
+//				OrgId:      pulumi.String("orgIdentifier"),
+//				ProjectId:  pulumi.String("projectIdentifier"),
+//				Name:       pulumi.String("name"),
+//				TargetId:   pulumi.String("pipelineIdentifier"),
+//				Yaml: pulumi.String(`trigger:
+//	  name: name
+//	  identifier: identifier
+//	  enabled: true
+//	  orgIdentifier: orgIdentifier
+//	  projectIdentifier: projectIdentifier
+//	  pipelineIdentifier: pipelineIdentifier
+//	  source:
+//	    type: Webhook
+//	    spec:
+//	      type: Github
+//	      spec:
+//	        type: Push
+//	        spec:
+//	          connectorRef: account.myConnector
+//	          repoName: myrepo
+//	          actions: []
+//
+// `),
+//
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Trigger with SERVICE_ACCOUNT executor identity — account-scoped
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-harness/sdk/go/harness/platform"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := platform.NewTriggers(ctx, "example_sa_account", &platform.TriggersArgs{
+//				ExecutorInfo: &platform.TriggersExecutorInfoArgs{
+//					Type:       pulumi.String("SERVICE_ACCOUNT"),
+//					Identifier: pulumi.String("myAccountSA"),
+//				},
+//				Identifier: pulumi.String("identifier"),
+//				OrgId:      pulumi.String("orgIdentifier"),
+//				ProjectId:  pulumi.String("projectIdentifier"),
+//				Name:       pulumi.String("name"),
+//				TargetId:   pulumi.String("pipelineIdentifier"),
+//				Yaml: pulumi.String(`trigger:
+//	  name: name
+//	  identifier: identifier
+//	  enabled: true
+//	  orgIdentifier: orgIdentifier
+//	  projectIdentifier: projectIdentifier
+//	  pipelineIdentifier: pipelineIdentifier
+//	  source:
+//	    type: Webhook
+//	    spec:
+//	      type: Github
+//	      spec:
+//	        type: Push
+//	        spec:
+//	          connectorRef: account.myConnector
+//	          repoName: myrepo
+//	          actions: []
+//
+// `),
+//
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Trigger with USER executor identity (v2 API)
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-harness/sdk/go/harness/platform"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := platform.NewTriggers(ctx, "example_user", &platform.TriggersArgs{
+//				ExecutorInfo: &platform.TriggersExecutorInfoArgs{
+//					Type:       pulumi.String("USER"),
+//					Identifier: pulumi.String("user-uuid"),
+//				},
+//				Identifier: pulumi.String("identifier"),
+//				OrgId:      pulumi.String("orgIdentifier"),
+//				ProjectId:  pulumi.String("projectIdentifier"),
+//				Name:       pulumi.String("name"),
+//				TargetId:   pulumi.String("pipelineIdentifier"),
+//				Yaml: pulumi.String(`trigger:
+//	  name: name
+//	  identifier: identifier
+//	  enabled: true
+//	  orgIdentifier: orgIdentifier
+//	  projectIdentifier: projectIdentifier
+//	  pipelineIdentifier: pipelineIdentifier
+//	  source:
+//	    type: Webhook
+//	    spec:
+//	      type: Github
+//	      spec:
+//	        type: Push
+//	        spec:
+//	          connectorRef: account.myConnector
+//	          repoName: myrepo
+//	          actions: []
+//
+// `),
+//
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## Executor Identity — Behavior and Limitations
+//
+// The `executorInfo` block controls which principal (user or service account) Harness uses to execute the pipeline when this trigger fires. It is a security-sensitive field because the principal's RBAC permissions determine what the pipeline is allowed to do.
+//
+// ### How executor identity works
+//
+// - When `executorInfo` is set, the provider calls the **v2 trigger API** which carries executor identity alongside the trigger YAML.
+// - When `executorInfo` is omitted, the provider calls the **v1 trigger API** which has no executor parameter.
+// - The `executorInfo` block is `Optional` and `Computed`. Once an executor is assigned to a trigger on the Harness server, it is **preserved on every subsequent update** unless you explicitly supply a new valid executor. This is intentional: YAML-only or partial updates must not accidentally wipe a security-sensitive executor identity.
+//
+// ### Changing the executor
+//
+// To change the executor, update the `executorInfo` block with the new principal's type and identifier and apply. The provider will call the v2 API with the new executor and Harness will replace it.
+//
+// ### Removing the executor — not supported via update
+//
+// **Removing the `executorInfo` block from your configuration and applying does not remove the executor from Harness.** The Harness API treats an omitted or null executor in an update request as "leave the existing executor unchanged." This applies regardless of whether the account-level `enforceExecutorIdentityForTriggers` setting is on or off:
+//
+// - **Enforcement OFF** — executor is optional to set or change, but once set it is preserved unless a new valid executor is explicitly provided.
+// - **Enforcement ON** — an executor is required for the trigger to fire; clearing it is not permitted.
+//
+// Because of this, `executorInfo` is `Computed`: after you remove the block from your `.tf` file, Terraform state will continue to reflect what the server reports (the previously assigned executor), and subsequent `pulumi preview` runs will show no diff.
+//
+// **To obtain a trigger with no executor**, you must destroy and recreate the trigger resource:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Importing triggers with an executor
+//
+// When you import a trigger that already has an executor assigned on the Harness server, the executor is fully populated in Terraform state after import. Subsequent plans are clean as long as your configuration includes a matching `executorInfo` block.
+//
+// If you import using a configuration that omits `executorInfo`, Terraform state will still reflect the server's executor (because the schema is `Computed`), and the plan will remain clean — the executor is tracked but not managed by that configuration block.
+//
+// ### Scope rules for SERVICE_ACCOUNT executors
+//
+// | Scope | `orgId` | `projectId` |
+// |---|---|---|
+// | Account-level SA | omit | omit |
+// | Org-level SA | set | omit |
+// | Project-level SA | set | set |
+//
+// Setting `projectId` without `orgId` is rejected at plan time. Setting `orgId` or `projectId` on a `USER` executor is also rejected at plan time.
+//
 // ## Import
 //
 // The `pulumi import` command can be used, for example:
@@ -91,6 +370,8 @@ type Triggers struct {
 
 	// Description of the resource.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
+	// Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforceExecutorIdentityForTriggers` is enabled.
+	ExecutorInfo TriggersExecutorInfoOutput `pulumi:"executorInfo"`
 	// Unique identifier of the resource.
 	Identifier pulumi.StringOutput `pulumi:"identifier"`
 	// if-Match
@@ -160,6 +441,8 @@ func GetTriggers(ctx *pulumi.Context,
 type triggersState struct {
 	// Description of the resource.
 	Description *string `pulumi:"description"`
+	// Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforceExecutorIdentityForTriggers` is enabled.
+	ExecutorInfo *TriggersExecutorInfo `pulumi:"executorInfo"`
 	// Unique identifier of the resource.
 	Identifier *string `pulumi:"identifier"`
 	// if-Match
@@ -185,6 +468,8 @@ type triggersState struct {
 type TriggersState struct {
 	// Description of the resource.
 	Description pulumi.StringPtrInput
+	// Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforceExecutorIdentityForTriggers` is enabled.
+	ExecutorInfo TriggersExecutorInfoPtrInput
 	// Unique identifier of the resource.
 	Identifier pulumi.StringPtrInput
 	// if-Match
@@ -220,6 +505,8 @@ func TriggersExists(ctx *pulumi.Context,
 type triggersArgs struct {
 	// Description of the resource.
 	Description *string `pulumi:"description"`
+	// Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforceExecutorIdentityForTriggers` is enabled.
+	ExecutorInfo *TriggersExecutorInfo `pulumi:"executorInfo"`
 	// Unique identifier of the resource.
 	Identifier string `pulumi:"identifier"`
 	// if-Match
@@ -246,6 +533,8 @@ type triggersArgs struct {
 type TriggersArgs struct {
 	// Description of the resource.
 	Description pulumi.StringPtrInput
+	// Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforceExecutorIdentityForTriggers` is enabled.
+	ExecutorInfo TriggersExecutorInfoPtrInput
 	// Unique identifier of the resource.
 	Identifier pulumi.StringInput
 	// if-Match
@@ -358,6 +647,11 @@ func (o TriggersOutput) ToTriggersOutputWithContext(ctx context.Context) Trigger
 // Description of the resource.
 func (o TriggersOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Triggers) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforceExecutorIdentityForTriggers` is enabled.
+func (o TriggersOutput) ExecutorInfo() TriggersExecutorInfoOutput {
+	return o.ApplyT(func(v *Triggers) TriggersExecutorInfoOutput { return v.ExecutorInfo }).(TriggersExecutorInfoOutput)
 }
 
 // Unique identifier of the resource.

@@ -137,6 +137,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GithubConnector{}
 	case "harness:platform/gitlabConnector:GitlabConnector":
 		r = &GitlabConnector{}
+	case "harness:platform/gitopsAgentDrPromotion:GitopsAgentDrPromotion":
+		r = &GitopsAgentDrPromotion{}
 	case "harness:platform/gitopsAppProject:GitopsAppProject":
 		r = &GitopsAppProject{}
 	case "harness:platform/gitopsAppProjectMapping:GitopsAppProjectMapping":
@@ -604,6 +606,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"harness",
 		"platform/gitlabConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"harness",
+		"platform/gitopsAgentDrPromotion",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

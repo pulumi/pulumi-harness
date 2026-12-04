@@ -6,6 +6,7 @@ package com.pulumi.harness.platform;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.harness.platform.inputs.TriggersExecutorInfoArgs;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
@@ -31,6 +32,21 @@ public final class TriggersArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> description() {
         return Optional.ofNullable(this.description);
+    }
+
+    /**
+     * Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforceExecutorIdentityForTriggers` is enabled.
+     * 
+     */
+    @Import(name="executorInfo")
+    private @Nullable Output<TriggersExecutorInfoArgs> executorInfo;
+
+    /**
+     * @return Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforceExecutorIdentityForTriggers` is enabled.
+     * 
+     */
+    public Optional<Output<TriggersExecutorInfoArgs>> executorInfo() {
+        return Optional.ofNullable(this.executorInfo);
     }
 
     /**
@@ -187,6 +203,7 @@ public final class TriggersArgs extends com.pulumi.resources.ResourceArgs {
 
     private TriggersArgs(TriggersArgs $) {
         this.description = $.description;
+        this.executorInfo = $.executorInfo;
         this.identifier = $.identifier;
         this.ifMatch = $.ifMatch;
         this.ignoreError = $.ignoreError;
@@ -236,6 +253,27 @@ public final class TriggersArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder description(String description) {
             return description(Output.of(description));
+        }
+
+        /**
+         * @param executorInfo Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforceExecutorIdentityForTriggers` is enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder executorInfo(@Nullable Output<TriggersExecutorInfoArgs> executorInfo) {
+            $.executorInfo = executorInfo;
+            return this;
+        }
+
+        /**
+         * @param executorInfo Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforceExecutorIdentityForTriggers` is enabled.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder executorInfo(TriggersExecutorInfoArgs executorInfo) {
+            return executorInfo(Output.of(executorInfo));
         }
 
         /**

@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['TriggersArgs', 'Triggers']
 
@@ -25,6 +27,7 @@ class TriggersArgs:
                  target_id: pulumi.Input[_builtins.str],
                  yaml: pulumi.Input[_builtins.str],
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 executor_info: pulumi.Input[Optional['TriggersExecutorInfoArgs']] = None,
                  if_match: pulumi.Input[Optional[_builtins.str]] = None,
                  ignore_error: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -39,6 +42,7 @@ class TriggersArgs:
         :param pulumi.Input[_builtins.str] target_id: Identifier of the target pipeline
         :param pulumi.Input[_builtins.str] yaml: trigger yaml. In YAML, to reference an entity at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference an entity at the account scope, prefix 'account` to the expression: account.{identifier}. For eg, to reference a connector with identifier 'connectorId' at the organization scope in a stage mention it as connectorRef: org.connectorId.
         :param pulumi.Input[_builtins.str] description: Description of the resource.
+        :param pulumi.Input['TriggersExecutorInfoArgs'] executor_info: Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforce_executor_identity_for_triggers` is enabled.
         :param pulumi.Input[_builtins.str] if_match: if-Match
         :param pulumi.Input[_builtins.bool] ignore_error: ignore error default false
         :param pulumi.Input[_builtins.str] name: Name of the resource.
@@ -52,6 +56,8 @@ class TriggersArgs:
         pulumi.set(__self__, "yaml", yaml)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if executor_info is not None:
+            pulumi.set(__self__, "executor_info", executor_info)
         if if_match is not None:
             pulumi.set(__self__, "if_match", if_match)
         if ignore_error is not None:
@@ -136,6 +142,18 @@ class TriggersArgs:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="executorInfo")
+    def executor_info(self) -> pulumi.Input[Optional['TriggersExecutorInfoArgs']]:
+        """
+        Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforce_executor_identity_for_triggers` is enabled.
+        """
+        return pulumi.get(self, "executor_info")
+
+    @executor_info.setter
+    def executor_info(self, value: pulumi.Input[Optional['TriggersExecutorInfoArgs']]):
+        pulumi.set(self, "executor_info", value)
+
+    @_builtins.property
     @pulumi.getter(name="ifMatch")
     def if_match(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -200,6 +218,7 @@ class TriggersArgs:
 class _TriggersState:
     def __init__(__self__, *,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 executor_info: pulumi.Input[Optional['TriggersExecutorInfoArgs']] = None,
                  identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  if_match: pulumi.Input[Optional[_builtins.str]] = None,
                  ignore_error: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -214,6 +233,7 @@ class _TriggersState:
         Input properties used for looking up and filtering Triggers resources.
 
         :param pulumi.Input[_builtins.str] description: Description of the resource.
+        :param pulumi.Input['TriggersExecutorInfoArgs'] executor_info: Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforce_executor_identity_for_triggers` is enabled.
         :param pulumi.Input[_builtins.str] identifier: Unique identifier of the resource.
         :param pulumi.Input[_builtins.str] if_match: if-Match
         :param pulumi.Input[_builtins.bool] ignore_error: ignore error default false
@@ -227,6 +247,8 @@ class _TriggersState:
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if executor_info is not None:
+            pulumi.set(__self__, "executor_info", executor_info)
         if identifier is not None:
             pulumi.set(__self__, "identifier", identifier)
         if if_match is not None:
@@ -259,6 +281,18 @@ class _TriggersState:
     @description.setter
     def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="executorInfo")
+    def executor_info(self) -> pulumi.Input[Optional['TriggersExecutorInfoArgs']]:
+        """
+        Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforce_executor_identity_for_triggers` is enabled.
+        """
+        return pulumi.get(self, "executor_info")
+
+    @executor_info.setter
+    def executor_info(self, value: pulumi.Input[Optional['TriggersExecutorInfoArgs']]):
+        pulumi.set(self, "executor_info", value)
 
     @_builtins.property
     @pulumi.getter
@@ -388,6 +422,7 @@ class Triggers(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 executor_info: pulumi.Input[Optional[Union['TriggersExecutorInfoArgs', 'TriggersExecutorInfoArgsDict', 'outputs.TriggersExecutorInfo']]] = None,
                  identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  if_match: pulumi.Input[Optional[_builtins.str]] = None,
                  ignore_error: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -403,6 +438,8 @@ class Triggers(pulumi.CustomResource):
         Resource for creating triggers in Harness.
 
         ## Example Usage
+
+        ### Trigger without executor identity (v1 API)
 
         ```python
         import pulumi
@@ -448,6 +485,198 @@ class Triggers(pulumi.CustomResource):
         \"\"\")
         ```
 
+        ### Trigger with SERVICE_ACCOUNT executor identity — project-scoped (v2 API)
+
+        ```python
+        import pulumi
+        import pulumi_harness as harness
+
+        example_sa = harness.platform.Triggers("example_sa",
+            executor_info={
+                "type": "SERVICE_ACCOUNT",
+                "identifier": "sa005",
+                "org_id": "orgIdentifier",
+                "project_id": "projectIdentifier",
+            },
+            identifier="identifier",
+            org_id="orgIdentifier",
+            project_id="projectIdentifier",
+            name="name",
+            target_id="pipelineIdentifier",
+            yaml=\"\"\"trigger:
+          name: name
+          identifier: identifier
+          enabled: true
+          orgIdentifier: orgIdentifier
+          projectIdentifier: projectIdentifier
+          pipelineIdentifier: pipelineIdentifier
+          source:
+            type: Webhook
+            spec:
+              type: Github
+              spec:
+                type: Push
+                spec:
+                  connectorRef: account.myConnector
+                  repoName: myrepo
+                  actions: []
+        \"\"\")
+        ```
+
+        ### Trigger with SERVICE_ACCOUNT executor identity — org-scoped
+
+        ```python
+        import pulumi
+        import pulumi_harness as harness
+
+        example_sa_org = harness.platform.Triggers("example_sa_org",
+            executor_info={
+                "type": "SERVICE_ACCOUNT",
+                "identifier": "myOrgSA",
+                "org_id": "orgIdentifier",
+            },
+            identifier="identifier",
+            org_id="orgIdentifier",
+            project_id="projectIdentifier",
+            name="name",
+            target_id="pipelineIdentifier",
+            yaml=\"\"\"trigger:
+          name: name
+          identifier: identifier
+          enabled: true
+          orgIdentifier: orgIdentifier
+          projectIdentifier: projectIdentifier
+          pipelineIdentifier: pipelineIdentifier
+          source:
+            type: Webhook
+            spec:
+              type: Github
+              spec:
+                type: Push
+                spec:
+                  connectorRef: account.myConnector
+                  repoName: myrepo
+                  actions: []
+        \"\"\")
+        ```
+
+        ### Trigger with SERVICE_ACCOUNT executor identity — account-scoped
+
+        ```python
+        import pulumi
+        import pulumi_harness as harness
+
+        example_sa_account = harness.platform.Triggers("example_sa_account",
+            executor_info={
+                "type": "SERVICE_ACCOUNT",
+                "identifier": "myAccountSA",
+            },
+            identifier="identifier",
+            org_id="orgIdentifier",
+            project_id="projectIdentifier",
+            name="name",
+            target_id="pipelineIdentifier",
+            yaml=\"\"\"trigger:
+          name: name
+          identifier: identifier
+          enabled: true
+          orgIdentifier: orgIdentifier
+          projectIdentifier: projectIdentifier
+          pipelineIdentifier: pipelineIdentifier
+          source:
+            type: Webhook
+            spec:
+              type: Github
+              spec:
+                type: Push
+                spec:
+                  connectorRef: account.myConnector
+                  repoName: myrepo
+                  actions: []
+        \"\"\")
+        ```
+
+        ### Trigger with USER executor identity (v2 API)
+
+        ```python
+        import pulumi
+        import pulumi_harness as harness
+
+        example_user = harness.platform.Triggers("example_user",
+            executor_info={
+                "type": "USER",
+                "identifier": "user-uuid",
+            },
+            identifier="identifier",
+            org_id="orgIdentifier",
+            project_id="projectIdentifier",
+            name="name",
+            target_id="pipelineIdentifier",
+            yaml=\"\"\"trigger:
+          name: name
+          identifier: identifier
+          enabled: true
+          orgIdentifier: orgIdentifier
+          projectIdentifier: projectIdentifier
+          pipelineIdentifier: pipelineIdentifier
+          source:
+            type: Webhook
+            spec:
+              type: Github
+              spec:
+                type: Push
+                spec:
+                  connectorRef: account.myConnector
+                  repoName: myrepo
+                  actions: []
+        \"\"\")
+        ```
+
+        ## Executor Identity — Behavior and Limitations
+
+        The `executor_info` block controls which principal (user or service account) Harness uses to execute the pipeline when this trigger fires. It is a security-sensitive field because the principal's RBAC permissions determine what the pipeline is allowed to do.
+
+        ### How executor identity works
+
+        - When `executor_info` is set, the provider calls the **v2 trigger API** which carries executor identity alongside the trigger YAML.
+        - When `executor_info` is omitted, the provider calls the **v1 trigger API** which has no executor parameter.
+        - The `executor_info` block is `Optional` and `Computed`. Once an executor is assigned to a trigger on the Harness server, it is **preserved on every subsequent update** unless you explicitly supply a new valid executor. This is intentional: YAML-only or partial updates must not accidentally wipe a security-sensitive executor identity.
+
+        ### Changing the executor
+
+        To change the executor, update the `executor_info` block with the new principal's type and identifier and apply. The provider will call the v2 API with the new executor and Harness will replace it.
+
+        ### Removing the executor — not supported via update
+
+        **Removing the `executor_info` block from your configuration and applying does not remove the executor from Harness.** The Harness API treats an omitted or null executor in an update request as "leave the existing executor unchanged." This applies regardless of whether the account-level `enforce_executor_identity_for_triggers` setting is on or off:
+
+        - **Enforcement OFF** — executor is optional to set or change, but once set it is preserved unless a new valid executor is explicitly provided.
+        - **Enforcement ON** — an executor is required for the trigger to fire; clearing it is not permitted.
+
+        Because of this, `executor_info` is `Computed`: after you remove the block from your `.tf` file, Terraform state will continue to reflect what the server reports (the previously assigned executor), and subsequent `pulumi preview` runs will show no diff.
+
+        **To obtain a trigger with no executor**, you must destroy and recreate the trigger resource:
+
+        ```python
+        import pulumi
+        ```
+
+        ### Importing triggers with an executor
+
+        When you import a trigger that already has an executor assigned on the Harness server, the executor is fully populated in Terraform state after import. Subsequent plans are clean as long as your configuration includes a matching `executor_info` block.
+
+        If you import using a configuration that omits `executor_info`, Terraform state will still reflect the server's executor (because the schema is `Computed`), and the plan will remain clean — the executor is tracked but not managed by that configuration block.
+
+        ### Scope rules for SERVICE_ACCOUNT executors
+
+        | Scope | `org_id` | `project_id` |
+        |---|---|---|
+        | Account-level SA | omit | omit |
+        | Org-level SA | set | omit |
+        | Project-level SA | set | set |
+
+        Setting `project_id` without `org_id` is rejected at plan time. Setting `org_id` or `project_id` on a `USER` executor is also rejected at plan time.
+
         ## Import
 
         The `pulumi import` command can be used, for example:
@@ -462,6 +691,7 @@ class Triggers(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: Description of the resource.
+        :param pulumi.Input[Union['TriggersExecutorInfoArgs', 'TriggersExecutorInfoArgsDict', 'outputs.TriggersExecutorInfo']] executor_info: Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforce_executor_identity_for_triggers` is enabled.
         :param pulumi.Input[_builtins.str] identifier: Unique identifier of the resource.
         :param pulumi.Input[_builtins.str] if_match: if-Match
         :param pulumi.Input[_builtins.bool] ignore_error: ignore error default false
@@ -484,6 +714,8 @@ class Triggers(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Trigger without executor identity (v1 API)
+
         ```python
         import pulumi
         import pulumi_harness as harness
@@ -527,6 +759,198 @@ class Triggers(pulumi.CustomResource):
 
         \"\"\")
         ```
+
+        ### Trigger with SERVICE_ACCOUNT executor identity — project-scoped (v2 API)
+
+        ```python
+        import pulumi
+        import pulumi_harness as harness
+
+        example_sa = harness.platform.Triggers("example_sa",
+            executor_info={
+                "type": "SERVICE_ACCOUNT",
+                "identifier": "sa005",
+                "org_id": "orgIdentifier",
+                "project_id": "projectIdentifier",
+            },
+            identifier="identifier",
+            org_id="orgIdentifier",
+            project_id="projectIdentifier",
+            name="name",
+            target_id="pipelineIdentifier",
+            yaml=\"\"\"trigger:
+          name: name
+          identifier: identifier
+          enabled: true
+          orgIdentifier: orgIdentifier
+          projectIdentifier: projectIdentifier
+          pipelineIdentifier: pipelineIdentifier
+          source:
+            type: Webhook
+            spec:
+              type: Github
+              spec:
+                type: Push
+                spec:
+                  connectorRef: account.myConnector
+                  repoName: myrepo
+                  actions: []
+        \"\"\")
+        ```
+
+        ### Trigger with SERVICE_ACCOUNT executor identity — org-scoped
+
+        ```python
+        import pulumi
+        import pulumi_harness as harness
+
+        example_sa_org = harness.platform.Triggers("example_sa_org",
+            executor_info={
+                "type": "SERVICE_ACCOUNT",
+                "identifier": "myOrgSA",
+                "org_id": "orgIdentifier",
+            },
+            identifier="identifier",
+            org_id="orgIdentifier",
+            project_id="projectIdentifier",
+            name="name",
+            target_id="pipelineIdentifier",
+            yaml=\"\"\"trigger:
+          name: name
+          identifier: identifier
+          enabled: true
+          orgIdentifier: orgIdentifier
+          projectIdentifier: projectIdentifier
+          pipelineIdentifier: pipelineIdentifier
+          source:
+            type: Webhook
+            spec:
+              type: Github
+              spec:
+                type: Push
+                spec:
+                  connectorRef: account.myConnector
+                  repoName: myrepo
+                  actions: []
+        \"\"\")
+        ```
+
+        ### Trigger with SERVICE_ACCOUNT executor identity — account-scoped
+
+        ```python
+        import pulumi
+        import pulumi_harness as harness
+
+        example_sa_account = harness.platform.Triggers("example_sa_account",
+            executor_info={
+                "type": "SERVICE_ACCOUNT",
+                "identifier": "myAccountSA",
+            },
+            identifier="identifier",
+            org_id="orgIdentifier",
+            project_id="projectIdentifier",
+            name="name",
+            target_id="pipelineIdentifier",
+            yaml=\"\"\"trigger:
+          name: name
+          identifier: identifier
+          enabled: true
+          orgIdentifier: orgIdentifier
+          projectIdentifier: projectIdentifier
+          pipelineIdentifier: pipelineIdentifier
+          source:
+            type: Webhook
+            spec:
+              type: Github
+              spec:
+                type: Push
+                spec:
+                  connectorRef: account.myConnector
+                  repoName: myrepo
+                  actions: []
+        \"\"\")
+        ```
+
+        ### Trigger with USER executor identity (v2 API)
+
+        ```python
+        import pulumi
+        import pulumi_harness as harness
+
+        example_user = harness.platform.Triggers("example_user",
+            executor_info={
+                "type": "USER",
+                "identifier": "user-uuid",
+            },
+            identifier="identifier",
+            org_id="orgIdentifier",
+            project_id="projectIdentifier",
+            name="name",
+            target_id="pipelineIdentifier",
+            yaml=\"\"\"trigger:
+          name: name
+          identifier: identifier
+          enabled: true
+          orgIdentifier: orgIdentifier
+          projectIdentifier: projectIdentifier
+          pipelineIdentifier: pipelineIdentifier
+          source:
+            type: Webhook
+            spec:
+              type: Github
+              spec:
+                type: Push
+                spec:
+                  connectorRef: account.myConnector
+                  repoName: myrepo
+                  actions: []
+        \"\"\")
+        ```
+
+        ## Executor Identity — Behavior and Limitations
+
+        The `executor_info` block controls which principal (user or service account) Harness uses to execute the pipeline when this trigger fires. It is a security-sensitive field because the principal's RBAC permissions determine what the pipeline is allowed to do.
+
+        ### How executor identity works
+
+        - When `executor_info` is set, the provider calls the **v2 trigger API** which carries executor identity alongside the trigger YAML.
+        - When `executor_info` is omitted, the provider calls the **v1 trigger API** which has no executor parameter.
+        - The `executor_info` block is `Optional` and `Computed`. Once an executor is assigned to a trigger on the Harness server, it is **preserved on every subsequent update** unless you explicitly supply a new valid executor. This is intentional: YAML-only or partial updates must not accidentally wipe a security-sensitive executor identity.
+
+        ### Changing the executor
+
+        To change the executor, update the `executor_info` block with the new principal's type and identifier and apply. The provider will call the v2 API with the new executor and Harness will replace it.
+
+        ### Removing the executor — not supported via update
+
+        **Removing the `executor_info` block from your configuration and applying does not remove the executor from Harness.** The Harness API treats an omitted or null executor in an update request as "leave the existing executor unchanged." This applies regardless of whether the account-level `enforce_executor_identity_for_triggers` setting is on or off:
+
+        - **Enforcement OFF** — executor is optional to set or change, but once set it is preserved unless a new valid executor is explicitly provided.
+        - **Enforcement ON** — an executor is required for the trigger to fire; clearing it is not permitted.
+
+        Because of this, `executor_info` is `Computed`: after you remove the block from your `.tf` file, Terraform state will continue to reflect what the server reports (the previously assigned executor), and subsequent `pulumi preview` runs will show no diff.
+
+        **To obtain a trigger with no executor**, you must destroy and recreate the trigger resource:
+
+        ```python
+        import pulumi
+        ```
+
+        ### Importing triggers with an executor
+
+        When you import a trigger that already has an executor assigned on the Harness server, the executor is fully populated in Terraform state after import. Subsequent plans are clean as long as your configuration includes a matching `executor_info` block.
+
+        If you import using a configuration that omits `executor_info`, Terraform state will still reflect the server's executor (because the schema is `Computed`), and the plan will remain clean — the executor is tracked but not managed by that configuration block.
+
+        ### Scope rules for SERVICE_ACCOUNT executors
+
+        | Scope | `org_id` | `project_id` |
+        |---|---|---|
+        | Account-level SA | omit | omit |
+        | Org-level SA | set | omit |
+        | Project-level SA | set | set |
+
+        Setting `project_id` without `org_id` is rejected at plan time. Setting `org_id` or `project_id` on a `USER` executor is also rejected at plan time.
 
         ## Import
 
@@ -555,6 +979,7 @@ class Triggers(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 executor_info: pulumi.Input[Optional[Union['TriggersExecutorInfoArgs', 'TriggersExecutorInfoArgsDict', 'outputs.TriggersExecutorInfo']]] = None,
                  identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  if_match: pulumi.Input[Optional[_builtins.str]] = None,
                  ignore_error: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -575,6 +1000,7 @@ class Triggers(pulumi.CustomResource):
             __props__ = TriggersArgs.__new__(TriggersArgs)
 
             __props__.__dict__["description"] = description
+            __props__.__dict__["executor_info"] = executor_info
             if identifier is None and not opts.urn:
                 raise TypeError("Missing required property 'identifier'")
             __props__.__dict__["identifier"] = identifier
@@ -606,6 +1032,7 @@ class Triggers(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            executor_info: pulumi.Input[Optional[Union['TriggersExecutorInfoArgs', 'TriggersExecutorInfoArgsDict', 'outputs.TriggersExecutorInfo']]] = None,
             identifier: pulumi.Input[Optional[_builtins.str]] = None,
             if_match: pulumi.Input[Optional[_builtins.str]] = None,
             ignore_error: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -624,6 +1051,7 @@ class Triggers(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: Description of the resource.
+        :param pulumi.Input[Union['TriggersExecutorInfoArgs', 'TriggersExecutorInfoArgsDict', 'outputs.TriggersExecutorInfo']] executor_info: Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforce_executor_identity_for_triggers` is enabled.
         :param pulumi.Input[_builtins.str] identifier: Unique identifier of the resource.
         :param pulumi.Input[_builtins.str] if_match: if-Match
         :param pulumi.Input[_builtins.bool] ignore_error: ignore error default false
@@ -640,6 +1068,7 @@ class Triggers(pulumi.CustomResource):
         __props__ = _TriggersState.__new__(_TriggersState)
 
         __props__.__dict__["description"] = description
+        __props__.__dict__["executor_info"] = executor_info
         __props__.__dict__["identifier"] = identifier
         __props__.__dict__["if_match"] = if_match
         __props__.__dict__["ignore_error"] = ignore_error
@@ -656,6 +1085,7 @@ class Triggers(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            executor_info: pulumi.Input[Optional[Union['TriggersExecutorInfoArgs', 'TriggersExecutorInfoArgsDict', 'outputs.TriggersExecutorInfo']]] = None,
             identifier: pulumi.Input[Optional[_builtins.str]] = None,
             if_match: pulumi.Input[Optional[_builtins.str]] = None,
             ignore_error: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -668,6 +1098,7 @@ class Triggers(pulumi.CustomResource):
             yaml: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["description"] = description
+        __props__["executorInfo"] = executor_info
         __props__["identifier"] = identifier
         __props__["ifMatch"] = if_match
         __props__["ignoreError"] = ignore_error
@@ -687,6 +1118,14 @@ class Triggers(pulumi.CustomResource):
         Description of the resource.
         """
         return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="executorInfo")
+    def executor_info(self) -> pulumi.Output['outputs.TriggersExecutorInfo']:
+        """
+        Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforce_executor_identity_for_triggers` is enabled.
+        """
+        return pulumi.get(self, "executor_info")
 
     @_builtins.property
     @pulumi.getter

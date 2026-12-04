@@ -51,14 +51,14 @@ public final class HarRegistryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Configuration for the registry
+     * Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
      * 
      */
     @Import(name="configs")
     private @Nullable Output<List<HarRegistryConfigArgs>> configs;
 
     /**
-     * @return Configuration for the registry
+     * @return Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
      * 
      */
     public Optional<Output<List<HarRegistryConfigArgs>>> configs() {
@@ -141,14 +141,14 @@ public final class HarRegistryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Parent reference for the registry (required for creation)
+     * Parent reference for the registry
      * 
      */
     @Import(name="parentRef", required=true)
     private Output<String> parentRef;
 
     /**
-     * @return Parent reference for the registry (required for creation)
+     * @return Parent reference for the registry
      * 
      */
     public Output<String> parentRef() {
@@ -156,14 +156,44 @@ public final class HarRegistryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Space reference for the registry (required for creation)
+     * Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+     * 
+     */
+    @Import(name="policyRefs")
+    private @Nullable Output<List<String>> policyRefs;
+
+    /**
+     * @return Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+     * 
+     */
+    public Optional<Output<List<String>>> policyRefs() {
+        return Optional.ofNullable(this.policyRefs);
+    }
+
+    /**
+     * Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+     * 
+     */
+    @Import(name="scanners")
+    private @Nullable Output<List<String>> scanners;
+
+    /**
+     * @return Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+     * 
+     */
+    public Optional<Output<List<String>>> scanners() {
+        return Optional.ofNullable(this.scanners);
+    }
+
+    /**
+     * Space reference for the registry
      * 
      */
     @Import(name="spaceRef", required=true)
     private Output<String> spaceRef;
 
     /**
-     * @return Space reference for the registry (required for creation)
+     * @return Space reference for the registry
      * 
      */
     public Output<String> spaceRef() {
@@ -182,6 +212,8 @@ public final class HarRegistryArgs extends com.pulumi.resources.ResourceArgs {
         this.metadata = $.metadata;
         this.packageType = $.packageType;
         this.parentRef = $.parentRef;
+        this.policyRefs = $.policyRefs;
+        this.scanners = $.scanners;
         this.spaceRef = $.spaceRef;
     }
 
@@ -266,7 +298,7 @@ public final class HarRegistryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configs Configuration for the registry
+         * @param configs Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
          * 
          * @return builder
          * 
@@ -277,7 +309,7 @@ public final class HarRegistryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configs Configuration for the registry
+         * @param configs Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
          * 
          * @return builder
          * 
@@ -287,7 +319,7 @@ public final class HarRegistryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configs Configuration for the registry
+         * @param configs Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
          * 
          * @return builder
          * 
@@ -402,7 +434,7 @@ public final class HarRegistryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parentRef Parent reference for the registry (required for creation)
+         * @param parentRef Parent reference for the registry
          * 
          * @return builder
          * 
@@ -413,7 +445,7 @@ public final class HarRegistryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parentRef Parent reference for the registry (required for creation)
+         * @param parentRef Parent reference for the registry
          * 
          * @return builder
          * 
@@ -423,7 +455,69 @@ public final class HarRegistryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spaceRef Space reference for the registry (required for creation)
+         * @param policyRefs Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder policyRefs(@Nullable Output<List<String>> policyRefs) {
+            $.policyRefs = policyRefs;
+            return this;
+        }
+
+        /**
+         * @param policyRefs Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder policyRefs(List<String> policyRefs) {
+            return policyRefs(Output.of(policyRefs));
+        }
+
+        /**
+         * @param policyRefs Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder policyRefs(String... policyRefs) {
+            return policyRefs(List.of(policyRefs));
+        }
+
+        /**
+         * @param scanners Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder scanners(@Nullable Output<List<String>> scanners) {
+            $.scanners = scanners;
+            return this;
+        }
+
+        /**
+         * @param scanners Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder scanners(List<String> scanners) {
+            return scanners(Output.of(scanners));
+        }
+
+        /**
+         * @param scanners Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder scanners(String... scanners) {
+            return scanners(List.of(scanners));
+        }
+
+        /**
+         * @param spaceRef Space reference for the registry
          * 
          * @return builder
          * 
@@ -434,7 +528,7 @@ public final class HarRegistryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spaceRef Space reference for the registry (required for creation)
+         * @param spaceRef Space reference for the registry
          * 
          * @return builder
          * 

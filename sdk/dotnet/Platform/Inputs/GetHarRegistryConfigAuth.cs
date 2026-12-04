@@ -27,13 +27,13 @@ namespace Pulumi.Harness.Platform.Inputs
         public string? AccessKeySecretPath { get; set; }
 
         /// <summary>
-        /// Type of authentication (UserPassword, Anonymous)
+        /// Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
         /// </summary>
         [Input("authType", required: true)]
         public string AuthType { get; set; } = null!;
 
         /// <summary>
-        /// Secret identifier for UserPassword auth type
+        /// Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
         /// </summary>
         [Input("secretIdentifier")]
         public string? SecretIdentifier { get; set; }

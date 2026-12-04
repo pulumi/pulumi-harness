@@ -71,6 +71,21 @@ public final class GetGitopsAgentDeployYamlPlainArgs extends com.pulumi.resource
     }
 
     /**
+     * Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+     * 
+     */
+    @Import(name="disasterRecoveryIdentifier")
+    private @Nullable String disasterRecoveryIdentifier;
+
+    /**
+     * @return Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+     * 
+     */
+    public Optional<String> disasterRecoveryIdentifier() {
+        return Optional.ofNullable(this.disasterRecoveryIdentifier);
+    }
+
+    /**
      * Identifier of the GitOps agent.
      * 
      */
@@ -181,6 +196,7 @@ public final class GetGitopsAgentDeployYamlPlainArgs extends com.pulumi.resource
         this.accountId = $.accountId;
         this.argocdSettings = $.argocdSettings;
         this.caData = $.caData;
+        this.disasterRecoveryIdentifier = $.disasterRecoveryIdentifier;
         this.identifier = $.identifier;
         this.namespace = $.namespace;
         this.orgId = $.orgId;
@@ -241,6 +257,17 @@ public final class GetGitopsAgentDeployYamlPlainArgs extends com.pulumi.resource
          */
         public Builder caData(@Nullable String caData) {
             $.caData = caData;
+            return this;
+        }
+
+        /**
+         * @param disasterRecoveryIdentifier Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disasterRecoveryIdentifier(@Nullable String disasterRecoveryIdentifier) {
+            $.disasterRecoveryIdentifier = disasterRecoveryIdentifier;
             return this;
         }
 

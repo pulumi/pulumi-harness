@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 
 __all__ = [
     'GetTriggersResult',
@@ -26,10 +27,13 @@ class GetTriggersResult:
     """
     A collection of values returned by getTriggers.
     """
-    def __init__(__self__, description=None, id=None, identifier=None, ignore_error=None, name=None, org_id=None, project_id=None, tags=None, target_id=None, yaml=None):
+    def __init__(__self__, description=None, executor_infos=None, id=None, identifier=None, ignore_error=None, name=None, org_id=None, project_id=None, tags=None, target_id=None, webhook_url=None, yaml=None):
         if description and not isinstance(description, str):
             raise TypeError("Expected argument 'description' to be a str")
         pulumi.set(__self__, "description", description)
+        if executor_infos and not isinstance(executor_infos, list):
+            raise TypeError("Expected argument 'executor_infos' to be a list")
+        pulumi.set(__self__, "executor_infos", executor_infos)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -54,6 +58,9 @@ class GetTriggersResult:
         if target_id and not isinstance(target_id, str):
             raise TypeError("Expected argument 'target_id' to be a str")
         pulumi.set(__self__, "target_id", target_id)
+        if webhook_url and not isinstance(webhook_url, str):
+            raise TypeError("Expected argument 'webhook_url' to be a str")
+        pulumi.set(__self__, "webhook_url", webhook_url)
         if yaml and not isinstance(yaml, str):
             raise TypeError("Expected argument 'yaml' to be a str")
         pulumi.set(__self__, "yaml", yaml)
@@ -65,6 +72,14 @@ class GetTriggersResult:
         Description of the resource.
         """
         return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="executorInfos")
+    def executor_infos(self) -> Sequence['outputs.GetTriggersExecutorInfoResult']:
+        """
+        Executor identity assigned to this trigger on the Harness server. Empty if no executor is set.
+        """
+        return pulumi.get(self, "executor_infos")
 
     @_builtins.property
     @pulumi.getter
@@ -131,6 +146,14 @@ class GetTriggersResult:
         return pulumi.get(self, "target_id")
 
     @_builtins.property
+    @pulumi.getter(name="webhookUrl")
+    def webhook_url(self) -> _builtins.str:
+        """
+        The webhook URL for the trigger.
+        """
+        return pulumi.get(self, "webhook_url")
+
+    @_builtins.property
     @pulumi.getter
     def yaml(self) -> _builtins.str:
         """
@@ -146,6 +169,7 @@ class AwaitableGetTriggersResult(GetTriggersResult):
             yield self
         return GetTriggersResult(
             description=self.description,
+            executor_infos=self.executor_infos,
             id=self.id,
             identifier=self.identifier,
             ignore_error=self.ignore_error,
@@ -154,6 +178,7 @@ class AwaitableGetTriggersResult(GetTriggersResult):
             project_id=self.project_id,
             tags=self.tags,
             target_id=self.target_id,
+            webhook_url=self.webhook_url,
             yaml=self.yaml)
 
 
@@ -167,6 +192,8 @@ def get_triggers(identifier: Optional[_builtins.str] = None,
     """
     Data source for retrieving a Harness trigger.
 
+    The `executor_info` attribute is always populated from the Harness server when an executor has been assigned to the trigger. If no executor is set on the server, `executor_info` is empty.
+
     ## Example Usage
 
     ```python
@@ -177,6 +204,7 @@ def get_triggers(identifier: Optional[_builtins.str] = None,
         org_id="org_id",
         project_id="project_id",
         target_id="pipeline_id")
+    pulumi.export("executorType", example.executor_infos[0].type if len(example.executor_infos) > 0 else "none")
     ```
 
 
@@ -199,6 +227,7 @@ def get_triggers(identifier: Optional[_builtins.str] = None,
 
     return AwaitableGetTriggersResult(
         description=pulumi.get(__ret__, 'description'),
+        executor_infos=pulumi.get(__ret__, 'executor_infos'),
         id=pulumi.get(__ret__, 'id'),
         identifier=pulumi.get(__ret__, 'identifier'),
         ignore_error=pulumi.get(__ret__, 'ignore_error'),
@@ -207,6 +236,7 @@ def get_triggers(identifier: Optional[_builtins.str] = None,
         project_id=pulumi.get(__ret__, 'project_id'),
         tags=pulumi.get(__ret__, 'tags'),
         target_id=pulumi.get(__ret__, 'target_id'),
+        webhook_url=pulumi.get(__ret__, 'webhook_url'),
         yaml=pulumi.get(__ret__, 'yaml'))
 def get_triggers_output(identifier: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         ignore_error: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
@@ -218,6 +248,8 @@ def get_triggers_output(identifier: pulumi.Input[Optional[Optional[_builtins.str
     """
     Data source for retrieving a Harness trigger.
 
+    The `executor_info` attribute is always populated from the Harness server when an executor has been assigned to the trigger. If no executor is set on the server, `executor_info` is empty.
+
     ## Example Usage
 
     ```python
@@ -228,6 +260,7 @@ def get_triggers_output(identifier: pulumi.Input[Optional[Optional[_builtins.str
         org_id="org_id",
         project_id="project_id",
         target_id="pipeline_id")
+    pulumi.export("executorType", example.executor_infos[0].type if len(example.executor_infos) > 0 else "none")
     ```
 
 
@@ -249,6 +282,7 @@ def get_triggers_output(identifier: pulumi.Input[Optional[Optional[_builtins.str
     __ret__ = pulumi.runtime.invoke_output('harness:platform/getTriggers:getTriggers', __args__, opts=opts, typ=GetTriggersResult)
     return __ret__.apply(lambda __response__: GetTriggersResult(
         description=pulumi.get(__response__, 'description'),
+        executor_infos=pulumi.get(__response__, 'executor_infos'),
         id=pulumi.get(__response__, 'id'),
         identifier=pulumi.get(__response__, 'identifier'),
         ignore_error=pulumi.get(__response__, 'ignore_error'),
@@ -257,4 +291,5 @@ def get_triggers_output(identifier: pulumi.Input[Optional[Optional[_builtins.str
         project_id=pulumi.get(__response__, 'project_id'),
         tags=pulumi.get(__response__, 'tags'),
         target_id=pulumi.get(__response__, 'target_id'),
+        webhook_url=pulumi.get(__response__, 'webhook_url'),
         yaml=pulumi.get(__response__, 'yaml')))

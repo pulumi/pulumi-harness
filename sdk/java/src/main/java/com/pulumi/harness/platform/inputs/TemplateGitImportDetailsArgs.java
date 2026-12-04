@@ -17,14 +17,14 @@ public final class TemplateGitImportDetailsArgs extends com.pulumi.resources.Res
     public static final TemplateGitImportDetailsArgs Empty = new TemplateGitImportDetailsArgs();
 
     /**
-     * Name of the branch.
+     * Name of the branch. Required when import*from*git is true.
      * 
      */
     @Import(name="branchName")
     private @Nullable Output<String> branchName;
 
     /**
-     * @return Name of the branch.
+     * @return Name of the branch. Required when import*from*git is true.
      * 
      */
     public Optional<Output<String>> branchName() {
@@ -32,14 +32,14 @@ public final class TemplateGitImportDetailsArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Identifier of the Harness Connector used for importing entity from Git To reference a connector at the organization scope, prefix &#39;org&#39; to the expression: org.{identifier}. To reference a connector at the account scope, prefix &#39;account` to the expression: account.{identifier}.
+     * Identifier of the Harness Connector used for importing entity from Git. Required when import*from*git is true. To reference a connector at the organization scope, prefix &#39;org&#39; to the expression: org.{identifier}. To reference a connector at the account scope, prefix &#39;account` to the expression: account.{identifier}.
      * 
      */
     @Import(name="connectorRef")
     private @Nullable Output<String> connectorRef;
 
     /**
-     * @return Identifier of the Harness Connector used for importing entity from Git To reference a connector at the organization scope, prefix &#39;org&#39; to the expression: org.{identifier}. To reference a connector at the account scope, prefix &#39;account` to the expression: account.{identifier}.
+     * @return Identifier of the Harness Connector used for importing entity from Git. Required when import*from*git is true. To reference a connector at the organization scope, prefix &#39;org&#39; to the expression: org.{identifier}. To reference a connector at the account scope, prefix &#39;account` to the expression: account.{identifier}.
      * 
      */
     public Optional<Output<String>> connectorRef() {
@@ -47,14 +47,14 @@ public final class TemplateGitImportDetailsArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * File path of the Entity in the repository.
+     * File path of the Entity in the repository. Required when import*from*git is true.
      * 
      */
     @Import(name="filePath")
     private @Nullable Output<String> filePath;
 
     /**
-     * @return File path of the Entity in the repository.
+     * @return File path of the Entity in the repository. Required when import*from*git is true.
      * 
      */
     public Optional<Output<String>> filePath() {
@@ -69,14 +69,14 @@ public final class TemplateGitImportDetailsArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Name of the repository.
+     * Name of the repository. Required when import*from*git is true.
      * 
      */
     @Import(name="repoName")
     private @Nullable Output<String> repoName;
 
     /**
-     * @return Name of the repository.
+     * @return Name of the repository. Required when import*from*git is true.
      * 
      */
     public Optional<Output<String>> repoName() {
@@ -112,7 +112,7 @@ public final class TemplateGitImportDetailsArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param branchName Name of the branch.
+         * @param branchName Name of the branch. Required when import*from*git is true.
          * 
          * @return builder
          * 
@@ -123,7 +123,7 @@ public final class TemplateGitImportDetailsArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param branchName Name of the branch.
+         * @param branchName Name of the branch. Required when import*from*git is true.
          * 
          * @return builder
          * 
@@ -133,7 +133,7 @@ public final class TemplateGitImportDetailsArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param connectorRef Identifier of the Harness Connector used for importing entity from Git To reference a connector at the organization scope, prefix &#39;org&#39; to the expression: org.{identifier}. To reference a connector at the account scope, prefix &#39;account` to the expression: account.{identifier}.
+         * @param connectorRef Identifier of the Harness Connector used for importing entity from Git. Required when import*from*git is true. To reference a connector at the organization scope, prefix &#39;org&#39; to the expression: org.{identifier}. To reference a connector at the account scope, prefix &#39;account` to the expression: account.{identifier}.
          * 
          * @return builder
          * 
@@ -144,7 +144,7 @@ public final class TemplateGitImportDetailsArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param connectorRef Identifier of the Harness Connector used for importing entity from Git To reference a connector at the organization scope, prefix &#39;org&#39; to the expression: org.{identifier}. To reference a connector at the account scope, prefix &#39;account` to the expression: account.{identifier}.
+         * @param connectorRef Identifier of the Harness Connector used for importing entity from Git. Required when import*from*git is true. To reference a connector at the organization scope, prefix &#39;org&#39; to the expression: org.{identifier}. To reference a connector at the account scope, prefix &#39;account` to the expression: account.{identifier}.
          * 
          * @return builder
          * 
@@ -154,7 +154,7 @@ public final class TemplateGitImportDetailsArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param filePath File path of the Entity in the repository.
+         * @param filePath File path of the Entity in the repository. Required when import*from*git is true.
          * 
          * @return builder
          * 
@@ -165,7 +165,7 @@ public final class TemplateGitImportDetailsArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param filePath File path of the Entity in the repository.
+         * @param filePath File path of the Entity in the repository. Required when import*from*git is true.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class TemplateGitImportDetailsArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param repoName Name of the repository.
+         * @param repoName Name of the repository. Required when import*from*git is true.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class TemplateGitImportDetailsArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param repoName Name of the repository.
+         * @param repoName Name of the repository. Required when import*from*git is true.
          * 
          * @return builder
          * 

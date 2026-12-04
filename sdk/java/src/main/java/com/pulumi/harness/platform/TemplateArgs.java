@@ -88,14 +88,14 @@ public final class TemplateArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Contains Git Information for importing entities from Git
+     * Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
      * 
      */
     @Import(name="gitImportDetails")
     private @Nullable Output<TemplateGitImportDetailsArgs> gitImportDetails;
 
     /**
-     * @return Contains Git Information for importing entities from Git
+     * @return Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
      * 
      */
     public Optional<Output<TemplateGitImportDetailsArgs>> gitImportDetails() {
@@ -118,14 +118,14 @@ public final class TemplateArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Flag to set if importing from Git
+     * Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
      * 
      */
     @Import(name="importFromGit")
     private @Nullable Output<Boolean> importFromGit;
 
     /**
-     * @return Flag to set if importing from Git
+     * @return Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
      * 
      */
     public Optional<Output<Boolean>> importFromGit() {
@@ -381,7 +381,7 @@ public final class TemplateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gitImportDetails Contains Git Information for importing entities from Git
+         * @param gitImportDetails Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
          * 
          * @return builder
          * 
@@ -392,7 +392,7 @@ public final class TemplateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gitImportDetails Contains Git Information for importing entities from Git
+         * @param gitImportDetails Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
          * 
          * @return builder
          * 
@@ -423,7 +423,7 @@ public final class TemplateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param importFromGit Flag to set if importing from Git
+         * @param importFromGit Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
          * 
          * @return builder
          * 
@@ -434,7 +434,7 @@ public final class TemplateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param importFromGit Flag to set if importing from Git
+         * @param importFromGit Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
          * 
          * @return builder
          * 

@@ -81,7 +81,7 @@ namespace Pulumi.Harness.Platform
         public Output<Outputs.TemplateGitDetails> GitDetails { get; private set; } = null!;
 
         /// <summary>
-        /// Contains Git Information for importing entities from Git
+        /// Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
         /// </summary>
         [Output("gitImportDetails")]
         public Output<Outputs.TemplateGitImportDetails?> GitImportDetails { get; private set; } = null!;
@@ -93,7 +93,7 @@ namespace Pulumi.Harness.Platform
         public Output<string> Identifier { get; private set; } = null!;
 
         /// <summary>
-        /// Flag to set if importing from Git
+        /// Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
         /// </summary>
         [Output("importFromGit")]
         public Output<bool?> ImportFromGit { get; private set; } = null!;
@@ -219,7 +219,7 @@ namespace Pulumi.Harness.Platform
         public Input<Inputs.TemplateGitDetailsArgs>? GitDetails { get; set; }
 
         /// <summary>
-        /// Contains Git Information for importing entities from Git
+        /// Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
         /// </summary>
         [Input("gitImportDetails")]
         public Input<Inputs.TemplateGitImportDetailsArgs>? GitImportDetails { get; set; }
@@ -231,7 +231,7 @@ namespace Pulumi.Harness.Platform
         public Input<string> Identifier { get; set; } = null!;
 
         /// <summary>
-        /// Flag to set if importing from Git
+        /// Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
         /// </summary>
         [Input("importFromGit")]
         public Input<bool>? ImportFromGit { get; set; }
@@ -324,7 +324,7 @@ namespace Pulumi.Harness.Platform
         public Input<Inputs.TemplateGitDetailsGetArgs>? GitDetails { get; set; }
 
         /// <summary>
-        /// Contains Git Information for importing entities from Git
+        /// Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
         /// </summary>
         [Input("gitImportDetails")]
         public Input<Inputs.TemplateGitImportDetailsGetArgs>? GitImportDetails { get; set; }
@@ -336,7 +336,7 @@ namespace Pulumi.Harness.Platform
         public Input<string>? Identifier { get; set; }
 
         /// <summary>
-        /// Flag to set if importing from Git
+        /// Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
         /// </summary>
         [Input("importFromGit")]
         public Input<bool>? ImportFromGit { get; set; }

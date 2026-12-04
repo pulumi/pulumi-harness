@@ -24796,6 +24796,8 @@ type GitopsAppProjectProjectSpec struct {
 	ClusterResourceWhitelists []GitopsAppProjectProjectSpecClusterResourceWhitelist `pulumi:"clusterResourceWhitelists"`
 	// Description of the Argo project.
 	Description *string `pulumi:"description"`
+	// Service accounts impersonated for application syncs to each destination. Maps to Argo CD spec.destinationServiceAccounts.
+	DestinationServiceAccounts []GitopsAppProjectProjectSpecDestinationServiceAccount `pulumi:"destinationServiceAccounts"`
 	// Allowed destinations for applications in this Argo project.
 	Destinations []GitopsAppProjectProjectSpecDestination `pulumi:"destinations"`
 	// Namespace resource blacklist for the Argo project.
@@ -24836,6 +24838,8 @@ type GitopsAppProjectProjectSpecArgs struct {
 	ClusterResourceWhitelists GitopsAppProjectProjectSpecClusterResourceWhitelistArrayInput `pulumi:"clusterResourceWhitelists"`
 	// Description of the Argo project.
 	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Service accounts impersonated for application syncs to each destination. Maps to Argo CD spec.destinationServiceAccounts.
+	DestinationServiceAccounts GitopsAppProjectProjectSpecDestinationServiceAccountArrayInput `pulumi:"destinationServiceAccounts"`
 	// Allowed destinations for applications in this Argo project.
 	Destinations GitopsAppProjectProjectSpecDestinationArrayInput `pulumi:"destinations"`
 	// Namespace resource blacklist for the Argo project.
@@ -24926,6 +24930,13 @@ func (o GitopsAppProjectProjectSpecOutput) ClusterResourceWhitelists() GitopsApp
 // Description of the Argo project.
 func (o GitopsAppProjectProjectSpecOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GitopsAppProjectProjectSpec) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Service accounts impersonated for application syncs to each destination. Maps to Argo CD spec.destinationServiceAccounts.
+func (o GitopsAppProjectProjectSpecOutput) DestinationServiceAccounts() GitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput {
+	return o.ApplyT(func(v GitopsAppProjectProjectSpec) []GitopsAppProjectProjectSpecDestinationServiceAccount {
+		return v.DestinationServiceAccounts
+	}).(GitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput)
 }
 
 // Allowed destinations for applications in this Argo project.
@@ -25329,6 +25340,121 @@ func (o GitopsAppProjectProjectSpecDestinationArrayOutput) Index(i pulumi.IntInp
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GitopsAppProjectProjectSpecDestination {
 		return vs[0].([]GitopsAppProjectProjectSpecDestination)[vs[1].(int)]
 	}).(GitopsAppProjectProjectSpecDestinationOutput)
+}
+
+type GitopsAppProjectProjectSpecDestinationServiceAccount struct {
+	// Service account impersonated during the sync operation.
+	DefaultServiceAccount *string `pulumi:"defaultServiceAccount"`
+	// Target namespace for the application's resources. Glob patterns are supported.
+	Namespace *string `pulumi:"namespace"`
+	// URL of the destination cluster API server. Glob patterns are supported.
+	Server *string `pulumi:"server"`
+}
+
+// GitopsAppProjectProjectSpecDestinationServiceAccountInput is an input type that accepts GitopsAppProjectProjectSpecDestinationServiceAccountArgs and GitopsAppProjectProjectSpecDestinationServiceAccountOutput values.
+// You can construct a concrete instance of `GitopsAppProjectProjectSpecDestinationServiceAccountInput` via:
+//
+//	GitopsAppProjectProjectSpecDestinationServiceAccountArgs{...}
+type GitopsAppProjectProjectSpecDestinationServiceAccountInput interface {
+	pulumi.Input
+
+	ToGitopsAppProjectProjectSpecDestinationServiceAccountOutput() GitopsAppProjectProjectSpecDestinationServiceAccountOutput
+	ToGitopsAppProjectProjectSpecDestinationServiceAccountOutputWithContext(context.Context) GitopsAppProjectProjectSpecDestinationServiceAccountOutput
+}
+
+type GitopsAppProjectProjectSpecDestinationServiceAccountArgs struct {
+	// Service account impersonated during the sync operation.
+	DefaultServiceAccount pulumi.StringPtrInput `pulumi:"defaultServiceAccount"`
+	// Target namespace for the application's resources. Glob patterns are supported.
+	Namespace pulumi.StringPtrInput `pulumi:"namespace"`
+	// URL of the destination cluster API server. Glob patterns are supported.
+	Server pulumi.StringPtrInput `pulumi:"server"`
+}
+
+func (GitopsAppProjectProjectSpecDestinationServiceAccountArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GitopsAppProjectProjectSpecDestinationServiceAccount)(nil)).Elem()
+}
+
+func (i GitopsAppProjectProjectSpecDestinationServiceAccountArgs) ToGitopsAppProjectProjectSpecDestinationServiceAccountOutput() GitopsAppProjectProjectSpecDestinationServiceAccountOutput {
+	return i.ToGitopsAppProjectProjectSpecDestinationServiceAccountOutputWithContext(context.Background())
+}
+
+func (i GitopsAppProjectProjectSpecDestinationServiceAccountArgs) ToGitopsAppProjectProjectSpecDestinationServiceAccountOutputWithContext(ctx context.Context) GitopsAppProjectProjectSpecDestinationServiceAccountOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GitopsAppProjectProjectSpecDestinationServiceAccountOutput)
+}
+
+// GitopsAppProjectProjectSpecDestinationServiceAccountArrayInput is an input type that accepts GitopsAppProjectProjectSpecDestinationServiceAccountArray and GitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput values.
+// You can construct a concrete instance of `GitopsAppProjectProjectSpecDestinationServiceAccountArrayInput` via:
+//
+//	GitopsAppProjectProjectSpecDestinationServiceAccountArray{ GitopsAppProjectProjectSpecDestinationServiceAccountArgs{...} }
+type GitopsAppProjectProjectSpecDestinationServiceAccountArrayInput interface {
+	pulumi.Input
+
+	ToGitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput() GitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput
+	ToGitopsAppProjectProjectSpecDestinationServiceAccountArrayOutputWithContext(context.Context) GitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput
+}
+
+type GitopsAppProjectProjectSpecDestinationServiceAccountArray []GitopsAppProjectProjectSpecDestinationServiceAccountInput
+
+func (GitopsAppProjectProjectSpecDestinationServiceAccountArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GitopsAppProjectProjectSpecDestinationServiceAccount)(nil)).Elem()
+}
+
+func (i GitopsAppProjectProjectSpecDestinationServiceAccountArray) ToGitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput() GitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput {
+	return i.ToGitopsAppProjectProjectSpecDestinationServiceAccountArrayOutputWithContext(context.Background())
+}
+
+func (i GitopsAppProjectProjectSpecDestinationServiceAccountArray) ToGitopsAppProjectProjectSpecDestinationServiceAccountArrayOutputWithContext(ctx context.Context) GitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput)
+}
+
+type GitopsAppProjectProjectSpecDestinationServiceAccountOutput struct{ *pulumi.OutputState }
+
+func (GitopsAppProjectProjectSpecDestinationServiceAccountOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GitopsAppProjectProjectSpecDestinationServiceAccount)(nil)).Elem()
+}
+
+func (o GitopsAppProjectProjectSpecDestinationServiceAccountOutput) ToGitopsAppProjectProjectSpecDestinationServiceAccountOutput() GitopsAppProjectProjectSpecDestinationServiceAccountOutput {
+	return o
+}
+
+func (o GitopsAppProjectProjectSpecDestinationServiceAccountOutput) ToGitopsAppProjectProjectSpecDestinationServiceAccountOutputWithContext(ctx context.Context) GitopsAppProjectProjectSpecDestinationServiceAccountOutput {
+	return o
+}
+
+// Service account impersonated during the sync operation.
+func (o GitopsAppProjectProjectSpecDestinationServiceAccountOutput) DefaultServiceAccount() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GitopsAppProjectProjectSpecDestinationServiceAccount) *string { return v.DefaultServiceAccount }).(pulumi.StringPtrOutput)
+}
+
+// Target namespace for the application's resources. Glob patterns are supported.
+func (o GitopsAppProjectProjectSpecDestinationServiceAccountOutput) Namespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GitopsAppProjectProjectSpecDestinationServiceAccount) *string { return v.Namespace }).(pulumi.StringPtrOutput)
+}
+
+// URL of the destination cluster API server. Glob patterns are supported.
+func (o GitopsAppProjectProjectSpecDestinationServiceAccountOutput) Server() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GitopsAppProjectProjectSpecDestinationServiceAccount) *string { return v.Server }).(pulumi.StringPtrOutput)
+}
+
+type GitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput struct{ *pulumi.OutputState }
+
+func (GitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GitopsAppProjectProjectSpecDestinationServiceAccount)(nil)).Elem()
+}
+
+func (o GitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput) ToGitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput() GitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput {
+	return o
+}
+
+func (o GitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput) ToGitopsAppProjectProjectSpecDestinationServiceAccountArrayOutputWithContext(ctx context.Context) GitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput {
+	return o
+}
+
+func (o GitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput) Index(i pulumi.IntInput) GitopsAppProjectProjectSpecDestinationServiceAccountOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GitopsAppProjectProjectSpecDestinationServiceAccount {
+		return vs[0].([]GitopsAppProjectProjectSpecDestinationServiceAccount)[vs[1].(int)]
+	}).(GitopsAppProjectProjectSpecDestinationServiceAccountOutput)
 }
 
 type GitopsAppProjectProjectSpecNamespaceResourceBlacklist struct {
@@ -83792,127 +83918,6 @@ func (o GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGene
 	}).(GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmFileParameterOutput)
 }
 
-type GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameter struct {
-	// Determines whether to tell Helm to interpret booleans and numbers as strings.
-	ForceString *bool `pulumi:"forceString"`
-	// Name of the Helm parameter.
-	Name *string `pulumi:"name"`
-	// Value of the Helm parameter.
-	Value *string `pulumi:"value"`
-}
-
-// GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterInput is an input type that accepts GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArgs and GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput values.
-// You can construct a concrete instance of `GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterInput` via:
-//
-//	GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArgs{...}
-type GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterInput interface {
-	pulumi.Input
-
-	ToGitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput() GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput
-	ToGitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutputWithContext(context.Context) GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput
-}
-
-type GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArgs struct {
-	// Determines whether to tell Helm to interpret booleans and numbers as strings.
-	ForceString pulumi.BoolPtrInput `pulumi:"forceString"`
-	// Name of the Helm parameter.
-	Name pulumi.StringPtrInput `pulumi:"name"`
-	// Value of the Helm parameter.
-	Value pulumi.StringPtrInput `pulumi:"value"`
-}
-
-func (GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameter)(nil)).Elem()
-}
-
-func (i GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArgs) ToGitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput() GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput {
-	return i.ToGitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutputWithContext(context.Background())
-}
-
-func (i GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArgs) ToGitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutputWithContext(ctx context.Context) GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput)
-}
-
-// GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayInput is an input type that accepts GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArray and GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput values.
-// You can construct a concrete instance of `GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayInput` via:
-//
-//	GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArray{ GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArgs{...} }
-type GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayInput interface {
-	pulumi.Input
-
-	ToGitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput() GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput
-	ToGitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutputWithContext(context.Context) GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput
-}
-
-type GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArray []GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterInput
-
-func (GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameter)(nil)).Elem()
-}
-
-func (i GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArray) ToGitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput() GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput {
-	return i.ToGitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutputWithContext(context.Background())
-}
-
-func (i GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArray) ToGitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutputWithContext(ctx context.Context) GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput)
-}
-
-type GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput struct{ *pulumi.OutputState }
-
-func (GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameter)(nil)).Elem()
-}
-
-func (o GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput) ToGitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput() GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput {
-	return o
-}
-
-func (o GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput) ToGitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutputWithContext(ctx context.Context) GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput {
-	return o
-}
-
-// Determines whether to tell Helm to interpret booleans and numbers as strings.
-func (o GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput) ForceString() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameter) *bool {
-		return v.ForceString
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Name of the Helm parameter.
-func (o GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameter) *string {
-		return v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// Value of the Helm parameter.
-func (o GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameter) *string {
-		return v.Value
-	}).(pulumi.StringPtrOutput)
-}
-
-type GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput struct{ *pulumi.OutputState }
-
-func (GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameter)(nil)).Elem()
-}
-
-func (o GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput) ToGitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput() GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput {
-	return o
-}
-
-func (o GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput) ToGitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutputWithContext(ctx context.Context) GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput {
-	return o
-}
-
-func (o GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput) Index(i pulumi.IntInput) GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameter {
-		return vs[0].([]GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameter)[vs[1].(int)]
-	}).(GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AppDynamicsConnectorApiTokenInput)(nil)).Elem(), AppDynamicsConnectorApiTokenArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AppDynamicsConnectorApiTokenPtrInput)(nil)).Elem(), AppDynamicsConnectorApiTokenArgs{})
@@ -84243,6 +84248,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GitopsAppProjectProjectSpecClusterResourceWhitelistArrayInput)(nil)).Elem(), GitopsAppProjectProjectSpecClusterResourceWhitelistArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GitopsAppProjectProjectSpecDestinationInput)(nil)).Elem(), GitopsAppProjectProjectSpecDestinationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GitopsAppProjectProjectSpecDestinationArrayInput)(nil)).Elem(), GitopsAppProjectProjectSpecDestinationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GitopsAppProjectProjectSpecDestinationServiceAccountInput)(nil)).Elem(), GitopsAppProjectProjectSpecDestinationServiceAccountArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GitopsAppProjectProjectSpecDestinationServiceAccountArrayInput)(nil)).Elem(), GitopsAppProjectProjectSpecDestinationServiceAccountArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GitopsAppProjectProjectSpecNamespaceResourceBlacklistInput)(nil)).Elem(), GitopsAppProjectProjectSpecNamespaceResourceBlacklistArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GitopsAppProjectProjectSpecNamespaceResourceBlacklistArrayInput)(nil)).Elem(), GitopsAppProjectProjectSpecNamespaceResourceBlacklistArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GitopsAppProjectProjectSpecNamespaceResourceWhitelistInput)(nil)).Elem(), GitopsAppProjectProjectSpecNamespaceResourceWhitelistArgs{})
@@ -84911,8 +84918,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmPtrInput)(nil)).Elem(), GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmFileParameterInput)(nil)).Elem(), GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmFileParameterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmFileParameterArrayInput)(nil)).Elem(), GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmFileParameterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterInput)(nil)).Elem(), GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayInput)(nil)).Elem(), GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArray{})
 	pulumi.RegisterOutputType(AppDynamicsConnectorApiTokenOutput{})
 	pulumi.RegisterOutputType(AppDynamicsConnectorApiTokenPtrOutput{})
 	pulumi.RegisterOutputType(AppDynamicsConnectorUsernamePasswordOutput{})
@@ -85242,6 +85247,8 @@ func init() {
 	pulumi.RegisterOutputType(GitopsAppProjectProjectSpecClusterResourceWhitelistArrayOutput{})
 	pulumi.RegisterOutputType(GitopsAppProjectProjectSpecDestinationOutput{})
 	pulumi.RegisterOutputType(GitopsAppProjectProjectSpecDestinationArrayOutput{})
+	pulumi.RegisterOutputType(GitopsAppProjectProjectSpecDestinationServiceAccountOutput{})
+	pulumi.RegisterOutputType(GitopsAppProjectProjectSpecDestinationServiceAccountArrayOutput{})
 	pulumi.RegisterOutputType(GitopsAppProjectProjectSpecNamespaceResourceBlacklistOutput{})
 	pulumi.RegisterOutputType(GitopsAppProjectProjectSpecNamespaceResourceBlacklistArrayOutput{})
 	pulumi.RegisterOutputType(GitopsAppProjectProjectSpecNamespaceResourceWhitelistOutput{})
@@ -85910,6 +85917,4 @@ func init() {
 	pulumi.RegisterOutputType(GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmPtrOutput{})
 	pulumi.RegisterOutputType(GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmFileParameterOutput{})
 	pulumi.RegisterOutputType(GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmFileParameterArrayOutput{})
-	pulumi.RegisterOutputType(GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterOutput{})
-	pulumi.RegisterOutputType(GitopsApplicationsetApplicationsetSpecGeneratorMatrixGeneratorMatrixGeneratorPullRequestTemplateSpecSourceHelmParameterArrayOutput{})
 }

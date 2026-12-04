@@ -17,11 +17,11 @@ namespace Pulumi.Harness.Platform.Outputs
         public readonly string? AccessKeyIdentifier;
         public readonly string? AccessKeySecretPath;
         /// <summary>
-        /// Type of authentication (UserPassword, Anonymous)
+        /// Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
         /// </summary>
         public readonly string AuthType;
         /// <summary>
-        /// Secret identifier for UserPassword auth type
+        /// Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
         /// </summary>
         public readonly string? SecretIdentifier;
         public readonly string? SecretKeyIdentifier;

@@ -49,14 +49,14 @@ public final class GetHarRegistryPlainArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
-     * Configuration for the registry
+     * Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
      * 
      */
     @Import(name="configs")
     private @Nullable List<GetHarRegistryConfig> configs;
 
     /**
-     * @return Configuration for the registry
+     * @return Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
      * 
      */
     public Optional<List<GetHarRegistryConfig>> configs() {
@@ -139,6 +139,36 @@ public final class GetHarRegistryPlainArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
+     * Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+     * 
+     */
+    @Import(name="policyRefs")
+    private @Nullable List<String> policyRefs;
+
+    /**
+     * @return Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+     * 
+     */
+    public Optional<List<String>> policyRefs() {
+        return Optional.ofNullable(this.policyRefs);
+    }
+
+    /**
+     * Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+     * 
+     */
+    @Import(name="scanners")
+    private @Nullable List<String> scanners;
+
+    /**
+     * @return Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+     * 
+     */
+    public Optional<List<String>> scanners() {
+        return Optional.ofNullable(this.scanners);
+    }
+
+    /**
      * Space reference for the registry
      * 
      */
@@ -164,6 +194,8 @@ public final class GetHarRegistryPlainArgs extends com.pulumi.resources.InvokeAr
         this.metadata = $.metadata;
         this.packageType = $.packageType;
         this.parentRef = $.parentRef;
+        this.policyRefs = $.policyRefs;
+        this.scanners = $.scanners;
         this.spaceRef = $.spaceRef;
     }
 
@@ -228,7 +260,7 @@ public final class GetHarRegistryPlainArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param configs Configuration for the registry
+         * @param configs Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
          * 
          * @return builder
          * 
@@ -239,7 +271,7 @@ public final class GetHarRegistryPlainArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param configs Configuration for the registry
+         * @param configs Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
          * 
          * @return builder
          * 
@@ -301,6 +333,48 @@ public final class GetHarRegistryPlainArgs extends com.pulumi.resources.InvokeAr
         public Builder parentRef(String parentRef) {
             $.parentRef = parentRef;
             return this;
+        }
+
+        /**
+         * @param policyRefs Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder policyRefs(@Nullable List<String> policyRefs) {
+            $.policyRefs = policyRefs;
+            return this;
+        }
+
+        /**
+         * @param policyRefs Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder policyRefs(String... policyRefs) {
+            return policyRefs(List.of(policyRefs));
+        }
+
+        /**
+         * @param scanners Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder scanners(@Nullable List<String> scanners) {
+            $.scanners = scanners;
+            return this;
+        }
+
+        /**
+         * @param scanners Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder scanners(String... scanners) {
+            return scanners(List.of(scanners));
         }
 
         /**

@@ -7,10 +7,12 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from .action_template import *
+from .composite_load_test import *
 from .experiment import *
 from .experiment_template import *
 from .fault_template import *
 from .get_action_template import *
+from .get_composite_load_test import *
 from .get_experiment import *
 from .get_experiment_template import *
 from .get_fault_template import *
@@ -19,6 +21,9 @@ from .get_hub_v2 import *
 from .get_image_registry import *
 from .get_infrastructure_scan import *
 from .get_infrastructure_v2 import *
+from .get_load_test import *
+from .get_load_test_template import *
+from .get_load_test_template_revision import *
 from .get_pipeline_scan import *
 from .get_probe_template import *
 from .get_security_governance_condition import *
@@ -31,6 +36,9 @@ from .hub_v2 import *
 from .image_registry import *
 from .infrastructure_scan import *
 from .infrastructure_v2 import *
+from .load_test import *
+from .load_test_template import *
+from .load_test_template_revision import *
 from .onboarding_service import *
 from .pipeline_scan import *
 from .probe_template import *

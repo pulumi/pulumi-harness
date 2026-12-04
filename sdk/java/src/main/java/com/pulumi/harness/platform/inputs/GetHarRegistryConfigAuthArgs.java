@@ -38,14 +38,14 @@ public final class GetHarRegistryConfigAuthArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Type of authentication (UserPassword, Anonymous)
+     * Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
      * 
      */
     @Import(name="authType", required=true)
     private Output<String> authType;
 
     /**
-     * @return Type of authentication (UserPassword, Anonymous)
+     * @return Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
      * 
      */
     public Output<String> authType() {
@@ -53,14 +53,14 @@ public final class GetHarRegistryConfigAuthArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Secret identifier for UserPassword auth type
+     * Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
      * 
      */
     @Import(name="secretIdentifier")
     private @Nullable Output<String> secretIdentifier;
 
     /**
-     * @return Secret identifier for UserPassword auth type
+     * @return Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
      * 
      */
     public Optional<Output<String>> secretIdentifier() {
@@ -171,7 +171,7 @@ public final class GetHarRegistryConfigAuthArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param authType Type of authentication (UserPassword, Anonymous)
+         * @param authType Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class GetHarRegistryConfigAuthArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param authType Type of authentication (UserPassword, Anonymous)
+         * @param authType Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class GetHarRegistryConfigAuthArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param secretIdentifier Secret identifier for UserPassword auth type
+         * @param secretIdentifier Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class GetHarRegistryConfigAuthArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param secretIdentifier Secret identifier for UserPassword auth type
+         * @param secretIdentifier Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
          * 
          * @return builder
          * 

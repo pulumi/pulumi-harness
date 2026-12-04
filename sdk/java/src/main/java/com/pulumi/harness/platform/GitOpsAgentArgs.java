@@ -7,6 +7,8 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.harness.platform.inputs.GitOpsAgentMetadataArgs;
+import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -53,6 +55,36 @@ public final class GitOpsAgentArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> description() {
         return Optional.ofNullable(this.description);
+    }
+
+    /**
+     * Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+     * 
+     */
+    @Import(name="disasterRecoveryIdentifier")
+    private @Nullable Output<String> disasterRecoveryIdentifier;
+
+    /**
+     * @return Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+     * 
+     */
+    public Optional<Output<String>> disasterRecoveryIdentifier() {
+        return Optional.ofNullable(this.disasterRecoveryIdentifier);
+    }
+
+    /**
+     * Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: &#34;PRIMARY&#34; &#34;SECONDARY&#34;
+     * 
+     */
+    @Import(name="disasterRecoveryType")
+    private @Nullable Output<String> disasterRecoveryType;
+
+    /**
+     * @return Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: &#34;PRIMARY&#34; &#34;SECONDARY&#34;
+     * 
+     */
+    public Optional<Output<String>> disasterRecoveryType() {
+        return Optional.ofNullable(this.disasterRecoveryType);
     }
 
     /**
@@ -146,6 +178,21 @@ public final class GitOpsAgentArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harnessPlatformGitopsAgentToken` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `tokenRotation`.
+     * 
+     */
+    @Import(name="skipAgentTokenInState")
+    private @Nullable Output<Boolean> skipAgentTokenInState;
+
+    /**
+     * @return When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harnessPlatformGitopsAgentToken` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `tokenRotation`.
+     * 
+     */
+    public Optional<Output<Boolean>> skipAgentTokenInState() {
+        return Optional.ofNullable(this.skipAgentTokenInState);
+    }
+
+    /**
      * Tags for the GitOps agents. These can be used to search or filter the GitOps agents.
      * 
      */
@@ -158,6 +205,21 @@ public final class GitOpsAgentArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<Map<String,String>>> tags() {
         return Optional.ofNullable(this.tags);
+    }
+
+    /**
+     * Rotation counter. Changing this value (increment it by convention) regenerates the agent&#39;s credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skipAgentTokenInState` is `true`; read it with the `harnessPlatformGitopsAgentToken` ephemeral resource.
+     * 
+     */
+    @Import(name="tokenRotation")
+    private @Nullable Output<Integer> tokenRotation;
+
+    /**
+     * @return Rotation counter. Changing this value (increment it by convention) regenerates the agent&#39;s credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skipAgentTokenInState` is `true`; read it with the `harnessPlatformGitopsAgentToken` ephemeral resource.
+     * 
+     */
+    public Optional<Output<Integer>> tokenRotation() {
+        return Optional.ofNullable(this.tokenRotation);
     }
 
     /**
@@ -182,13 +244,17 @@ public final class GitOpsAgentArgs extends com.pulumi.resources.ResourceArgs {
     private GitOpsAgentArgs(GitOpsAgentArgs $) {
         this.accountId = $.accountId;
         this.description = $.description;
+        this.disasterRecoveryIdentifier = $.disasterRecoveryIdentifier;
+        this.disasterRecoveryType = $.disasterRecoveryType;
         this.identifier = $.identifier;
         this.metadatas = $.metadatas;
         this.name = $.name;
         this.operator = $.operator;
         this.orgId = $.orgId;
         this.projectId = $.projectId;
+        this.skipAgentTokenInState = $.skipAgentTokenInState;
         this.tags = $.tags;
+        this.tokenRotation = $.tokenRotation;
         this.type = $.type;
     }
 
@@ -256,6 +322,48 @@ public final class GitOpsAgentArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder description(String description) {
             return description(Output.of(description));
+        }
+
+        /**
+         * @param disasterRecoveryIdentifier Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disasterRecoveryIdentifier(@Nullable Output<String> disasterRecoveryIdentifier) {
+            $.disasterRecoveryIdentifier = disasterRecoveryIdentifier;
+            return this;
+        }
+
+        /**
+         * @param disasterRecoveryIdentifier Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disasterRecoveryIdentifier(String disasterRecoveryIdentifier) {
+            return disasterRecoveryIdentifier(Output.of(disasterRecoveryIdentifier));
+        }
+
+        /**
+         * @param disasterRecoveryType Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: &#34;PRIMARY&#34; &#34;SECONDARY&#34;
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disasterRecoveryType(@Nullable Output<String> disasterRecoveryType) {
+            $.disasterRecoveryType = disasterRecoveryType;
+            return this;
+        }
+
+        /**
+         * @param disasterRecoveryType Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: &#34;PRIMARY&#34; &#34;SECONDARY&#34;
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disasterRecoveryType(String disasterRecoveryType) {
+            return disasterRecoveryType(Output.of(disasterRecoveryType));
         }
 
         /**
@@ -395,6 +503,27 @@ public final class GitOpsAgentArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param skipAgentTokenInState When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harnessPlatformGitopsAgentToken` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `tokenRotation`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipAgentTokenInState(@Nullable Output<Boolean> skipAgentTokenInState) {
+            $.skipAgentTokenInState = skipAgentTokenInState;
+            return this;
+        }
+
+        /**
+         * @param skipAgentTokenInState When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harnessPlatformGitopsAgentToken` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `tokenRotation`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipAgentTokenInState(Boolean skipAgentTokenInState) {
+            return skipAgentTokenInState(Output.of(skipAgentTokenInState));
+        }
+
+        /**
          * @param tags Tags for the GitOps agents. These can be used to search or filter the GitOps agents.
          * 
          * @return builder
@@ -413,6 +542,27 @@ public final class GitOpsAgentArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder tags(Map<String,String> tags) {
             return tags(Output.of(tags));
+        }
+
+        /**
+         * @param tokenRotation Rotation counter. Changing this value (increment it by convention) regenerates the agent&#39;s credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skipAgentTokenInState` is `true`; read it with the `harnessPlatformGitopsAgentToken` ephemeral resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tokenRotation(@Nullable Output<Integer> tokenRotation) {
+            $.tokenRotation = tokenRotation;
+            return this;
+        }
+
+        /**
+         * @param tokenRotation Rotation counter. Changing this value (increment it by convention) regenerates the agent&#39;s credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skipAgentTokenInState` is `true`; read it with the `harnessPlatformGitopsAgentToken` ephemeral resource.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tokenRotation(Integer tokenRotation) {
+            return tokenRotation(Output.of(tokenRotation));
         }
 
         /**
