@@ -207,6 +207,8 @@ type Pipeline struct {
 	PipelineImportRequest PipelinePipelineImportRequestPtrOutput `pulumi:"pipelineImportRequest"`
 	// Unique identifier of the project.
 	ProjectId pulumi.StringOutput `pulumi:"projectId"`
+	// Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+	StoreType pulumi.StringOutput `pulumi:"storeType"`
 	// Tags to associate with the resource. These should match the tag value passed in the YAML; if this parameter is null or not passed, the tags specified in YAML should also be null.
 	Tags pulumi.StringArrayOutput `pulumi:"tags"`
 	// If true, returns Pipeline YAML with Templates applied on it.
@@ -278,6 +280,8 @@ type pipelineState struct {
 	PipelineImportRequest *PipelinePipelineImportRequest `pulumi:"pipelineImportRequest"`
 	// Unique identifier of the project.
 	ProjectId *string `pulumi:"projectId"`
+	// Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+	StoreType *string `pulumi:"storeType"`
 	// Tags to associate with the resource. These should match the tag value passed in the YAML; if this parameter is null or not passed, the tags specified in YAML should also be null.
 	Tags []string `pulumi:"tags"`
 	// If true, returns Pipeline YAML with Templates applied on it.
@@ -311,6 +315,8 @@ type PipelineState struct {
 	PipelineImportRequest PipelinePipelineImportRequestPtrInput
 	// Unique identifier of the project.
 	ProjectId pulumi.StringPtrInput
+	// Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+	StoreType pulumi.StringPtrInput
 	// Tags to associate with the resource. These should match the tag value passed in the YAML; if this parameter is null or not passed, the tags specified in YAML should also be null.
 	Tags pulumi.StringArrayInput
 	// If true, returns Pipeline YAML with Templates applied on it.
@@ -535,6 +541,11 @@ func (o PipelineOutput) PipelineImportRequest() PipelinePipelineImportRequestPtr
 // Unique identifier of the project.
 func (o PipelineOutput) ProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Pipeline) pulumi.StringOutput { return v.ProjectId }).(pulumi.StringOutput)
+}
+
+// Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+func (o PipelineOutput) StoreType() pulumi.StringOutput {
+	return o.ApplyT(func(v *Pipeline) pulumi.StringOutput { return v.StoreType }).(pulumi.StringOutput)
 }
 
 // Tags to associate with the resource. These should match the tag value passed in the YAML; if this parameter is null or not passed, the tags specified in YAML should also be null.

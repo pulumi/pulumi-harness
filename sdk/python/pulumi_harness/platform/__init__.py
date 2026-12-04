@@ -211,6 +211,7 @@ from .git_ops_repo_cred import *
 from .git_ops_repository import *
 from .github_connector import *
 from .gitlab_connector import *
+from .gitops_agent_dr_promotion import *
 from .gitops_app_project import *
 from .gitops_app_project_mapping import *
 from .gitops_applicationset import *

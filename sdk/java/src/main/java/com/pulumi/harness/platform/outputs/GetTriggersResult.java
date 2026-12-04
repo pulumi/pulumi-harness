@@ -5,6 +5,7 @@ package com.pulumi.harness.platform.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.harness.platform.outputs.GetTriggersExecutorInfo;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
@@ -19,6 +20,11 @@ public final class GetTriggersResult {
      * 
      */
     private String description;
+    /**
+     * @return Executor identity assigned to this trigger on the Harness server. Empty if no executor is set.
+     * 
+     */
+    private List<GetTriggersExecutorInfo> executorInfos;
     /**
      * @return The provider-assigned unique ID for this managed resource.
      * 
@@ -60,6 +66,11 @@ public final class GetTriggersResult {
      */
     private String targetId;
     /**
+     * @return The webhook URL for the trigger.
+     * 
+     */
+    private String webhookUrl;
+    /**
      * @return trigger yaml
      * 
      */
@@ -72,6 +83,13 @@ public final class GetTriggersResult {
      */
     public String description() {
         return this.description;
+    }
+    /**
+     * @return Executor identity assigned to this trigger on the Harness server. Empty if no executor is set.
+     * 
+     */
+    public List<GetTriggersExecutorInfo> executorInfos() {
+        return this.executorInfos;
     }
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -130,6 +148,13 @@ public final class GetTriggersResult {
         return this.targetId;
     }
     /**
+     * @return The webhook URL for the trigger.
+     * 
+     */
+    public String webhookUrl() {
+        return this.webhookUrl;
+    }
+    /**
      * @return trigger yaml
      * 
      */
@@ -147,6 +172,7 @@ public final class GetTriggersResult {
     @CustomType.Builder
     public static final class Builder {
         private String description;
+        private List<GetTriggersExecutorInfo> executorInfos;
         private String id;
         private @Nullable String identifier;
         private @Nullable Boolean ignoreError;
@@ -155,11 +181,13 @@ public final class GetTriggersResult {
         private String projectId;
         private List<String> tags;
         private String targetId;
+        private String webhookUrl;
         private String yaml;
         public Builder() {}
         public Builder(GetTriggersResult defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.description = defaults.description;
+    	      this.executorInfos = defaults.executorInfos;
     	      this.id = defaults.id;
     	      this.identifier = defaults.identifier;
     	      this.ignoreError = defaults.ignoreError;
@@ -168,6 +196,7 @@ public final class GetTriggersResult {
     	      this.projectId = defaults.projectId;
     	      this.tags = defaults.tags;
     	      this.targetId = defaults.targetId;
+    	      this.webhookUrl = defaults.webhookUrl;
     	      this.yaml = defaults.yaml;
         }
 
@@ -178,6 +207,17 @@ public final class GetTriggersResult {
             }
             this.description = description;
             return this;
+        }
+        @CustomType.Setter
+        public Builder executorInfos(List<GetTriggersExecutorInfo> executorInfos) {
+            if (executorInfos == null) {
+              throw new MissingRequiredPropertyException("GetTriggersResult", "executorInfos");
+            }
+            this.executorInfos = executorInfos;
+            return this;
+        }
+        public Builder executorInfos(GetTriggersExecutorInfo... executorInfos) {
+            return executorInfos(List.of(executorInfos));
         }
         @CustomType.Setter
         public Builder id(String id) {
@@ -241,6 +281,14 @@ public final class GetTriggersResult {
             return this;
         }
         @CustomType.Setter
+        public Builder webhookUrl(String webhookUrl) {
+            if (webhookUrl == null) {
+              throw new MissingRequiredPropertyException("GetTriggersResult", "webhookUrl");
+            }
+            this.webhookUrl = webhookUrl;
+            return this;
+        }
+        @CustomType.Setter
         public Builder yaml(String yaml) {
             if (yaml == null) {
               throw new MissingRequiredPropertyException("GetTriggersResult", "yaml");
@@ -251,6 +299,7 @@ public final class GetTriggersResult {
         public GetTriggersResult build() {
             final var _resultValue = new GetTriggersResult();
             _resultValue.description = description;
+            _resultValue.executorInfos = executorInfos;
             _resultValue.id = id;
             _resultValue.identifier = identifier;
             _resultValue.ignoreError = ignoreError;
@@ -259,6 +308,7 @@ public final class GetTriggersResult {
             _resultValue.projectId = projectId;
             _resultValue.tags = tags;
             _resultValue.targetId = targetId;
+            _resultValue.webhookUrl = webhookUrl;
             _resultValue.yaml = yaml;
             return _resultValue;
         }

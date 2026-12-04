@@ -10,6 +10,7 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.harness.Utilities;
 import com.pulumi.harness.platform.TriggersArgs;
 import com.pulumi.harness.platform.inputs.TriggersState;
+import com.pulumi.harness.platform.outputs.TriggersExecutorInfo;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
@@ -20,6 +21,8 @@ import javax.annotation.Nullable;
  * Resource for creating triggers in Harness.
  * 
  * ## Example Usage
+ * 
+ * ### Trigger without executor identity (v1 API)
  * 
  * <pre>
  * {@code
@@ -89,6 +92,319 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Trigger with SERVICE_ACCOUNT executor identity — project-scoped (v2 API)
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.harness.platform.Triggers;
+ * import com.pulumi.harness.platform.TriggersArgs;
+ * import com.pulumi.harness.platform.inputs.TriggersExecutorInfoArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var exampleSa = new Triggers("exampleSa", TriggersArgs.builder()
+ *             .executorInfo(TriggersExecutorInfoArgs.builder()
+ *                 .type("SERVICE_ACCOUNT")
+ *                 .identifier("sa005")
+ *                 .orgId("orgIdentifier")
+ *                 .projectId("projectIdentifier")
+ *                 .build())
+ *             .identifier("identifier")
+ *             .orgId("orgIdentifier")
+ *             .projectId("projectIdentifier")
+ *             .name("name")
+ *             .targetId("pipelineIdentifier")
+ *             .yaml("""
+ * trigger:
+ *   name: name
+ *   identifier: identifier
+ *   enabled: true
+ *   orgIdentifier: orgIdentifier
+ *   projectIdentifier: projectIdentifier
+ *   pipelineIdentifier: pipelineIdentifier
+ *   source:
+ *     type: Webhook
+ *     spec:
+ *       type: Github
+ *       spec:
+ *         type: Push
+ *         spec:
+ *           connectorRef: account.myConnector
+ *           repoName: myrepo
+ *           actions: []
+ *             """)
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Trigger with SERVICE_ACCOUNT executor identity — org-scoped
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.harness.platform.Triggers;
+ * import com.pulumi.harness.platform.TriggersArgs;
+ * import com.pulumi.harness.platform.inputs.TriggersExecutorInfoArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var exampleSaOrg = new Triggers("exampleSaOrg", TriggersArgs.builder()
+ *             .executorInfo(TriggersExecutorInfoArgs.builder()
+ *                 .type("SERVICE_ACCOUNT")
+ *                 .identifier("myOrgSA")
+ *                 .orgId("orgIdentifier")
+ *                 .build())
+ *             .identifier("identifier")
+ *             .orgId("orgIdentifier")
+ *             .projectId("projectIdentifier")
+ *             .name("name")
+ *             .targetId("pipelineIdentifier")
+ *             .yaml("""
+ * trigger:
+ *   name: name
+ *   identifier: identifier
+ *   enabled: true
+ *   orgIdentifier: orgIdentifier
+ *   projectIdentifier: projectIdentifier
+ *   pipelineIdentifier: pipelineIdentifier
+ *   source:
+ *     type: Webhook
+ *     spec:
+ *       type: Github
+ *       spec:
+ *         type: Push
+ *         spec:
+ *           connectorRef: account.myConnector
+ *           repoName: myrepo
+ *           actions: []
+ *             """)
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Trigger with SERVICE_ACCOUNT executor identity — account-scoped
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.harness.platform.Triggers;
+ * import com.pulumi.harness.platform.TriggersArgs;
+ * import com.pulumi.harness.platform.inputs.TriggersExecutorInfoArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var exampleSaAccount = new Triggers("exampleSaAccount", TriggersArgs.builder()
+ *             .executorInfo(TriggersExecutorInfoArgs.builder()
+ *                 .type("SERVICE_ACCOUNT")
+ *                 .identifier("myAccountSA")
+ *                 .build())
+ *             .identifier("identifier")
+ *             .orgId("orgIdentifier")
+ *             .projectId("projectIdentifier")
+ *             .name("name")
+ *             .targetId("pipelineIdentifier")
+ *             .yaml("""
+ * trigger:
+ *   name: name
+ *   identifier: identifier
+ *   enabled: true
+ *   orgIdentifier: orgIdentifier
+ *   projectIdentifier: projectIdentifier
+ *   pipelineIdentifier: pipelineIdentifier
+ *   source:
+ *     type: Webhook
+ *     spec:
+ *       type: Github
+ *       spec:
+ *         type: Push
+ *         spec:
+ *           connectorRef: account.myConnector
+ *           repoName: myrepo
+ *           actions: []
+ *             """)
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Trigger with USER executor identity (v2 API)
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.harness.platform.Triggers;
+ * import com.pulumi.harness.platform.TriggersArgs;
+ * import com.pulumi.harness.platform.inputs.TriggersExecutorInfoArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var exampleUser = new Triggers("exampleUser", TriggersArgs.builder()
+ *             .executorInfo(TriggersExecutorInfoArgs.builder()
+ *                 .type("USER")
+ *                 .identifier("user-uuid")
+ *                 .build())
+ *             .identifier("identifier")
+ *             .orgId("orgIdentifier")
+ *             .projectId("projectIdentifier")
+ *             .name("name")
+ *             .targetId("pipelineIdentifier")
+ *             .yaml("""
+ * trigger:
+ *   name: name
+ *   identifier: identifier
+ *   enabled: true
+ *   orgIdentifier: orgIdentifier
+ *   projectIdentifier: projectIdentifier
+ *   pipelineIdentifier: pipelineIdentifier
+ *   source:
+ *     type: Webhook
+ *     spec:
+ *       type: Github
+ *       spec:
+ *         type: Push
+ *         spec:
+ *           connectorRef: account.myConnector
+ *           repoName: myrepo
+ *           actions: []
+ *             """)
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ## Executor Identity — Behavior and Limitations
+ * 
+ * The `executorInfo` block controls which principal (user or service account) Harness uses to execute the pipeline when this trigger fires. It is a security-sensitive field because the principal&#39;s RBAC permissions determine what the pipeline is allowed to do.
+ * 
+ * ### How executor identity works
+ * 
+ * - When `executorInfo` is set, the provider calls the **v2 trigger API** which carries executor identity alongside the trigger YAML.
+ * - When `executorInfo` is omitted, the provider calls the **v1 trigger API** which has no executor parameter.
+ * - The `executorInfo` block is `Optional` and `Computed`. Once an executor is assigned to a trigger on the Harness server, it is **preserved on every subsequent update** unless you explicitly supply a new valid executor. This is intentional: YAML-only or partial updates must not accidentally wipe a security-sensitive executor identity.
+ * 
+ * ### Changing the executor
+ * 
+ * To change the executor, update the `executorInfo` block with the new principal&#39;s type and identifier and apply. The provider will call the v2 API with the new executor and Harness will replace it.
+ * 
+ * ### Removing the executor — not supported via update
+ * 
+ * **Removing the `executorInfo` block from your configuration and applying does not remove the executor from Harness.** The Harness API treats an omitted or null executor in an update request as &#34;leave the existing executor unchanged.&#34; This applies regardless of whether the account-level `enforceExecutorIdentityForTriggers` setting is on or off:
+ * 
+ * - **Enforcement OFF** — executor is optional to set or change, but once set it is preserved unless a new valid executor is explicitly provided.
+ * - **Enforcement ON** — an executor is required for the trigger to fire; clearing it is not permitted.
+ * 
+ * Because of this, `executorInfo` is `Computed`: after you remove the block from your `.tf` file, Terraform state will continue to reflect what the server reports (the previously assigned executor), and subsequent `pulumi preview` runs will show no diff.
+ * 
+ * **To obtain a trigger with no executor**, you must destroy and recreate the trigger resource:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Importing triggers with an executor
+ * 
+ * When you import a trigger that already has an executor assigned on the Harness server, the executor is fully populated in Terraform state after import. Subsequent plans are clean as long as your configuration includes a matching `executorInfo` block.
+ * 
+ * If you import using a configuration that omits `executorInfo`, Terraform state will still reflect the server&#39;s executor (because the schema is `Computed`), and the plan will remain clean — the executor is tracked but not managed by that configuration block.
+ * 
+ * ### Scope rules for SERVICE_ACCOUNT executors
+ * 
+ * | Scope | `orgId` | `projectId` |
+ * |---|---|---|
+ * | Account-level SA | omit | omit |
+ * | Org-level SA | set | omit |
+ * | Project-level SA | set | set |
+ * 
+ * Setting `projectId` without `orgId` is rejected at plan time. Setting `orgId` or `projectId` on a `USER` executor is also rejected at plan time.
+ * 
  * ## Import
  * 
  * The `pulumi import` command can be used, for example:
@@ -115,6 +431,20 @@ public class Triggers extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<String>> description() {
         return Codegen.optional(this.description);
+    }
+    /**
+     * Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforceExecutorIdentityForTriggers` is enabled.
+     * 
+     */
+    @Export(name="executorInfo", refs={TriggersExecutorInfo.class}, tree="[0]")
+    private Output<TriggersExecutorInfo> executorInfo;
+
+    /**
+     * @return Executor identity for this trigger. When set, the v2 trigger API is used. Required when the account setting `enforceExecutorIdentityForTriggers` is enabled.
+     * 
+     */
+    public Output<TriggersExecutorInfo> executorInfo() {
+        return this.executorInfo;
     }
     /**
      * Unique identifier of the resource.

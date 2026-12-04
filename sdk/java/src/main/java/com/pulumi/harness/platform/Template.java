@@ -125,14 +125,14 @@ public class Template extends com.pulumi.resources.CustomResource {
         return this.gitDetails;
     }
     /**
-     * Contains Git Information for importing entities from Git
+     * Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
      * 
      */
     @Export(name="gitImportDetails", refs={TemplateGitImportDetails.class}, tree="[0]")
     private Output</* @Nullable */ TemplateGitImportDetails> gitImportDetails;
 
     /**
-     * @return Contains Git Information for importing entities from Git
+     * @return Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
      * 
      */
     public Output<Optional<TemplateGitImportDetails>> gitImportDetails() {
@@ -153,14 +153,14 @@ public class Template extends com.pulumi.resources.CustomResource {
         return this.identifier;
     }
     /**
-     * Flag to set if importing from Git
+     * Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
      * 
      */
     @Export(name="importFromGit", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> importFromGit;
 
     /**
-     * @return Flag to set if importing from Git
+     * @return Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
      * 
      */
     public Output<Optional<Boolean>> importFromGit() {

@@ -14,20 +14,20 @@ namespace Pulumi.Harness.Platform.Outputs
     public sealed class TemplateGitImportDetails
     {
         /// <summary>
-        /// Name of the branch.
+        /// Name of the branch. Required when import*from*git is true.
         /// </summary>
         public readonly string? BranchName;
         /// <summary>
-        /// Identifier of the Harness Connector used for importing entity from Git To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
+        /// Identifier of the Harness Connector used for importing entity from Git. Required when import*from*git is true. To reference a connector at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a connector at the account scope, prefix 'account` to the expression: account.{identifier}.
         /// </summary>
         public readonly string? ConnectorRef;
         /// <summary>
-        /// File path of the Entity in the repository.
+        /// File path of the Entity in the repository. Required when import*from*git is true.
         /// </summary>
         public readonly string? FilePath;
         public readonly bool? IsForceImport;
         /// <summary>
-        /// Name of the repository.
+        /// Name of the repository. Required when import*from*git is true.
         /// </summary>
         public readonly string? RepoName;
 

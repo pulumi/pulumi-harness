@@ -277,6 +277,7 @@ class _PipelineState:
                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
                  pipeline_import_request: pulumi.Input[Optional['PipelinePipelineImportRequestArgs']] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 store_type: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  template_applied: pulumi.Input[Optional[_builtins.bool]] = None,
                  template_applied_pipeline_yaml: pulumi.Input[Optional[_builtins.str]] = None,
@@ -295,6 +296,7 @@ class _PipelineState:
         :param pulumi.Input[_builtins.str] org_id: Unique identifier of the organization.
         :param pulumi.Input['PipelinePipelineImportRequestArgs'] pipeline_import_request: Contains parameters for importing a pipeline
         :param pulumi.Input[_builtins.str] project_id: Unique identifier of the project.
+        :param pulumi.Input[_builtins.str] store_type: Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Tags to associate with the resource. These should match the tag value passed in the YAML; if this parameter is null or not passed, the tags specified in YAML should also be null.
         :param pulumi.Input[_builtins.bool] template_applied: If true, returns Pipeline YAML with Templates applied on it.
         :param pulumi.Input[_builtins.str] template_applied_pipeline_yaml: Pipeline YAML after resolving Templates (returned as a String).
@@ -321,6 +323,8 @@ class _PipelineState:
             pulumi.set(__self__, "pipeline_import_request", pipeline_import_request)
         if project_id is not None:
             pulumi.set(__self__, "project_id", project_id)
+        if store_type is not None:
+            pulumi.set(__self__, "store_type", store_type)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if template_applied is not None:
@@ -451,6 +455,18 @@ class _PipelineState:
     @project_id.setter
     def project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storeType")
+    def store_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+        """
+        return pulumi.get(self, "store_type")
+
+    @store_type.setter
+    def store_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "store_type", value)
 
     @_builtins.property
     @pulumi.getter
@@ -917,6 +933,7 @@ class Pipeline(pulumi.CustomResource):
             __props__.__dict__["template_applied_pipeline_yaml"] = template_applied_pipeline_yaml
             __props__.__dict__["yaml"] = yaml
             __props__.__dict__["yaml_version"] = yaml_version
+            __props__.__dict__["store_type"] = None
         super(Pipeline, __self__).__init__(
             'harness:platform/pipeline:Pipeline',
             resource_name,
@@ -937,6 +954,7 @@ class Pipeline(pulumi.CustomResource):
             org_id: pulumi.Input[Optional[_builtins.str]] = None,
             pipeline_import_request: pulumi.Input[Optional[Union['PipelinePipelineImportRequestArgs', 'PipelinePipelineImportRequestArgsDict', 'outputs.PipelinePipelineImportRequest']]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            store_type: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             template_applied: pulumi.Input[Optional[_builtins.bool]] = None,
             template_applied_pipeline_yaml: pulumi.Input[Optional[_builtins.str]] = None,
@@ -959,6 +977,7 @@ class Pipeline(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] org_id: Unique identifier of the organization.
         :param pulumi.Input[Union['PipelinePipelineImportRequestArgs', 'PipelinePipelineImportRequestArgsDict', 'outputs.PipelinePipelineImportRequest']] pipeline_import_request: Contains parameters for importing a pipeline
         :param pulumi.Input[_builtins.str] project_id: Unique identifier of the project.
+        :param pulumi.Input[_builtins.str] store_type: Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Tags to associate with the resource. These should match the tag value passed in the YAML; if this parameter is null or not passed, the tags specified in YAML should also be null.
         :param pulumi.Input[_builtins.bool] template_applied: If true, returns Pipeline YAML with Templates applied on it.
         :param pulumi.Input[_builtins.str] template_applied_pipeline_yaml: Pipeline YAML after resolving Templates (returned as a String).
@@ -979,6 +998,7 @@ class Pipeline(pulumi.CustomResource):
         __props__.__dict__["org_id"] = org_id
         __props__.__dict__["pipeline_import_request"] = pipeline_import_request
         __props__.__dict__["project_id"] = project_id
+        __props__.__dict__["store_type"] = store_type
         __props__.__dict__["tags"] = tags
         __props__.__dict__["template_applied"] = template_applied
         __props__.__dict__["template_applied_pipeline_yaml"] = template_applied_pipeline_yaml
@@ -999,6 +1019,7 @@ class Pipeline(pulumi.CustomResource):
             org_id: pulumi.Input[Optional[_builtins.str]] = None,
             pipeline_import_request: pulumi.Input[Optional[Union['PipelinePipelineImportRequestArgs', 'PipelinePipelineImportRequestArgsDict', 'outputs.PipelinePipelineImportRequest']]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            store_type: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             template_applied: pulumi.Input[Optional[_builtins.bool]] = None,
             template_applied_pipeline_yaml: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1015,6 +1036,7 @@ class Pipeline(pulumi.CustomResource):
         __props__["orgId"] = org_id
         __props__["pipelineImportRequest"] = pipeline_import_request
         __props__["projectId"] = project_id
+        __props__["storeType"] = store_type
         __props__["tags"] = tags
         __props__["templateApplied"] = template_applied
         __props__["templateAppliedPipelineYaml"] = template_applied_pipeline_yaml
@@ -1101,6 +1123,14 @@ class Pipeline(pulumi.CustomResource):
         Unique identifier of the project.
         """
         return pulumi.get(self, "project_id")
+
+    @_builtins.property
+    @pulumi.getter(name="storeType")
+    def store_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+        """
+        return pulumi.get(self, "store_type")
 
     @_builtins.property
     @pulumi.getter

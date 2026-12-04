@@ -42,6 +42,18 @@ namespace Pulumi.Harness.Platform.Inputs
         [Input("description")]
         public Input<string>? Description { get; set; }
 
+        [Input("destinationServiceAccounts")]
+        private InputList<Inputs.GitopsAppProjectProjectSpecDestinationServiceAccountArgs>? _destinationServiceAccounts;
+
+        /// <summary>
+        /// Service accounts impersonated for application syncs to each destination. Maps to Argo CD spec.destinationServiceAccounts.
+        /// </summary>
+        public InputList<Inputs.GitopsAppProjectProjectSpecDestinationServiceAccountArgs> DestinationServiceAccounts
+        {
+            get => _destinationServiceAccounts ?? (_destinationServiceAccounts = new InputList<Inputs.GitopsAppProjectProjectSpecDestinationServiceAccountArgs>());
+            set => _destinationServiceAccounts = value;
+        }
+
         [Input("destinations")]
         private InputList<Inputs.GitopsAppProjectProjectSpecDestinationArgs>? _destinations;
 

@@ -66,11 +66,11 @@ type Template struct {
 	ForceDelete pulumi.BoolOutput `pulumi:"forceDelete"`
 	// Contains parameters related to creating an Entity for Git Experience.
 	GitDetails TemplateGitDetailsOutput `pulumi:"gitDetails"`
-	// Contains Git Information for importing entities from Git
+	// Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
 	GitImportDetails TemplateGitImportDetailsPtrOutput `pulumi:"gitImportDetails"`
 	// Unique identifier of the resource
 	Identifier pulumi.StringOutput `pulumi:"identifier"`
-	// Flag to set if importing from Git
+	// Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
 	ImportFromGit pulumi.BoolPtrOutput `pulumi:"importFromGit"`
 	// True if given version for template to be set as stable.
 	IsStable pulumi.BoolOutput `pulumi:"isStable"`
@@ -136,11 +136,11 @@ type templateState struct {
 	ForceDelete *bool `pulumi:"forceDelete"`
 	// Contains parameters related to creating an Entity for Git Experience.
 	GitDetails *TemplateGitDetails `pulumi:"gitDetails"`
-	// Contains Git Information for importing entities from Git
+	// Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
 	GitImportDetails *TemplateGitImportDetails `pulumi:"gitImportDetails"`
 	// Unique identifier of the resource
 	Identifier *string `pulumi:"identifier"`
-	// Flag to set if importing from Git
+	// Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
 	ImportFromGit *bool `pulumi:"importFromGit"`
 	// True if given version for template to be set as stable.
 	IsStable *bool `pulumi:"isStable"`
@@ -171,11 +171,11 @@ type TemplateState struct {
 	ForceDelete pulumi.BoolPtrInput
 	// Contains parameters related to creating an Entity for Git Experience.
 	GitDetails TemplateGitDetailsPtrInput
-	// Contains Git Information for importing entities from Git
+	// Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
 	GitImportDetails TemplateGitImportDetailsPtrInput
 	// Unique identifier of the resource
 	Identifier pulumi.StringPtrInput
-	// Flag to set if importing from Git
+	// Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
 	ImportFromGit pulumi.BoolPtrInput
 	// True if given version for template to be set as stable.
 	IsStable pulumi.BoolPtrInput
@@ -216,11 +216,11 @@ type templateArgs struct {
 	ForceDelete *bool `pulumi:"forceDelete"`
 	// Contains parameters related to creating an Entity for Git Experience.
 	GitDetails *TemplateGitDetails `pulumi:"gitDetails"`
-	// Contains Git Information for importing entities from Git
+	// Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
 	GitImportDetails *TemplateGitImportDetails `pulumi:"gitImportDetails"`
 	// Unique identifier of the resource
 	Identifier string `pulumi:"identifier"`
-	// Flag to set if importing from Git
+	// Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
 	ImportFromGit *bool `pulumi:"importFromGit"`
 	// True if given version for template to be set as stable.
 	IsStable *bool `pulumi:"isStable"`
@@ -252,11 +252,11 @@ type TemplateArgs struct {
 	ForceDelete pulumi.BoolPtrInput
 	// Contains parameters related to creating an Entity for Git Experience.
 	GitDetails TemplateGitDetailsPtrInput
-	// Contains Git Information for importing entities from Git
+	// Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
 	GitImportDetails TemplateGitImportDetailsPtrInput
 	// Unique identifier of the resource
 	Identifier pulumi.StringInput
-	// Flag to set if importing from Git
+	// Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
 	ImportFromGit pulumi.BoolPtrInput
 	// True if given version for template to be set as stable.
 	IsStable pulumi.BoolPtrInput
@@ -385,7 +385,7 @@ func (o TemplateOutput) GitDetails() TemplateGitDetailsOutput {
 	return o.ApplyT(func(v *Template) TemplateGitDetailsOutput { return v.GitDetails }).(TemplateGitDetailsOutput)
 }
 
-// Contains Git Information for importing entities from Git
+// Contains Git Information for importing entities from Git. Required when import*from*git is true. Values in git*details are ignored for import.
 func (o TemplateOutput) GitImportDetails() TemplateGitImportDetailsPtrOutput {
 	return o.ApplyT(func(v *Template) TemplateGitImportDetailsPtrOutput { return v.GitImportDetails }).(TemplateGitImportDetailsPtrOutput)
 }
@@ -395,7 +395,7 @@ func (o TemplateOutput) Identifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *Template) pulumi.StringOutput { return v.Identifier }).(pulumi.StringOutput)
 }
 
-// Flag to set if importing from Git
+// Flag to set if importing from Git. When true, git details must be provided in git*import*details (not git_details).
 func (o TemplateOutput) ImportFromGit() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Template) pulumi.BoolPtrOutput { return v.ImportFromGit }).(pulumi.BoolPtrOutput)
 }

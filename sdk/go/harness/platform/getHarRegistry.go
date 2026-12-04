@@ -55,7 +55,7 @@ type LookupHarRegistryArgs struct {
 	AllowedPatterns []string `pulumi:"allowedPatterns"`
 	// Blocked artifact patterns
 	BlockedPatterns []string `pulumi:"blockedPatterns"`
-	// Configuration for the registry
+	// Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
 	Configs []GetHarRegistryConfig `pulumi:"configs"`
 	// Description of the registry
 	Description *string `pulumi:"description"`
@@ -67,6 +67,10 @@ type LookupHarRegistryArgs struct {
 	PackageType *string `pulumi:"packageType"`
 	// Parent reference for the registry
 	ParentRef string `pulumi:"parentRef"`
+	// Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+	PolicyRefs []string `pulumi:"policyRefs"`
+	// Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+	Scanners []string `pulumi:"scanners"`
 	// Space reference for the registry
 	SpaceRef string `pulumi:"spaceRef"`
 }
@@ -77,7 +81,7 @@ type LookupHarRegistryResult struct {
 	AllowedPatterns []string `pulumi:"allowedPatterns"`
 	// Blocked artifact patterns
 	BlockedPatterns []string `pulumi:"blockedPatterns"`
-	// Configuration for the registry
+	// Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
 	Configs []GetHarRegistryConfig `pulumi:"configs"`
 	// Creation timestamp
 	CreatedAt string `pulumi:"createdAt"`
@@ -95,6 +99,10 @@ type LookupHarRegistryResult struct {
 	PackageType *string `pulumi:"packageType"`
 	// Parent reference for the registry
 	ParentRef string `pulumi:"parentRef"`
+	// Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+	PolicyRefs []string `pulumi:"policyRefs"`
+	// Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+	Scanners []string `pulumi:"scanners"`
 	// Space reference for the registry
 	SpaceRef string `pulumi:"spaceRef"`
 	// URL of the registry
@@ -112,7 +120,7 @@ type LookupHarRegistryOutputArgs struct {
 	AllowedPatterns pulumi.StringArrayInput `pulumi:"allowedPatterns"`
 	// Blocked artifact patterns
 	BlockedPatterns pulumi.StringArrayInput `pulumi:"blockedPatterns"`
-	// Configuration for the registry
+	// Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
 	Configs GetHarRegistryConfigArrayInput `pulumi:"configs"`
 	// Description of the registry
 	Description pulumi.StringPtrInput `pulumi:"description"`
@@ -124,6 +132,10 @@ type LookupHarRegistryOutputArgs struct {
 	PackageType pulumi.StringPtrInput `pulumi:"packageType"`
 	// Parent reference for the registry
 	ParentRef pulumi.StringInput `pulumi:"parentRef"`
+	// Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+	PolicyRefs pulumi.StringArrayInput `pulumi:"policyRefs"`
+	// Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+	Scanners pulumi.StringArrayInput `pulumi:"scanners"`
 	// Space reference for the registry
 	SpaceRef pulumi.StringInput `pulumi:"spaceRef"`
 }
@@ -157,7 +169,7 @@ func (o LookupHarRegistryResultOutput) BlockedPatterns() pulumi.StringArrayOutpu
 	return o.ApplyT(func(v LookupHarRegistryResult) []string { return v.BlockedPatterns }).(pulumi.StringArrayOutput)
 }
 
-// Configuration for the registry
+// Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
 func (o LookupHarRegistryResultOutput) Configs() GetHarRegistryConfigArrayOutput {
 	return o.ApplyT(func(v LookupHarRegistryResult) []GetHarRegistryConfig { return v.Configs }).(GetHarRegistryConfigArrayOutput)
 }
@@ -200,6 +212,16 @@ func (o LookupHarRegistryResultOutput) PackageType() pulumi.StringPtrOutput {
 // Parent reference for the registry
 func (o LookupHarRegistryResultOutput) ParentRef() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupHarRegistryResult) string { return v.ParentRef }).(pulumi.StringOutput)
+}
+
+// Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+func (o LookupHarRegistryResultOutput) PolicyRefs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LookupHarRegistryResult) []string { return v.PolicyRefs }).(pulumi.StringArrayOutput)
+}
+
+// Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+func (o LookupHarRegistryResultOutput) Scanners() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LookupHarRegistryResult) []string { return v.Scanners }).(pulumi.StringArrayOutput)
 }
 
 // Space reference for the registry

@@ -47,6 +47,8 @@ __all__ = [
     'ActionTemplateRunPropertiesArgsDict',
     'ActionTemplateVariableArgs',
     'ActionTemplateVariableArgsDict',
+    'CompositeLoadTestProbeArgs',
+    'CompositeLoadTestProbeArgsDict',
     'ExperimentTemplateDetailArgs',
     'ExperimentTemplateDetailArgsDict',
     'ExperimentTemplateSpecArgs',
@@ -185,6 +187,16 @@ __all__ = [
     'InfrastructureV2VolumeArgsDict',
     'InfrastructureV2VolumeMountArgs',
     'InfrastructureV2VolumeMountArgsDict',
+    'LoadTestResourcesArgs',
+    'LoadTestResourcesArgsDict',
+    'LoadTestTemplateReferenceArgs',
+    'LoadTestTemplateReferenceArgsDict',
+    'LoadTestTemplateRevisionVariableArgs',
+    'LoadTestTemplateRevisionVariableArgsDict',
+    'LoadTestTemplateVariableArgs',
+    'LoadTestTemplateVariableArgsDict',
+    'LoadTestVariableArgs',
+    'LoadTestVariableArgsDict',
     'OnboardingServiceProbeArgs',
     'OnboardingServiceProbeArgsDict',
     'PipelineScanCollectedDataArgs',
@@ -1818,6 +1830,74 @@ class ActionTemplateVariableArgs:
     @type.setter
     def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
+
+
+class CompositeLoadTestProbeArgsDict(TypedDict):
+    identity: pulumi.Input[_builtins.str]
+    """
+    Probe identity.
+    """
+    duration: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Probe duration, for example `5m`. Empty leaves the default timeout.
+    """
+    infra_reference: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Infrastructure reference for the probe. Empty leaves the stored step as a runtime input.
+    """
+
+@pulumi.input_type
+class CompositeLoadTestProbeArgs:
+    def __init__(__self__, *,
+                 identity: pulumi.Input[_builtins.str],
+                 duration: pulumi.Input[Optional[_builtins.str]] = None,
+                 infra_reference: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] identity: Probe identity.
+        :param pulumi.Input[_builtins.str] duration: Probe duration, for example `5m`. Empty leaves the default timeout.
+        :param pulumi.Input[_builtins.str] infra_reference: Infrastructure reference for the probe. Empty leaves the stored step as a runtime input.
+        """
+        pulumi.set(__self__, "identity", identity)
+        if duration is not None:
+            pulumi.set(__self__, "duration", duration)
+        if infra_reference is not None:
+            pulumi.set(__self__, "infra_reference", infra_reference)
+
+    @_builtins.property
+    @pulumi.getter
+    def identity(self) -> pulumi.Input[_builtins.str]:
+        """
+        Probe identity.
+        """
+        return pulumi.get(self, "identity")
+
+    @identity.setter
+    def identity(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "identity", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def duration(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Probe duration, for example `5m`. Empty leaves the default timeout.
+        """
+        return pulumi.get(self, "duration")
+
+    @duration.setter
+    def duration(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "duration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="infraReference")
+    def infra_reference(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Infrastructure reference for the probe. Empty leaves the stored step as a runtime input.
+        """
+        return pulumi.get(self, "infra_reference")
+
+    @infra_reference.setter
+    def infra_reference(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "infra_reference", value)
 
 
 class ExperimentTemplateDetailArgsDict(TypedDict):
@@ -7933,6 +8013,479 @@ class InfrastructureV2VolumeMountArgs:
     @sub_path_expr.setter
     def sub_path_expr(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sub_path_expr", value)
+
+
+class LoadTestResourcesArgsDict(TypedDict):
+    limits: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Resource limits, for example cpu `1` and memory `1Gi`.
+    """
+    requests: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Resource requests, for example cpu `500m` and memory `512Mi`.
+    """
+
+@pulumi.input_type
+class LoadTestResourcesArgs:
+    def __init__(__self__, *,
+                 limits: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 requests: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] limits: Resource limits, for example cpu `1` and memory `1Gi`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] requests: Resource requests, for example cpu `500m` and memory `512Mi`.
+        """
+        if limits is not None:
+            pulumi.set(__self__, "limits", limits)
+        if requests is not None:
+            pulumi.set(__self__, "requests", requests)
+
+    @_builtins.property
+    @pulumi.getter
+    def limits(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Resource limits, for example cpu `1` and memory `1Gi`.
+        """
+        return pulumi.get(self, "limits")
+
+    @limits.setter
+    def limits(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "limits", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def requests(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Resource requests, for example cpu `500m` and memory `512Mi`.
+        """
+        return pulumi.get(self, "requests")
+
+    @requests.setter
+    def requests(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "requests", value)
+
+
+class LoadTestTemplateReferenceArgsDict(TypedDict):
+    hub_identity: pulumi.Input[_builtins.str]
+    """
+    Chaos hub that holds the template.
+    """
+    identity: pulumi.Input[_builtins.str]
+    """
+    Template identifier.
+    """
+    revision: pulumi.Input[_builtins.str]
+    """
+    Pinned template revision. On create this must be a real revision id. `latest` is rejected on create. After the load test exists, set this to `latest` to sync to the newest revision. Terraform keeps `latest` here and stores the synced id in `template_revision`. To sync a revision published later, set this to `template_revision` and apply, then set it back to `latest`. That does not remove the load test. Any other revision id does.
+    """
+    organization_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Organization of the template, when it is not in this project.
+    """
+    project_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Project of the template, when it is not in this project.
+    """
+
+@pulumi.input_type
+class LoadTestTemplateReferenceArgs:
+    def __init__(__self__, *,
+                 hub_identity: pulumi.Input[_builtins.str],
+                 identity: pulumi.Input[_builtins.str],
+                 revision: pulumi.Input[_builtins.str],
+                 organization_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] hub_identity: Chaos hub that holds the template.
+        :param pulumi.Input[_builtins.str] identity: Template identifier.
+        :param pulumi.Input[_builtins.str] revision: Pinned template revision. On create this must be a real revision id. `latest` is rejected on create. After the load test exists, set this to `latest` to sync to the newest revision. Terraform keeps `latest` here and stores the synced id in `template_revision`. To sync a revision published later, set this to `template_revision` and apply, then set it back to `latest`. That does not remove the load test. Any other revision id does.
+        :param pulumi.Input[_builtins.str] organization_id: Organization of the template, when it is not in this project.
+        :param pulumi.Input[_builtins.str] project_id: Project of the template, when it is not in this project.
+        """
+        pulumi.set(__self__, "hub_identity", hub_identity)
+        pulumi.set(__self__, "identity", identity)
+        pulumi.set(__self__, "revision", revision)
+        if organization_id is not None:
+            pulumi.set(__self__, "organization_id", organization_id)
+        if project_id is not None:
+            pulumi.set(__self__, "project_id", project_id)
+
+    @_builtins.property
+    @pulumi.getter(name="hubIdentity")
+    def hub_identity(self) -> pulumi.Input[_builtins.str]:
+        """
+        Chaos hub that holds the template.
+        """
+        return pulumi.get(self, "hub_identity")
+
+    @hub_identity.setter
+    def hub_identity(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "hub_identity", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def identity(self) -> pulumi.Input[_builtins.str]:
+        """
+        Template identifier.
+        """
+        return pulumi.get(self, "identity")
+
+    @identity.setter
+    def identity(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "identity", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def revision(self) -> pulumi.Input[_builtins.str]:
+        """
+        Pinned template revision. On create this must be a real revision id. `latest` is rejected on create. After the load test exists, set this to `latest` to sync to the newest revision. Terraform keeps `latest` here and stores the synced id in `template_revision`. To sync a revision published later, set this to `template_revision` and apply, then set it back to `latest`. That does not remove the load test. Any other revision id does.
+        """
+        return pulumi.get(self, "revision")
+
+    @revision.setter
+    def revision(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "revision", value)
+
+    @_builtins.property
+    @pulumi.getter(name="organizationId")
+    def organization_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Organization of the template, when it is not in this project.
+        """
+        return pulumi.get(self, "organization_id")
+
+    @organization_id.setter
+    def organization_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "organization_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Project of the template, when it is not in this project.
+        """
+        return pulumi.get(self, "project_id")
+
+    @project_id.setter
+    def project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "project_id", value)
+
+
+class LoadTestTemplateRevisionVariableArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    Variable name.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Variable type. `String` or `Number`.
+    """
+    value: pulumi.Input[_builtins.str]
+    """
+    Variable value.
+    """
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Variable description.
+    """
+    required: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether a caller must supply this variable.
+    """
+
+@pulumi.input_type
+class LoadTestTemplateRevisionVariableArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 required: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Variable name.
+        :param pulumi.Input[_builtins.str] type: Variable type. `String` or `Number`.
+        :param pulumi.Input[_builtins.str] value: Variable value.
+        :param pulumi.Input[_builtins.str] description: Variable description.
+        :param pulumi.Input[_builtins.bool] required: Whether a caller must supply this variable.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Variable name.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Variable type. `String` or `Number`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        Variable value.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Variable description.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether a caller must supply this variable.
+        """
+        return pulumi.get(self, "required")
+
+    @required.setter
+    def required(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "required", value)
+
+
+class LoadTestTemplateVariableArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    Variable name.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Variable type. `String` or `Number`.
+    """
+    value: pulumi.Input[_builtins.str]
+    """
+    Variable value.
+    """
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Variable description.
+    """
+    required: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether a caller must supply this variable.
+    """
+
+@pulumi.input_type
+class LoadTestTemplateVariableArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 required: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Variable name.
+        :param pulumi.Input[_builtins.str] type: Variable type. `String` or `Number`.
+        :param pulumi.Input[_builtins.str] value: Variable value.
+        :param pulumi.Input[_builtins.str] description: Variable description.
+        :param pulumi.Input[_builtins.bool] required: Whether a caller must supply this variable.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Variable name.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Variable type. `String` or `Number`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        Variable value.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Variable description.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether a caller must supply this variable.
+        """
+        return pulumi.get(self, "required")
+
+    @required.setter
+    def required(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "required", value)
+
+
+class LoadTestVariableArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    Variable name.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Variable type. `String` or `Number`.
+    """
+    value: pulumi.Input[_builtins.str]
+    """
+    Variable value. A Number literal is sent as a JSON number. `<+input>` and any other `<+...>` expression stay strings, as do String values.
+    """
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Variable description.
+    """
+    required: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether a run must supply this variable.
+    """
+
+@pulumi.input_type
+class LoadTestVariableArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 required: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Variable name.
+        :param pulumi.Input[_builtins.str] type: Variable type. `String` or `Number`.
+        :param pulumi.Input[_builtins.str] value: Variable value. A Number literal is sent as a JSON number. `<+input>` and any other `<+...>` expression stay strings, as do String values.
+        :param pulumi.Input[_builtins.str] description: Variable description.
+        :param pulumi.Input[_builtins.bool] required: Whether a run must supply this variable.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Variable name.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Variable type. `String` or `Number`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        Variable value. A Number literal is sent as a JSON number. `<+input>` and any other `<+...>` expression stay strings, as do String values.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Variable description.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether a run must supply this variable.
+        """
+        return pulumi.get(self, "required")
+
+    @required.setter
+    def required(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "required", value)
 
 
 class OnboardingServiceProbeArgsDict(TypedDict):

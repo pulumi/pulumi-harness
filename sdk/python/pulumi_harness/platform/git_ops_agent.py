@@ -25,12 +25,16 @@ class GitOpsAgentArgs:
                  type: pulumi.Input[_builtins.str],
                  account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 disaster_recovery_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 disaster_recovery_type: pulumi.Input[Optional[_builtins.str]] = None,
                  metadatas: pulumi.Input[Optional[Sequence[pulumi.Input['GitOpsAgentMetadataArgs']]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  operator: pulumi.Input[Optional[_builtins.str]] = None,
                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 skip_agent_token_in_state: pulumi.Input[Optional[_builtins.bool]] = None,
+                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 token_rotation: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a GitOpsAgent resource.
 
@@ -39,12 +43,16 @@ class GitOpsAgentArgs:
                Enum: "AGENT*TYPE*UNSET" "MANAGED*ARGO*PROVIDER" "HOSTED*ARGO*PROVIDER"
         :param pulumi.Input[_builtins.str] account_id: Account identifier of the GitOps agent.
         :param pulumi.Input[_builtins.str] description: Description of the GitOps agent.
+        :param pulumi.Input[_builtins.str] disaster_recovery_identifier: Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+        :param pulumi.Input[_builtins.str] disaster_recovery_type: Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: "PRIMARY" "SECONDARY"
         :param pulumi.Input[Sequence[pulumi.Input['GitOpsAgentMetadataArgs']]] metadatas: Metadata of the agent.
         :param pulumi.Input[_builtins.str] name: Name of the GitOps agent.
         :param pulumi.Input[_builtins.str] operator: The Operator to use for the Harness GitOps agent. Enum: "ARGO" "FLAMINGO"
         :param pulumi.Input[_builtins.str] org_id: Organization identifier of the GitOps agent.
         :param pulumi.Input[_builtins.str] project_id: Project identifier of the GitOps agent.
+        :param pulumi.Input[_builtins.bool] skip_agent_token_in_state: When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harness_platform_gitops_agent_token` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `token_rotation`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags for the GitOps agents. These can be used to search or filter the GitOps agents.
+        :param pulumi.Input[_builtins.int] token_rotation: Rotation counter. Changing this value (increment it by convention) regenerates the agent's credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skip_agent_token_in_state` is `true`; read it with the `harness_platform_gitops_agent_token` ephemeral resource.
         """
         pulumi.set(__self__, "identifier", identifier)
         pulumi.set(__self__, "type", type)
@@ -55,6 +63,10 @@ class GitOpsAgentArgs:
             pulumi.set(__self__, "account_id", account_id)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if disaster_recovery_identifier is not None:
+            pulumi.set(__self__, "disaster_recovery_identifier", disaster_recovery_identifier)
+        if disaster_recovery_type is not None:
+            pulumi.set(__self__, "disaster_recovery_type", disaster_recovery_type)
         if metadatas is not None:
             pulumi.set(__self__, "metadatas", metadatas)
         if name is not None:
@@ -65,8 +77,12 @@ class GitOpsAgentArgs:
             pulumi.set(__self__, "org_id", org_id)
         if project_id is not None:
             pulumi.set(__self__, "project_id", project_id)
+        if skip_agent_token_in_state is not None:
+            pulumi.set(__self__, "skip_agent_token_in_state", skip_agent_token_in_state)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
+        if token_rotation is not None:
+            pulumi.set(__self__, "token_rotation", token_rotation)
 
     @_builtins.property
     @pulumi.getter
@@ -117,6 +133,30 @@ class GitOpsAgentArgs:
     @description.setter
     def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="disasterRecoveryIdentifier")
+    def disaster_recovery_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+        """
+        return pulumi.get(self, "disaster_recovery_identifier")
+
+    @disaster_recovery_identifier.setter
+    def disaster_recovery_identifier(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "disaster_recovery_identifier", value)
+
+    @_builtins.property
+    @pulumi.getter(name="disasterRecoveryType")
+    def disaster_recovery_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: "PRIMARY" "SECONDARY"
+        """
+        return pulumi.get(self, "disaster_recovery_type")
+
+    @disaster_recovery_type.setter
+    def disaster_recovery_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "disaster_recovery_type", value)
 
     @_builtins.property
     @pulumi.getter
@@ -179,6 +219,18 @@ class GitOpsAgentArgs:
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="skipAgentTokenInState")
+    def skip_agent_token_in_state(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harness_platform_gitops_agent_token` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `token_rotation`.
+        """
+        return pulumi.get(self, "skip_agent_token_in_state")
+
+    @skip_agent_token_in_state.setter
+    def skip_agent_token_in_state(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "skip_agent_token_in_state", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -190,6 +242,18 @@ class GitOpsAgentArgs:
     def tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
 
+    @_builtins.property
+    @pulumi.getter(name="tokenRotation")
+    def token_rotation(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Rotation counter. Changing this value (increment it by convention) regenerates the agent's credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skip_agent_token_in_state` is `true`; read it with the `harness_platform_gitops_agent_token` ephemeral resource.
+        """
+        return pulumi.get(self, "token_rotation")
+
+    @token_rotation.setter
+    def token_rotation(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "token_rotation", value)
+
 
 @pulumi.input_type
 class _GitOpsAgentState:
@@ -197,6 +261,9 @@ class _GitOpsAgentState:
                  account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  agent_token: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 disaster_recovery_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 disaster_recovery_live_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 disaster_recovery_type: pulumi.Input[Optional[_builtins.str]] = None,
                  identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  metadatas: pulumi.Input[Optional[Sequence[pulumi.Input['GitOpsAgentMetadataArgs']]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -204,14 +271,21 @@ class _GitOpsAgentState:
                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
                  prefixed_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 skip_agent_token_in_state: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 type: pulumi.Input[Optional[_builtins.str]] = None):
+                 token_generation: pulumi.Input[Optional[_builtins.int]] = None,
+                 token_rotation: pulumi.Input[Optional[_builtins.int]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering GitOpsAgent resources.
 
         :param pulumi.Input[_builtins.str] account_id: Account identifier of the GitOps agent.
-        :param pulumi.Input[_builtins.str] agent_token: Agent token to be used for authentication of the agent with Harness.
+        :param pulumi.Input[_builtins.str] agent_token: Agent token to be used for authentication of the agent with Harness. Not populated when `skip_agent_token_in_state` is `true`; use the `harness_platform_gitops_agent_token` ephemeral resource to read it instead.
         :param pulumi.Input[_builtins.str] description: Description of the GitOps agent.
+        :param pulumi.Input[_builtins.str] disaster_recovery_identifier: Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+        :param pulumi.Input[_builtins.str] disaster_recovery_live_type: The live Disaster Recovery role of this agent node as reported by the server. Populated by Read/Import only.
+        :param pulumi.Input[_builtins.str] disaster_recovery_type: Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: "PRIMARY" "SECONDARY"
         :param pulumi.Input[_builtins.str] identifier: Identifier of the GitOps agent.
         :param pulumi.Input[Sequence[pulumi.Input['GitOpsAgentMetadataArgs']]] metadatas: Metadata of the agent.
         :param pulumi.Input[_builtins.str] name: Name of the GitOps agent.
@@ -219,9 +293,13 @@ class _GitOpsAgentState:
         :param pulumi.Input[_builtins.str] org_id: Organization identifier of the GitOps agent.
         :param pulumi.Input[_builtins.str] prefixed_identifier: Prefixed identifier of the GitOps agent. Agent identifier prefixed with scope of the agent
         :param pulumi.Input[_builtins.str] project_id: Project identifier of the GitOps agent.
+        :param pulumi.Input[_builtins.bool] skip_agent_token_in_state: When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harness_platform_gitops_agent_token` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `token_rotation`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags for the GitOps agents. These can be used to search or filter the GitOps agents.
+        :param pulumi.Input[_builtins.int] token_generation: Counts how many times the agent's credentials were regenerated through `token_rotation`. It is unknown during a plan that creates the agent or rotates its token, which lets the `generation` input of the `harness_platform_gitops_agent_token` ephemeral resource defer the read until after the apply.
+        :param pulumi.Input[_builtins.int] token_rotation: Rotation counter. Changing this value (increment it by convention) regenerates the agent's credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skip_agent_token_in_state` is `true`; read it with the `harness_platform_gitops_agent_token` ephemeral resource.
         :param pulumi.Input[_builtins.str] type: Use `MANAGED_ARGO_PROVIDER` for agents in your cluster (recommended). `HOSTED_ARGO_PROVIDER` is for Harness-hosted agents and is not customer-provisioned.
                Enum: "AGENT*TYPE*UNSET" "MANAGED*ARGO*PROVIDER" "HOSTED*ARGO*PROVIDER"
+        :param pulumi.Input[_builtins.str] uuid: UUID of the GitOps agent. Shared by every Disaster Recovery sibling under the same identifier.
         """
         if account_id is not None:
             warnings.warn("""This field is deprecated and will be removed in a future release.""", DeprecationWarning)
@@ -232,6 +310,12 @@ class _GitOpsAgentState:
             pulumi.set(__self__, "agent_token", agent_token)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if disaster_recovery_identifier is not None:
+            pulumi.set(__self__, "disaster_recovery_identifier", disaster_recovery_identifier)
+        if disaster_recovery_live_type is not None:
+            pulumi.set(__self__, "disaster_recovery_live_type", disaster_recovery_live_type)
+        if disaster_recovery_type is not None:
+            pulumi.set(__self__, "disaster_recovery_type", disaster_recovery_type)
         if identifier is not None:
             pulumi.set(__self__, "identifier", identifier)
         if metadatas is not None:
@@ -246,10 +330,18 @@ class _GitOpsAgentState:
             pulumi.set(__self__, "prefixed_identifier", prefixed_identifier)
         if project_id is not None:
             pulumi.set(__self__, "project_id", project_id)
+        if skip_agent_token_in_state is not None:
+            pulumi.set(__self__, "skip_agent_token_in_state", skip_agent_token_in_state)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
+        if token_generation is not None:
+            pulumi.set(__self__, "token_generation", token_generation)
+        if token_rotation is not None:
+            pulumi.set(__self__, "token_rotation", token_rotation)
         if type is not None:
             pulumi.set(__self__, "type", type)
+        if uuid is not None:
+            pulumi.set(__self__, "uuid", uuid)
 
     @_builtins.property
     @pulumi.getter(name="accountId")
@@ -268,7 +360,7 @@ class _GitOpsAgentState:
     @pulumi.getter(name="agentToken")
     def agent_token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Agent token to be used for authentication of the agent with Harness.
+        Agent token to be used for authentication of the agent with Harness. Not populated when `skip_agent_token_in_state` is `true`; use the `harness_platform_gitops_agent_token` ephemeral resource to read it instead.
         """
         return pulumi.get(self, "agent_token")
 
@@ -287,6 +379,42 @@ class _GitOpsAgentState:
     @description.setter
     def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="disasterRecoveryIdentifier")
+    def disaster_recovery_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+        """
+        return pulumi.get(self, "disaster_recovery_identifier")
+
+    @disaster_recovery_identifier.setter
+    def disaster_recovery_identifier(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "disaster_recovery_identifier", value)
+
+    @_builtins.property
+    @pulumi.getter(name="disasterRecoveryLiveType")
+    def disaster_recovery_live_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The live Disaster Recovery role of this agent node as reported by the server. Populated by Read/Import only.
+        """
+        return pulumi.get(self, "disaster_recovery_live_type")
+
+    @disaster_recovery_live_type.setter
+    def disaster_recovery_live_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "disaster_recovery_live_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="disasterRecoveryType")
+    def disaster_recovery_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: "PRIMARY" "SECONDARY"
+        """
+        return pulumi.get(self, "disaster_recovery_type")
+
+    @disaster_recovery_type.setter
+    def disaster_recovery_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "disaster_recovery_type", value)
 
     @_builtins.property
     @pulumi.getter
@@ -373,6 +501,18 @@ class _GitOpsAgentState:
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="skipAgentTokenInState")
+    def skip_agent_token_in_state(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harness_platform_gitops_agent_token` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `token_rotation`.
+        """
+        return pulumi.get(self, "skip_agent_token_in_state")
+
+    @skip_agent_token_in_state.setter
+    def skip_agent_token_in_state(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "skip_agent_token_in_state", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -383,6 +523,30 @@ class _GitOpsAgentState:
     @tags.setter
     def tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenGeneration")
+    def token_generation(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Counts how many times the agent's credentials were regenerated through `token_rotation`. It is unknown during a plan that creates the agent or rotates its token, which lets the `generation` input of the `harness_platform_gitops_agent_token` ephemeral resource defer the read until after the apply.
+        """
+        return pulumi.get(self, "token_generation")
+
+    @token_generation.setter
+    def token_generation(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "token_generation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tokenRotation")
+    def token_rotation(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Rotation counter. Changing this value (increment it by convention) regenerates the agent's credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skip_agent_token_in_state` is `true`; read it with the `harness_platform_gitops_agent_token` ephemeral resource.
+        """
+        return pulumi.get(self, "token_rotation")
+
+    @token_rotation.setter
+    def token_rotation(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "token_rotation", value)
 
     @_builtins.property
     @pulumi.getter
@@ -397,6 +561,18 @@ class _GitOpsAgentState:
     def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        UUID of the GitOps agent. Shared by every Disaster Recovery sibling under the same identifier.
+        """
+        return pulumi.get(self, "uuid")
+
+    @uuid.setter
+    def uuid(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "uuid", value)
+
 
 @pulumi.type_token("harness:platform/gitOpsAgent:GitOpsAgent")
 class GitOpsAgent(pulumi.CustomResource):
@@ -406,13 +582,17 @@ class GitOpsAgent(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 disaster_recovery_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 disaster_recovery_type: pulumi.Input[Optional[_builtins.str]] = None,
                  identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  metadatas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GitOpsAgentMetadataArgs', 'GitOpsAgentMetadataArgsDict', 'outputs.GitOpsAgentMetadata']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  operator: pulumi.Input[Optional[_builtins.str]] = None,
                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 skip_agent_token_in_state: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 token_rotation: pulumi.Input[Optional[_builtins.int]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -464,13 +644,17 @@ class GitOpsAgent(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_id: Account identifier of the GitOps agent.
         :param pulumi.Input[_builtins.str] description: Description of the GitOps agent.
+        :param pulumi.Input[_builtins.str] disaster_recovery_identifier: Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+        :param pulumi.Input[_builtins.str] disaster_recovery_type: Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: "PRIMARY" "SECONDARY"
         :param pulumi.Input[_builtins.str] identifier: Identifier of the GitOps agent.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GitOpsAgentMetadataArgs', 'GitOpsAgentMetadataArgsDict', 'outputs.GitOpsAgentMetadata']]]] metadatas: Metadata of the agent.
         :param pulumi.Input[_builtins.str] name: Name of the GitOps agent.
         :param pulumi.Input[_builtins.str] operator: The Operator to use for the Harness GitOps agent. Enum: "ARGO" "FLAMINGO"
         :param pulumi.Input[_builtins.str] org_id: Organization identifier of the GitOps agent.
         :param pulumi.Input[_builtins.str] project_id: Project identifier of the GitOps agent.
+        :param pulumi.Input[_builtins.bool] skip_agent_token_in_state: When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harness_platform_gitops_agent_token` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `token_rotation`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags for the GitOps agents. These can be used to search or filter the GitOps agents.
+        :param pulumi.Input[_builtins.int] token_rotation: Rotation counter. Changing this value (increment it by convention) regenerates the agent's credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skip_agent_token_in_state` is `true`; read it with the `harness_platform_gitops_agent_token` ephemeral resource.
         :param pulumi.Input[_builtins.str] type: Use `MANAGED_ARGO_PROVIDER` for agents in your cluster (recommended). `HOSTED_ARGO_PROVIDER` is for Harness-hosted agents and is not customer-provisioned.
                Enum: "AGENT*TYPE*UNSET" "MANAGED*ARGO*PROVIDER" "HOSTED*ARGO*PROVIDER"
         """
@@ -542,13 +726,17 @@ class GitOpsAgent(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 disaster_recovery_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 disaster_recovery_type: pulumi.Input[Optional[_builtins.str]] = None,
                  identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  metadatas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GitOpsAgentMetadataArgs', 'GitOpsAgentMetadataArgsDict', 'outputs.GitOpsAgentMetadata']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  operator: pulumi.Input[Optional[_builtins.str]] = None,
                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 skip_agent_token_in_state: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 token_rotation: pulumi.Input[Optional[_builtins.int]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -561,6 +749,8 @@ class GitOpsAgent(pulumi.CustomResource):
 
             __props__.__dict__["account_id"] = account_id
             __props__.__dict__["description"] = description
+            __props__.__dict__["disaster_recovery_identifier"] = disaster_recovery_identifier
+            __props__.__dict__["disaster_recovery_type"] = disaster_recovery_type
             if identifier is None and not opts.urn:
                 raise TypeError("Missing required property 'identifier'")
             __props__.__dict__["identifier"] = identifier
@@ -569,12 +759,17 @@ class GitOpsAgent(pulumi.CustomResource):
             __props__.__dict__["operator"] = operator
             __props__.__dict__["org_id"] = org_id
             __props__.__dict__["project_id"] = project_id
+            __props__.__dict__["skip_agent_token_in_state"] = skip_agent_token_in_state
             __props__.__dict__["tags"] = tags
+            __props__.__dict__["token_rotation"] = token_rotation
             if type is None and not opts.urn:
                 raise TypeError("Missing required property 'type'")
             __props__.__dict__["type"] = type
             __props__.__dict__["agent_token"] = None
+            __props__.__dict__["disaster_recovery_live_type"] = None
             __props__.__dict__["prefixed_identifier"] = None
+            __props__.__dict__["token_generation"] = None
+            __props__.__dict__["uuid"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["agentToken"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(GitOpsAgent, __self__).__init__(
@@ -590,6 +785,9 @@ class GitOpsAgent(pulumi.CustomResource):
             account_id: pulumi.Input[Optional[_builtins.str]] = None,
             agent_token: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            disaster_recovery_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+            disaster_recovery_live_type: pulumi.Input[Optional[_builtins.str]] = None,
+            disaster_recovery_type: pulumi.Input[Optional[_builtins.str]] = None,
             identifier: pulumi.Input[Optional[_builtins.str]] = None,
             metadatas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GitOpsAgentMetadataArgs', 'GitOpsAgentMetadataArgsDict', 'outputs.GitOpsAgentMetadata']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -597,8 +795,12 @@ class GitOpsAgent(pulumi.CustomResource):
             org_id: pulumi.Input[Optional[_builtins.str]] = None,
             prefixed_identifier: pulumi.Input[Optional[_builtins.str]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            skip_agent_token_in_state: pulumi.Input[Optional[_builtins.bool]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            type: pulumi.Input[Optional[_builtins.str]] = None) -> 'GitOpsAgent':
+            token_generation: pulumi.Input[Optional[_builtins.int]] = None,
+            token_rotation: pulumi.Input[Optional[_builtins.int]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            uuid: pulumi.Input[Optional[_builtins.str]] = None) -> 'GitOpsAgent':
         """
         Get an existing GitOpsAgent resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -607,8 +809,11 @@ class GitOpsAgent(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_id: Account identifier of the GitOps agent.
-        :param pulumi.Input[_builtins.str] agent_token: Agent token to be used for authentication of the agent with Harness.
+        :param pulumi.Input[_builtins.str] agent_token: Agent token to be used for authentication of the agent with Harness. Not populated when `skip_agent_token_in_state` is `true`; use the `harness_platform_gitops_agent_token` ephemeral resource to read it instead.
         :param pulumi.Input[_builtins.str] description: Description of the GitOps agent.
+        :param pulumi.Input[_builtins.str] disaster_recovery_identifier: Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+        :param pulumi.Input[_builtins.str] disaster_recovery_live_type: The live Disaster Recovery role of this agent node as reported by the server. Populated by Read/Import only.
+        :param pulumi.Input[_builtins.str] disaster_recovery_type: Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: "PRIMARY" "SECONDARY"
         :param pulumi.Input[_builtins.str] identifier: Identifier of the GitOps agent.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GitOpsAgentMetadataArgs', 'GitOpsAgentMetadataArgsDict', 'outputs.GitOpsAgentMetadata']]]] metadatas: Metadata of the agent.
         :param pulumi.Input[_builtins.str] name: Name of the GitOps agent.
@@ -616,9 +821,13 @@ class GitOpsAgent(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] org_id: Organization identifier of the GitOps agent.
         :param pulumi.Input[_builtins.str] prefixed_identifier: Prefixed identifier of the GitOps agent. Agent identifier prefixed with scope of the agent
         :param pulumi.Input[_builtins.str] project_id: Project identifier of the GitOps agent.
+        :param pulumi.Input[_builtins.bool] skip_agent_token_in_state: When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harness_platform_gitops_agent_token` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `token_rotation`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tags for the GitOps agents. These can be used to search or filter the GitOps agents.
+        :param pulumi.Input[_builtins.int] token_generation: Counts how many times the agent's credentials were regenerated through `token_rotation`. It is unknown during a plan that creates the agent or rotates its token, which lets the `generation` input of the `harness_platform_gitops_agent_token` ephemeral resource defer the read until after the apply.
+        :param pulumi.Input[_builtins.int] token_rotation: Rotation counter. Changing this value (increment it by convention) regenerates the agent's credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skip_agent_token_in_state` is `true`; read it with the `harness_platform_gitops_agent_token` ephemeral resource.
         :param pulumi.Input[_builtins.str] type: Use `MANAGED_ARGO_PROVIDER` for agents in your cluster (recommended). `HOSTED_ARGO_PROVIDER` is for Harness-hosted agents and is not customer-provisioned.
                Enum: "AGENT*TYPE*UNSET" "MANAGED*ARGO*PROVIDER" "HOSTED*ARGO*PROVIDER"
+        :param pulumi.Input[_builtins.str] uuid: UUID of the GitOps agent. Shared by every Disaster Recovery sibling under the same identifier.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -627,6 +836,9 @@ class GitOpsAgent(pulumi.CustomResource):
         __props__.__dict__["account_id"] = account_id
         __props__.__dict__["agent_token"] = agent_token
         __props__.__dict__["description"] = description
+        __props__.__dict__["disaster_recovery_identifier"] = disaster_recovery_identifier
+        __props__.__dict__["disaster_recovery_live_type"] = disaster_recovery_live_type
+        __props__.__dict__["disaster_recovery_type"] = disaster_recovery_type
         __props__.__dict__["identifier"] = identifier
         __props__.__dict__["metadatas"] = metadatas
         __props__.__dict__["name"] = name
@@ -634,8 +846,12 @@ class GitOpsAgent(pulumi.CustomResource):
         __props__.__dict__["org_id"] = org_id
         __props__.__dict__["prefixed_identifier"] = prefixed_identifier
         __props__.__dict__["project_id"] = project_id
+        __props__.__dict__["skip_agent_token_in_state"] = skip_agent_token_in_state
         __props__.__dict__["tags"] = tags
+        __props__.__dict__["token_generation"] = token_generation
+        __props__.__dict__["token_rotation"] = token_rotation
         __props__.__dict__["type"] = type
+        __props__.__dict__["uuid"] = uuid
         return GitOpsAgent(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -644,6 +860,9 @@ class GitOpsAgent(pulumi.CustomResource):
             account_id: pulumi.Input[Optional[_builtins.str]] = None,
             agent_token: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            disaster_recovery_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+            disaster_recovery_live_type: pulumi.Input[Optional[_builtins.str]] = None,
+            disaster_recovery_type: pulumi.Input[Optional[_builtins.str]] = None,
             identifier: pulumi.Input[Optional[_builtins.str]] = None,
             metadatas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GitOpsAgentMetadataArgs', 'GitOpsAgentMetadataArgsDict', 'outputs.GitOpsAgentMetadata']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -651,12 +870,19 @@ class GitOpsAgent(pulumi.CustomResource):
             org_id: pulumi.Input[Optional[_builtins.str]] = None,
             prefixed_identifier: pulumi.Input[Optional[_builtins.str]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            skip_agent_token_in_state: pulumi.Input[Optional[_builtins.bool]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            token_generation: pulumi.Input[Optional[_builtins.int]] = None,
+            token_rotation: pulumi.Input[Optional[_builtins.int]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            uuid: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["accountId"] = account_id
         __props__["agentToken"] = agent_token
         __props__["description"] = description
+        __props__["disasterRecoveryIdentifier"] = disaster_recovery_identifier
+        __props__["disasterRecoveryLiveType"] = disaster_recovery_live_type
+        __props__["disasterRecoveryType"] = disaster_recovery_type
         __props__["identifier"] = identifier
         __props__["metadatas"] = metadatas
         __props__["name"] = name
@@ -664,8 +890,12 @@ class GitOpsAgent(pulumi.CustomResource):
         __props__["orgId"] = org_id
         __props__["prefixedIdentifier"] = prefixed_identifier
         __props__["projectId"] = project_id
+        __props__["skipAgentTokenInState"] = skip_agent_token_in_state
         __props__["tags"] = tags
+        __props__["tokenGeneration"] = token_generation
+        __props__["tokenRotation"] = token_rotation
         __props__["type"] = type
+        __props__["uuid"] = uuid
         return pulumi.runtime.exists_resource(None, 'harness:platform/gitOpsAgent:GitOpsAgent', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -681,7 +911,7 @@ class GitOpsAgent(pulumi.CustomResource):
     @pulumi.getter(name="agentToken")
     def agent_token(self) -> pulumi.Output[_builtins.str]:
         """
-        Agent token to be used for authentication of the agent with Harness.
+        Agent token to be used for authentication of the agent with Harness. Not populated when `skip_agent_token_in_state` is `true`; use the `harness_platform_gitops_agent_token` ephemeral resource to read it instead.
         """
         return pulumi.get(self, "agent_token")
 
@@ -692,6 +922,30 @@ class GitOpsAgent(pulumi.CustomResource):
         Description of the GitOps agent.
         """
         return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="disasterRecoveryIdentifier")
+    def disaster_recovery_identifier(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+        """
+        return pulumi.get(self, "disaster_recovery_identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="disasterRecoveryLiveType")
+    def disaster_recovery_live_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        The live Disaster Recovery role of this agent node as reported by the server. Populated by Read/Import only.
+        """
+        return pulumi.get(self, "disaster_recovery_live_type")
+
+    @_builtins.property
+    @pulumi.getter(name="disasterRecoveryType")
+    def disaster_recovery_type(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: "PRIMARY" "SECONDARY"
+        """
+        return pulumi.get(self, "disaster_recovery_type")
 
     @_builtins.property
     @pulumi.getter
@@ -750,12 +1004,36 @@ class GitOpsAgent(pulumi.CustomResource):
         return pulumi.get(self, "project_id")
 
     @_builtins.property
+    @pulumi.getter(name="skipAgentTokenInState")
+    def skip_agent_token_in_state(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        When `true`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `harness_platform_gitops_agent_token` ephemeral resource instead. Defaults to `false`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `token_rotation`.
+        """
+        return pulumi.get(self, "skip_agent_token_in_state")
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
         Tags for the GitOps agents. These can be used to search or filter the GitOps agents.
         """
         return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenGeneration")
+    def token_generation(self) -> pulumi.Output[_builtins.int]:
+        """
+        Counts how many times the agent's credentials were regenerated through `token_rotation`. It is unknown during a plan that creates the agent or rotates its token, which lets the `generation` input of the `harness_platform_gitops_agent_token` ephemeral resource defer the read until after the apply.
+        """
+        return pulumi.get(self, "token_generation")
+
+    @_builtins.property
+    @pulumi.getter(name="tokenRotation")
+    def token_rotation(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Rotation counter. Changing this value (increment it by convention) regenerates the agent's credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `skip_agent_token_in_state` is `true`; read it with the `harness_platform_gitops_agent_token` ephemeral resource.
+        """
+        return pulumi.get(self, "token_rotation")
 
     @_builtins.property
     @pulumi.getter
@@ -765,4 +1043,12 @@ class GitOpsAgent(pulumi.CustomResource):
         Enum: "AGENT*TYPE*UNSET" "MANAGED*ARGO*PROVIDER" "HOSTED*ARGO*PROVIDER"
         """
         return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def uuid(self) -> pulumi.Output[_builtins.str]:
+        """
+        UUID of the GitOps agent. Shared by every Disaster Recovery sibling under the same identifier.
+        """
+        return pulumi.get(self, "uuid")
 

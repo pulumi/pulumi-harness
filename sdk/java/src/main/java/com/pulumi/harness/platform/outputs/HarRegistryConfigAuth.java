@@ -16,12 +16,12 @@ public final class HarRegistryConfigAuth {
     private @Nullable String accessKeyIdentifier;
     private @Nullable String accessKeySecretPath;
     /**
-     * @return Type of authentication (UserPassword, Anonymous)
+     * @return Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
      * 
      */
     private String authType;
     /**
-     * @return Secret identifier for UserPassword auth type
+     * @return Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
      * 
      */
     private @Nullable String secretIdentifier;
@@ -33,7 +33,7 @@ public final class HarRegistryConfigAuth {
      */
     private @Nullable String secretSpacePath;
     /**
-     * @return Username for UserPassword auth type
+     * @return User name for UserPassword auth type
      * 
      */
     private @Nullable String userName;
@@ -49,14 +49,14 @@ public final class HarRegistryConfigAuth {
         return Optional.ofNullable(this.accessKeySecretPath);
     }
     /**
-     * @return Type of authentication (UserPassword, Anonymous)
+     * @return Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
      * 
      */
     public String authType() {
         return this.authType;
     }
     /**
-     * @return Secret identifier for UserPassword auth type
+     * @return Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
      * 
      */
     public Optional<String> secretIdentifier() {
@@ -76,7 +76,7 @@ public final class HarRegistryConfigAuth {
         return Optional.ofNullable(this.secretSpacePath);
     }
     /**
-     * @return Username for UserPassword auth type
+     * @return User name for UserPassword auth type
      * 
      */
     public Optional<String> userName() {

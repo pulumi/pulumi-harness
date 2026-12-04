@@ -76,7 +76,7 @@ namespace Pulumi.Harness.Platform
         public Output<string> AccountId { get; private set; } = null!;
 
         /// <summary>
-        /// Agent token to be used for authentication of the agent with Harness.
+        /// Agent token to be used for authentication of the agent with Harness. Not populated when `SkipAgentTokenInState` is `True`; use the `HarnessPlatformGitopsAgentToken` ephemeral resource to read it instead.
         /// </summary>
         [Output("agentToken")]
         public Output<string> AgentToken { get; private set; } = null!;
@@ -86,6 +86,24 @@ namespace Pulumi.Harness.Platform
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
+
+        /// <summary>
+        /// Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `Identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+        /// </summary>
+        [Output("disasterRecoveryIdentifier")]
+        public Output<string?> DisasterRecoveryIdentifier { get; private set; } = null!;
+
+        /// <summary>
+        /// The live Disaster Recovery role of this agent node as reported by the server. Populated by Read/Import only.
+        /// </summary>
+        [Output("disasterRecoveryLiveType")]
+        public Output<string> DisasterRecoveryLiveType { get; private set; } = null!;
+
+        /// <summary>
+        /// Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: "PRIMARY" "SECONDARY"
+        /// </summary>
+        [Output("disasterRecoveryType")]
+        public Output<string?> DisasterRecoveryType { get; private set; } = null!;
 
         /// <summary>
         /// Identifier of the GitOps agent.
@@ -130,10 +148,28 @@ namespace Pulumi.Harness.Platform
         public Output<string?> ProjectId { get; private set; } = null!;
 
         /// <summary>
+        /// When `True`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `HarnessPlatformGitopsAgentToken` ephemeral resource instead. Defaults to `False`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `TokenRotation`.
+        /// </summary>
+        [Output("skipAgentTokenInState")]
+        public Output<bool?> SkipAgentTokenInState { get; private set; } = null!;
+
+        /// <summary>
         /// Tags for the GitOps agents. These can be used to search or filter the GitOps agents.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
+
+        /// <summary>
+        /// Counts how many times the agent's credentials were regenerated through `TokenRotation`. It is unknown during a plan that creates the agent or rotates its token, which lets the `Generation` input of the `HarnessPlatformGitopsAgentToken` ephemeral resource defer the read until after the apply.
+        /// </summary>
+        [Output("tokenGeneration")]
+        public Output<int> TokenGeneration { get; private set; } = null!;
+
+        /// <summary>
+        /// Rotation counter. Changing this value (increment it by convention) regenerates the agent's credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `SkipAgentTokenInState` is `True`; read it with the `HarnessPlatformGitopsAgentToken` ephemeral resource.
+        /// </summary>
+        [Output("tokenRotation")]
+        public Output<int?> TokenRotation { get; private set; } = null!;
 
         /// <summary>
         /// Use `MANAGED_ARGO_PROVIDER` for agents in your cluster (recommended). `HOSTED_ARGO_PROVIDER` is for Harness-hosted agents and is not customer-provisioned.
@@ -141,6 +177,12 @@ namespace Pulumi.Harness.Platform
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
+
+        /// <summary>
+        /// UUID of the GitOps agent. Shared by every Disaster Recovery sibling under the same identifier.
+        /// </summary>
+        [Output("uuid")]
+        public Output<string> Uuid { get; private set; } = null!;
 
 
         /// <summary>
@@ -207,6 +249,18 @@ namespace Pulumi.Harness.Platform
         public Input<string>? Description { get; set; }
 
         /// <summary>
+        /// Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `Identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+        /// </summary>
+        [Input("disasterRecoveryIdentifier")]
+        public Input<string>? DisasterRecoveryIdentifier { get; set; }
+
+        /// <summary>
+        /// Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: "PRIMARY" "SECONDARY"
+        /// </summary>
+        [Input("disasterRecoveryType")]
+        public Input<string>? DisasterRecoveryType { get; set; }
+
+        /// <summary>
         /// Identifier of the GitOps agent.
         /// </summary>
         [Input("identifier", required: true)]
@@ -248,6 +302,12 @@ namespace Pulumi.Harness.Platform
         [Input("projectId")]
         public Input<string>? ProjectId { get; set; }
 
+        /// <summary>
+        /// When `True`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `HarnessPlatformGitopsAgentToken` ephemeral resource instead. Defaults to `False`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `TokenRotation`.
+        /// </summary>
+        [Input("skipAgentTokenInState")]
+        public Input<bool>? SkipAgentTokenInState { get; set; }
+
         [Input("tags")]
         private InputMap<string>? _tags;
 
@@ -259,6 +319,12 @@ namespace Pulumi.Harness.Platform
             get => _tags ?? (_tags = new InputMap<string>());
             set => _tags = value;
         }
+
+        /// <summary>
+        /// Rotation counter. Changing this value (increment it by convention) regenerates the agent's credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `SkipAgentTokenInState` is `True`; read it with the `HarnessPlatformGitopsAgentToken` ephemeral resource.
+        /// </summary>
+        [Input("tokenRotation")]
+        public Input<int>? TokenRotation { get; set; }
 
         /// <summary>
         /// Use `MANAGED_ARGO_PROVIDER` for agents in your cluster (recommended). `HOSTED_ARGO_PROVIDER` is for Harness-hosted agents and is not customer-provisioned.
@@ -286,7 +352,7 @@ namespace Pulumi.Harness.Platform
         private Input<string>? _agentToken;
 
         /// <summary>
-        /// Agent token to be used for authentication of the agent with Harness.
+        /// Agent token to be used for authentication of the agent with Harness. Not populated when `SkipAgentTokenInState` is `True`; use the `HarnessPlatformGitopsAgentToken` ephemeral resource to read it instead.
         /// </summary>
         public Input<string>? AgentToken
         {
@@ -303,6 +369,24 @@ namespace Pulumi.Harness.Platform
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
+
+        /// <summary>
+        /// Disaster Recovery identifier of this agent node, unique within its DR group. All nodes (primary and secondary) of a DR group share the same `Identifier` and are distinguished by this field. Required together with disaster*recovery*type.
+        /// </summary>
+        [Input("disasterRecoveryIdentifier")]
+        public Input<string>? DisasterRecoveryIdentifier { get; set; }
+
+        /// <summary>
+        /// The live Disaster Recovery role of this agent node as reported by the server. Populated by Read/Import only.
+        /// </summary>
+        [Input("disasterRecoveryLiveType")]
+        public Input<string>? DisasterRecoveryLiveType { get; set; }
+
+        /// <summary>
+        /// Disaster Recovery role of this agent node. Required together with disaster*recovery*identifier. Enum: "PRIMARY" "SECONDARY"
+        /// </summary>
+        [Input("disasterRecoveryType")]
+        public Input<string>? DisasterRecoveryType { get; set; }
 
         /// <summary>
         /// Identifier of the GitOps agent.
@@ -352,6 +436,12 @@ namespace Pulumi.Harness.Platform
         [Input("projectId")]
         public Input<string>? ProjectId { get; set; }
 
+        /// <summary>
+        /// When `True`, the agent token is never saved to the Terraform state (and is removed from the state if it was saved earlier). Read the token with the `HarnessPlatformGitopsAgentToken` ephemeral resource instead. Defaults to `False`, which keeps the existing behavior. Note: enabling this on an existing agent does not erase a token already present in earlier state snapshots (for example `terraform.tfstate.backup` or remote state history); purge those or rotate the token with `TokenRotation`.
+        /// </summary>
+        [Input("skipAgentTokenInState")]
+        public Input<bool>? SkipAgentTokenInState { get; set; }
+
         [Input("tags")]
         private InputMap<string>? _tags;
 
@@ -365,11 +455,29 @@ namespace Pulumi.Harness.Platform
         }
 
         /// <summary>
+        /// Counts how many times the agent's credentials were regenerated through `TokenRotation`. It is unknown during a plan that creates the agent or rotates its token, which lets the `Generation` input of the `HarnessPlatformGitopsAgentToken` ephemeral resource defer the read until after the apply.
+        /// </summary>
+        [Input("tokenGeneration")]
+        public Input<int>? TokenGeneration { get; set; }
+
+        /// <summary>
+        /// Rotation counter. Changing this value (increment it by convention) regenerates the agent's credentials during apply. The previous credentials stop working immediately, so the running agent loses its connection until it is redeployed with the new token. The new token is not stored in state when `SkipAgentTokenInState` is `True`; read it with the `HarnessPlatformGitopsAgentToken` ephemeral resource.
+        /// </summary>
+        [Input("tokenRotation")]
+        public Input<int>? TokenRotation { get; set; }
+
+        /// <summary>
         /// Use `MANAGED_ARGO_PROVIDER` for agents in your cluster (recommended). `HOSTED_ARGO_PROVIDER` is for Harness-hosted agents and is not customer-provisioned.
         /// Enum: "AGENT*TYPE*UNSET" "MANAGED*ARGO*PROVIDER" "HOSTED*ARGO*PROVIDER"
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
+
+        /// <summary>
+        /// UUID of the GitOps agent. Shared by every Disaster Recovery sibling under the same identifier.
+        /// </summary>
+        [Input("uuid")]
+        public Input<string>? Uuid { get; set; }
 
         public GitOpsAgentState()
         {

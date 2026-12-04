@@ -345,6 +345,20 @@ public class Pipeline extends com.pulumi.resources.CustomResource {
         return this.projectId;
     }
     /**
+     * Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+     * 
+     */
+    @Export(name="storeType", refs={String.class}, tree="[0]")
+    private Output<String> storeType;
+
+    /**
+     * @return Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+     * 
+     */
+    public Output<String> storeType() {
+        return this.storeType;
+    }
+    /**
      * Tags to associate with the resource. These should match the tag value passed in the YAML; if this parameter is null or not passed, the tags specified in YAML should also be null.
      * 
      */

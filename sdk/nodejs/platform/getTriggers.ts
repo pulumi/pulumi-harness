@@ -2,10 +2,14 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "../types/input";
+import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
  * Data source for retrieving a Harness trigger.
+ *
+ * The `executorInfo` attribute is always populated from the Harness server when an executor has been assigned to the trigger. If no executor is set on the server, `executorInfo` is empty.
  *
  * ## Example Usage
  *
@@ -19,6 +23,7 @@ import * as utilities from "../utilities";
  *     projectId: "project_id",
  *     targetId: "pipeline_id",
  * });
+ * export const executorType = Promise.all([example.then(example => example.executorInfos.length), example]).then(([length, example]) => length > 0 ? example.executorInfos?.[0]?.type : "none");
  * ```
  */
 export function getTriggers(args: GetTriggersArgs, opts?: pulumi.InvokeOptions): Promise<GetTriggersResult> {
@@ -72,6 +77,10 @@ export interface GetTriggersResult {
      */
     readonly description: string;
     /**
+     * Executor identity assigned to this trigger on the Harness server. Empty if no executor is set.
+     */
+    readonly executorInfos: outputs.platform.GetTriggersExecutorInfo[];
+    /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
@@ -104,12 +113,18 @@ export interface GetTriggersResult {
      */
     readonly targetId: string;
     /**
+     * The webhook URL for the trigger.
+     */
+    readonly webhookUrl: string;
+    /**
      * trigger yaml
      */
     readonly yaml: string;
 }
 /**
  * Data source for retrieving a Harness trigger.
+ *
+ * The `executorInfo` attribute is always populated from the Harness server when an executor has been assigned to the trigger. If no executor is set on the server, `executorInfo` is empty.
  *
  * ## Example Usage
  *
@@ -123,6 +138,7 @@ export interface GetTriggersResult {
  *     projectId: "project_id",
  *     targetId: "pipeline_id",
  * });
+ * export const executorType = Promise.all([example.then(example => example.executorInfos.length), example]).then(([length, example]) => length > 0 ? example.executorInfos?.[0]?.type : "none");
  * ```
  */
 export function getTriggersOutput(args: GetTriggersOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetTriggersResult> {

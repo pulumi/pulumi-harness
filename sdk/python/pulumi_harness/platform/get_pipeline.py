@@ -28,7 +28,7 @@ class GetPipelineResult:
     """
     A collection of values returned by getPipeline.
     """
-    def __init__(__self__, description=None, git_details=None, id=None, identifier=None, name=None, org_id=None, project_id=None, tags=None, template_applied=None, template_applied_pipeline_yaml=None, yaml=None):
+    def __init__(__self__, description=None, git_details=None, id=None, identifier=None, name=None, org_id=None, project_id=None, store_type=None, tags=None, template_applied=None, template_applied_pipeline_yaml=None, yaml=None):
         if description and not isinstance(description, str):
             raise TypeError("Expected argument 'description' to be a str")
         pulumi.set(__self__, "description", description)
@@ -50,6 +50,9 @@ class GetPipelineResult:
         if project_id and not isinstance(project_id, str):
             raise TypeError("Expected argument 'project_id' to be a str")
         pulumi.set(__self__, "project_id", project_id)
+        if store_type and not isinstance(store_type, str):
+            raise TypeError("Expected argument 'store_type' to be a str")
+        pulumi.set(__self__, "store_type", store_type)
         if tags and not isinstance(tags, list):
             raise TypeError("Expected argument 'tags' to be a list")
         pulumi.set(__self__, "tags", tags)
@@ -120,6 +123,14 @@ class GetPipelineResult:
         return pulumi.get(self, "project_id")
 
     @_builtins.property
+    @pulumi.getter(name="storeType")
+    def store_type(self) -> _builtins.str:
+        """
+        Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+        """
+        return pulumi.get(self, "store_type")
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> Sequence[_builtins.str]:
         """
@@ -165,6 +176,7 @@ class AwaitableGetPipelineResult(GetPipelineResult):
             name=self.name,
             org_id=self.org_id,
             project_id=self.project_id,
+            store_type=self.store_type,
             tags=self.tags,
             template_applied=self.template_applied,
             template_applied_pipeline_yaml=self.template_applied_pipeline_yaml,
@@ -215,6 +227,7 @@ def get_pipeline(git_details: Optional[Union['GetPipelineGitDetailsArgs', 'GetPi
         name=pulumi.get(__ret__, 'name'),
         org_id=pulumi.get(__ret__, 'org_id'),
         project_id=pulumi.get(__ret__, 'project_id'),
+        store_type=pulumi.get(__ret__, 'store_type'),
         tags=pulumi.get(__ret__, 'tags'),
         template_applied=pulumi.get(__ret__, 'template_applied'),
         template_applied_pipeline_yaml=pulumi.get(__ret__, 'template_applied_pipeline_yaml'),
@@ -262,6 +275,7 @@ def get_pipeline_output(git_details: pulumi.Input[Optional[Optional[Union['GetPi
         name=pulumi.get(__response__, 'name'),
         org_id=pulumi.get(__response__, 'org_id'),
         project_id=pulumi.get(__response__, 'project_id'),
+        store_type=pulumi.get(__response__, 'store_type'),
         tags=pulumi.get(__response__, 'tags'),
         template_applied=pulumi.get(__response__, 'template_applied'),
         template_applied_pipeline_yaml=pulumi.get(__response__, 'template_applied_pipeline_yaml'),

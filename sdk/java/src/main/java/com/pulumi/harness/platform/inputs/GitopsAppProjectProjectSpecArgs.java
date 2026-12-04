@@ -8,6 +8,7 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.harness.platform.inputs.GitopsAppProjectProjectSpecClusterResourceBlacklistArgs;
 import com.pulumi.harness.platform.inputs.GitopsAppProjectProjectSpecClusterResourceWhitelistArgs;
 import com.pulumi.harness.platform.inputs.GitopsAppProjectProjectSpecDestinationArgs;
+import com.pulumi.harness.platform.inputs.GitopsAppProjectProjectSpecDestinationServiceAccountArgs;
 import com.pulumi.harness.platform.inputs.GitopsAppProjectProjectSpecNamespaceResourceBlacklistArgs;
 import com.pulumi.harness.platform.inputs.GitopsAppProjectProjectSpecNamespaceResourceWhitelistArgs;
 import com.pulumi.harness.platform.inputs.GitopsAppProjectProjectSpecOrphanedResourceArgs;
@@ -69,6 +70,21 @@ public final class GitopsAppProjectProjectSpecArgs extends com.pulumi.resources.
      */
     public Optional<Output<String>> description() {
         return Optional.ofNullable(this.description);
+    }
+
+    /**
+     * Service accounts impersonated for application syncs to each destination. Maps to Argo CD spec.destinationServiceAccounts.
+     * 
+     */
+    @Import(name="destinationServiceAccounts")
+    private @Nullable Output<List<GitopsAppProjectProjectSpecDestinationServiceAccountArgs>> destinationServiceAccounts;
+
+    /**
+     * @return Service accounts impersonated for application syncs to each destination. Maps to Argo CD spec.destinationServiceAccounts.
+     * 
+     */
+    public Optional<Output<List<GitopsAppProjectProjectSpecDestinationServiceAccountArgs>>> destinationServiceAccounts() {
+        return Optional.ofNullable(this.destinationServiceAccounts);
     }
 
     /**
@@ -227,6 +243,7 @@ public final class GitopsAppProjectProjectSpecArgs extends com.pulumi.resources.
         this.clusterResourceBlacklists = $.clusterResourceBlacklists;
         this.clusterResourceWhitelists = $.clusterResourceWhitelists;
         this.description = $.description;
+        this.destinationServiceAccounts = $.destinationServiceAccounts;
         this.destinations = $.destinations;
         this.namespaceResourceBlacklists = $.namespaceResourceBlacklists;
         this.namespaceResourceWhitelists = $.namespaceResourceWhitelists;
@@ -338,6 +355,37 @@ public final class GitopsAppProjectProjectSpecArgs extends com.pulumi.resources.
          */
         public Builder description(String description) {
             return description(Output.of(description));
+        }
+
+        /**
+         * @param destinationServiceAccounts Service accounts impersonated for application syncs to each destination. Maps to Argo CD spec.destinationServiceAccounts.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder destinationServiceAccounts(@Nullable Output<List<GitopsAppProjectProjectSpecDestinationServiceAccountArgs>> destinationServiceAccounts) {
+            $.destinationServiceAccounts = destinationServiceAccounts;
+            return this;
+        }
+
+        /**
+         * @param destinationServiceAccounts Service accounts impersonated for application syncs to each destination. Maps to Argo CD spec.destinationServiceAccounts.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder destinationServiceAccounts(List<GitopsAppProjectProjectSpecDestinationServiceAccountArgs> destinationServiceAccounts) {
+            return destinationServiceAccounts(Output.of(destinationServiceAccounts));
+        }
+
+        /**
+         * @param destinationServiceAccounts Service accounts impersonated for application syncs to each destination. Maps to Argo CD spec.destinationServiceAccounts.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder destinationServiceAccounts(GitopsAppProjectProjectSpecDestinationServiceAccountArgs... destinationServiceAccounts) {
+            return destinationServiceAccounts(List.of(destinationServiceAccounts));
         }
 
         /**

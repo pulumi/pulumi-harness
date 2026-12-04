@@ -30,6 +30,7 @@ export function getGitopsAgentDeployYaml(args: GetGitopsAgentDeployYamlArgs, opt
         "accountId": args.accountId,
         "argocdSettings": args.argocdSettings,
         "caData": args.caData,
+        "disasterRecoveryIdentifier": args.disasterRecoveryIdentifier,
         "identifier": args.identifier,
         "namespace": args.namespace,
         "orgId": args.orgId,
@@ -58,6 +59,10 @@ export interface GetGitopsAgentDeployYamlArgs {
      * CA data of the GitOps agent, base64 encoded content of ca chain.
      */
     caData?: string;
+    /**
+     * Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+     */
+    disasterRecoveryIdentifier?: string;
     /**
      * Identifier of the GitOps agent.
      */
@@ -106,6 +111,10 @@ export interface GetGitopsAgentDeployYamlResult {
      * CA data of the GitOps agent, base64 encoded content of ca chain.
      */
     readonly caData?: string;
+    /**
+     * Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+     */
+    readonly disasterRecoveryIdentifier?: string;
     /**
      * The provider-assigned unique ID for this managed resource.
      */
@@ -167,6 +176,7 @@ export function getGitopsAgentDeployYamlOutput(args: GetGitopsAgentDeployYamlOut
         "accountId": args.accountId,
         "argocdSettings": args.argocdSettings,
         "caData": args.caData,
+        "disasterRecoveryIdentifier": args.disasterRecoveryIdentifier,
         "identifier": args.identifier,
         "namespace": args.namespace,
         "orgId": args.orgId,
@@ -195,6 +205,10 @@ export interface GetGitopsAgentDeployYamlOutputArgs {
      * CA data of the GitOps agent, base64 encoded content of ca chain.
      */
     caData?: pulumi.Input<string | undefined>;
+    /**
+     * Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+     */
+    disasterRecoveryIdentifier?: pulumi.Input<string | undefined>;
     /**
      * Identifier of the GitOps agent.
      */

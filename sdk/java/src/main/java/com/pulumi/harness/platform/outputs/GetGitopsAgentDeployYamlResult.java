@@ -35,6 +35,11 @@ public final class GetGitopsAgentDeployYamlResult {
      */
     private @Nullable String caData;
     /**
+     * @return Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+     * 
+     */
+    private @Nullable String disasterRecoveryIdentifier;
+    /**
      * @return The provider-assigned unique ID for this managed resource.
      * 
      */
@@ -104,6 +109,13 @@ public final class GetGitopsAgentDeployYamlResult {
      */
     public Optional<String> caData() {
         return Optional.ofNullable(this.caData);
+    }
+    /**
+     * @return Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+     * 
+     */
+    public Optional<String> disasterRecoveryIdentifier() {
+        return Optional.ofNullable(this.disasterRecoveryIdentifier);
     }
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -181,6 +193,7 @@ public final class GetGitopsAgentDeployYamlResult {
         private String accountId;
         private @Nullable GetGitopsAgentDeployYamlArgocdSettings argocdSettings;
         private @Nullable String caData;
+        private @Nullable String disasterRecoveryIdentifier;
         private String id;
         private String identifier;
         private String namespace;
@@ -196,6 +209,7 @@ public final class GetGitopsAgentDeployYamlResult {
     	      this.accountId = defaults.accountId;
     	      this.argocdSettings = defaults.argocdSettings;
     	      this.caData = defaults.caData;
+    	      this.disasterRecoveryIdentifier = defaults.disasterRecoveryIdentifier;
     	      this.id = defaults.id;
     	      this.identifier = defaults.identifier;
     	      this.namespace = defaults.namespace;
@@ -225,6 +239,12 @@ public final class GetGitopsAgentDeployYamlResult {
         public Builder caData(@Nullable String caData) {
 
             this.caData = caData;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder disasterRecoveryIdentifier(@Nullable String disasterRecoveryIdentifier) {
+
+            this.disasterRecoveryIdentifier = disasterRecoveryIdentifier;
             return this;
         }
         @CustomType.Setter
@@ -297,6 +317,7 @@ public final class GetGitopsAgentDeployYamlResult {
             _resultValue.accountId = accountId;
             _resultValue.argocdSettings = argocdSettings;
             _resultValue.caData = caData;
+            _resultValue.disasterRecoveryIdentifier = disasterRecoveryIdentifier;
             _resultValue.id = id;
             _resultValue.identifier = identifier;
             _resultValue.namespace = namespace;

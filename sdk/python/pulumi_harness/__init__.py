@@ -200,6 +200,14 @@ _utilities.register(
  },
  {
   "pkg": "harness",
+  "mod": "chaos/compositeLoadTest",
+  "fqn": "pulumi_harness.chaos",
+  "classes": {
+   "harness:chaos/compositeLoadTest:CompositeLoadTest": "CompositeLoadTest"
+  }
+ },
+ {
+  "pkg": "harness",
   "mod": "chaos/experiment",
   "fqn": "pulumi_harness.chaos",
   "classes": {
@@ -268,6 +276,30 @@ _utilities.register(
   "fqn": "pulumi_harness.chaos",
   "classes": {
    "harness:chaos/infrastructureV2:InfrastructureV2": "InfrastructureV2"
+  }
+ },
+ {
+  "pkg": "harness",
+  "mod": "chaos/loadTest",
+  "fqn": "pulumi_harness.chaos",
+  "classes": {
+   "harness:chaos/loadTest:LoadTest": "LoadTest"
+  }
+ },
+ {
+  "pkg": "harness",
+  "mod": "chaos/loadTestTemplate",
+  "fqn": "pulumi_harness.chaos",
+  "classes": {
+   "harness:chaos/loadTestTemplate:LoadTestTemplate": "LoadTestTemplate"
+  }
+ },
+ {
+  "pkg": "harness",
+  "mod": "chaos/loadTestTemplateRevision",
+  "fqn": "pulumi_harness.chaos",
+  "classes": {
+   "harness:chaos/loadTestTemplateRevision:LoadTestTemplateRevision": "LoadTestTemplateRevision"
   }
  },
  {
@@ -1140,6 +1172,14 @@ _utilities.register(
   "fqn": "pulumi_harness.platform",
   "classes": {
    "harness:platform/gitlabConnector:GitlabConnector": "GitlabConnector"
+  }
+ },
+ {
+  "pkg": "harness",
+  "mod": "platform/gitopsAgentDrPromotion",
+  "fqn": "pulumi_harness.platform",
+  "classes": {
+   "harness:platform/gitopsAgentDrPromotion:GitopsAgentDrPromotion": "GitopsAgentDrPromotion"
   }
  },
  {

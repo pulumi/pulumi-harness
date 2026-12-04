@@ -119,6 +119,12 @@ namespace Pulumi.Harness.Platform
         public string? CaData { get; set; }
 
         /// <summary>
+        /// Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+        /// </summary>
+        [Input("disasterRecoveryIdentifier")]
+        public string? DisasterRecoveryIdentifier { get; set; }
+
+        /// <summary>
         /// Identifier of the GitOps agent.
         /// </summary>
         [Input("identifier", required: true)]
@@ -194,6 +200,12 @@ namespace Pulumi.Harness.Platform
         public Input<string>? CaData { get; set; }
 
         /// <summary>
+        /// Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+        /// </summary>
+        [Input("disasterRecoveryIdentifier")]
+        public Input<string>? DisasterRecoveryIdentifier { get; set; }
+
+        /// <summary>
         /// Identifier of the GitOps agent.
         /// </summary>
         [Input("identifier", required: true)]
@@ -265,6 +277,10 @@ namespace Pulumi.Harness.Platform
         /// </summary>
         public readonly string? CaData;
         /// <summary>
+        /// Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+        /// </summary>
+        public readonly string? DisasterRecoveryIdentifier;
+        /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
@@ -309,6 +325,8 @@ namespace Pulumi.Harness.Platform
 
             string? caData,
 
+            string? disasterRecoveryIdentifier,
+
             string id,
 
             string identifier,
@@ -332,6 +350,7 @@ namespace Pulumi.Harness.Platform
 #pragma warning restore CS0618
             ArgocdSettings = argocdSettings;
             CaData = caData;
+            DisasterRecoveryIdentifier = disasterRecoveryIdentifier;
             Id = id;
             Identifier = identifier;
             Namespace = @namespace;

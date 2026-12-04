@@ -14,6 +14,8 @@ namespace Pulumi.Harness.Platform
         /// <summary>
         /// Data source for retrieving a Harness trigger.
         /// 
+        /// The `ExecutorInfo` attribute is always populated from the Harness server when an executor has been assigned to the trigger. If no executor is set on the server, `ExecutorInfo` is empty.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -32,6 +34,15 @@ namespace Pulumi.Harness.Platform
         ///         TargetId = "pipeline_id",
         ///     });
         /// 
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["executorType"] = Output.Tuple(example.Apply(getTriggersResult =&gt; getTriggersResult.ExecutorInfos).Length, example).Apply(values =&gt;
+        ///         {
+        ///             var length = values.Item1;
+        ///             var example = values.Item2;
+        ///             return length &gt; 0 ? example.Apply(getTriggersResult =&gt; getTriggersResult.ExecutorInfos[0]?.Type) : "none";
+        ///         }),
+        ///     };
         /// });
         /// ```
         /// </summary>
@@ -41,6 +52,8 @@ namespace Pulumi.Harness.Platform
         /// <summary>
         /// Data source for retrieving a Harness trigger.
         /// 
+        /// The `ExecutorInfo` attribute is always populated from the Harness server when an executor has been assigned to the trigger. If no executor is set on the server, `ExecutorInfo` is empty.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -59,6 +72,15 @@ namespace Pulumi.Harness.Platform
         ///         TargetId = "pipeline_id",
         ///     });
         /// 
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["executorType"] = Output.Tuple(example.Apply(getTriggersResult =&gt; getTriggersResult.ExecutorInfos).Length, example).Apply(values =&gt;
+        ///         {
+        ///             var length = values.Item1;
+        ///             var example = values.Item2;
+        ///             return length &gt; 0 ? example.Apply(getTriggersResult =&gt; getTriggersResult.ExecutorInfos[0]?.Type) : "none";
+        ///         }),
+        ///     };
         /// });
         /// ```
         /// </summary>
@@ -68,6 +90,8 @@ namespace Pulumi.Harness.Platform
         /// <summary>
         /// Data source for retrieving a Harness trigger.
         /// 
+        /// The `ExecutorInfo` attribute is always populated from the Harness server when an executor has been assigned to the trigger. If no executor is set on the server, `ExecutorInfo` is empty.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -86,6 +110,15 @@ namespace Pulumi.Harness.Platform
         ///         TargetId = "pipeline_id",
         ///     });
         /// 
+        ///     return new Dictionary&lt;string, object?&gt;
+        ///     {
+        ///         ["executorType"] = Output.Tuple(example.Apply(getTriggersResult =&gt; getTriggersResult.ExecutorInfos).Length, example).Apply(values =&gt;
+        ///         {
+        ///             var length = values.Item1;
+        ///             var example = values.Item2;
+        ///             return length &gt; 0 ? example.Apply(getTriggersResult =&gt; getTriggersResult.ExecutorInfos[0]?.Type) : "none";
+        ///         }),
+        ///     };
         /// });
         /// ```
         /// </summary>
@@ -191,6 +224,10 @@ namespace Pulumi.Harness.Platform
         /// </summary>
         public readonly string Description;
         /// <summary>
+        /// Executor identity assigned to this trigger on the Harness server. Empty if no executor is set.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetTriggersExecutorInfoResult> ExecutorInfos;
+        /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
@@ -223,6 +260,10 @@ namespace Pulumi.Harness.Platform
         /// </summary>
         public readonly string TargetId;
         /// <summary>
+        /// The webhook URL for the trigger.
+        /// </summary>
+        public readonly string WebhookUrl;
+        /// <summary>
         /// trigger yaml
         /// </summary>
         public readonly string Yaml;
@@ -230,6 +271,8 @@ namespace Pulumi.Harness.Platform
         [OutputConstructor]
         private GetTriggersResult(
             string description,
+
+            ImmutableArray<Outputs.GetTriggersExecutorInfoResult> executorInfos,
 
             string id,
 
@@ -247,9 +290,12 @@ namespace Pulumi.Harness.Platform
 
             string targetId,
 
+            string webhookUrl,
+
             string yaml)
         {
             Description = description;
+            ExecutorInfos = executorInfos;
             Id = id;
             Identifier = identifier;
             IgnoreError = ignoreError;
@@ -258,6 +304,7 @@ namespace Pulumi.Harness.Platform
             ProjectId = projectId;
             Tags = tags;
             TargetId = targetId;
+            WebhookUrl = webhookUrl;
             Yaml = yaml;
         }
     }

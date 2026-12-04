@@ -67,7 +67,7 @@ namespace Pulumi.Harness.Platform.Inputs
         public Input<string> RepoName { get; set; } = null!;
 
         /// <summary>
-        /// Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+        /// Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level StoreType attribute; kept here for backward compatibility.
         /// </summary>
         [Input("storeType", required: true)]
         public Input<string> StoreType { get; set; } = null!;

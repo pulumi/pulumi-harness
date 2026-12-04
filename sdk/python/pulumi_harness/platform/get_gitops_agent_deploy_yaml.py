@@ -28,7 +28,7 @@ class GetGitopsAgentDeployYamlResult:
     """
     A collection of values returned by getGitopsAgentDeployYaml.
     """
-    def __init__(__self__, account_id=None, argocd_settings=None, ca_data=None, id=None, identifier=None, namespace=None, org_id=None, private_key=None, project_id=None, proxies=None, skip_crds=None, yaml=None):
+    def __init__(__self__, account_id=None, argocd_settings=None, ca_data=None, disaster_recovery_identifier=None, id=None, identifier=None, namespace=None, org_id=None, private_key=None, project_id=None, proxies=None, skip_crds=None, yaml=None):
         if account_id and not isinstance(account_id, str):
             raise TypeError("Expected argument 'account_id' to be a str")
         pulumi.set(__self__, "account_id", account_id)
@@ -38,6 +38,9 @@ class GetGitopsAgentDeployYamlResult:
         if ca_data and not isinstance(ca_data, str):
             raise TypeError("Expected argument 'ca_data' to be a str")
         pulumi.set(__self__, "ca_data", ca_data)
+        if disaster_recovery_identifier and not isinstance(disaster_recovery_identifier, str):
+            raise TypeError("Expected argument 'disaster_recovery_identifier' to be a str")
+        pulumi.set(__self__, "disaster_recovery_identifier", disaster_recovery_identifier)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -90,6 +93,14 @@ class GetGitopsAgentDeployYamlResult:
         CA data of the GitOps agent, base64 encoded content of ca chain.
         """
         return pulumi.get(self, "ca_data")
+
+    @_builtins.property
+    @pulumi.getter(name="disasterRecoveryIdentifier")
+    def disaster_recovery_identifier(self) -> Optional[_builtins.str]:
+        """
+        Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+        """
+        return pulumi.get(self, "disaster_recovery_identifier")
 
     @_builtins.property
     @pulumi.getter
@@ -173,6 +184,7 @@ class AwaitableGetGitopsAgentDeployYamlResult(GetGitopsAgentDeployYamlResult):
             account_id=self.account_id,
             argocd_settings=self.argocd_settings,
             ca_data=self.ca_data,
+            disaster_recovery_identifier=self.disaster_recovery_identifier,
             id=self.id,
             identifier=self.identifier,
             namespace=self.namespace,
@@ -187,6 +199,7 @@ class AwaitableGetGitopsAgentDeployYamlResult(GetGitopsAgentDeployYamlResult):
 def get_gitops_agent_deploy_yaml(account_id: Optional[_builtins.str] = None,
                                  argocd_settings: Optional[Union['GetGitopsAgentDeployYamlArgocdSettingsArgs', 'GetGitopsAgentDeployYamlArgocdSettingsArgsDict', 'outputs.GetGitopsAgentDeployYamlArgocdSettingsResult']] = None,
                                  ca_data: Optional[_builtins.str] = None,
+                                 disaster_recovery_identifier: Optional[_builtins.str] = None,
                                  identifier: Optional[_builtins.str] = None,
                                  namespace: Optional[_builtins.str] = None,
                                  org_id: Optional[_builtins.str] = None,
@@ -215,6 +228,7 @@ def get_gitops_agent_deploy_yaml(account_id: Optional[_builtins.str] = None,
     :param _builtins.str account_id: Account identifier of the GitOps agent.
     :param Union['GetGitopsAgentDeployYamlArgocdSettingsArgs', 'GetGitopsAgentDeployYamlArgocdSettingsArgsDict', 'outputs.GetGitopsAgentDeployYamlArgocdSettingsResult'] argocd_settings: Argocd settings for the GitOps agent. Values set here will be overridden by the values set in the argocd settings in case of complete installation of agent + argocd. Each param contains as a description about what it will enable.
     :param _builtins.str ca_data: CA data of the GitOps agent, base64 encoded content of ca chain.
+    :param _builtins.str disaster_recovery_identifier: Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
     :param _builtins.str identifier: Identifier of the GitOps agent.
     :param _builtins.str namespace: The kubernetes namespace where the agent is installed.
     :param _builtins.str org_id: Organization identifier of the GitOps agent.
@@ -227,6 +241,7 @@ def get_gitops_agent_deploy_yaml(account_id: Optional[_builtins.str] = None,
     __args__['accountId'] = account_id
     __args__['argocdSettings'] = argocd_settings
     __args__['caData'] = ca_data
+    __args__['disasterRecoveryIdentifier'] = disaster_recovery_identifier
     __args__['identifier'] = identifier
     __args__['namespace'] = namespace
     __args__['orgId'] = org_id
@@ -241,6 +256,7 @@ def get_gitops_agent_deploy_yaml(account_id: Optional[_builtins.str] = None,
         account_id=pulumi.get(__ret__, 'account_id'),
         argocd_settings=pulumi.get(__ret__, 'argocd_settings'),
         ca_data=pulumi.get(__ret__, 'ca_data'),
+        disaster_recovery_identifier=pulumi.get(__ret__, 'disaster_recovery_identifier'),
         id=pulumi.get(__ret__, 'id'),
         identifier=pulumi.get(__ret__, 'identifier'),
         namespace=pulumi.get(__ret__, 'namespace'),
@@ -253,6 +269,7 @@ def get_gitops_agent_deploy_yaml(account_id: Optional[_builtins.str] = None,
 def get_gitops_agent_deploy_yaml_output(account_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                         argocd_settings: pulumi.Input[Optional[Optional[Union['GetGitopsAgentDeployYamlArgocdSettingsArgs', 'GetGitopsAgentDeployYamlArgocdSettingsArgsDict', 'outputs.GetGitopsAgentDeployYamlArgocdSettingsResult']]]] = None,
                                         ca_data: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        disaster_recovery_identifier: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                         identifier: pulumi.Input[Optional[_builtins.str]] = None,
                                         namespace: pulumi.Input[Optional[_builtins.str]] = None,
                                         org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -281,6 +298,7 @@ def get_gitops_agent_deploy_yaml_output(account_id: pulumi.Input[Optional[Option
     :param _builtins.str account_id: Account identifier of the GitOps agent.
     :param Union['GetGitopsAgentDeployYamlArgocdSettingsArgs', 'GetGitopsAgentDeployYamlArgocdSettingsArgsDict', 'outputs.GetGitopsAgentDeployYamlArgocdSettingsResult'] argocd_settings: Argocd settings for the GitOps agent. Values set here will be overridden by the values set in the argocd settings in case of complete installation of agent + argocd. Each param contains as a description about what it will enable.
     :param _builtins.str ca_data: CA data of the GitOps agent, base64 encoded content of ca chain.
+    :param _builtins.str disaster_recovery_identifier: Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
     :param _builtins.str identifier: Identifier of the GitOps agent.
     :param _builtins.str namespace: The kubernetes namespace where the agent is installed.
     :param _builtins.str org_id: Organization identifier of the GitOps agent.
@@ -293,6 +311,7 @@ def get_gitops_agent_deploy_yaml_output(account_id: pulumi.Input[Optional[Option
     __args__['accountId'] = account_id
     __args__['argocdSettings'] = argocd_settings
     __args__['caData'] = ca_data
+    __args__['disasterRecoveryIdentifier'] = disaster_recovery_identifier
     __args__['identifier'] = identifier
     __args__['namespace'] = namespace
     __args__['orgId'] = org_id
@@ -306,6 +325,7 @@ def get_gitops_agent_deploy_yaml_output(account_id: pulumi.Input[Optional[Option
         account_id=pulumi.get(__response__, 'account_id'),
         argocd_settings=pulumi.get(__response__, 'argocd_settings'),
         ca_data=pulumi.get(__response__, 'ca_data'),
+        disaster_recovery_identifier=pulumi.get(__response__, 'disaster_recovery_identifier'),
         id=pulumi.get(__response__, 'id'),
         identifier=pulumi.get(__response__, 'identifier'),
         namespace=pulumi.get(__response__, 'namespace'),

@@ -1030,6 +1030,11 @@ export type GitlabConnector = import("./gitlabConnector").GitlabConnector;
 export const GitlabConnector: typeof import("./gitlabConnector").GitlabConnector = null as any;
 utilities.lazyLoad(exports, ["GitlabConnector"], () => require("./gitlabConnector"));
 
+export { GitopsAgentDrPromotionArgs, GitopsAgentDrPromotionState } from "./gitopsAgentDrPromotion";
+export type GitopsAgentDrPromotion = import("./gitopsAgentDrPromotion").GitopsAgentDrPromotion;
+export const GitopsAgentDrPromotion: typeof import("./gitopsAgentDrPromotion").GitopsAgentDrPromotion = null as any;
+utilities.lazyLoad(exports, ["GitopsAgentDrPromotion"], () => require("./gitopsAgentDrPromotion"));
+
 export { GitopsAppProjectArgs, GitopsAppProjectState } from "./gitopsAppProject";
 export type GitopsAppProject = import("./gitopsAppProject").GitopsAppProject;
 export const GitopsAppProject: typeof import("./gitopsAppProject").GitopsAppProject = null as any;
@@ -1566,6 +1571,8 @@ const _module = {
                 return new GithubConnector(name, <any>undefined, { urn })
             case "harness:platform/gitlabConnector:GitlabConnector":
                 return new GitlabConnector(name, <any>undefined, { urn })
+            case "harness:platform/gitopsAgentDrPromotion:GitopsAgentDrPromotion":
+                return new GitopsAgentDrPromotion(name, <any>undefined, { urn })
             case "harness:platform/gitopsAppProject:GitopsAppProject":
                 return new GitopsAppProject(name, <any>undefined, { urn })
             case "harness:platform/gitopsAppProjectMapping:GitopsAppProjectMapping":
@@ -1795,6 +1802,7 @@ pulumi.runtime.registerResourceModule("harness", "platform/gitOpsRepoCred", _mod
 pulumi.runtime.registerResourceModule("harness", "platform/gitOpsRepository", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/githubConnector", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/gitlabConnector", _module)
+pulumi.runtime.registerResourceModule("harness", "platform/gitopsAgentDrPromotion", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/gitopsAppProject", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/gitopsAppProjectMapping", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/gitopsApplicationset", _module)

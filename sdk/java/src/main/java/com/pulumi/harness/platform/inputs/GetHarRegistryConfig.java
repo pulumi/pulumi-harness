@@ -50,14 +50,14 @@ public final class GetHarRegistryConfig extends com.pulumi.resources.InvokeArgs 
     }
 
     /**
-     * Debian-specific configuration, applicable only when packageType is DEBIAN and config.type is VIRTUAL
+     * Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
      * 
      */
     @Import(name="debianConfig")
     private @Nullable GetHarRegistryConfigDebianConfig debianConfig;
 
     /**
-     * @return Debian-specific configuration, applicable only when packageType is DEBIAN and config.type is VIRTUAL
+     * @return Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
      * 
      */
     public Optional<GetHarRegistryConfigDebianConfig> debianConfig() {
@@ -65,14 +65,14 @@ public final class GetHarRegistryConfig extends com.pulumi.resources.InvokeArgs 
     }
 
     /**
-     * Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+     * Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
      * 
      */
     @Import(name="firewallMode", required=true)
     private String firewallMode;
 
     /**
-     * @return Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+     * @return Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
      * 
      */
     public String firewallMode() {
@@ -110,14 +110,14 @@ public final class GetHarRegistryConfig extends com.pulumi.resources.InvokeArgs 
     }
 
     /**
-     * Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+     * Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
      * 
      */
     @Import(name="remoteUrlSuffix")
     private @Nullable String remoteUrlSuffix;
 
     /**
-     * @return Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+     * @return Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
      * 
      */
     public Optional<String> remoteUrlSuffix() {
@@ -251,7 +251,7 @@ public final class GetHarRegistryConfig extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param debianConfig Debian-specific configuration, applicable only when packageType is DEBIAN and config.type is VIRTUAL
+         * @param debianConfig Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class GetHarRegistryConfig extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param firewallMode Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+         * @param firewallMode Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
          * 
          * @return builder
          * 
@@ -295,7 +295,7 @@ public final class GetHarRegistryConfig extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param remoteUrlSuffix Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+         * @param remoteUrlSuffix Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
          * 
          * @return builder
          * 

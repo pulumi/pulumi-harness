@@ -28,7 +28,7 @@ class GetHarRegistryResult:
     """
     A collection of values returned by getHarRegistry.
     """
-    def __init__(__self__, allowed_patterns=None, blocked_patterns=None, configs=None, created_at=None, description=None, id=None, identifier=None, is_public=None, metadata=None, package_type=None, parent_ref=None, space_ref=None, url=None):
+    def __init__(__self__, allowed_patterns=None, blocked_patterns=None, configs=None, created_at=None, description=None, id=None, identifier=None, is_public=None, metadata=None, package_type=None, parent_ref=None, policy_refs=None, scanners=None, space_ref=None, url=None):
         if allowed_patterns and not isinstance(allowed_patterns, list):
             raise TypeError("Expected argument 'allowed_patterns' to be a list")
         pulumi.set(__self__, "allowed_patterns", allowed_patterns)
@@ -62,6 +62,12 @@ class GetHarRegistryResult:
         if parent_ref and not isinstance(parent_ref, str):
             raise TypeError("Expected argument 'parent_ref' to be a str")
         pulumi.set(__self__, "parent_ref", parent_ref)
+        if policy_refs and not isinstance(policy_refs, list):
+            raise TypeError("Expected argument 'policy_refs' to be a list")
+        pulumi.set(__self__, "policy_refs", policy_refs)
+        if scanners and not isinstance(scanners, list):
+            raise TypeError("Expected argument 'scanners' to be a list")
+        pulumi.set(__self__, "scanners", scanners)
         if space_ref and not isinstance(space_ref, str):
             raise TypeError("Expected argument 'space_ref' to be a str")
         pulumi.set(__self__, "space_ref", space_ref)
@@ -89,7 +95,7 @@ class GetHarRegistryResult:
     @pulumi.getter
     def configs(self) -> Optional[Sequence['outputs.GetHarRegistryConfigResult']]:
         """
-        Configuration for the registry
+        Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `auth_type` or the `auth` block. `source` is also required for UPSTREAM registries.
         """
         return pulumi.get(self, "configs")
 
@@ -158,6 +164,22 @@ class GetHarRegistryResult:
         return pulumi.get(self, "parent_ref")
 
     @_builtins.property
+    @pulumi.getter(name="policyRefs")
+    def policy_refs(self) -> Sequence[_builtins.str]:
+        """
+        Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+        """
+        return pulumi.get(self, "policy_refs")
+
+    @_builtins.property
+    @pulumi.getter
+    def scanners(self) -> Sequence[_builtins.str]:
+        """
+        Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+        """
+        return pulumi.get(self, "scanners")
+
+    @_builtins.property
     @pulumi.getter(name="spaceRef")
     def space_ref(self) -> _builtins.str:
         """
@@ -191,6 +213,8 @@ class AwaitableGetHarRegistryResult(GetHarRegistryResult):
             metadata=self.metadata,
             package_type=self.package_type,
             parent_ref=self.parent_ref,
+            policy_refs=self.policy_refs,
+            scanners=self.scanners,
             space_ref=self.space_ref,
             url=self.url)
 
@@ -203,6 +227,8 @@ def get_har_registry(allowed_patterns: Optional[Sequence[_builtins.str]] = None,
                      metadata: Optional[Mapping[str, _builtins.str]] = None,
                      package_type: Optional[_builtins.str] = None,
                      parent_ref: Optional[_builtins.str] = None,
+                     policy_refs: Optional[Sequence[_builtins.str]] = None,
+                     scanners: Optional[Sequence[_builtins.str]] = None,
                      space_ref: Optional[_builtins.str] = None,
                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetHarRegistryResult:
     """
@@ -221,12 +247,14 @@ def get_har_registry(allowed_patterns: Optional[Sequence[_builtins.str]] = None,
 
     :param Sequence[_builtins.str] allowed_patterns: Allowed artifact patterns
     :param Sequence[_builtins.str] blocked_patterns: Blocked artifact patterns
-    :param Sequence[Union['GetHarRegistryConfigArgs', 'GetHarRegistryConfigArgsDict', 'outputs.GetHarRegistryConfigResult']] configs: Configuration for the registry
+    :param Sequence[Union['GetHarRegistryConfigArgs', 'GetHarRegistryConfigArgsDict', 'outputs.GetHarRegistryConfigResult']] configs: Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `auth_type` or the `auth` block. `source` is also required for UPSTREAM registries.
     :param _builtins.str description: Description of the registry
     :param _builtins.str identifier: Unique identifier of the registry
     :param Mapping[str, _builtins.str] metadata: Custom metadata key-value pairs attached to the registry. Keys and values must match the pattern letters, numbers, _ . / = + - @. Keys are case-sensitive. Maximum 49 entries allowed.
     :param _builtins.str package_type: Type of package (DOCKER, HELM, HELM*HTTP, MAVEN, PYTHON, GENERIC, NUGET, NPM, RPM, CARGO, RAW, PUPPET, GO, CONDA, DEBIAN, CONAN, RUBY, TERRAFORM, TERRAFORM*BACKEND, CRAN, ALPINE, WOLFI, COMPOSER, HUGGINGFACE, DART, SWIFT, APM)
     :param _builtins.str parent_ref: Parent reference for the registry
+    :param Sequence[_builtins.str] policy_refs: Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+    :param Sequence[_builtins.str] scanners: Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
     :param _builtins.str space_ref: Space reference for the registry
     """
     __args__ = dict()
@@ -238,6 +266,8 @@ def get_har_registry(allowed_patterns: Optional[Sequence[_builtins.str]] = None,
     __args__['metadata'] = metadata
     __args__['packageType'] = package_type
     __args__['parentRef'] = parent_ref
+    __args__['policyRefs'] = policy_refs
+    __args__['scanners'] = scanners
     __args__['spaceRef'] = space_ref
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('harness:platform/getHarRegistry:getHarRegistry', __args__, opts=opts, typ=GetHarRegistryResult).value
@@ -254,6 +284,8 @@ def get_har_registry(allowed_patterns: Optional[Sequence[_builtins.str]] = None,
         metadata=pulumi.get(__ret__, 'metadata'),
         package_type=pulumi.get(__ret__, 'package_type'),
         parent_ref=pulumi.get(__ret__, 'parent_ref'),
+        policy_refs=pulumi.get(__ret__, 'policy_refs'),
+        scanners=pulumi.get(__ret__, 'scanners'),
         space_ref=pulumi.get(__ret__, 'space_ref'),
         url=pulumi.get(__ret__, 'url'))
 def get_har_registry_output(allowed_patterns: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
@@ -264,6 +296,8 @@ def get_har_registry_output(allowed_patterns: pulumi.Input[Optional[Optional[Seq
                             metadata: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
                             package_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                             parent_ref: pulumi.Input[Optional[_builtins.str]] = None,
+                            policy_refs: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                            scanners: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
                             space_ref: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHarRegistryResult]:
     """
@@ -282,12 +316,14 @@ def get_har_registry_output(allowed_patterns: pulumi.Input[Optional[Optional[Seq
 
     :param Sequence[_builtins.str] allowed_patterns: Allowed artifact patterns
     :param Sequence[_builtins.str] blocked_patterns: Blocked artifact patterns
-    :param Sequence[Union['GetHarRegistryConfigArgs', 'GetHarRegistryConfigArgsDict', 'outputs.GetHarRegistryConfigResult']] configs: Configuration for the registry
+    :param Sequence[Union['GetHarRegistryConfigArgs', 'GetHarRegistryConfigArgsDict', 'outputs.GetHarRegistryConfigResult']] configs: Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `auth_type` or the `auth` block. `source` is also required for UPSTREAM registries.
     :param _builtins.str description: Description of the registry
     :param _builtins.str identifier: Unique identifier of the registry
     :param Mapping[str, _builtins.str] metadata: Custom metadata key-value pairs attached to the registry. Keys and values must match the pattern letters, numbers, _ . / = + - @. Keys are case-sensitive. Maximum 49 entries allowed.
     :param _builtins.str package_type: Type of package (DOCKER, HELM, HELM*HTTP, MAVEN, PYTHON, GENERIC, NUGET, NPM, RPM, CARGO, RAW, PUPPET, GO, CONDA, DEBIAN, CONAN, RUBY, TERRAFORM, TERRAFORM*BACKEND, CRAN, ALPINE, WOLFI, COMPOSER, HUGGINGFACE, DART, SWIFT, APM)
     :param _builtins.str parent_ref: Parent reference for the registry
+    :param Sequence[_builtins.str] policy_refs: Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+    :param Sequence[_builtins.str] scanners: Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
     :param _builtins.str space_ref: Space reference for the registry
     """
     __args__ = dict()
@@ -299,6 +335,8 @@ def get_har_registry_output(allowed_patterns: pulumi.Input[Optional[Optional[Seq
     __args__['metadata'] = metadata
     __args__['packageType'] = package_type
     __args__['parentRef'] = parent_ref
+    __args__['policyRefs'] = policy_refs
+    __args__['scanners'] = scanners
     __args__['spaceRef'] = space_ref
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('harness:platform/getHarRegistry:getHarRegistry', __args__, opts=opts, typ=GetHarRegistryResult)
@@ -314,5 +352,7 @@ def get_har_registry_output(allowed_patterns: pulumi.Input[Optional[Optional[Seq
         metadata=pulumi.get(__response__, 'metadata'),
         package_type=pulumi.get(__response__, 'package_type'),
         parent_ref=pulumi.get(__response__, 'parent_ref'),
+        policy_refs=pulumi.get(__response__, 'policy_refs'),
+        scanners=pulumi.get(__response__, 'scanners'),
         space_ref=pulumi.get(__response__, 'space_ref'),
         url=pulumi.get(__response__, 'url')))

@@ -23,6 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "harness:chaos/actionTemplate:ActionTemplate":
 		r = &ActionTemplate{}
+	case "harness:chaos/compositeLoadTest:CompositeLoadTest":
+		r = &CompositeLoadTest{}
 	case "harness:chaos/experiment:Experiment":
 		r = &Experiment{}
 	case "harness:chaos/experimentTemplate:ExperimentTemplate":
@@ -41,6 +43,12 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &InfrastructureScan{}
 	case "harness:chaos/infrastructureV2:InfrastructureV2":
 		r = &InfrastructureV2{}
+	case "harness:chaos/loadTest:LoadTest":
+		r = &LoadTest{}
+	case "harness:chaos/loadTestTemplate:LoadTestTemplate":
+		r = &LoadTestTemplate{}
+	case "harness:chaos/loadTestTemplateRevision:LoadTestTemplateRevision":
+		r = &LoadTestTemplateRevision{}
 	case "harness:chaos/onboardingService:OnboardingService":
 		r = &OnboardingService{}
 	case "harness:chaos/pipelineScan:PipelineScan":
@@ -73,6 +81,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"harness",
 		"chaos/actionTemplate",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"harness",
+		"chaos/compositeLoadTest",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -118,6 +131,21 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"harness",
 		"chaos/infrastructureV2",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"harness",
+		"chaos/loadTest",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"harness",
+		"chaos/loadTestTemplate",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"harness",
+		"chaos/loadTestTemplateRevision",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

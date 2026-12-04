@@ -57,7 +57,7 @@ public final class GetPipelineGitDetails {
      */
     private String repoName;
     /**
-     * @return Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+     * @return Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level storeType attribute; kept here for backward compatibility.
      * 
      */
     private String storeType;
@@ -127,7 +127,7 @@ public final class GetPipelineGitDetails {
         return this.repoName;
     }
     /**
-     * @return Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+     * @return Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level storeType attribute; kept here for backward compatibility.
      * 
      */
     public String storeType() {

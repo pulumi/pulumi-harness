@@ -72,6 +72,21 @@ public final class GetGitopsAgentDeployYamlArgs extends com.pulumi.resources.Inv
     }
 
     /**
+     * Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+     * 
+     */
+    @Import(name="disasterRecoveryIdentifier")
+    private @Nullable Output<String> disasterRecoveryIdentifier;
+
+    /**
+     * @return Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+     * 
+     */
+    public Optional<Output<String>> disasterRecoveryIdentifier() {
+        return Optional.ofNullable(this.disasterRecoveryIdentifier);
+    }
+
+    /**
      * Identifier of the GitOps agent.
      * 
      */
@@ -182,6 +197,7 @@ public final class GetGitopsAgentDeployYamlArgs extends com.pulumi.resources.Inv
         this.accountId = $.accountId;
         this.argocdSettings = $.argocdSettings;
         this.caData = $.caData;
+        this.disasterRecoveryIdentifier = $.disasterRecoveryIdentifier;
         this.identifier = $.identifier;
         this.namespace = $.namespace;
         this.orgId = $.orgId;
@@ -276,6 +292,27 @@ public final class GetGitopsAgentDeployYamlArgs extends com.pulumi.resources.Inv
          */
         public Builder caData(String caData) {
             return caData(Output.of(caData));
+        }
+
+        /**
+         * @param disasterRecoveryIdentifier Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disasterRecoveryIdentifier(@Nullable Output<String> disasterRecoveryIdentifier) {
+            $.disasterRecoveryIdentifier = disasterRecoveryIdentifier;
+            return this;
+        }
+
+        /**
+         * @param disasterRecoveryIdentifier Disaster Recovery identifier of the GitOps agent, when fetching the deploy YAML for a DR node.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disasterRecoveryIdentifier(String disasterRecoveryIdentifier) {
+            return disasterRecoveryIdentifier(Output.of(disasterRecoveryIdentifier));
         }
 
         /**

@@ -27,7 +27,7 @@ public final class GetHarRegistryResult {
      */
     private @Nullable List<String> blockedPatterns;
     /**
-     * @return Configuration for the registry
+     * @return Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
      * 
      */
     private @Nullable List<GetHarRegistryConfig> configs;
@@ -72,6 +72,16 @@ public final class GetHarRegistryResult {
      */
     private String parentRef;
     /**
+     * @return Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+     * 
+     */
+    private List<String> policyRefs;
+    /**
+     * @return Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+     * 
+     */
+    private List<String> scanners;
+    /**
      * @return Space reference for the registry
      * 
      */
@@ -98,7 +108,7 @@ public final class GetHarRegistryResult {
         return this.blockedPatterns == null ? List.of() : this.blockedPatterns;
     }
     /**
-     * @return Configuration for the registry
+     * @return Configuration for the registry. For UPSTREAM registries, authentication is **required**: provide either `authType` or the `auth` block. `source` is also required for UPSTREAM registries.
      * 
      */
     public List<GetHarRegistryConfig> configs() {
@@ -161,6 +171,20 @@ public final class GetHarRegistryResult {
         return this.parentRef;
     }
     /**
+     * @return Identifiers of policy sets (OPA) bound to this registry for firewall/governance evaluation. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+     * 
+     */
+    public List<String> policyRefs() {
+        return this.policyRefs;
+    }
+    /**
+     * @return Vulnerability scanners to run against artifacts stored in this registry. Omitting this field preserves any value already set on the registry (e.g. via the Harness UI); explicitly setting it to an empty list is rejected since the API cannot distinguish an intentional clear from an unset field.
+     * 
+     */
+    public List<String> scanners() {
+        return this.scanners;
+    }
+    /**
      * @return Space reference for the registry
      * 
      */
@@ -195,6 +219,8 @@ public final class GetHarRegistryResult {
         private @Nullable Map<String,String> metadata;
         private @Nullable String packageType;
         private String parentRef;
+        private List<String> policyRefs;
+        private List<String> scanners;
         private String spaceRef;
         private String url;
         public Builder() {}
@@ -211,6 +237,8 @@ public final class GetHarRegistryResult {
     	      this.metadata = defaults.metadata;
     	      this.packageType = defaults.packageType;
     	      this.parentRef = defaults.parentRef;
+    	      this.policyRefs = defaults.policyRefs;
+    	      this.scanners = defaults.scanners;
     	      this.spaceRef = defaults.spaceRef;
     	      this.url = defaults.url;
         }
@@ -301,6 +329,28 @@ public final class GetHarRegistryResult {
             return this;
         }
         @CustomType.Setter
+        public Builder policyRefs(List<String> policyRefs) {
+            if (policyRefs == null) {
+              throw new MissingRequiredPropertyException("GetHarRegistryResult", "policyRefs");
+            }
+            this.policyRefs = policyRefs;
+            return this;
+        }
+        public Builder policyRefs(String... policyRefs) {
+            return policyRefs(List.of(policyRefs));
+        }
+        @CustomType.Setter
+        public Builder scanners(List<String> scanners) {
+            if (scanners == null) {
+              throw new MissingRequiredPropertyException("GetHarRegistryResult", "scanners");
+            }
+            this.scanners = scanners;
+            return this;
+        }
+        public Builder scanners(String... scanners) {
+            return scanners(List.of(scanners));
+        }
+        @CustomType.Setter
         public Builder spaceRef(String spaceRef) {
             if (spaceRef == null) {
               throw new MissingRequiredPropertyException("GetHarRegistryResult", "spaceRef");
@@ -329,6 +379,8 @@ public final class GetHarRegistryResult {
             _resultValue.metadata = metadata;
             _resultValue.packageType = packageType;
             _resultValue.parentRef = parentRef;
+            _resultValue.policyRefs = policyRefs;
+            _resultValue.scanners = scanners;
             _resultValue.spaceRef = spaceRef;
             _resultValue.url = url;
             return _resultValue;

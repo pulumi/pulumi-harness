@@ -31,13 +31,13 @@ namespace Pulumi.Harness.Platform.Inputs
         }
 
         /// <summary>
-        /// Debian-specific configuration, applicable only when PackageType is DEBIAN and config.type is VIRTUAL
+        /// Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
         /// </summary>
         [Input("debianConfig")]
         public Inputs.GetHarRegistryConfigDebianConfigArgs? DebianConfig { get; set; }
 
         /// <summary>
-        /// Dependency firewall mode for UPSTREAM registry type. Valid values: `ALLOW` (default - no policy evaluation), `ENABLED` (firewall active, artifacts scanned against policies), `QUARANTINE` (artifacts that fail policy evaluation are blocked). Not supported for DOCKER or HELM package types.
+        /// Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
         /// </summary>
         [Input("firewallMode", required: true)]
         public string FirewallMode { get; set; } = null!;
@@ -55,7 +55,7 @@ namespace Pulumi.Harness.Platform.Inputs
         public int? NegativeCacheTtl { get; set; }
 
         /// <summary>
-        /// Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `Simple` path used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+        /// Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `Simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
         /// </summary>
         [Input("remoteUrlSuffix")]
         public string? RemoteUrlSuffix { get; set; }

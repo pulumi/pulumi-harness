@@ -238,6 +238,12 @@ namespace Pulumi.Harness.Platform
         public Output<string> ProjectId { get; private set; } = null!;
 
         /// <summary>
+        /// Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+        /// </summary>
+        [Output("storeType")]
+        public Output<string> StoreType { get; private set; } = null!;
+
+        /// <summary>
         /// Tags to associate with the resource. These should match the tag value passed in the YAML; if this parameter is null or not passed, the tags specified in YAML should also be null.
         /// </summary>
         [Output("tags")]
@@ -477,6 +483,12 @@ namespace Pulumi.Harness.Platform
         /// </summary>
         [Input("projectId")]
         public Input<string>? ProjectId { get; set; }
+
+        /// <summary>
+        /// Whether the pipeline is stored in Git. INLINE pipelines have no git details. Possible values: INLINE, REMOTE.
+        /// </summary>
+        [Input("storeType")]
+        public Input<string>? StoreType { get; set; }
 
         [Input("tags")]
         private InputList<string>? _tags;

@@ -13,6 +13,8 @@ import (
 
 // Data source for retrieving a Harness trigger.
 //
+// The `executorInfo` attribute is always populated from the Harness server when an executor has been assigned to the trigger. If no executor is set on the server, `executorInfo` is empty.
+//
 // ## Example Usage
 //
 // ```go
@@ -27,7 +29,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := platform.LookupTriggers(ctx, &platform.LookupTriggersArgs{
+//			example, err := platform.LookupTriggers(ctx, &platform.LookupTriggersArgs{
 //				Identifier: pulumi.StringRef("identifier"),
 //				OrgId:      "org_id",
 //				ProjectId:  "project_id",
@@ -36,6 +38,13 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			var tmp0 pulumi.String
+//			if bool(len(example.ExecutorInfos) > 0) {
+//				tmp0 = example.ExecutorInfos[0].Type
+//			} else {
+//				tmp0 = "none"
+//			}
+//			ctx.Export("executorType", tmp0)
 //			return nil
 //		})
 //	}
@@ -71,6 +80,8 @@ type LookupTriggersArgs struct {
 type LookupTriggersResult struct {
 	// Description of the resource.
 	Description string `pulumi:"description"`
+	// Executor identity assigned to this trigger on the Harness server. Empty if no executor is set.
+	ExecutorInfos []GetTriggersExecutorInfo `pulumi:"executorInfos"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
 	// Unique identifier of the resource.
@@ -87,6 +98,8 @@ type LookupTriggersResult struct {
 	Tags []string `pulumi:"tags"`
 	// Identifier of the target pipeline
 	TargetId string `pulumi:"targetId"`
+	// The webhook URL for the trigger.
+	WebhookUrl string `pulumi:"webhookUrl"`
 	// trigger yaml
 	Yaml string `pulumi:"yaml"`
 }
@@ -136,6 +149,11 @@ func (o LookupTriggersResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTriggersResult) string { return v.Description }).(pulumi.StringOutput)
 }
 
+// Executor identity assigned to this trigger on the Harness server. Empty if no executor is set.
+func (o LookupTriggersResultOutput) ExecutorInfos() GetTriggersExecutorInfoArrayOutput {
+	return o.ApplyT(func(v LookupTriggersResult) []GetTriggersExecutorInfo { return v.ExecutorInfos }).(GetTriggersExecutorInfoArrayOutput)
+}
+
 // The provider-assigned unique ID for this managed resource.
 func (o LookupTriggersResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTriggersResult) string { return v.Id }).(pulumi.StringOutput)
@@ -174,6 +192,11 @@ func (o LookupTriggersResultOutput) Tags() pulumi.StringArrayOutput {
 // Identifier of the target pipeline
 func (o LookupTriggersResultOutput) TargetId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTriggersResult) string { return v.TargetId }).(pulumi.StringOutput)
+}
+
+// The webhook URL for the trigger.
+func (o LookupTriggersResultOutput) WebhookUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupTriggersResult) string { return v.WebhookUrl }).(pulumi.StringOutput)
 }
 
 // trigger yaml
