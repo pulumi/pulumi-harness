@@ -24,29 +24,30 @@ class RepoRuleBranchArgs:
                  bypasses: pulumi.Input[Sequence[pulumi.Input['RepoRuleBranchBypassArgs']]],
                  identifier: pulumi.Input[_builtins.str],
                  policies: pulumi.Input[Sequence[pulumi.Input['RepoRuleBranchPolicyArgs']]],
-                 repo_identifier: pulumi.Input[_builtins.str],
                  state: pulumi.Input[_builtins.str],
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
                  patterns: pulumi.Input[Optional[Sequence[pulumi.Input['RepoRuleBranchPatternArgs']]]] = None,
-                 project_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 repo_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 repo_target: pulumi.Input[Optional['RepoRuleBranchRepoTargetArgs']] = None):
         """
         The set of arguments for constructing a RepoRuleBranch resource.
 
         :param pulumi.Input[Sequence[pulumi.Input['RepoRuleBranchBypassArgs']]] bypasses: List of users who can bypass this rule.
         :param pulumi.Input[_builtins.str] identifier: Identifier of the rule.
         :param pulumi.Input[Sequence[pulumi.Input['RepoRuleBranchPolicyArgs']]] policies: Policies to be applied for this rule.
-        :param pulumi.Input[_builtins.str] repo_identifier: Repo identifier of the repository.
         :param pulumi.Input[_builtins.str] state: State of the rule (active, disable, monitor).
         :param pulumi.Input[_builtins.str] description: Description of the rule.
         :param pulumi.Input[_builtins.str] org_id: Unique identifier of the organization.
         :param pulumi.Input[Sequence[pulumi.Input['RepoRuleBranchPatternArgs']]] patterns: Pattern of branch to which rule will apply.
         :param pulumi.Input[_builtins.str] project_id: Unique identifier of the project.
+        :param pulumi.Input[_builtins.str] repo_identifier: Repo identifier of the repository. Omit to manage a rule at the org or project scope.
+        :param pulumi.Input['RepoRuleBranchRepoTargetArgs'] repo_target: Repositories to which an org or project rule applies.
         """
         pulumi.set(__self__, "bypasses", bypasses)
         pulumi.set(__self__, "identifier", identifier)
         pulumi.set(__self__, "policies", policies)
-        pulumi.set(__self__, "repo_identifier", repo_identifier)
         pulumi.set(__self__, "state", state)
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -56,6 +57,10 @@ class RepoRuleBranchArgs:
             pulumi.set(__self__, "patterns", patterns)
         if project_id is not None:
             pulumi.set(__self__, "project_id", project_id)
+        if repo_identifier is not None:
+            pulumi.set(__self__, "repo_identifier", repo_identifier)
+        if repo_target is not None:
+            pulumi.set(__self__, "repo_target", repo_target)
 
     @_builtins.property
     @pulumi.getter
@@ -92,18 +97,6 @@ class RepoRuleBranchArgs:
     @policies.setter
     def policies(self, value: pulumi.Input[Sequence[pulumi.Input['RepoRuleBranchPolicyArgs']]]):
         pulumi.set(self, "policies", value)
-
-    @_builtins.property
-    @pulumi.getter(name="repoIdentifier")
-    def repo_identifier(self) -> pulumi.Input[_builtins.str]:
-        """
-        Repo identifier of the repository.
-        """
-        return pulumi.get(self, "repo_identifier")
-
-    @repo_identifier.setter
-    def repo_identifier(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "repo_identifier", value)
 
     @_builtins.property
     @pulumi.getter
@@ -165,6 +158,30 @@ class RepoRuleBranchArgs:
     def project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_id", value)
 
+    @_builtins.property
+    @pulumi.getter(name="repoIdentifier")
+    def repo_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Repo identifier of the repository. Omit to manage a rule at the org or project scope.
+        """
+        return pulumi.get(self, "repo_identifier")
+
+    @repo_identifier.setter
+    def repo_identifier(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "repo_identifier", value)
+
+    @_builtins.property
+    @pulumi.getter(name="repoTarget")
+    def repo_target(self) -> pulumi.Input[Optional['RepoRuleBranchRepoTargetArgs']]:
+        """
+        Repositories to which an org or project rule applies.
+        """
+        return pulumi.get(self, "repo_target")
+
+    @repo_target.setter
+    def repo_target(self, value: pulumi.Input[Optional['RepoRuleBranchRepoTargetArgs']]):
+        pulumi.set(self, "repo_target", value)
+
 
 @pulumi.input_type
 class _RepoRuleBranchState:
@@ -179,6 +196,7 @@ class _RepoRuleBranchState:
                  policies: pulumi.Input[Optional[Sequence[pulumi.Input['RepoRuleBranchPolicyArgs']]]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  repo_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 repo_target: pulumi.Input[Optional['RepoRuleBranchRepoTargetArgs']] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
                  updated: pulumi.Input[Optional[_builtins.int]] = None,
                  updated_by: pulumi.Input[Optional[_builtins.int]] = None):
@@ -194,7 +212,8 @@ class _RepoRuleBranchState:
         :param pulumi.Input[Sequence[pulumi.Input['RepoRuleBranchPatternArgs']]] patterns: Pattern of branch to which rule will apply.
         :param pulumi.Input[Sequence[pulumi.Input['RepoRuleBranchPolicyArgs']]] policies: Policies to be applied for this rule.
         :param pulumi.Input[_builtins.str] project_id: Unique identifier of the project.
-        :param pulumi.Input[_builtins.str] repo_identifier: Repo identifier of the repository.
+        :param pulumi.Input[_builtins.str] repo_identifier: Repo identifier of the repository. Omit to manage a rule at the org or project scope.
+        :param pulumi.Input['RepoRuleBranchRepoTargetArgs'] repo_target: Repositories to which an org or project rule applies.
         :param pulumi.Input[_builtins.str] state: State of the rule (active, disable, monitor).
         :param pulumi.Input[_builtins.int] updated: Timestamp when the rule was updated.
         :param pulumi.Input[_builtins.int] updated_by: ID of the user who updated the rule.
@@ -219,6 +238,8 @@ class _RepoRuleBranchState:
             pulumi.set(__self__, "project_id", project_id)
         if repo_identifier is not None:
             pulumi.set(__self__, "repo_identifier", repo_identifier)
+        if repo_target is not None:
+            pulumi.set(__self__, "repo_target", repo_target)
         if state is not None:
             pulumi.set(__self__, "state", state)
         if updated is not None:
@@ -338,13 +359,25 @@ class _RepoRuleBranchState:
     @pulumi.getter(name="repoIdentifier")
     def repo_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Repo identifier of the repository.
+        Repo identifier of the repository. Omit to manage a rule at the org or project scope.
         """
         return pulumi.get(self, "repo_identifier")
 
     @repo_identifier.setter
     def repo_identifier(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repo_identifier", value)
+
+    @_builtins.property
+    @pulumi.getter(name="repoTarget")
+    def repo_target(self) -> pulumi.Input[Optional['RepoRuleBranchRepoTargetArgs']]:
+        """
+        Repositories to which an org or project rule applies.
+        """
+        return pulumi.get(self, "repo_target")
+
+    @repo_target.setter
+    def repo_target(self, value: pulumi.Input[Optional['RepoRuleBranchRepoTargetArgs']]):
+        pulumi.set(self, "repo_target", value)
 
     @_builtins.property
     @pulumi.getter
@@ -397,6 +430,7 @@ class RepoRuleBranch(pulumi.CustomResource):
                  policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RepoRuleBranchPolicyArgs', 'RepoRuleBranchPolicyArgsDict', 'outputs.RepoRuleBranchPolicy']]]]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  repo_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 repo_target: pulumi.Input[Optional[Union['RepoRuleBranchRepoTargetArgs', 'RepoRuleBranchRepoTargetArgsDict', 'outputs.RepoRuleBranchRepoTarget']]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -412,7 +446,8 @@ class RepoRuleBranch(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['RepoRuleBranchPatternArgs', 'RepoRuleBranchPatternArgsDict', 'outputs.RepoRuleBranchPattern']]]] patterns: Pattern of branch to which rule will apply.
         :param pulumi.Input[Sequence[pulumi.Input[Union['RepoRuleBranchPolicyArgs', 'RepoRuleBranchPolicyArgsDict', 'outputs.RepoRuleBranchPolicy']]]] policies: Policies to be applied for this rule.
         :param pulumi.Input[_builtins.str] project_id: Unique identifier of the project.
-        :param pulumi.Input[_builtins.str] repo_identifier: Repo identifier of the repository.
+        :param pulumi.Input[_builtins.str] repo_identifier: Repo identifier of the repository. Omit to manage a rule at the org or project scope.
+        :param pulumi.Input[Union['RepoRuleBranchRepoTargetArgs', 'RepoRuleBranchRepoTargetArgsDict', 'outputs.RepoRuleBranchRepoTarget']] repo_target: Repositories to which an org or project rule applies.
         :param pulumi.Input[_builtins.str] state: State of the rule (active, disable, monitor).
         """
         ...
@@ -448,6 +483,7 @@ class RepoRuleBranch(pulumi.CustomResource):
                  policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RepoRuleBranchPolicyArgs', 'RepoRuleBranchPolicyArgsDict', 'outputs.RepoRuleBranchPolicy']]]]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  repo_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 repo_target: pulumi.Input[Optional[Union['RepoRuleBranchRepoTargetArgs', 'RepoRuleBranchRepoTargetArgsDict', 'outputs.RepoRuleBranchRepoTarget']]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -471,9 +507,8 @@ class RepoRuleBranch(pulumi.CustomResource):
                 raise TypeError("Missing required property 'policies'")
             __props__.__dict__["policies"] = policies
             __props__.__dict__["project_id"] = project_id
-            if repo_identifier is None and not opts.urn:
-                raise TypeError("Missing required property 'repo_identifier'")
             __props__.__dict__["repo_identifier"] = repo_identifier
+            __props__.__dict__["repo_target"] = repo_target
             if state is None and not opts.urn:
                 raise TypeError("Missing required property 'state'")
             __props__.__dict__["state"] = state
@@ -501,6 +536,7 @@ class RepoRuleBranch(pulumi.CustomResource):
             policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RepoRuleBranchPolicyArgs', 'RepoRuleBranchPolicyArgsDict', 'outputs.RepoRuleBranchPolicy']]]]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             repo_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+            repo_target: pulumi.Input[Optional[Union['RepoRuleBranchRepoTargetArgs', 'RepoRuleBranchRepoTargetArgsDict', 'outputs.RepoRuleBranchRepoTarget']]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
             updated: pulumi.Input[Optional[_builtins.int]] = None,
             updated_by: pulumi.Input[Optional[_builtins.int]] = None) -> 'RepoRuleBranch':
@@ -520,7 +556,8 @@ class RepoRuleBranch(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['RepoRuleBranchPatternArgs', 'RepoRuleBranchPatternArgsDict', 'outputs.RepoRuleBranchPattern']]]] patterns: Pattern of branch to which rule will apply.
         :param pulumi.Input[Sequence[pulumi.Input[Union['RepoRuleBranchPolicyArgs', 'RepoRuleBranchPolicyArgsDict', 'outputs.RepoRuleBranchPolicy']]]] policies: Policies to be applied for this rule.
         :param pulumi.Input[_builtins.str] project_id: Unique identifier of the project.
-        :param pulumi.Input[_builtins.str] repo_identifier: Repo identifier of the repository.
+        :param pulumi.Input[_builtins.str] repo_identifier: Repo identifier of the repository. Omit to manage a rule at the org or project scope.
+        :param pulumi.Input[Union['RepoRuleBranchRepoTargetArgs', 'RepoRuleBranchRepoTargetArgsDict', 'outputs.RepoRuleBranchRepoTarget']] repo_target: Repositories to which an org or project rule applies.
         :param pulumi.Input[_builtins.str] state: State of the rule (active, disable, monitor).
         :param pulumi.Input[_builtins.int] updated: Timestamp when the rule was updated.
         :param pulumi.Input[_builtins.int] updated_by: ID of the user who updated the rule.
@@ -539,6 +576,7 @@ class RepoRuleBranch(pulumi.CustomResource):
         __props__.__dict__["policies"] = policies
         __props__.__dict__["project_id"] = project_id
         __props__.__dict__["repo_identifier"] = repo_identifier
+        __props__.__dict__["repo_target"] = repo_target
         __props__.__dict__["state"] = state
         __props__.__dict__["updated"] = updated
         __props__.__dict__["updated_by"] = updated_by
@@ -557,6 +595,7 @@ class RepoRuleBranch(pulumi.CustomResource):
             policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RepoRuleBranchPolicyArgs', 'RepoRuleBranchPolicyArgsDict', 'outputs.RepoRuleBranchPolicy']]]]] = None,
             project_id: pulumi.Input[Optional[_builtins.str]] = None,
             repo_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+            repo_target: pulumi.Input[Optional[Union['RepoRuleBranchRepoTargetArgs', 'RepoRuleBranchRepoTargetArgsDict', 'outputs.RepoRuleBranchRepoTarget']]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
             updated: pulumi.Input[Optional[_builtins.int]] = None,
             updated_by: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
@@ -571,6 +610,7 @@ class RepoRuleBranch(pulumi.CustomResource):
         __props__["policies"] = policies
         __props__["projectId"] = project_id
         __props__["repoIdentifier"] = repo_identifier
+        __props__["repoTarget"] = repo_target
         __props__["state"] = state
         __props__["updated"] = updated
         __props__["updatedBy"] = updated_by
@@ -650,11 +690,19 @@ class RepoRuleBranch(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="repoIdentifier")
-    def repo_identifier(self) -> pulumi.Output[_builtins.str]:
+    def repo_identifier(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Repo identifier of the repository.
+        Repo identifier of the repository. Omit to manage a rule at the org or project scope.
         """
         return pulumi.get(self, "repo_identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="repoTarget")
+    def repo_target(self) -> pulumi.Output[Optional['outputs.RepoRuleBranchRepoTarget']]:
+        """
+        Repositories to which an org or project rule applies.
+        """
+        return pulumi.get(self, "repo_target")
 
     @_builtins.property
     @pulumi.getter

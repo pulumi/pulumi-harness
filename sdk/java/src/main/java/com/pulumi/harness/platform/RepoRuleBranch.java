@@ -13,6 +13,7 @@ import com.pulumi.harness.platform.inputs.RepoRuleBranchState;
 import com.pulumi.harness.platform.outputs.RepoRuleBranchBypass;
 import com.pulumi.harness.platform.outputs.RepoRuleBranchPattern;
 import com.pulumi.harness.platform.outputs.RepoRuleBranchPolicy;
+import com.pulumi.harness.platform.outputs.RepoRuleBranchRepoTarget;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -152,18 +153,32 @@ public class RepoRuleBranch extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.projectId);
     }
     /**
-     * Repo identifier of the repository.
+     * Repo identifier of the repository. Omit to manage a rule at the org or project scope.
      * 
      */
     @Export(name="repoIdentifier", refs={String.class}, tree="[0]")
-    private Output<String> repoIdentifier;
+    private Output</* @Nullable */ String> repoIdentifier;
 
     /**
-     * @return Repo identifier of the repository.
+     * @return Repo identifier of the repository. Omit to manage a rule at the org or project scope.
      * 
      */
-    public Output<String> repoIdentifier() {
-        return this.repoIdentifier;
+    public Output<Optional<String>> repoIdentifier() {
+        return Codegen.optional(this.repoIdentifier);
+    }
+    /**
+     * Repositories to which an org or project rule applies.
+     * 
+     */
+    @Export(name="repoTarget", refs={RepoRuleBranchRepoTarget.class}, tree="[0]")
+    private Output</* @Nullable */ RepoRuleBranchRepoTarget> repoTarget;
+
+    /**
+     * @return Repositories to which an org or project rule applies.
+     * 
+     */
+    public Output<Optional<RepoRuleBranchRepoTarget>> repoTarget() {
+        return Codegen.optional(this.repoTarget);
     }
     /**
      * State of the rule (active, disable, monitor).

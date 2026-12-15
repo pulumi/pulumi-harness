@@ -28,7 +28,7 @@ class GetRepoRuleBranchResult:
     """
     A collection of values returned by getRepoRuleBranch.
     """
-    def __init__(__self__, bypasses=None, created=None, created_by=None, description=None, id=None, identifier=None, org_id=None, patterns=None, policies=None, project_id=None, repo_identifier=None, state=None, updated=None, updated_by=None):
+    def __init__(__self__, bypasses=None, created=None, created_by=None, description=None, id=None, identifier=None, org_id=None, patterns=None, policies=None, project_id=None, repo_identifier=None, repo_target=None, state=None, updated=None, updated_by=None):
         if bypasses and not isinstance(bypasses, list):
             raise TypeError("Expected argument 'bypasses' to be a list")
         pulumi.set(__self__, "bypasses", bypasses)
@@ -62,6 +62,9 @@ class GetRepoRuleBranchResult:
         if repo_identifier and not isinstance(repo_identifier, str):
             raise TypeError("Expected argument 'repo_identifier' to be a str")
         pulumi.set(__self__, "repo_identifier", repo_identifier)
+        if repo_target and not isinstance(repo_target, dict):
+            raise TypeError("Expected argument 'repo_target' to be a dict")
+        pulumi.set(__self__, "repo_target", repo_target)
         if state and not isinstance(state, str):
             raise TypeError("Expected argument 'state' to be a str")
         pulumi.set(__self__, "state", state)
@@ -154,11 +157,19 @@ class GetRepoRuleBranchResult:
 
     @_builtins.property
     @pulumi.getter(name="repoIdentifier")
-    def repo_identifier(self) -> _builtins.str:
+    def repo_identifier(self) -> Optional[_builtins.str]:
         """
-        Repo identifier of the repository.
+        Repo identifier of the repository. Omit to manage a rule at the org or project scope.
         """
         return pulumi.get(self, "repo_identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="repoTarget")
+    def repo_target(self) -> Optional['outputs.GetRepoRuleBranchRepoTargetResult']:
+        """
+        Repositories to which an org or project rule applies.
+        """
+        return pulumi.get(self, "repo_target")
 
     @_builtins.property
     @pulumi.getter
@@ -202,6 +213,7 @@ class AwaitableGetRepoRuleBranchResult(GetRepoRuleBranchResult):
             policies=self.policies,
             project_id=self.project_id,
             repo_identifier=self.repo_identifier,
+            repo_target=self.repo_target,
             state=self.state,
             updated=self.updated,
             updated_by=self.updated_by)
@@ -215,6 +227,7 @@ def get_repo_rule_branch(bypasses: Optional[Sequence[Union['GetRepoRuleBranchByp
                          policies: Optional[Sequence[Union['GetRepoRuleBranchPolicyArgs', 'GetRepoRuleBranchPolicyArgsDict', 'outputs.GetRepoRuleBranchPolicyResult']]] = None,
                          project_id: Optional[_builtins.str] = None,
                          repo_identifier: Optional[_builtins.str] = None,
+                         repo_target: Optional[Union['GetRepoRuleBranchRepoTargetArgs', 'GetRepoRuleBranchRepoTargetArgsDict', 'outputs.GetRepoRuleBranchRepoTargetResult']] = None,
                          state: Optional[_builtins.str] = None,
                          opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetRepoRuleBranchResult:
     """
@@ -228,7 +241,8 @@ def get_repo_rule_branch(bypasses: Optional[Sequence[Union['GetRepoRuleBranchByp
     :param Sequence[Union['GetRepoRuleBranchPatternArgs', 'GetRepoRuleBranchPatternArgsDict', 'outputs.GetRepoRuleBranchPatternResult']] patterns: Pattern of branch to which rule will apply.
     :param Sequence[Union['GetRepoRuleBranchPolicyArgs', 'GetRepoRuleBranchPolicyArgsDict', 'outputs.GetRepoRuleBranchPolicyResult']] policies: Policies to be applied for this rule.
     :param _builtins.str project_id: Unique identifier of the project.
-    :param _builtins.str repo_identifier: Repo identifier of the repository.
+    :param _builtins.str repo_identifier: Repo identifier of the repository. Omit to manage a rule at the org or project scope.
+    :param Union['GetRepoRuleBranchRepoTargetArgs', 'GetRepoRuleBranchRepoTargetArgsDict', 'outputs.GetRepoRuleBranchRepoTargetResult'] repo_target: Repositories to which an org or project rule applies.
     :param _builtins.str state: State of the rule (active, disable, monitor).
     """
     __args__ = dict()
@@ -240,6 +254,7 @@ def get_repo_rule_branch(bypasses: Optional[Sequence[Union['GetRepoRuleBranchByp
     __args__['policies'] = policies
     __args__['projectId'] = project_id
     __args__['repoIdentifier'] = repo_identifier
+    __args__['repoTarget'] = repo_target
     __args__['state'] = state
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('harness:platform/getRepoRuleBranch:getRepoRuleBranch', __args__, opts=opts, typ=GetRepoRuleBranchResult).value
@@ -256,6 +271,7 @@ def get_repo_rule_branch(bypasses: Optional[Sequence[Union['GetRepoRuleBranchByp
         policies=pulumi.get(__ret__, 'policies'),
         project_id=pulumi.get(__ret__, 'project_id'),
         repo_identifier=pulumi.get(__ret__, 'repo_identifier'),
+        repo_target=pulumi.get(__ret__, 'repo_target'),
         state=pulumi.get(__ret__, 'state'),
         updated=pulumi.get(__ret__, 'updated'),
         updated_by=pulumi.get(__ret__, 'updated_by'))
@@ -266,7 +282,8 @@ def get_repo_rule_branch_output(bypasses: pulumi.Input[Optional[Sequence[Union['
                                 patterns: pulumi.Input[Optional[Optional[Sequence[Union['GetRepoRuleBranchPatternArgs', 'GetRepoRuleBranchPatternArgsDict', 'outputs.GetRepoRuleBranchPatternResult']]]]] = None,
                                 policies: pulumi.Input[Optional[Sequence[Union['GetRepoRuleBranchPolicyArgs', 'GetRepoRuleBranchPolicyArgsDict', 'outputs.GetRepoRuleBranchPolicyResult']]]] = None,
                                 project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                repo_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                                repo_identifier: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                repo_target: pulumi.Input[Optional[Optional[Union['GetRepoRuleBranchRepoTargetArgs', 'GetRepoRuleBranchRepoTargetArgsDict', 'outputs.GetRepoRuleBranchRepoTargetResult']]]] = None,
                                 state: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRepoRuleBranchResult]:
     """
@@ -280,7 +297,8 @@ def get_repo_rule_branch_output(bypasses: pulumi.Input[Optional[Sequence[Union['
     :param Sequence[Union['GetRepoRuleBranchPatternArgs', 'GetRepoRuleBranchPatternArgsDict', 'outputs.GetRepoRuleBranchPatternResult']] patterns: Pattern of branch to which rule will apply.
     :param Sequence[Union['GetRepoRuleBranchPolicyArgs', 'GetRepoRuleBranchPolicyArgsDict', 'outputs.GetRepoRuleBranchPolicyResult']] policies: Policies to be applied for this rule.
     :param _builtins.str project_id: Unique identifier of the project.
-    :param _builtins.str repo_identifier: Repo identifier of the repository.
+    :param _builtins.str repo_identifier: Repo identifier of the repository. Omit to manage a rule at the org or project scope.
+    :param Union['GetRepoRuleBranchRepoTargetArgs', 'GetRepoRuleBranchRepoTargetArgsDict', 'outputs.GetRepoRuleBranchRepoTargetResult'] repo_target: Repositories to which an org or project rule applies.
     :param _builtins.str state: State of the rule (active, disable, monitor).
     """
     __args__ = dict()
@@ -292,6 +310,7 @@ def get_repo_rule_branch_output(bypasses: pulumi.Input[Optional[Sequence[Union['
     __args__['policies'] = policies
     __args__['projectId'] = project_id
     __args__['repoIdentifier'] = repo_identifier
+    __args__['repoTarget'] = repo_target
     __args__['state'] = state
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('harness:platform/getRepoRuleBranch:getRepoRuleBranch', __args__, opts=opts, typ=GetRepoRuleBranchResult)
@@ -307,6 +326,7 @@ def get_repo_rule_branch_output(bypasses: pulumi.Input[Optional[Sequence[Union['
         policies=pulumi.get(__response__, 'policies'),
         project_id=pulumi.get(__response__, 'project_id'),
         repo_identifier=pulumi.get(__response__, 'repo_identifier'),
+        repo_target=pulumi.get(__response__, 'repo_target'),
         state=pulumi.get(__response__, 'state'),
         updated=pulumi.get(__response__, 'updated'),
         updated_by=pulumi.get(__response__, 'updated_by')))

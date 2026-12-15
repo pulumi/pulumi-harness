@@ -85,9 +85,13 @@ export class RepoRuleBranch extends pulumi.CustomResource {
      */
     declare public readonly projectId: pulumi.Output<string | undefined>;
     /**
-     * Repo identifier of the repository.
+     * Repo identifier of the repository. Omit to manage a rule at the org or project scope.
      */
-    declare public readonly repoIdentifier: pulumi.Output<string>;
+    declare public readonly repoIdentifier: pulumi.Output<string | undefined>;
+    /**
+     * Repositories to which an org or project rule applies.
+     */
+    declare public readonly repoTarget: pulumi.Output<outputs.platform.RepoRuleBranchRepoTarget | undefined>;
     /**
      * State of the rule (active, disable, monitor).
      */
@@ -124,6 +128,7 @@ export class RepoRuleBranch extends pulumi.CustomResource {
             resourceInputs["policies"] = state?.policies;
             resourceInputs["projectId"] = state?.projectId;
             resourceInputs["repoIdentifier"] = state?.repoIdentifier;
+            resourceInputs["repoTarget"] = state?.repoTarget;
             resourceInputs["state"] = state?.state;
             resourceInputs["updated"] = state?.updated;
             resourceInputs["updatedBy"] = state?.updatedBy;
@@ -138,9 +143,6 @@ export class RepoRuleBranch extends pulumi.CustomResource {
             if (args?.policies === undefined && !opts.urn) {
                 throw new Error("Missing required property 'policies'");
             }
-            if (args?.repoIdentifier === undefined && !opts.urn) {
-                throw new Error("Missing required property 'repoIdentifier'");
-            }
             if (args?.state === undefined && !opts.urn) {
                 throw new Error("Missing required property 'state'");
             }
@@ -152,6 +154,7 @@ export class RepoRuleBranch extends pulumi.CustomResource {
             resourceInputs["policies"] = args?.policies;
             resourceInputs["projectId"] = args?.projectId;
             resourceInputs["repoIdentifier"] = args?.repoIdentifier;
+            resourceInputs["repoTarget"] = args?.repoTarget;
             resourceInputs["state"] = args?.state;
             resourceInputs["created"] = undefined /*out*/;
             resourceInputs["createdBy"] = undefined /*out*/;
@@ -204,9 +207,13 @@ export interface RepoRuleBranchState {
      */
     projectId?: pulumi.Input<string | undefined>;
     /**
-     * Repo identifier of the repository.
+     * Repo identifier of the repository. Omit to manage a rule at the org or project scope.
      */
     repoIdentifier?: pulumi.Input<string | undefined>;
+    /**
+     * Repositories to which an org or project rule applies.
+     */
+    repoTarget?: pulumi.Input<inputs.platform.RepoRuleBranchRepoTarget | undefined>;
     /**
      * State of the rule (active, disable, monitor).
      */
@@ -254,9 +261,13 @@ export interface RepoRuleBranchArgs {
      */
     projectId?: pulumi.Input<string | undefined>;
     /**
-     * Repo identifier of the repository.
+     * Repo identifier of the repository. Omit to manage a rule at the org or project scope.
      */
-    repoIdentifier: pulumi.Input<string>;
+    repoIdentifier?: pulumi.Input<string | undefined>;
+    /**
+     * Repositories to which an org or project rule applies.
+     */
+    repoTarget?: pulumi.Input<inputs.platform.RepoRuleBranchRepoTarget | undefined>;
     /**
      * State of the rule (active, disable, monitor).
      */

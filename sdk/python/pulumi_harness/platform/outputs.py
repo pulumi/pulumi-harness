@@ -1648,6 +1648,10 @@ __all__ = [
     'KubernetesConnectorOpenidConnect',
     'KubernetesConnectorServiceAccount',
     'KubernetesConnectorUsernamePassword',
+    'LoginSettingsLastUpdatedBy',
+    'LoginSettingsPasswordExpirationPolicy',
+    'LoginSettingsPasswordStrengthPolicy',
+    'LoginSettingsUserLockoutPolicy',
     'ManualFreezeCurrentOrUpcomingWindow',
     'ManualFreezeFreezeWindow',
     'ManualFreezeFreezeWindowRecurrence',
@@ -1684,6 +1688,9 @@ __all__ = [
     'RepoRuleBranchBypass',
     'RepoRuleBranchPattern',
     'RepoRuleBranchPolicy',
+    'RepoRuleBranchRepoTarget',
+    'RepoRuleBranchRepoTargetExclude',
+    'RepoRuleBranchRepoTargetInclude',
     'RepoSource',
     'ResourceGroupIncludedScope',
     'ResourceGroupResourceFilter',
@@ -1720,6 +1727,9 @@ __all__ = [
     'SplunkConnectorNoAuthentication',
     'SplunkConnectorUsernamePassword',
     'SpotConnectorPermanentToken',
+    'SsoLdapConnectionSettings',
+    'SsoLdapGroupSettings',
+    'SsoLdapUserSetting',
     'TasConnectorCredentials',
     'TasConnectorCredentialsTasManualDetails',
     'TemplateFiltersFilterProperties',
@@ -1969,6 +1979,10 @@ __all__ = [
     'GetKubernetesConnectorOpenidConnectResult',
     'GetKubernetesConnectorServiceAccountResult',
     'GetKubernetesConnectorUsernamePasswordResult',
+    'GetLoginSettingsLastUpdatedByResult',
+    'GetLoginSettingsPasswordExpirationPolicyResult',
+    'GetLoginSettingsPasswordStrengthPolicyResult',
+    'GetLoginSettingsUserLockoutPolicyResult',
     'GetManualFreezeCurrentOrUpcomingWindowResult',
     'GetManualFreezeFreezeWindowResult',
     'GetManualFreezeFreezeWindowRecurrenceResult',
@@ -1997,6 +2011,9 @@ __all__ = [
     'GetRepoRuleBranchBypassResult',
     'GetRepoRuleBranchPatternResult',
     'GetRepoRuleBranchPolicyResult',
+    'GetRepoRuleBranchRepoTargetResult',
+    'GetRepoRuleBranchRepoTargetExcludeResult',
+    'GetRepoRuleBranchRepoTargetIncludeResult',
     'GetRepoSourceResult',
     'GetResourceGroupIncludedScopeResult',
     'GetResourceGroupResourceFilterResult',
@@ -2031,6 +2048,9 @@ __all__ = [
     'GetSplunkConnectorNoAuthenticationResult',
     'GetSplunkConnectorUsernamePasswordResult',
     'GetSpotConnectorPermanentTokenResult',
+    'GetSsoLdapConnectionSettingResult',
+    'GetSsoLdapGroupSettingResult',
+    'GetSsoLdapUserSettingResult',
     'GetTasConnectorCredentialResult',
     'GetTasConnectorCredentialTasManualDetailResult',
     'GetTemplateFiltersFilterPropertyResult',
@@ -109425,6 +109445,319 @@ class KubernetesConnectorUsernamePassword(dict):
 
 
 @pulumi.output_type
+class LoginSettingsLastUpdatedBy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "externalUserId":
+            suggest = "external_user_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in LoginSettingsLastUpdatedBy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        LoginSettingsLastUpdatedBy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        LoginSettingsLastUpdatedBy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 email: Optional[_builtins.str] = None,
+                 external_user_id: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 uuid: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str email: Email of the user.
+        :param _builtins.str external_user_id: Identifier of the user in the external identity provider, when applicable.
+        :param _builtins.str name: Name of the user.
+        :param _builtins.str uuid: Unique identifier of the user.
+        """
+        if email is not None:
+            pulumi.set(__self__, "email", email)
+        if external_user_id is not None:
+            pulumi.set(__self__, "external_user_id", external_user_id)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if uuid is not None:
+            pulumi.set(__self__, "uuid", uuid)
+
+    @_builtins.property
+    @pulumi.getter
+    def email(self) -> Optional[_builtins.str]:
+        """
+        Email of the user.
+        """
+        return pulumi.get(self, "email")
+
+    @_builtins.property
+    @pulumi.getter(name="externalUserId")
+    def external_user_id(self) -> Optional[_builtins.str]:
+        """
+        Identifier of the user in the external identity provider, when applicable.
+        """
+        return pulumi.get(self, "external_user_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the user.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def uuid(self) -> Optional[_builtins.str]:
+        """
+        Unique identifier of the user.
+        """
+        return pulumi.get(self, "uuid")
+
+
+@pulumi.output_type
+class LoginSettingsPasswordExpirationPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "daysBeforePasswordExpires":
+            suggest = "days_before_password_expires"
+        elif key == "daysBeforeUserNotifiedOfPasswordExpiration":
+            suggest = "days_before_user_notified_of_password_expiration"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in LoginSettingsPasswordExpirationPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        LoginSettingsPasswordExpirationPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        LoginSettingsPasswordExpirationPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 days_before_password_expires: Optional[_builtins.int] = None,
+                 days_before_user_notified_of_password_expiration: Optional[_builtins.int] = None):
+        """
+        :param _builtins.bool enabled: Whether the password expiration policy is enabled.
+        :param _builtins.int days_before_password_expires: Number of days before a password expires.
+        :param _builtins.int days_before_user_notified_of_password_expiration: Number of days before expiration the user is notified.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if days_before_password_expires is not None:
+            pulumi.set(__self__, "days_before_password_expires", days_before_password_expires)
+        if days_before_user_notified_of_password_expiration is not None:
+            pulumi.set(__self__, "days_before_user_notified_of_password_expiration", days_before_user_notified_of_password_expiration)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether the password expiration policy is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="daysBeforePasswordExpires")
+    def days_before_password_expires(self) -> Optional[_builtins.int]:
+        """
+        Number of days before a password expires.
+        """
+        return pulumi.get(self, "days_before_password_expires")
+
+    @_builtins.property
+    @pulumi.getter(name="daysBeforeUserNotifiedOfPasswordExpiration")
+    def days_before_user_notified_of_password_expiration(self) -> Optional[_builtins.int]:
+        """
+        Number of days before expiration the user is notified.
+        """
+        return pulumi.get(self, "days_before_user_notified_of_password_expiration")
+
+
+@pulumi.output_type
+class LoginSettingsPasswordStrengthPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "minNumberOfCharacters":
+            suggest = "min_number_of_characters"
+        elif key == "minNumberOfDigits":
+            suggest = "min_number_of_digits"
+        elif key == "minNumberOfLowercaseCharacters":
+            suggest = "min_number_of_lowercase_characters"
+        elif key == "minNumberOfSpecialCharacters":
+            suggest = "min_number_of_special_characters"
+        elif key == "minNumberOfUppercaseCharacters":
+            suggest = "min_number_of_uppercase_characters"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in LoginSettingsPasswordStrengthPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        LoginSettingsPasswordStrengthPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        LoginSettingsPasswordStrengthPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 min_number_of_characters: Optional[_builtins.int] = None,
+                 min_number_of_digits: Optional[_builtins.int] = None,
+                 min_number_of_lowercase_characters: Optional[_builtins.int] = None,
+                 min_number_of_special_characters: Optional[_builtins.int] = None,
+                 min_number_of_uppercase_characters: Optional[_builtins.int] = None):
+        """
+        :param _builtins.bool enabled: Whether the password strength policy is enabled.
+        :param _builtins.int min_number_of_characters: Minimum number of characters required in a password. Must be at least 1 when the policy is enabled (enforced by the API); 0 disables the length check.
+        :param _builtins.int min_number_of_digits: Minimum number of digits required in a password. 0 disables the digit check.
+        :param _builtins.int min_number_of_lowercase_characters: Minimum number of lowercase characters required in a password. 0 disables the lowercase check.
+        :param _builtins.int min_number_of_special_characters: Minimum number of special characters required in a password. 0 disables the special character check.
+        :param _builtins.int min_number_of_uppercase_characters: Minimum number of uppercase characters required in a password. 0 disables the uppercase check.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if min_number_of_characters is not None:
+            pulumi.set(__self__, "min_number_of_characters", min_number_of_characters)
+        if min_number_of_digits is not None:
+            pulumi.set(__self__, "min_number_of_digits", min_number_of_digits)
+        if min_number_of_lowercase_characters is not None:
+            pulumi.set(__self__, "min_number_of_lowercase_characters", min_number_of_lowercase_characters)
+        if min_number_of_special_characters is not None:
+            pulumi.set(__self__, "min_number_of_special_characters", min_number_of_special_characters)
+        if min_number_of_uppercase_characters is not None:
+            pulumi.set(__self__, "min_number_of_uppercase_characters", min_number_of_uppercase_characters)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether the password strength policy is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="minNumberOfCharacters")
+    def min_number_of_characters(self) -> Optional[_builtins.int]:
+        """
+        Minimum number of characters required in a password. Must be at least 1 when the policy is enabled (enforced by the API); 0 disables the length check.
+        """
+        return pulumi.get(self, "min_number_of_characters")
+
+    @_builtins.property
+    @pulumi.getter(name="minNumberOfDigits")
+    def min_number_of_digits(self) -> Optional[_builtins.int]:
+        """
+        Minimum number of digits required in a password. 0 disables the digit check.
+        """
+        return pulumi.get(self, "min_number_of_digits")
+
+    @_builtins.property
+    @pulumi.getter(name="minNumberOfLowercaseCharacters")
+    def min_number_of_lowercase_characters(self) -> Optional[_builtins.int]:
+        """
+        Minimum number of lowercase characters required in a password. 0 disables the lowercase check.
+        """
+        return pulumi.get(self, "min_number_of_lowercase_characters")
+
+    @_builtins.property
+    @pulumi.getter(name="minNumberOfSpecialCharacters")
+    def min_number_of_special_characters(self) -> Optional[_builtins.int]:
+        """
+        Minimum number of special characters required in a password. 0 disables the special character check.
+        """
+        return pulumi.get(self, "min_number_of_special_characters")
+
+    @_builtins.property
+    @pulumi.getter(name="minNumberOfUppercaseCharacters")
+    def min_number_of_uppercase_characters(self) -> Optional[_builtins.int]:
+        """
+        Minimum number of uppercase characters required in a password. 0 disables the uppercase check.
+        """
+        return pulumi.get(self, "min_number_of_uppercase_characters")
+
+
+@pulumi.output_type
+class LoginSettingsUserLockoutPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "enableLockoutPolicy":
+            suggest = "enable_lockout_policy"
+        elif key == "lockoutPeriod":
+            suggest = "lockout_period"
+        elif key == "notifyUser":
+            suggest = "notify_user"
+        elif key == "numberOfFailedAttemptsBeforeLockout":
+            suggest = "number_of_failed_attempts_before_lockout"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in LoginSettingsUserLockoutPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        LoginSettingsUserLockoutPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        LoginSettingsUserLockoutPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enable_lockout_policy: _builtins.bool,
+                 lockout_period: Optional[_builtins.int] = None,
+                 notify_user: Optional[_builtins.bool] = None,
+                 number_of_failed_attempts_before_lockout: Optional[_builtins.int] = None):
+        """
+        :param _builtins.bool enable_lockout_policy: Whether the lockout policy is enabled.
+        :param _builtins.int lockout_period: Lockout period in hours.
+        :param _builtins.bool notify_user: Whether the user is notified about the lockout.
+        :param _builtins.int number_of_failed_attempts_before_lockout: Number of failed login attempts before a user is locked out.
+        """
+        pulumi.set(__self__, "enable_lockout_policy", enable_lockout_policy)
+        if lockout_period is not None:
+            pulumi.set(__self__, "lockout_period", lockout_period)
+        if notify_user is not None:
+            pulumi.set(__self__, "notify_user", notify_user)
+        if number_of_failed_attempts_before_lockout is not None:
+            pulumi.set(__self__, "number_of_failed_attempts_before_lockout", number_of_failed_attempts_before_lockout)
+
+    @_builtins.property
+    @pulumi.getter(name="enableLockoutPolicy")
+    def enable_lockout_policy(self) -> _builtins.bool:
+        """
+        Whether the lockout policy is enabled.
+        """
+        return pulumi.get(self, "enable_lockout_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="lockoutPeriod")
+    def lockout_period(self) -> Optional[_builtins.int]:
+        """
+        Lockout period in hours.
+        """
+        return pulumi.get(self, "lockout_period")
+
+    @_builtins.property
+    @pulumi.getter(name="notifyUser")
+    def notify_user(self) -> Optional[_builtins.bool]:
+        """
+        Whether the user is notified about the lockout.
+        """
+        return pulumi.get(self, "notify_user")
+
+    @_builtins.property
+    @pulumi.getter(name="numberOfFailedAttemptsBeforeLockout")
+    def number_of_failed_attempts_before_lockout(self) -> Optional[_builtins.int]:
+        """
+        Number of failed login attempts before a user is locked out.
+        """
+        return pulumi.get(self, "number_of_failed_attempts_before_lockout")
+
+
+@pulumi.output_type
 class ManualFreezeCurrentOrUpcomingWindow(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -112040,6 +112373,99 @@ class RepoRuleBranchPolicy(dict):
 
 
 @pulumi.output_type
+class RepoRuleBranchRepoTarget(dict):
+    def __init__(__self__, *,
+                 exclude: Optional['outputs.RepoRuleBranchRepoTargetExclude'] = None,
+                 include: Optional['outputs.RepoRuleBranchRepoTargetInclude'] = None):
+        """
+        :param 'RepoRuleBranchRepoTargetExcludeArgs' exclude: Repositories to exclude from the rule.
+        :param 'RepoRuleBranchRepoTargetIncludeArgs' include: Repositories to include in the rule.
+        """
+        if exclude is not None:
+            pulumi.set(__self__, "exclude", exclude)
+        if include is not None:
+            pulumi.set(__self__, "include", include)
+
+    @_builtins.property
+    @pulumi.getter
+    def exclude(self) -> Optional['outputs.RepoRuleBranchRepoTargetExclude']:
+        """
+        Repositories to exclude from the rule.
+        """
+        return pulumi.get(self, "exclude")
+
+    @_builtins.property
+    @pulumi.getter
+    def include(self) -> Optional['outputs.RepoRuleBranchRepoTargetInclude']:
+        """
+        Repositories to include in the rule.
+        """
+        return pulumi.get(self, "include")
+
+
+@pulumi.output_type
+class RepoRuleBranchRepoTargetExclude(dict):
+    def __init__(__self__, *,
+                 ids: Optional[Sequence[_builtins.int]] = None,
+                 patterns: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.int] ids: Numeric repository IDs.
+        :param Sequence[_builtins.str] patterns: Globstar repository name patterns.
+        """
+        if ids is not None:
+            pulumi.set(__self__, "ids", ids)
+        if patterns is not None:
+            pulumi.set(__self__, "patterns", patterns)
+
+    @_builtins.property
+    @pulumi.getter
+    def ids(self) -> Optional[Sequence[_builtins.int]]:
+        """
+        Numeric repository IDs.
+        """
+        return pulumi.get(self, "ids")
+
+    @_builtins.property
+    @pulumi.getter
+    def patterns(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Globstar repository name patterns.
+        """
+        return pulumi.get(self, "patterns")
+
+
+@pulumi.output_type
+class RepoRuleBranchRepoTargetInclude(dict):
+    def __init__(__self__, *,
+                 ids: Optional[Sequence[_builtins.int]] = None,
+                 patterns: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.int] ids: Numeric repository IDs.
+        :param Sequence[_builtins.str] patterns: Globstar repository name patterns.
+        """
+        if ids is not None:
+            pulumi.set(__self__, "ids", ids)
+        if patterns is not None:
+            pulumi.set(__self__, "patterns", patterns)
+
+    @_builtins.property
+    @pulumi.getter
+    def ids(self) -> Optional[Sequence[_builtins.int]]:
+        """
+        Numeric repository IDs.
+        """
+        return pulumi.get(self, "ids")
+
+    @_builtins.property
+    @pulumi.getter
+    def patterns(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Globstar repository name patterns.
+        """
+        return pulumi.get(self, "patterns")
+
+
+@pulumi.output_type
 class RepoSource(dict):
     def __init__(__self__, *,
                  host: Optional[_builtins.str] = None,
@@ -114452,6 +114878,399 @@ class SpotConnectorPermanentToken(dict):
         Reference to the Harness secret containing the spot account id. To reference a secret at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a secret at the account scope, prefix 'account` to the expression: account.{identifier}.
         """
         return pulumi.get(self, "spot_account_id_ref")
+
+
+@pulumi.output_type
+class SsoLdapConnectionSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "bindDn":
+            suggest = "bind_dn"
+        elif key == "secretRefPath":
+            suggest = "secret_ref_path"
+        elif key == "connectionTimeout":
+            suggest = "connection_timeout"
+        elif key == "delegateSelectors":
+            suggest = "delegate_selectors"
+        elif key == "maxReferralHops":
+            suggest = "max_referral_hops"
+        elif key == "referralsEnabled":
+            suggest = "referrals_enabled"
+        elif key == "responseTimeout":
+            suggest = "response_timeout"
+        elif key == "sslEnabled":
+            suggest = "ssl_enabled"
+        elif key == "useRecursiveGroupMembershipSearch":
+            suggest = "use_recursive_group_membership_search"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SsoLdapConnectionSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SsoLdapConnectionSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SsoLdapConnectionSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 bind_dn: _builtins.str,
+                 host: _builtins.str,
+                 secret_ref_path: _builtins.str,
+                 connection_timeout: Optional[_builtins.int] = None,
+                 delegate_selectors: Optional[Sequence[_builtins.str]] = None,
+                 max_referral_hops: Optional[_builtins.int] = None,
+                 port: Optional[_builtins.int] = None,
+                 referrals_enabled: Optional[_builtins.bool] = None,
+                 response_timeout: Optional[_builtins.int] = None,
+                 ssl_enabled: Optional[_builtins.bool] = None,
+                 use_recursive_group_membership_search: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str bind_dn: Distinguished name used to bind to the LDAP directory.
+        :param _builtins.str host: Hostname of the LDAP server.
+        :param _builtins.str secret_ref_path: Reference path to the account-level Harness secret containing the LDAP bind password (e.g. `account.my-secret`).
+        :param _builtins.int connection_timeout: Connection timeout in milliseconds.
+        :param Sequence[_builtins.str] delegate_selectors: Delegate selectors used to route LDAP connectivity.
+        :param _builtins.int max_referral_hops: Maximum number of referral hops to follow.
+        :param _builtins.int port: Port of the LDAP server.
+        :param _builtins.bool referrals_enabled: Whether LDAP referrals are followed.
+        :param _builtins.int response_timeout: Response timeout in milliseconds.
+        :param _builtins.bool ssl_enabled: Whether SSL is used when connecting to the LDAP server.
+        :param _builtins.bool use_recursive_group_membership_search: Whether recursive group membership search is used.
+        """
+        pulumi.set(__self__, "bind_dn", bind_dn)
+        pulumi.set(__self__, "host", host)
+        pulumi.set(__self__, "secret_ref_path", secret_ref_path)
+        if connection_timeout is not None:
+            pulumi.set(__self__, "connection_timeout", connection_timeout)
+        if delegate_selectors is not None:
+            pulumi.set(__self__, "delegate_selectors", delegate_selectors)
+        if max_referral_hops is not None:
+            pulumi.set(__self__, "max_referral_hops", max_referral_hops)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if referrals_enabled is not None:
+            pulumi.set(__self__, "referrals_enabled", referrals_enabled)
+        if response_timeout is not None:
+            pulumi.set(__self__, "response_timeout", response_timeout)
+        if ssl_enabled is not None:
+            pulumi.set(__self__, "ssl_enabled", ssl_enabled)
+        if use_recursive_group_membership_search is not None:
+            pulumi.set(__self__, "use_recursive_group_membership_search", use_recursive_group_membership_search)
+
+    @_builtins.property
+    @pulumi.getter(name="bindDn")
+    def bind_dn(self) -> _builtins.str:
+        """
+        Distinguished name used to bind to the LDAP directory.
+        """
+        return pulumi.get(self, "bind_dn")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> _builtins.str:
+        """
+        Hostname of the LDAP server.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter(name="secretRefPath")
+    def secret_ref_path(self) -> _builtins.str:
+        """
+        Reference path to the account-level Harness secret containing the LDAP bind password (e.g. `account.my-secret`).
+        """
+        return pulumi.get(self, "secret_ref_path")
+
+    @_builtins.property
+    @pulumi.getter(name="connectionTimeout")
+    def connection_timeout(self) -> Optional[_builtins.int]:
+        """
+        Connection timeout in milliseconds.
+        """
+        return pulumi.get(self, "connection_timeout")
+
+    @_builtins.property
+    @pulumi.getter(name="delegateSelectors")
+    def delegate_selectors(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Delegate selectors used to route LDAP connectivity.
+        """
+        return pulumi.get(self, "delegate_selectors")
+
+    @_builtins.property
+    @pulumi.getter(name="maxReferralHops")
+    def max_referral_hops(self) -> Optional[_builtins.int]:
+        """
+        Maximum number of referral hops to follow.
+        """
+        return pulumi.get(self, "max_referral_hops")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        Port of the LDAP server.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter(name="referralsEnabled")
+    def referrals_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether LDAP referrals are followed.
+        """
+        return pulumi.get(self, "referrals_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="responseTimeout")
+    def response_timeout(self) -> Optional[_builtins.int]:
+        """
+        Response timeout in milliseconds.
+        """
+        return pulumi.get(self, "response_timeout")
+
+    @_builtins.property
+    @pulumi.getter(name="sslEnabled")
+    def ssl_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether SSL is used when connecting to the LDAP server.
+        """
+        return pulumi.get(self, "ssl_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="useRecursiveGroupMembershipSearch")
+    def use_recursive_group_membership_search(self) -> Optional[_builtins.bool]:
+        """
+        Whether recursive group membership search is used.
+        """
+        return pulumi.get(self, "use_recursive_group_membership_search")
+
+
+@pulumi.output_type
+class SsoLdapGroupSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "baseDn":
+            suggest = "base_dn"
+        elif key == "descriptionAttr":
+            suggest = "description_attr"
+        elif key == "nameAttr":
+            suggest = "name_attr"
+        elif key == "referencedUserAttr":
+            suggest = "referenced_user_attr"
+        elif key == "searchFilter":
+            suggest = "search_filter"
+        elif key == "userMembershipAttr":
+            suggest = "user_membership_attr"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SsoLdapGroupSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SsoLdapGroupSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SsoLdapGroupSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 base_dn: _builtins.str,
+                 description_attr: Optional[_builtins.str] = None,
+                 name_attr: Optional[_builtins.str] = None,
+                 referenced_user_attr: Optional[_builtins.str] = None,
+                 search_filter: Optional[_builtins.str] = None,
+                 user_membership_attr: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str base_dn: Base distinguished name under which groups are searched.
+        :param _builtins.str description_attr: Attribute containing the group's description.
+        :param _builtins.str name_attr: Attribute containing the group's name.
+        :param _builtins.str referenced_user_attr: Attribute on a member entry referencing the user.
+        :param _builtins.str search_filter: LDAP search filter used to match groups.
+        :param _builtins.str user_membership_attr: Attribute on the group entry listing its members.
+        """
+        pulumi.set(__self__, "base_dn", base_dn)
+        if description_attr is not None:
+            pulumi.set(__self__, "description_attr", description_attr)
+        if name_attr is not None:
+            pulumi.set(__self__, "name_attr", name_attr)
+        if referenced_user_attr is not None:
+            pulumi.set(__self__, "referenced_user_attr", referenced_user_attr)
+        if search_filter is not None:
+            pulumi.set(__self__, "search_filter", search_filter)
+        if user_membership_attr is not None:
+            pulumi.set(__self__, "user_membership_attr", user_membership_attr)
+
+    @_builtins.property
+    @pulumi.getter(name="baseDn")
+    def base_dn(self) -> _builtins.str:
+        """
+        Base distinguished name under which groups are searched.
+        """
+        return pulumi.get(self, "base_dn")
+
+    @_builtins.property
+    @pulumi.getter(name="descriptionAttr")
+    def description_attr(self) -> Optional[_builtins.str]:
+        """
+        Attribute containing the group's description.
+        """
+        return pulumi.get(self, "description_attr")
+
+    @_builtins.property
+    @pulumi.getter(name="nameAttr")
+    def name_attr(self) -> Optional[_builtins.str]:
+        """
+        Attribute containing the group's name.
+        """
+        return pulumi.get(self, "name_attr")
+
+    @_builtins.property
+    @pulumi.getter(name="referencedUserAttr")
+    def referenced_user_attr(self) -> Optional[_builtins.str]:
+        """
+        Attribute on a member entry referencing the user.
+        """
+        return pulumi.get(self, "referenced_user_attr")
+
+    @_builtins.property
+    @pulumi.getter(name="searchFilter")
+    def search_filter(self) -> Optional[_builtins.str]:
+        """
+        LDAP search filter used to match groups.
+        """
+        return pulumi.get(self, "search_filter")
+
+    @_builtins.property
+    @pulumi.getter(name="userMembershipAttr")
+    def user_membership_attr(self) -> Optional[_builtins.str]:
+        """
+        Attribute on the group entry listing its members.
+        """
+        return pulumi.get(self, "user_membership_attr")
+
+
+@pulumi.output_type
+class SsoLdapUserSetting(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "baseDn":
+            suggest = "base_dn"
+        elif key == "displayNameAttr":
+            suggest = "display_name_attr"
+        elif key == "emailAttr":
+            suggest = "email_attr"
+        elif key == "groupMembershipAttr":
+            suggest = "group_membership_attr"
+        elif key == "samAccountNameAttr":
+            suggest = "sam_account_name_attr"
+        elif key == "searchFilter":
+            suggest = "search_filter"
+        elif key == "uidAttr":
+            suggest = "uid_attr"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SsoLdapUserSetting. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SsoLdapUserSetting.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SsoLdapUserSetting.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 base_dn: _builtins.str,
+                 display_name_attr: Optional[_builtins.str] = None,
+                 email_attr: Optional[_builtins.str] = None,
+                 group_membership_attr: Optional[_builtins.str] = None,
+                 sam_account_name_attr: Optional[_builtins.str] = None,
+                 search_filter: Optional[_builtins.str] = None,
+                 uid_attr: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str base_dn: Base distinguished name under which users are searched.
+        :param _builtins.str display_name_attr: Attribute containing the user's display name.
+        :param _builtins.str email_attr: Attribute containing the user's email address.
+        :param _builtins.str group_membership_attr: Attribute containing the user's group memberships.
+        :param _builtins.str sam_account_name_attr: Attribute containing the user's sAMAccountName (Active Directory).
+        :param _builtins.str search_filter: LDAP search filter used to match users.
+        :param _builtins.str uid_attr: Attribute containing the user's unique identifier.
+        """
+        pulumi.set(__self__, "base_dn", base_dn)
+        if display_name_attr is not None:
+            pulumi.set(__self__, "display_name_attr", display_name_attr)
+        if email_attr is not None:
+            pulumi.set(__self__, "email_attr", email_attr)
+        if group_membership_attr is not None:
+            pulumi.set(__self__, "group_membership_attr", group_membership_attr)
+        if sam_account_name_attr is not None:
+            pulumi.set(__self__, "sam_account_name_attr", sam_account_name_attr)
+        if search_filter is not None:
+            pulumi.set(__self__, "search_filter", search_filter)
+        if uid_attr is not None:
+            pulumi.set(__self__, "uid_attr", uid_attr)
+
+    @_builtins.property
+    @pulumi.getter(name="baseDn")
+    def base_dn(self) -> _builtins.str:
+        """
+        Base distinguished name under which users are searched.
+        """
+        return pulumi.get(self, "base_dn")
+
+    @_builtins.property
+    @pulumi.getter(name="displayNameAttr")
+    def display_name_attr(self) -> Optional[_builtins.str]:
+        """
+        Attribute containing the user's display name.
+        """
+        return pulumi.get(self, "display_name_attr")
+
+    @_builtins.property
+    @pulumi.getter(name="emailAttr")
+    def email_attr(self) -> Optional[_builtins.str]:
+        """
+        Attribute containing the user's email address.
+        """
+        return pulumi.get(self, "email_attr")
+
+    @_builtins.property
+    @pulumi.getter(name="groupMembershipAttr")
+    def group_membership_attr(self) -> Optional[_builtins.str]:
+        """
+        Attribute containing the user's group memberships.
+        """
+        return pulumi.get(self, "group_membership_attr")
+
+    @_builtins.property
+    @pulumi.getter(name="samAccountNameAttr")
+    def sam_account_name_attr(self) -> Optional[_builtins.str]:
+        """
+        Attribute containing the user's sAMAccountName (Active Directory).
+        """
+        return pulumi.get(self, "sam_account_name_attr")
+
+    @_builtins.property
+    @pulumi.getter(name="searchFilter")
+    def search_filter(self) -> Optional[_builtins.str]:
+        """
+        LDAP search filter used to match users.
+        """
+        return pulumi.get(self, "search_filter")
+
+    @_builtins.property
+    @pulumi.getter(name="uidAttr")
+    def uid_attr(self) -> Optional[_builtins.str]:
+        """
+        Attribute containing the user's unique identifier.
+        """
+        return pulumi.get(self, "uid_attr")
 
 
 @pulumi.output_type
@@ -126518,6 +127337,221 @@ class GetKubernetesConnectorUsernamePasswordResult(dict):
 
 
 @pulumi.output_type
+class GetLoginSettingsLastUpdatedByResult(dict):
+    def __init__(__self__, *,
+                 email: _builtins.str,
+                 external_user_id: _builtins.str,
+                 name: _builtins.str,
+                 uuid: _builtins.str):
+        """
+        :param _builtins.str email: Email of the user.
+        :param _builtins.str external_user_id: Identifier of the user in the external identity provider, when applicable.
+        :param _builtins.str name: Name of the user.
+        :param _builtins.str uuid: Unique identifier of the user.
+        """
+        pulumi.set(__self__, "email", email)
+        pulumi.set(__self__, "external_user_id", external_user_id)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "uuid", uuid)
+
+    @_builtins.property
+    @pulumi.getter
+    def email(self) -> _builtins.str:
+        """
+        Email of the user.
+        """
+        return pulumi.get(self, "email")
+
+    @_builtins.property
+    @pulumi.getter(name="externalUserId")
+    def external_user_id(self) -> _builtins.str:
+        """
+        Identifier of the user in the external identity provider, when applicable.
+        """
+        return pulumi.get(self, "external_user_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the user.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def uuid(self) -> _builtins.str:
+        """
+        Unique identifier of the user.
+        """
+        return pulumi.get(self, "uuid")
+
+
+@pulumi.output_type
+class GetLoginSettingsPasswordExpirationPolicyResult(dict):
+    def __init__(__self__, *,
+                 days_before_password_expires: _builtins.int,
+                 days_before_user_notified_of_password_expiration: _builtins.int,
+                 enabled: _builtins.bool):
+        """
+        :param _builtins.int days_before_password_expires: Number of days before a password expires.
+        :param _builtins.int days_before_user_notified_of_password_expiration: Number of days before expiration the user is notified.
+        :param _builtins.bool enabled: Whether the password expiration policy is enabled.
+        """
+        pulumi.set(__self__, "days_before_password_expires", days_before_password_expires)
+        pulumi.set(__self__, "days_before_user_notified_of_password_expiration", days_before_user_notified_of_password_expiration)
+        pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="daysBeforePasswordExpires")
+    def days_before_password_expires(self) -> _builtins.int:
+        """
+        Number of days before a password expires.
+        """
+        return pulumi.get(self, "days_before_password_expires")
+
+    @_builtins.property
+    @pulumi.getter(name="daysBeforeUserNotifiedOfPasswordExpiration")
+    def days_before_user_notified_of_password_expiration(self) -> _builtins.int:
+        """
+        Number of days before expiration the user is notified.
+        """
+        return pulumi.get(self, "days_before_user_notified_of_password_expiration")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether the password expiration policy is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class GetLoginSettingsPasswordStrengthPolicyResult(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 min_number_of_characters: _builtins.int,
+                 min_number_of_digits: _builtins.int,
+                 min_number_of_lowercase_characters: _builtins.int,
+                 min_number_of_special_characters: _builtins.int,
+                 min_number_of_uppercase_characters: _builtins.int):
+        """
+        :param _builtins.bool enabled: Whether the password strength policy is enabled.
+        :param _builtins.int min_number_of_characters: Minimum number of characters required in a password.
+        :param _builtins.int min_number_of_digits: Minimum number of digits required in a password.
+        :param _builtins.int min_number_of_lowercase_characters: Minimum number of lowercase characters required in a password.
+        :param _builtins.int min_number_of_special_characters: Minimum number of special characters required in a password.
+        :param _builtins.int min_number_of_uppercase_characters: Minimum number of uppercase characters required in a password.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "min_number_of_characters", min_number_of_characters)
+        pulumi.set(__self__, "min_number_of_digits", min_number_of_digits)
+        pulumi.set(__self__, "min_number_of_lowercase_characters", min_number_of_lowercase_characters)
+        pulumi.set(__self__, "min_number_of_special_characters", min_number_of_special_characters)
+        pulumi.set(__self__, "min_number_of_uppercase_characters", min_number_of_uppercase_characters)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether the password strength policy is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="minNumberOfCharacters")
+    def min_number_of_characters(self) -> _builtins.int:
+        """
+        Minimum number of characters required in a password.
+        """
+        return pulumi.get(self, "min_number_of_characters")
+
+    @_builtins.property
+    @pulumi.getter(name="minNumberOfDigits")
+    def min_number_of_digits(self) -> _builtins.int:
+        """
+        Minimum number of digits required in a password.
+        """
+        return pulumi.get(self, "min_number_of_digits")
+
+    @_builtins.property
+    @pulumi.getter(name="minNumberOfLowercaseCharacters")
+    def min_number_of_lowercase_characters(self) -> _builtins.int:
+        """
+        Minimum number of lowercase characters required in a password.
+        """
+        return pulumi.get(self, "min_number_of_lowercase_characters")
+
+    @_builtins.property
+    @pulumi.getter(name="minNumberOfSpecialCharacters")
+    def min_number_of_special_characters(self) -> _builtins.int:
+        """
+        Minimum number of special characters required in a password.
+        """
+        return pulumi.get(self, "min_number_of_special_characters")
+
+    @_builtins.property
+    @pulumi.getter(name="minNumberOfUppercaseCharacters")
+    def min_number_of_uppercase_characters(self) -> _builtins.int:
+        """
+        Minimum number of uppercase characters required in a password.
+        """
+        return pulumi.get(self, "min_number_of_uppercase_characters")
+
+
+@pulumi.output_type
+class GetLoginSettingsUserLockoutPolicyResult(dict):
+    def __init__(__self__, *,
+                 enable_lockout_policy: _builtins.bool,
+                 lockout_period: _builtins.int,
+                 notify_user: _builtins.bool,
+                 number_of_failed_attempts_before_lockout: _builtins.int):
+        """
+        :param _builtins.bool enable_lockout_policy: Whether the lockout policy is enabled.
+        :param _builtins.int lockout_period: Lockout period in hours.
+        :param _builtins.bool notify_user: Whether the user is notified about the lockout.
+        :param _builtins.int number_of_failed_attempts_before_lockout: Number of failed login attempts before a user is locked out.
+        """
+        pulumi.set(__self__, "enable_lockout_policy", enable_lockout_policy)
+        pulumi.set(__self__, "lockout_period", lockout_period)
+        pulumi.set(__self__, "notify_user", notify_user)
+        pulumi.set(__self__, "number_of_failed_attempts_before_lockout", number_of_failed_attempts_before_lockout)
+
+    @_builtins.property
+    @pulumi.getter(name="enableLockoutPolicy")
+    def enable_lockout_policy(self) -> _builtins.bool:
+        """
+        Whether the lockout policy is enabled.
+        """
+        return pulumi.get(self, "enable_lockout_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="lockoutPeriod")
+    def lockout_period(self) -> _builtins.int:
+        """
+        Lockout period in hours.
+        """
+        return pulumi.get(self, "lockout_period")
+
+    @_builtins.property
+    @pulumi.getter(name="notifyUser")
+    def notify_user(self) -> _builtins.bool:
+        """
+        Whether the user is notified about the lockout.
+        """
+        return pulumi.get(self, "notify_user")
+
+    @_builtins.property
+    @pulumi.getter(name="numberOfFailedAttemptsBeforeLockout")
+    def number_of_failed_attempts_before_lockout(self) -> _builtins.int:
+        """
+        Number of failed login attempts before a user is locked out.
+        """
+        return pulumi.get(self, "number_of_failed_attempts_before_lockout")
+
+
+@pulumi.output_type
 class GetManualFreezeCurrentOrUpcomingWindowResult(dict):
     def __init__(__self__, *,
                  end_time: _builtins.int,
@@ -127786,6 +128820,99 @@ class GetRepoRuleBranchPolicyResult(dict):
         Selected status checks must pass before a pull request can be merged.
         """
         return pulumi.get(self, "require_status_checks")
+
+
+@pulumi.output_type
+class GetRepoRuleBranchRepoTargetResult(dict):
+    def __init__(__self__, *,
+                 exclude: Optional['outputs.GetRepoRuleBranchRepoTargetExcludeResult'] = None,
+                 include: Optional['outputs.GetRepoRuleBranchRepoTargetIncludeResult'] = None):
+        """
+        :param 'GetRepoRuleBranchRepoTargetExcludeArgs' exclude: Repositories to exclude from the rule.
+        :param 'GetRepoRuleBranchRepoTargetIncludeArgs' include: Repositories to include in the rule.
+        """
+        if exclude is not None:
+            pulumi.set(__self__, "exclude", exclude)
+        if include is not None:
+            pulumi.set(__self__, "include", include)
+
+    @_builtins.property
+    @pulumi.getter
+    def exclude(self) -> Optional['outputs.GetRepoRuleBranchRepoTargetExcludeResult']:
+        """
+        Repositories to exclude from the rule.
+        """
+        return pulumi.get(self, "exclude")
+
+    @_builtins.property
+    @pulumi.getter
+    def include(self) -> Optional['outputs.GetRepoRuleBranchRepoTargetIncludeResult']:
+        """
+        Repositories to include in the rule.
+        """
+        return pulumi.get(self, "include")
+
+
+@pulumi.output_type
+class GetRepoRuleBranchRepoTargetExcludeResult(dict):
+    def __init__(__self__, *,
+                 ids: Optional[Sequence[_builtins.int]] = None,
+                 patterns: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.int] ids: Numeric repository IDs.
+        :param Sequence[_builtins.str] patterns: Globstar repository name patterns.
+        """
+        if ids is not None:
+            pulumi.set(__self__, "ids", ids)
+        if patterns is not None:
+            pulumi.set(__self__, "patterns", patterns)
+
+    @_builtins.property
+    @pulumi.getter
+    def ids(self) -> Optional[Sequence[_builtins.int]]:
+        """
+        Numeric repository IDs.
+        """
+        return pulumi.get(self, "ids")
+
+    @_builtins.property
+    @pulumi.getter
+    def patterns(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Globstar repository name patterns.
+        """
+        return pulumi.get(self, "patterns")
+
+
+@pulumi.output_type
+class GetRepoRuleBranchRepoTargetIncludeResult(dict):
+    def __init__(__self__, *,
+                 ids: Optional[Sequence[_builtins.int]] = None,
+                 patterns: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.int] ids: Numeric repository IDs.
+        :param Sequence[_builtins.str] patterns: Globstar repository name patterns.
+        """
+        if ids is not None:
+            pulumi.set(__self__, "ids", ids)
+        if patterns is not None:
+            pulumi.set(__self__, "patterns", patterns)
+
+    @_builtins.property
+    @pulumi.getter
+    def ids(self) -> Optional[Sequence[_builtins.int]]:
+        """
+        Numeric repository IDs.
+        """
+        return pulumi.get(self, "ids")
+
+    @_builtins.property
+    @pulumi.getter
+    def patterns(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Globstar repository name patterns.
+        """
+        return pulumi.get(self, "patterns")
 
 
 @pulumi.output_type
@@ -129127,6 +130254,291 @@ class GetSpotConnectorPermanentTokenResult(dict):
         Reference to the Harness secret containing the spot account id. To reference a secret at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a secret at the account scope, prefix 'account` to the expression: account.{identifier}.
         """
         return pulumi.get(self, "spot_account_id_ref")
+
+
+@pulumi.output_type
+class GetSsoLdapConnectionSettingResult(dict):
+    def __init__(__self__, *,
+                 bind_dn: _builtins.str,
+                 connection_timeout: _builtins.int,
+                 delegate_selectors: Sequence[_builtins.str],
+                 host: _builtins.str,
+                 max_referral_hops: _builtins.int,
+                 port: _builtins.int,
+                 referrals_enabled: _builtins.bool,
+                 response_timeout: _builtins.int,
+                 secret_ref_path: _builtins.str,
+                 ssl_enabled: _builtins.bool,
+                 use_recursive_group_membership_search: _builtins.bool):
+        """
+        :param _builtins.str bind_dn: Distinguished name used to bind to the LDAP directory.
+        :param _builtins.int connection_timeout: Connection timeout in milliseconds.
+        :param Sequence[_builtins.str] delegate_selectors: Delegate selectors used to route LDAP connectivity.
+        :param _builtins.str host: Hostname of the LDAP server.
+        :param _builtins.int max_referral_hops: Maximum number of referral hops to follow.
+        :param _builtins.int port: Port of the LDAP server.
+        :param _builtins.bool referrals_enabled: Whether LDAP referrals are followed.
+        :param _builtins.int response_timeout: Response timeout in milliseconds.
+        :param _builtins.str secret_ref_path: Reference path to the account-level Harness secret containing the LDAP bind password.
+        :param _builtins.bool ssl_enabled: Whether SSL is used when connecting to the LDAP server.
+        :param _builtins.bool use_recursive_group_membership_search: Whether recursive group membership search is used.
+        """
+        pulumi.set(__self__, "bind_dn", bind_dn)
+        pulumi.set(__self__, "connection_timeout", connection_timeout)
+        pulumi.set(__self__, "delegate_selectors", delegate_selectors)
+        pulumi.set(__self__, "host", host)
+        pulumi.set(__self__, "max_referral_hops", max_referral_hops)
+        pulumi.set(__self__, "port", port)
+        pulumi.set(__self__, "referrals_enabled", referrals_enabled)
+        pulumi.set(__self__, "response_timeout", response_timeout)
+        pulumi.set(__self__, "secret_ref_path", secret_ref_path)
+        pulumi.set(__self__, "ssl_enabled", ssl_enabled)
+        pulumi.set(__self__, "use_recursive_group_membership_search", use_recursive_group_membership_search)
+
+    @_builtins.property
+    @pulumi.getter(name="bindDn")
+    def bind_dn(self) -> _builtins.str:
+        """
+        Distinguished name used to bind to the LDAP directory.
+        """
+        return pulumi.get(self, "bind_dn")
+
+    @_builtins.property
+    @pulumi.getter(name="connectionTimeout")
+    def connection_timeout(self) -> _builtins.int:
+        """
+        Connection timeout in milliseconds.
+        """
+        return pulumi.get(self, "connection_timeout")
+
+    @_builtins.property
+    @pulumi.getter(name="delegateSelectors")
+    def delegate_selectors(self) -> Sequence[_builtins.str]:
+        """
+        Delegate selectors used to route LDAP connectivity.
+        """
+        return pulumi.get(self, "delegate_selectors")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> _builtins.str:
+        """
+        Hostname of the LDAP server.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter(name="maxReferralHops")
+    def max_referral_hops(self) -> _builtins.int:
+        """
+        Maximum number of referral hops to follow.
+        """
+        return pulumi.get(self, "max_referral_hops")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.int:
+        """
+        Port of the LDAP server.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter(name="referralsEnabled")
+    def referrals_enabled(self) -> _builtins.bool:
+        """
+        Whether LDAP referrals are followed.
+        """
+        return pulumi.get(self, "referrals_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="responseTimeout")
+    def response_timeout(self) -> _builtins.int:
+        """
+        Response timeout in milliseconds.
+        """
+        return pulumi.get(self, "response_timeout")
+
+    @_builtins.property
+    @pulumi.getter(name="secretRefPath")
+    def secret_ref_path(self) -> _builtins.str:
+        """
+        Reference path to the account-level Harness secret containing the LDAP bind password.
+        """
+        return pulumi.get(self, "secret_ref_path")
+
+    @_builtins.property
+    @pulumi.getter(name="sslEnabled")
+    def ssl_enabled(self) -> _builtins.bool:
+        """
+        Whether SSL is used when connecting to the LDAP server.
+        """
+        return pulumi.get(self, "ssl_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="useRecursiveGroupMembershipSearch")
+    def use_recursive_group_membership_search(self) -> _builtins.bool:
+        """
+        Whether recursive group membership search is used.
+        """
+        return pulumi.get(self, "use_recursive_group_membership_search")
+
+
+@pulumi.output_type
+class GetSsoLdapGroupSettingResult(dict):
+    def __init__(__self__, *,
+                 base_dn: _builtins.str,
+                 description_attr: _builtins.str,
+                 name_attr: _builtins.str,
+                 referenced_user_attr: _builtins.str,
+                 search_filter: _builtins.str,
+                 user_membership_attr: _builtins.str):
+        """
+        :param _builtins.str base_dn: Base distinguished name under which groups are searched.
+        :param _builtins.str description_attr: Attribute containing the group's description.
+        :param _builtins.str name_attr: Attribute containing the group's name.
+        :param _builtins.str referenced_user_attr: Attribute on a member entry referencing the user.
+        :param _builtins.str search_filter: LDAP search filter used to match groups.
+        :param _builtins.str user_membership_attr: Attribute on the group entry listing its members.
+        """
+        pulumi.set(__self__, "base_dn", base_dn)
+        pulumi.set(__self__, "description_attr", description_attr)
+        pulumi.set(__self__, "name_attr", name_attr)
+        pulumi.set(__self__, "referenced_user_attr", referenced_user_attr)
+        pulumi.set(__self__, "search_filter", search_filter)
+        pulumi.set(__self__, "user_membership_attr", user_membership_attr)
+
+    @_builtins.property
+    @pulumi.getter(name="baseDn")
+    def base_dn(self) -> _builtins.str:
+        """
+        Base distinguished name under which groups are searched.
+        """
+        return pulumi.get(self, "base_dn")
+
+    @_builtins.property
+    @pulumi.getter(name="descriptionAttr")
+    def description_attr(self) -> _builtins.str:
+        """
+        Attribute containing the group's description.
+        """
+        return pulumi.get(self, "description_attr")
+
+    @_builtins.property
+    @pulumi.getter(name="nameAttr")
+    def name_attr(self) -> _builtins.str:
+        """
+        Attribute containing the group's name.
+        """
+        return pulumi.get(self, "name_attr")
+
+    @_builtins.property
+    @pulumi.getter(name="referencedUserAttr")
+    def referenced_user_attr(self) -> _builtins.str:
+        """
+        Attribute on a member entry referencing the user.
+        """
+        return pulumi.get(self, "referenced_user_attr")
+
+    @_builtins.property
+    @pulumi.getter(name="searchFilter")
+    def search_filter(self) -> _builtins.str:
+        """
+        LDAP search filter used to match groups.
+        """
+        return pulumi.get(self, "search_filter")
+
+    @_builtins.property
+    @pulumi.getter(name="userMembershipAttr")
+    def user_membership_attr(self) -> _builtins.str:
+        """
+        Attribute on the group entry listing its members.
+        """
+        return pulumi.get(self, "user_membership_attr")
+
+
+@pulumi.output_type
+class GetSsoLdapUserSettingResult(dict):
+    def __init__(__self__, *,
+                 base_dn: _builtins.str,
+                 display_name_attr: _builtins.str,
+                 email_attr: _builtins.str,
+                 group_membership_attr: _builtins.str,
+                 sam_account_name_attr: _builtins.str,
+                 search_filter: _builtins.str,
+                 uid_attr: _builtins.str):
+        """
+        :param _builtins.str base_dn: Base distinguished name under which users are searched.
+        :param _builtins.str display_name_attr: Attribute containing the user's display name.
+        :param _builtins.str email_attr: Attribute containing the user's email address.
+        :param _builtins.str group_membership_attr: Attribute containing the user's group memberships.
+        :param _builtins.str sam_account_name_attr: Attribute containing the user's sAMAccountName.
+        :param _builtins.str search_filter: LDAP search filter used to match users.
+        :param _builtins.str uid_attr: Attribute containing the user's unique identifier.
+        """
+        pulumi.set(__self__, "base_dn", base_dn)
+        pulumi.set(__self__, "display_name_attr", display_name_attr)
+        pulumi.set(__self__, "email_attr", email_attr)
+        pulumi.set(__self__, "group_membership_attr", group_membership_attr)
+        pulumi.set(__self__, "sam_account_name_attr", sam_account_name_attr)
+        pulumi.set(__self__, "search_filter", search_filter)
+        pulumi.set(__self__, "uid_attr", uid_attr)
+
+    @_builtins.property
+    @pulumi.getter(name="baseDn")
+    def base_dn(self) -> _builtins.str:
+        """
+        Base distinguished name under which users are searched.
+        """
+        return pulumi.get(self, "base_dn")
+
+    @_builtins.property
+    @pulumi.getter(name="displayNameAttr")
+    def display_name_attr(self) -> _builtins.str:
+        """
+        Attribute containing the user's display name.
+        """
+        return pulumi.get(self, "display_name_attr")
+
+    @_builtins.property
+    @pulumi.getter(name="emailAttr")
+    def email_attr(self) -> _builtins.str:
+        """
+        Attribute containing the user's email address.
+        """
+        return pulumi.get(self, "email_attr")
+
+    @_builtins.property
+    @pulumi.getter(name="groupMembershipAttr")
+    def group_membership_attr(self) -> _builtins.str:
+        """
+        Attribute containing the user's group memberships.
+        """
+        return pulumi.get(self, "group_membership_attr")
+
+    @_builtins.property
+    @pulumi.getter(name="samAccountNameAttr")
+    def sam_account_name_attr(self) -> _builtins.str:
+        """
+        Attribute containing the user's sAMAccountName.
+        """
+        return pulumi.get(self, "sam_account_name_attr")
+
+    @_builtins.property
+    @pulumi.getter(name="searchFilter")
+    def search_filter(self) -> _builtins.str:
+        """
+        LDAP search filter used to match users.
+        """
+        return pulumi.get(self, "search_filter")
+
+    @_builtins.property
+    @pulumi.getter(name="uidAttr")
+    def uid_attr(self) -> _builtins.str:
+        """
+        Attribute containing the user's unique identifier.
+        """
+        return pulumi.get(self, "uid_attr")
 
 
 @pulumi.output_type

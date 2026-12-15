@@ -8,6 +8,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.harness.platform.inputs.GetRepoRuleBranchBypass;
 import com.pulumi.harness.platform.inputs.GetRepoRuleBranchPattern;
 import com.pulumi.harness.platform.inputs.GetRepoRuleBranchPolicy;
+import com.pulumi.harness.platform.inputs.GetRepoRuleBranchRepoTarget;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -125,18 +126,33 @@ public final class GetRepoRuleBranchPlainArgs extends com.pulumi.resources.Invok
     }
 
     /**
-     * Repo identifier of the repository.
+     * Repo identifier of the repository. Omit to manage a rule at the org or project scope.
      * 
      */
-    @Import(name="repoIdentifier", required=true)
-    private String repoIdentifier;
+    @Import(name="repoIdentifier")
+    private @Nullable String repoIdentifier;
 
     /**
-     * @return Repo identifier of the repository.
+     * @return Repo identifier of the repository. Omit to manage a rule at the org or project scope.
      * 
      */
-    public String repoIdentifier() {
-        return this.repoIdentifier;
+    public Optional<String> repoIdentifier() {
+        return Optional.ofNullable(this.repoIdentifier);
+    }
+
+    /**
+     * Repositories to which an org or project rule applies.
+     * 
+     */
+    @Import(name="repoTarget")
+    private @Nullable GetRepoRuleBranchRepoTarget repoTarget;
+
+    /**
+     * @return Repositories to which an org or project rule applies.
+     * 
+     */
+    public Optional<GetRepoRuleBranchRepoTarget> repoTarget() {
+        return Optional.ofNullable(this.repoTarget);
     }
 
     /**
@@ -165,6 +181,7 @@ public final class GetRepoRuleBranchPlainArgs extends com.pulumi.resources.Invok
         this.policies = $.policies;
         this.projectId = $.projectId;
         this.repoIdentifier = $.repoIdentifier;
+        this.repoTarget = $.repoTarget;
         this.state = $.state;
     }
 
@@ -294,13 +311,24 @@ public final class GetRepoRuleBranchPlainArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param repoIdentifier Repo identifier of the repository.
+         * @param repoIdentifier Repo identifier of the repository. Omit to manage a rule at the org or project scope.
          * 
          * @return builder
          * 
          */
-        public Builder repoIdentifier(String repoIdentifier) {
+        public Builder repoIdentifier(@Nullable String repoIdentifier) {
             $.repoIdentifier = repoIdentifier;
+            return this;
+        }
+
+        /**
+         * @param repoTarget Repositories to which an org or project rule applies.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder repoTarget(@Nullable GetRepoRuleBranchRepoTarget repoTarget) {
+            $.repoTarget = repoTarget;
             return this;
         }
 
@@ -324,9 +352,6 @@ public final class GetRepoRuleBranchPlainArgs extends com.pulumi.resources.Invok
             }
             if ($.policies == null) {
                 throw new MissingRequiredPropertyException("GetRepoRuleBranchPlainArgs", "policies");
-            }
-            if ($.repoIdentifier == null) {
-                throw new MissingRequiredPropertyException("GetRepoRuleBranchPlainArgs", "repoIdentifier");
             }
             if ($.state == null) {
                 throw new MissingRequiredPropertyException("GetRepoRuleBranchPlainArgs", "state");

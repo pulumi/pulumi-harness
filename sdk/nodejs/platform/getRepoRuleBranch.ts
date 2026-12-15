@@ -20,6 +20,7 @@ export function getRepoRuleBranch(args: GetRepoRuleBranchArgs, opts?: pulumi.Inv
         "policies": args.policies,
         "projectId": args.projectId,
         "repoIdentifier": args.repoIdentifier,
+        "repoTarget": args.repoTarget,
         "state": args.state,
     }, opts);
 }
@@ -57,9 +58,13 @@ export interface GetRepoRuleBranchArgs {
      */
     projectId?: string;
     /**
-     * Repo identifier of the repository.
+     * Repo identifier of the repository. Omit to manage a rule at the org or project scope.
      */
-    repoIdentifier: string;
+    repoIdentifier?: string;
+    /**
+     * Repositories to which an org or project rule applies.
+     */
+    repoTarget?: inputs.platform.GetRepoRuleBranchRepoTarget;
     /**
      * State of the rule (active, disable, monitor).
      */
@@ -111,9 +116,13 @@ export interface GetRepoRuleBranchResult {
      */
     readonly projectId?: string;
     /**
-     * Repo identifier of the repository.
+     * Repo identifier of the repository. Omit to manage a rule at the org or project scope.
      */
-    readonly repoIdentifier: string;
+    readonly repoIdentifier?: string;
+    /**
+     * Repositories to which an org or project rule applies.
+     */
+    readonly repoTarget?: outputs.platform.GetRepoRuleBranchRepoTarget;
     /**
      * State of the rule (active, disable, monitor).
      */
@@ -141,6 +150,7 @@ export function getRepoRuleBranchOutput(args: GetRepoRuleBranchOutputArgs, opts?
         "policies": args.policies,
         "projectId": args.projectId,
         "repoIdentifier": args.repoIdentifier,
+        "repoTarget": args.repoTarget,
         "state": args.state,
     }, opts);
 }
@@ -178,9 +188,13 @@ export interface GetRepoRuleBranchOutputArgs {
      */
     projectId?: pulumi.Input<string | undefined>;
     /**
-     * Repo identifier of the repository.
+     * Repo identifier of the repository. Omit to manage a rule at the org or project scope.
      */
-    repoIdentifier: pulumi.Input<string>;
+    repoIdentifier?: pulumi.Input<string | undefined>;
+    /**
+     * Repositories to which an org or project rule applies.
+     */
+    repoTarget?: pulumi.Input<inputs.platform.GetRepoRuleBranchRepoTargetArgs | undefined>;
     /**
      * State of the rule (active, disable, monitor).
      */

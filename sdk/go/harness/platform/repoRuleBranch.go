@@ -34,8 +34,10 @@ type RepoRuleBranch struct {
 	Policies RepoRuleBranchPolicyArrayOutput `pulumi:"policies"`
 	// Unique identifier of the project.
 	ProjectId pulumi.StringPtrOutput `pulumi:"projectId"`
-	// Repo identifier of the repository.
-	RepoIdentifier pulumi.StringOutput `pulumi:"repoIdentifier"`
+	// Repo identifier of the repository. Omit to manage a rule at the org or project scope.
+	RepoIdentifier pulumi.StringPtrOutput `pulumi:"repoIdentifier"`
+	// Repositories to which an org or project rule applies.
+	RepoTarget RepoRuleBranchRepoTargetPtrOutput `pulumi:"repoTarget"`
 	// State of the rule (active, disable, monitor).
 	State pulumi.StringOutput `pulumi:"state"`
 	// Timestamp when the rule was updated.
@@ -59,9 +61,6 @@ func NewRepoRuleBranch(ctx *pulumi.Context,
 	}
 	if args.Policies == nil {
 		return nil, errors.New("invalid value for required argument 'Policies'")
-	}
-	if args.RepoIdentifier == nil {
-		return nil, errors.New("invalid value for required argument 'RepoIdentifier'")
 	}
 	if args.State == nil {
 		return nil, errors.New("invalid value for required argument 'State'")
@@ -107,8 +106,10 @@ type repoRuleBranchState struct {
 	Policies []RepoRuleBranchPolicy `pulumi:"policies"`
 	// Unique identifier of the project.
 	ProjectId *string `pulumi:"projectId"`
-	// Repo identifier of the repository.
+	// Repo identifier of the repository. Omit to manage a rule at the org or project scope.
 	RepoIdentifier *string `pulumi:"repoIdentifier"`
+	// Repositories to which an org or project rule applies.
+	RepoTarget *RepoRuleBranchRepoTarget `pulumi:"repoTarget"`
 	// State of the rule (active, disable, monitor).
 	State *string `pulumi:"state"`
 	// Timestamp when the rule was updated.
@@ -136,8 +137,10 @@ type RepoRuleBranchState struct {
 	Policies RepoRuleBranchPolicyArrayInput
 	// Unique identifier of the project.
 	ProjectId pulumi.StringPtrInput
-	// Repo identifier of the repository.
+	// Repo identifier of the repository. Omit to manage a rule at the org or project scope.
 	RepoIdentifier pulumi.StringPtrInput
+	// Repositories to which an org or project rule applies.
+	RepoTarget RepoRuleBranchRepoTargetPtrInput
 	// State of the rule (active, disable, monitor).
 	State pulumi.StringPtrInput
 	// Timestamp when the rule was updated.
@@ -171,8 +174,10 @@ type repoRuleBranchArgs struct {
 	Policies []RepoRuleBranchPolicy `pulumi:"policies"`
 	// Unique identifier of the project.
 	ProjectId *string `pulumi:"projectId"`
-	// Repo identifier of the repository.
-	RepoIdentifier string `pulumi:"repoIdentifier"`
+	// Repo identifier of the repository. Omit to manage a rule at the org or project scope.
+	RepoIdentifier *string `pulumi:"repoIdentifier"`
+	// Repositories to which an org or project rule applies.
+	RepoTarget *RepoRuleBranchRepoTarget `pulumi:"repoTarget"`
 	// State of the rule (active, disable, monitor).
 	State string `pulumi:"state"`
 }
@@ -193,8 +198,10 @@ type RepoRuleBranchArgs struct {
 	Policies RepoRuleBranchPolicyArrayInput
 	// Unique identifier of the project.
 	ProjectId pulumi.StringPtrInput
-	// Repo identifier of the repository.
-	RepoIdentifier pulumi.StringInput
+	// Repo identifier of the repository. Omit to manage a rule at the org or project scope.
+	RepoIdentifier pulumi.StringPtrInput
+	// Repositories to which an org or project rule applies.
+	RepoTarget RepoRuleBranchRepoTargetPtrInput
 	// State of the rule (active, disable, monitor).
 	State pulumi.StringInput
 }
@@ -331,9 +338,14 @@ func (o RepoRuleBranchOutput) ProjectId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RepoRuleBranch) pulumi.StringPtrOutput { return v.ProjectId }).(pulumi.StringPtrOutput)
 }
 
-// Repo identifier of the repository.
-func (o RepoRuleBranchOutput) RepoIdentifier() pulumi.StringOutput {
-	return o.ApplyT(func(v *RepoRuleBranch) pulumi.StringOutput { return v.RepoIdentifier }).(pulumi.StringOutput)
+// Repo identifier of the repository. Omit to manage a rule at the org or project scope.
+func (o RepoRuleBranchOutput) RepoIdentifier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RepoRuleBranch) pulumi.StringPtrOutput { return v.RepoIdentifier }).(pulumi.StringPtrOutput)
+}
+
+// Repositories to which an org or project rule applies.
+func (o RepoRuleBranchOutput) RepoTarget() RepoRuleBranchRepoTargetPtrOutput {
+	return o.ApplyT(func(v *RepoRuleBranch) RepoRuleBranchRepoTargetPtrOutput { return v.RepoTarget }).(RepoRuleBranchRepoTargetPtrOutput)
 }
 
 // State of the rule (active, disable, monitor).

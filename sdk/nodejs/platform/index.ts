@@ -15,6 +15,11 @@ export type ArtifactoryConnector = import("./artifactoryConnector").ArtifactoryC
 export const ArtifactoryConnector: typeof import("./artifactoryConnector").ArtifactoryConnector = null as any;
 utilities.lazyLoad(exports, ["ArtifactoryConnector"], () => require("./artifactoryConnector"));
 
+export { AuthenticationSettingsArgs, AuthenticationSettingsState } from "./authenticationSettings";
+export type AuthenticationSettings = import("./authenticationSettings").AuthenticationSettings;
+export const AuthenticationSettings: typeof import("./authenticationSettings").AuthenticationSettings = null as any;
+utilities.lazyLoad(exports, ["AuthenticationSettings"], () => require("./authenticationSettings"));
+
 export { AwsCCConnectorArgs, AwsCCConnectorState } from "./awsCCConnector";
 export type AwsCCConnector = import("./awsCCConnector").AwsCCConnector;
 export const AwsCCConnector: typeof import("./awsCCConnector").AwsCCConnector = null as any;
@@ -259,6 +264,11 @@ export { GetArtifactoryConnectorArgs, GetArtifactoryConnectorResult, GetArtifact
 export const getArtifactoryConnector: typeof import("./getArtifactoryConnector").getArtifactoryConnector = null as any;
 export const getArtifactoryConnectorOutput: typeof import("./getArtifactoryConnector").getArtifactoryConnectorOutput = null as any;
 utilities.lazyLoad(exports, ["getArtifactoryConnector","getArtifactoryConnectorOutput"], () => require("./getArtifactoryConnector"));
+
+export { GetAuthenticationSettingsResult } from "./getAuthenticationSettings";
+export const getAuthenticationSettings: typeof import("./getAuthenticationSettings").getAuthenticationSettings = null as any;
+export const getAuthenticationSettingsOutput: typeof import("./getAuthenticationSettings").getAuthenticationSettingsOutput = null as any;
+utilities.lazyLoad(exports, ["getAuthenticationSettings","getAuthenticationSettingsOutput"], () => require("./getAuthenticationSettings"));
 
 export { GetAwsCCConnectorArgs, GetAwsCCConnectorResult, GetAwsCCConnectorOutputArgs } from "./getAwsCCConnector";
 export const getAwsCCConnector: typeof import("./getAwsCCConnector").getAwsCCConnector = null as any;
@@ -605,6 +615,11 @@ export const getIacmDefaultPipeline: typeof import("./getIacmDefaultPipeline").g
 export const getIacmDefaultPipelineOutput: typeof import("./getIacmDefaultPipeline").getIacmDefaultPipelineOutput = null as any;
 utilities.lazyLoad(exports, ["getIacmDefaultPipeline","getIacmDefaultPipelineOutput"], () => require("./getIacmDefaultPipeline"));
 
+export { GetIacmWorkspaceDriftConfigArgs, GetIacmWorkspaceDriftConfigResult, GetIacmWorkspaceDriftConfigOutputArgs } from "./getIacmWorkspaceDriftConfig";
+export const getIacmWorkspaceDriftConfig: typeof import("./getIacmWorkspaceDriftConfig").getIacmWorkspaceDriftConfig = null as any;
+export const getIacmWorkspaceDriftConfigOutput: typeof import("./getIacmWorkspaceDriftConfig").getIacmWorkspaceDriftConfigOutput = null as any;
+utilities.lazyLoad(exports, ["getIacmWorkspaceDriftConfig","getIacmWorkspaceDriftConfigOutput"], () => require("./getIacmWorkspaceDriftConfig"));
+
 export { GetIdpCatalogEntityArgs, GetIdpCatalogEntityResult, GetIdpCatalogEntityOutputArgs } from "./getIdpCatalogEntity";
 export const getIdpCatalogEntity: typeof import("./getIdpCatalogEntity").getIdpCatalogEntity = null as any;
 export const getIdpCatalogEntityOutput: typeof import("./getIdpCatalogEntity").getIdpCatalogEntityOutput = null as any;
@@ -724,6 +739,11 @@ export { GetKubernetesConnectorArgs, GetKubernetesConnectorResult, GetKubernetes
 export const getKubernetesConnector: typeof import("./getKubernetesConnector").getKubernetesConnector = null as any;
 export const getKubernetesConnectorOutput: typeof import("./getKubernetesConnector").getKubernetesConnectorOutput = null as any;
 utilities.lazyLoad(exports, ["getKubernetesConnector","getKubernetesConnectorOutput"], () => require("./getKubernetesConnector"));
+
+export { GetLoginSettingsResult } from "./getLoginSettings";
+export const getLoginSettings: typeof import("./getLoginSettings").getLoginSettings = null as any;
+export const getLoginSettingsOutput: typeof import("./getLoginSettings").getLoginSettingsOutput = null as any;
+utilities.lazyLoad(exports, ["getLoginSettings","getLoginSettingsOutput"], () => require("./getLoginSettings"));
 
 export { GetManualFreezeArgs, GetManualFreezeResult, GetManualFreezeOutputArgs } from "./getManualFreeze";
 export const getManualFreeze: typeof import("./getManualFreeze").getManualFreeze = null as any;
@@ -910,6 +930,21 @@ export const getSpotConnector: typeof import("./getSpotConnector").getSpotConnec
 export const getSpotConnectorOutput: typeof import("./getSpotConnector").getSpotConnectorOutput = null as any;
 utilities.lazyLoad(exports, ["getSpotConnector","getSpotConnectorOutput"], () => require("./getSpotConnector"));
 
+export { GetSsoLdapResult } from "./getSsoLdap";
+export const getSsoLdap: typeof import("./getSsoLdap").getSsoLdap = null as any;
+export const getSsoLdapOutput: typeof import("./getSsoLdap").getSsoLdapOutput = null as any;
+utilities.lazyLoad(exports, ["getSsoLdap","getSsoLdapOutput"], () => require("./getSsoLdap"));
+
+export { GetSsoOauthResult } from "./getSsoOauth";
+export const getSsoOauth: typeof import("./getSsoOauth").getSsoOauth = null as any;
+export const getSsoOauthOutput: typeof import("./getSsoOauth").getSsoOauthOutput = null as any;
+utilities.lazyLoad(exports, ["getSsoOauth","getSsoOauthOutput"], () => require("./getSsoOauth"));
+
+export { GetSsoSamlArgs, GetSsoSamlResult, GetSsoSamlOutputArgs } from "./getSsoSaml";
+export const getSsoSaml: typeof import("./getSsoSaml").getSsoSaml = null as any;
+export const getSsoSamlOutput: typeof import("./getSsoSaml").getSsoSamlOutput = null as any;
+utilities.lazyLoad(exports, ["getSsoSaml","getSsoSamlOutput"], () => require("./getSsoSaml"));
+
 export { GetSumologicConnectorArgs, GetSumologicConnectorResult, GetSumologicConnectorOutputArgs } from "./getSumologicConnector";
 export const getSumologicConnector: typeof import("./getSumologicConnector").getSumologicConnector = null as any;
 export const getSumologicConnectorOutput: typeof import("./getSumologicConnector").getSumologicConnectorOutput = null as any;
@@ -1090,6 +1125,11 @@ export type IacmDefaultPipeline = import("./iacmDefaultPipeline").IacmDefaultPip
 export const IacmDefaultPipeline: typeof import("./iacmDefaultPipeline").IacmDefaultPipeline = null as any;
 utilities.lazyLoad(exports, ["IacmDefaultPipeline"], () => require("./iacmDefaultPipeline"));
 
+export { IacmWorkspaceDriftConfigArgs, IacmWorkspaceDriftConfigState } from "./iacmWorkspaceDriftConfig";
+export type IacmWorkspaceDriftConfig = import("./iacmWorkspaceDriftConfig").IacmWorkspaceDriftConfig;
+export const IacmWorkspaceDriftConfig: typeof import("./iacmWorkspaceDriftConfig").IacmWorkspaceDriftConfig = null as any;
+utilities.lazyLoad(exports, ["IacmWorkspaceDriftConfig"], () => require("./iacmWorkspaceDriftConfig"));
+
 export { IacmWorkspaceTemplateArgs, IacmWorkspaceTemplateState } from "./iacmWorkspaceTemplate";
 export type IacmWorkspaceTemplate = import("./iacmWorkspaceTemplate").IacmWorkspaceTemplate;
 export const IacmWorkspaceTemplate: typeof import("./iacmWorkspaceTemplate").IacmWorkspaceTemplate = null as any;
@@ -1209,6 +1249,11 @@ export { KubernetesConnectorArgs, KubernetesConnectorState } from "./kubernetesC
 export type KubernetesConnector = import("./kubernetesConnector").KubernetesConnector;
 export const KubernetesConnector: typeof import("./kubernetesConnector").KubernetesConnector = null as any;
 utilities.lazyLoad(exports, ["KubernetesConnector"], () => require("./kubernetesConnector"));
+
+export { LoginSettingsArgs, LoginSettingsState } from "./loginSettings";
+export type LoginSettings = import("./loginSettings").LoginSettings;
+export const LoginSettings: typeof import("./loginSettings").LoginSettings = null as any;
+utilities.lazyLoad(exports, ["LoginSettings"], () => require("./loginSettings"));
 
 export { ManualFreezeArgs, ManualFreezeState } from "./manualFreeze";
 export type ManualFreeze = import("./manualFreeze").ManualFreeze;
@@ -1385,6 +1430,21 @@ export type SpotConnector = import("./spotConnector").SpotConnector;
 export const SpotConnector: typeof import("./spotConnector").SpotConnector = null as any;
 utilities.lazyLoad(exports, ["SpotConnector"], () => require("./spotConnector"));
 
+export { SsoLdapArgs, SsoLdapState } from "./ssoLdap";
+export type SsoLdap = import("./ssoLdap").SsoLdap;
+export const SsoLdap: typeof import("./ssoLdap").SsoLdap = null as any;
+utilities.lazyLoad(exports, ["SsoLdap"], () => require("./ssoLdap"));
+
+export { SsoOauthArgs, SsoOauthState } from "./ssoOauth";
+export type SsoOauth = import("./ssoOauth").SsoOauth;
+export const SsoOauth: typeof import("./ssoOauth").SsoOauth = null as any;
+utilities.lazyLoad(exports, ["SsoOauth"], () => require("./ssoOauth"));
+
+export { SsoSamlArgs, SsoSamlState } from "./ssoSaml";
+export type SsoSaml = import("./ssoSaml").SsoSaml;
+export const SsoSaml: typeof import("./ssoSaml").SsoSaml = null as any;
+utilities.lazyLoad(exports, ["SsoSaml"], () => require("./ssoSaml"));
+
 export { SumologicConnectorArgs, SumologicConnectorState } from "./sumologicConnector";
 export type SumologicConnector = import("./sumologicConnector").SumologicConnector;
 export const SumologicConnector: typeof import("./sumologicConnector").SumologicConnector = null as any;
@@ -1459,6 +1519,8 @@ const _module = {
                 return new AppDynamicsConnector(name, <any>undefined, { urn })
             case "harness:platform/artifactoryConnector:ArtifactoryConnector":
                 return new ArtifactoryConnector(name, <any>undefined, { urn })
+            case "harness:platform/authenticationSettings:AuthenticationSettings":
+                return new AuthenticationSettings(name, <any>undefined, { urn })
             case "harness:platform/awsCCConnector:AwsCCConnector":
                 return new AwsCCConnector(name, <any>undefined, { urn })
             case "harness:platform/awsConnector:AwsConnector":
@@ -1595,6 +1657,8 @@ const _module = {
                 return new IacmAnsiblePlaybook(name, <any>undefined, { urn })
             case "harness:platform/iacmDefaultPipeline:IacmDefaultPipeline":
                 return new IacmDefaultPipeline(name, <any>undefined, { urn })
+            case "harness:platform/iacmWorkspaceDriftConfig:IacmWorkspaceDriftConfig":
+                return new IacmWorkspaceDriftConfig(name, <any>undefined, { urn })
             case "harness:platform/iacmWorkspaceTemplate:IacmWorkspaceTemplate":
                 return new IacmWorkspaceTemplate(name, <any>undefined, { urn })
             case "harness:platform/idpCatalogEntity:IdpCatalogEntity":
@@ -1643,6 +1707,8 @@ const _module = {
                 return new KubernetesCloudCostConnector(name, <any>undefined, { urn })
             case "harness:platform/kubernetesConnector:KubernetesConnector":
                 return new KubernetesConnector(name, <any>undefined, { urn })
+            case "harness:platform/loginSettings:LoginSettings":
+                return new LoginSettings(name, <any>undefined, { urn })
             case "harness:platform/manualFreeze:ManualFreeze":
                 return new ManualFreeze(name, <any>undefined, { urn })
             case "harness:platform/monitoredService:MonitoredService":
@@ -1713,6 +1779,12 @@ const _module = {
                 return new SplunkConnector(name, <any>undefined, { urn })
             case "harness:platform/spotConnector:SpotConnector":
                 return new SpotConnector(name, <any>undefined, { urn })
+            case "harness:platform/ssoLdap:SsoLdap":
+                return new SsoLdap(name, <any>undefined, { urn })
+            case "harness:platform/ssoOauth:SsoOauth":
+                return new SsoOauth(name, <any>undefined, { urn })
+            case "harness:platform/ssoSaml:SsoSaml":
+                return new SsoSaml(name, <any>undefined, { urn })
             case "harness:platform/sumologicConnector:SumologicConnector":
                 return new SumologicConnector(name, <any>undefined, { urn })
             case "harness:platform/tasConnector:TasConnector":
@@ -1746,6 +1818,7 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("harness", "platform/appDynamicsConnector", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/artifactoryConnector", _module)
+pulumi.runtime.registerResourceModule("harness", "platform/authenticationSettings", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/awsCCConnector", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/awsConnector", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/awsKmsConnector", _module)
@@ -1814,6 +1887,7 @@ pulumi.runtime.registerResourceModule("harness", "platform/helmConnector", _modu
 pulumi.runtime.registerResourceModule("harness", "platform/iacmAnsibleInventory", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/iacmAnsiblePlaybook", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/iacmDefaultPipeline", _module)
+pulumi.runtime.registerResourceModule("harness", "platform/iacmWorkspaceDriftConfig", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/iacmWorkspaceTemplate", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/idpCatalogEntity", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/idpEnvironment", _module)
@@ -1838,6 +1912,7 @@ pulumi.runtime.registerResourceModule("harness", "platform/jenkinsConnector", _m
 pulumi.runtime.registerResourceModule("harness", "platform/jiraConnector", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/kubernetesCloudCostConnector", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/kubernetesConnector", _module)
+pulumi.runtime.registerResourceModule("harness", "platform/loginSettings", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/manualFreeze", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/monitoredService", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/newrelicConnector", _module)
@@ -1873,6 +1948,9 @@ pulumi.runtime.registerResourceModule("harness", "platform/setting", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/slo", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/splunkConnector", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/spotConnector", _module)
+pulumi.runtime.registerResourceModule("harness", "platform/ssoLdap", _module)
+pulumi.runtime.registerResourceModule("harness", "platform/ssoOauth", _module)
+pulumi.runtime.registerResourceModule("harness", "platform/ssoSaml", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/sumologicConnector", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/tasConnector", _module)
 pulumi.runtime.registerResourceModule("harness", "platform/template", _module)

@@ -94,10 +94,16 @@ namespace Pulumi.Harness.Platform
         public string? ProjectId { get; set; }
 
         /// <summary>
-        /// Repo identifier of the repository.
+        /// Repo identifier of the repository. Omit to manage a rule at the org or project scope.
         /// </summary>
-        [Input("repoIdentifier", required: true)]
-        public string RepoIdentifier { get; set; } = null!;
+        [Input("repoIdentifier")]
+        public string? RepoIdentifier { get; set; }
+
+        /// <summary>
+        /// Repositories to which an org or project rule applies.
+        /// </summary>
+        [Input("repoTarget")]
+        public Inputs.GetRepoRuleBranchRepoTargetArgs? RepoTarget { get; set; }
 
         /// <summary>
         /// State of the rule (active, disable, monitor).
@@ -174,10 +180,16 @@ namespace Pulumi.Harness.Platform
         public Input<string>? ProjectId { get; set; }
 
         /// <summary>
-        /// Repo identifier of the repository.
+        /// Repo identifier of the repository. Omit to manage a rule at the org or project scope.
         /// </summary>
-        [Input("repoIdentifier", required: true)]
-        public Input<string> RepoIdentifier { get; set; } = null!;
+        [Input("repoIdentifier")]
+        public Input<string>? RepoIdentifier { get; set; }
+
+        /// <summary>
+        /// Repositories to which an org or project rule applies.
+        /// </summary>
+        [Input("repoTarget")]
+        public Input<Inputs.GetRepoRuleBranchRepoTargetInputArgs>? RepoTarget { get; set; }
 
         /// <summary>
         /// State of the rule (active, disable, monitor).
@@ -236,9 +248,13 @@ namespace Pulumi.Harness.Platform
         /// </summary>
         public readonly string? ProjectId;
         /// <summary>
-        /// Repo identifier of the repository.
+        /// Repo identifier of the repository. Omit to manage a rule at the org or project scope.
         /// </summary>
-        public readonly string RepoIdentifier;
+        public readonly string? RepoIdentifier;
+        /// <summary>
+        /// Repositories to which an org or project rule applies.
+        /// </summary>
+        public readonly Outputs.GetRepoRuleBranchRepoTargetResult? RepoTarget;
         /// <summary>
         /// State of the rule (active, disable, monitor).
         /// </summary>
@@ -274,7 +290,9 @@ namespace Pulumi.Harness.Platform
 
             string? projectId,
 
-            string repoIdentifier,
+            string? repoIdentifier,
+
+            Outputs.GetRepoRuleBranchRepoTargetResult? repoTarget,
 
             string state,
 
@@ -293,6 +311,7 @@ namespace Pulumi.Harness.Platform
             Policies = policies;
             ProjectId = projectId;
             RepoIdentifier = repoIdentifier;
+            RepoTarget = repoTarget;
             State = state;
             Updated = updated;
             UpdatedBy = updatedBy;

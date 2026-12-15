@@ -25,6 +25,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AppDynamicsConnector{}
 	case "harness:platform/artifactoryConnector:ArtifactoryConnector":
 		r = &ArtifactoryConnector{}
+	case "harness:platform/authenticationSettings:AuthenticationSettings":
+		r = &AuthenticationSettings{}
 	case "harness:platform/awsCCConnector:AwsCCConnector":
 		r = &AwsCCConnector{}
 	case "harness:platform/awsConnector:AwsConnector":
@@ -161,6 +163,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &IacmAnsiblePlaybook{}
 	case "harness:platform/iacmDefaultPipeline:IacmDefaultPipeline":
 		r = &IacmDefaultPipeline{}
+	case "harness:platform/iacmWorkspaceDriftConfig:IacmWorkspaceDriftConfig":
+		r = &IacmWorkspaceDriftConfig{}
 	case "harness:platform/iacmWorkspaceTemplate:IacmWorkspaceTemplate":
 		r = &IacmWorkspaceTemplate{}
 	case "harness:platform/idpCatalogEntity:IdpCatalogEntity":
@@ -209,6 +213,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &KubernetesCloudCostConnector{}
 	case "harness:platform/kubernetesConnector:KubernetesConnector":
 		r = &KubernetesConnector{}
+	case "harness:platform/loginSettings:LoginSettings":
+		r = &LoginSettings{}
 	case "harness:platform/manualFreeze:ManualFreeze":
 		r = &ManualFreeze{}
 	case "harness:platform/monitoredService:MonitoredService":
@@ -279,6 +285,12 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &SplunkConnector{}
 	case "harness:platform/spotConnector:SpotConnector":
 		r = &SpotConnector{}
+	case "harness:platform/ssoLdap:SsoLdap":
+		r = &SsoLdap{}
+	case "harness:platform/ssoOauth:SsoOauth":
+		r = &SsoOauth{}
+	case "harness:platform/ssoSaml:SsoSaml":
+		r = &SsoSaml{}
 	case "harness:platform/sumologicConnector:SumologicConnector":
 		r = &SumologicConnector{}
 	case "harness:platform/tasConnector:TasConnector":
@@ -326,6 +338,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"harness",
 		"platform/artifactoryConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"harness",
+		"platform/authenticationSettings",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -670,6 +687,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"harness",
+		"platform/iacmWorkspaceDriftConfig",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"harness",
 		"platform/iacmWorkspaceTemplate",
 		&module{version},
 	)
@@ -786,6 +808,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"harness",
 		"platform/kubernetesConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"harness",
+		"platform/loginSettings",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -961,6 +988,21 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"harness",
 		"platform/spotConnector",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"harness",
+		"platform/ssoLdap",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"harness",
+		"platform/ssoOauth",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"harness",
+		"platform/ssoSaml",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
