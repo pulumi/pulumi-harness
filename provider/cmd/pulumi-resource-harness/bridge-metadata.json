@@ -1600,6 +1600,14 @@
                     }
                 }
             },
+            "harness_platform_authentication_settings": {
+                "current": "harness:platform/authenticationSettings:AuthenticationSettings",
+                "fields": {
+                    "whitelisted_domains": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "harness_platform_ccm_filters": {
                 "current": "harness:index/platformCcmFilters:PlatformCcmFilters",
                 "fields": {
@@ -15323,6 +15331,9 @@
             "harness_platform_iacm_default_pipeline": {
                 "current": "harness:platform/iacmDefaultPipeline:IacmDefaultPipeline"
             },
+            "harness_platform_iacm_workspace_drift_config": {
+                "current": "harness:platform/iacmWorkspaceDriftConfig:IacmWorkspaceDriftConfig"
+            },
             "harness_platform_iacm_workspace_template": {
                 "current": "harness:platform/iacmWorkspaceTemplate:IacmWorkspaceTemplate"
             },
@@ -15770,6 +15781,23 @@
                     }
                 }
             },
+            "harness_platform_login_settings": {
+                "current": "harness:platform/loginSettings:LoginSettings",
+                "fields": {
+                    "last_updated_by": {
+                        "maxItemsOne": false
+                    },
+                    "password_expiration_policy": {
+                        "maxItemsOne": true
+                    },
+                    "password_strength_policy": {
+                        "maxItemsOne": true
+                    },
+                    "user_lockout_policy": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
             "harness_platform_manual_freeze": {
                 "current": "harness:platform/manualFreeze:ManualFreeze",
                 "fields": {
@@ -16085,6 +16113,39 @@
                                 }
                             }
                         }
+                    },
+                    "repo_target": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "exclude": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "ids": {
+                                                "maxItemsOne": false
+                                            },
+                                            "patterns": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "include": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "ids": {
+                                                "maxItemsOne": false
+                                            },
+                                            "patterns": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -16317,6 +16378,38 @@
                         }
                     }
                 }
+            },
+            "harness_platform_sso_ldap": {
+                "current": "harness:platform/ssoLdap:SsoLdap",
+                "fields": {
+                    "connection_settings": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "delegate_selectors": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "group_settings": {
+                        "maxItemsOne": true
+                    },
+                    "user_settings": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "harness_platform_sso_oauth": {
+                "current": "harness:platform/ssoOauth:SsoOauth",
+                "fields": {
+                    "allowed_providers": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "harness_platform_sso_saml": {
+                "current": "harness:platform/ssoSaml:SsoSaml"
             },
             "harness_platform_template": {
                 "current": "harness:platform/template:Template",
@@ -18046,6 +18139,14 @@
                 "current": "harness:platform/getApiKey:getApiKey",
                 "fields": {
                     "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "harness_platform_authentication_settings": {
+                "current": "harness:platform/getAuthenticationSettings:getAuthenticationSettings",
+                "fields": {
+                    "whitelisted_domains": {
                         "maxItemsOne": false
                     }
                 }
@@ -19824,6 +19925,9 @@
             "harness_platform_iacm_default_pipeline": {
                 "current": "harness:platform/getIacmDefaultPipeline:getIacmDefaultPipeline"
             },
+            "harness_platform_iacm_workspace_drift_config": {
+                "current": "harness:platform/getIacmWorkspaceDriftConfig:getIacmWorkspaceDriftConfig"
+            },
             "harness_platform_idp_catalog_entity": {
                 "current": "harness:platform/getIdpCatalogEntity:getIdpCatalogEntity",
                 "fields": {
@@ -20277,6 +20381,23 @@
                     }
                 }
             },
+            "harness_platform_login_settings": {
+                "current": "harness:platform/getLoginSettings:getLoginSettings",
+                "fields": {
+                    "last_updated_by": {
+                        "maxItemsOne": false
+                    },
+                    "password_expiration_policy": {
+                        "maxItemsOne": false
+                    },
+                    "password_strength_policy": {
+                        "maxItemsOne": false
+                    },
+                    "user_lockout_policy": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "harness_platform_manual_freeze": {
                 "current": "harness:platform/getManualFreeze:getManualFreeze",
                 "fields": {
@@ -20566,6 +20687,39 @@
                                 }
                             }
                         }
+                    },
+                    "repo_target": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "exclude": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "ids": {
+                                                "maxItemsOne": false
+                                            },
+                                            "patterns": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "include": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "ids": {
+                                                "maxItemsOne": false
+                                            },
+                                            "patterns": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -20777,6 +20931,38 @@
             },
             "harness_platform_slo": {
                 "current": "harness:platform/getSlo:getSlo"
+            },
+            "harness_platform_sso_ldap": {
+                "current": "harness:platform/getSsoLdap:getSsoLdap",
+                "fields": {
+                    "connection_settings": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "delegate_selectors": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "group_settings": {
+                        "maxItemsOne": false
+                    },
+                    "user_settings": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "harness_platform_sso_oauth": {
+                "current": "harness:platform/getSsoOauth:getSsoOauth",
+                "fields": {
+                    "allowed_providers": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "harness_platform_sso_saml": {
+                "current": "harness:platform/getSsoSaml:getSsoSaml"
             },
             "harness_platform_template": {
                 "current": "harness:platform/getTemplate:getTemplate",

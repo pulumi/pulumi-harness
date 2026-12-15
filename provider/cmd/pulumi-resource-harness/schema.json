@@ -51891,6 +51891,113 @@
                 "passwordRef"
             ]
         },
+        "harness:platform/LoginSettingsLastUpdatedBy:LoginSettingsLastUpdatedBy": {
+            "properties": {
+                "email": {
+                    "type": "string",
+                    "description": "Email of the user.\n"
+                },
+                "externalUserId": {
+                    "type": "string",
+                    "description": "Identifier of the user in the external identity provider, when applicable.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the user.\n"
+                },
+                "uuid": {
+                    "type": "string",
+                    "description": "Unique identifier of the user.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "email",
+                        "externalUserId",
+                        "name",
+                        "uuid"
+                    ]
+                }
+            }
+        },
+        "harness:platform/LoginSettingsPasswordExpirationPolicy:LoginSettingsPasswordExpirationPolicy": {
+            "properties": {
+                "daysBeforePasswordExpires": {
+                    "type": "integer",
+                    "description": "Number of days before a password expires.\n"
+                },
+                "daysBeforeUserNotifiedOfPasswordExpiration": {
+                    "type": "integer",
+                    "description": "Number of days before expiration the user is notified.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the password expiration policy is enabled.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enabled"
+            ]
+        },
+        "harness:platform/LoginSettingsPasswordStrengthPolicy:LoginSettingsPasswordStrengthPolicy": {
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the password strength policy is enabled.\n"
+                },
+                "minNumberOfCharacters": {
+                    "type": "integer",
+                    "description": "Minimum number of characters required in a password. Must be at least 1 when the policy is enabled (enforced by the API); 0 disables the length check.\n"
+                },
+                "minNumberOfDigits": {
+                    "type": "integer",
+                    "description": "Minimum number of digits required in a password. 0 disables the digit check.\n"
+                },
+                "minNumberOfLowercaseCharacters": {
+                    "type": "integer",
+                    "description": "Minimum number of lowercase characters required in a password. 0 disables the lowercase check.\n"
+                },
+                "minNumberOfSpecialCharacters": {
+                    "type": "integer",
+                    "description": "Minimum number of special characters required in a password. 0 disables the special character check.\n"
+                },
+                "minNumberOfUppercaseCharacters": {
+                    "type": "integer",
+                    "description": "Minimum number of uppercase characters required in a password. 0 disables the uppercase check.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enabled"
+            ]
+        },
+        "harness:platform/LoginSettingsUserLockoutPolicy:LoginSettingsUserLockoutPolicy": {
+            "properties": {
+                "enableLockoutPolicy": {
+                    "type": "boolean",
+                    "description": "Whether the lockout policy is enabled.\n"
+                },
+                "lockoutPeriod": {
+                    "type": "integer",
+                    "description": "Lockout period in hours.\n"
+                },
+                "notifyUser": {
+                    "type": "boolean",
+                    "description": "Whether the user is notified about the lockout.\n"
+                },
+                "numberOfFailedAttemptsBeforeLockout": {
+                    "type": "integer",
+                    "description": "Number of failed login attempts before a user is locked out.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enableLockoutPolicy"
+            ]
+        },
         "harness:platform/ManualFreezeCurrentOrUpcomingWindow:ManualFreezeCurrentOrUpcomingWindow": {
             "properties": {
                 "endTime": {
@@ -52913,6 +53020,57 @@
             },
             "type": "object"
         },
+        "harness:platform/RepoRuleBranchRepoTarget:RepoRuleBranchRepoTarget": {
+            "properties": {
+                "exclude": {
+                    "$ref": "#/types/harness:platform/RepoRuleBranchRepoTargetExclude:RepoRuleBranchRepoTargetExclude",
+                    "description": "Repositories to exclude from the rule.\n"
+                },
+                "include": {
+                    "$ref": "#/types/harness:platform/RepoRuleBranchRepoTargetInclude:RepoRuleBranchRepoTargetInclude",
+                    "description": "Repositories to include in the rule.\n"
+                }
+            },
+            "type": "object"
+        },
+        "harness:platform/RepoRuleBranchRepoTargetExclude:RepoRuleBranchRepoTargetExclude": {
+            "properties": {
+                "ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "description": "Numeric repository IDs.\n"
+                },
+                "patterns": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Globstar repository name patterns.\n"
+                }
+            },
+            "type": "object"
+        },
+        "harness:platform/RepoRuleBranchRepoTargetInclude:RepoRuleBranchRepoTargetInclude": {
+            "properties": {
+                "ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "description": "Numeric repository IDs.\n"
+                },
+                "patterns": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Globstar repository name patterns.\n"
+                }
+            },
+            "type": "object"
+        },
         "harness:platform/RepoSource:RepoSource": {
             "properties": {
                 "host": {
@@ -53788,6 +53946,131 @@
             "type": "object",
             "required": [
                 "apiTokenRef"
+            ]
+        },
+        "harness:platform/SsoLdapConnectionSettings:SsoLdapConnectionSettings": {
+            "properties": {
+                "bindDn": {
+                    "type": "string",
+                    "description": "Distinguished name used to bind to the LDAP directory.\n"
+                },
+                "connectionTimeout": {
+                    "type": "integer",
+                    "description": "Connection timeout in milliseconds.\n"
+                },
+                "delegateSelectors": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Delegate selectors used to route LDAP connectivity.\n"
+                },
+                "host": {
+                    "type": "string",
+                    "description": "Hostname of the LDAP server.\n"
+                },
+                "maxReferralHops": {
+                    "type": "integer",
+                    "description": "Maximum number of referral hops to follow.\n"
+                },
+                "port": {
+                    "type": "integer",
+                    "description": "Port of the LDAP server.\n"
+                },
+                "referralsEnabled": {
+                    "type": "boolean",
+                    "description": "Whether LDAP referrals are followed.\n"
+                },
+                "responseTimeout": {
+                    "type": "integer",
+                    "description": "Response timeout in milliseconds.\n"
+                },
+                "secretRefPath": {
+                    "type": "string",
+                    "description": "Reference path to the account-level Harness secret containing the LDAP bind password (e.g. `account.my-secret`).\n"
+                },
+                "sslEnabled": {
+                    "type": "boolean",
+                    "description": "Whether SSL is used when connecting to the LDAP server.\n"
+                },
+                "useRecursiveGroupMembershipSearch": {
+                    "type": "boolean",
+                    "description": "Whether recursive group membership search is used.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "bindDn",
+                "host",
+                "secretRefPath"
+            ]
+        },
+        "harness:platform/SsoLdapGroupSettings:SsoLdapGroupSettings": {
+            "properties": {
+                "baseDn": {
+                    "type": "string",
+                    "description": "Base distinguished name under which groups are searched.\n"
+                },
+                "descriptionAttr": {
+                    "type": "string",
+                    "description": "Attribute containing the group's description.\n"
+                },
+                "nameAttr": {
+                    "type": "string",
+                    "description": "Attribute containing the group's name.\n"
+                },
+                "referencedUserAttr": {
+                    "type": "string",
+                    "description": "Attribute on a member entry referencing the user.\n"
+                },
+                "searchFilter": {
+                    "type": "string",
+                    "description": "LDAP search filter used to match groups.\n"
+                },
+                "userMembershipAttr": {
+                    "type": "string",
+                    "description": "Attribute on the group entry listing its members.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "baseDn"
+            ]
+        },
+        "harness:platform/SsoLdapUserSetting:SsoLdapUserSetting": {
+            "properties": {
+                "baseDn": {
+                    "type": "string",
+                    "description": "Base distinguished name under which users are searched.\n"
+                },
+                "displayNameAttr": {
+                    "type": "string",
+                    "description": "Attribute containing the user's display name.\n"
+                },
+                "emailAttr": {
+                    "type": "string",
+                    "description": "Attribute containing the user's email address.\n"
+                },
+                "groupMembershipAttr": {
+                    "type": "string",
+                    "description": "Attribute containing the user's group memberships.\n"
+                },
+                "samAccountNameAttr": {
+                    "type": "string",
+                    "description": "Attribute containing the user's sAMAccountName (Active Directory).\n"
+                },
+                "searchFilter": {
+                    "type": "string",
+                    "description": "LDAP search filter used to match users.\n"
+                },
+                "uidAttr": {
+                    "type": "string",
+                    "description": "Attribute containing the user's unique identifier.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "baseDn"
             ]
         },
         "harness:platform/TasConnectorCredentials:TasConnectorCredentials": {
@@ -61265,6 +61548,139 @@
                 }
             }
         },
+        "harness:platform/getLoginSettingsLastUpdatedBy:getLoginSettingsLastUpdatedBy": {
+            "properties": {
+                "email": {
+                    "type": "string",
+                    "description": "Email of the user.\n"
+                },
+                "externalUserId": {
+                    "type": "string",
+                    "description": "Identifier of the user in the external identity provider, when applicable.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the user.\n"
+                },
+                "uuid": {
+                    "type": "string",
+                    "description": "Unique identifier of the user.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "email",
+                "externalUserId",
+                "name",
+                "uuid"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "harness:platform/getLoginSettingsPasswordExpirationPolicy:getLoginSettingsPasswordExpirationPolicy": {
+            "properties": {
+                "daysBeforePasswordExpires": {
+                    "type": "integer",
+                    "description": "Number of days before a password expires.\n"
+                },
+                "daysBeforeUserNotifiedOfPasswordExpiration": {
+                    "type": "integer",
+                    "description": "Number of days before expiration the user is notified.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the password expiration policy is enabled.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "daysBeforePasswordExpires",
+                "daysBeforeUserNotifiedOfPasswordExpiration",
+                "enabled"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "harness:platform/getLoginSettingsPasswordStrengthPolicy:getLoginSettingsPasswordStrengthPolicy": {
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the password strength policy is enabled.\n"
+                },
+                "minNumberOfCharacters": {
+                    "type": "integer",
+                    "description": "Minimum number of characters required in a password.\n"
+                },
+                "minNumberOfDigits": {
+                    "type": "integer",
+                    "description": "Minimum number of digits required in a password.\n"
+                },
+                "minNumberOfLowercaseCharacters": {
+                    "type": "integer",
+                    "description": "Minimum number of lowercase characters required in a password.\n"
+                },
+                "minNumberOfSpecialCharacters": {
+                    "type": "integer",
+                    "description": "Minimum number of special characters required in a password.\n"
+                },
+                "minNumberOfUppercaseCharacters": {
+                    "type": "integer",
+                    "description": "Minimum number of uppercase characters required in a password.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enabled",
+                "minNumberOfCharacters",
+                "minNumberOfDigits",
+                "minNumberOfLowercaseCharacters",
+                "minNumberOfSpecialCharacters",
+                "minNumberOfUppercaseCharacters"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "harness:platform/getLoginSettingsUserLockoutPolicy:getLoginSettingsUserLockoutPolicy": {
+            "properties": {
+                "enableLockoutPolicy": {
+                    "type": "boolean",
+                    "description": "Whether the lockout policy is enabled.\n"
+                },
+                "lockoutPeriod": {
+                    "type": "integer",
+                    "description": "Lockout period in hours.\n"
+                },
+                "notifyUser": {
+                    "type": "boolean",
+                    "description": "Whether the user is notified about the lockout.\n"
+                },
+                "numberOfFailedAttemptsBeforeLockout": {
+                    "type": "integer",
+                    "description": "Number of failed login attempts before a user is locked out.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enableLockoutPolicy",
+                "lockoutPeriod",
+                "notifyUser",
+                "numberOfFailedAttemptsBeforeLockout"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "harness:platform/getManualFreezeCurrentOrUpcomingWindow:getManualFreezeCurrentOrUpcomingWindow": {
             "properties": {
                 "endTime": {
@@ -62078,6 +62494,57 @@
                         "type": "string"
                     },
                     "description": "Selected status checks must pass before a pull request can be merged.\n"
+                }
+            },
+            "type": "object"
+        },
+        "harness:platform/getRepoRuleBranchRepoTarget:getRepoRuleBranchRepoTarget": {
+            "properties": {
+                "exclude": {
+                    "$ref": "#/types/harness:platform/getRepoRuleBranchRepoTargetExclude:getRepoRuleBranchRepoTargetExclude",
+                    "description": "Repositories to exclude from the rule.\n"
+                },
+                "include": {
+                    "$ref": "#/types/harness:platform/getRepoRuleBranchRepoTargetInclude:getRepoRuleBranchRepoTargetInclude",
+                    "description": "Repositories to include in the rule.\n"
+                }
+            },
+            "type": "object"
+        },
+        "harness:platform/getRepoRuleBranchRepoTargetExclude:getRepoRuleBranchRepoTargetExclude": {
+            "properties": {
+                "ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "description": "Numeric repository IDs.\n"
+                },
+                "patterns": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Globstar repository name patterns.\n"
+                }
+            },
+            "type": "object"
+        },
+        "harness:platform/getRepoRuleBranchRepoTargetInclude:getRepoRuleBranchRepoTargetInclude": {
+            "properties": {
+                "ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "description": "Numeric repository IDs.\n"
+                },
+                "patterns": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Globstar repository name patterns.\n"
                 }
             },
             "type": "object"
@@ -62981,6 +63448,165 @@
                 "executeOnDelegate",
                 "spotAccountId",
                 "spotAccountIdRef"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "harness:platform/getSsoLdapConnectionSetting:getSsoLdapConnectionSetting": {
+            "properties": {
+                "bindDn": {
+                    "type": "string",
+                    "description": "Distinguished name used to bind to the LDAP directory.\n"
+                },
+                "connectionTimeout": {
+                    "type": "integer",
+                    "description": "Connection timeout in milliseconds.\n"
+                },
+                "delegateSelectors": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Delegate selectors used to route LDAP connectivity.\n"
+                },
+                "host": {
+                    "type": "string",
+                    "description": "Hostname of the LDAP server.\n"
+                },
+                "maxReferralHops": {
+                    "type": "integer",
+                    "description": "Maximum number of referral hops to follow.\n"
+                },
+                "port": {
+                    "type": "integer",
+                    "description": "Port of the LDAP server.\n"
+                },
+                "referralsEnabled": {
+                    "type": "boolean",
+                    "description": "Whether LDAP referrals are followed.\n"
+                },
+                "responseTimeout": {
+                    "type": "integer",
+                    "description": "Response timeout in milliseconds.\n"
+                },
+                "secretRefPath": {
+                    "type": "string",
+                    "description": "Reference path to the account-level Harness secret containing the LDAP bind password.\n"
+                },
+                "sslEnabled": {
+                    "type": "boolean",
+                    "description": "Whether SSL is used when connecting to the LDAP server.\n"
+                },
+                "useRecursiveGroupMembershipSearch": {
+                    "type": "boolean",
+                    "description": "Whether recursive group membership search is used.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "bindDn",
+                "connectionTimeout",
+                "delegateSelectors",
+                "host",
+                "maxReferralHops",
+                "port",
+                "referralsEnabled",
+                "responseTimeout",
+                "secretRefPath",
+                "sslEnabled",
+                "useRecursiveGroupMembershipSearch"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "harness:platform/getSsoLdapGroupSetting:getSsoLdapGroupSetting": {
+            "properties": {
+                "baseDn": {
+                    "type": "string",
+                    "description": "Base distinguished name under which groups are searched.\n"
+                },
+                "descriptionAttr": {
+                    "type": "string",
+                    "description": "Attribute containing the group's description.\n"
+                },
+                "nameAttr": {
+                    "type": "string",
+                    "description": "Attribute containing the group's name.\n"
+                },
+                "referencedUserAttr": {
+                    "type": "string",
+                    "description": "Attribute on a member entry referencing the user.\n"
+                },
+                "searchFilter": {
+                    "type": "string",
+                    "description": "LDAP search filter used to match groups.\n"
+                },
+                "userMembershipAttr": {
+                    "type": "string",
+                    "description": "Attribute on the group entry listing its members.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "baseDn",
+                "descriptionAttr",
+                "nameAttr",
+                "referencedUserAttr",
+                "searchFilter",
+                "userMembershipAttr"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "harness:platform/getSsoLdapUserSetting:getSsoLdapUserSetting": {
+            "properties": {
+                "baseDn": {
+                    "type": "string",
+                    "description": "Base distinguished name under which users are searched.\n"
+                },
+                "displayNameAttr": {
+                    "type": "string",
+                    "description": "Attribute containing the user's display name.\n"
+                },
+                "emailAttr": {
+                    "type": "string",
+                    "description": "Attribute containing the user's email address.\n"
+                },
+                "groupMembershipAttr": {
+                    "type": "string",
+                    "description": "Attribute containing the user's group memberships.\n"
+                },
+                "samAccountNameAttr": {
+                    "type": "string",
+                    "description": "Attribute containing the user's sAMAccountName.\n"
+                },
+                "searchFilter": {
+                    "type": "string",
+                    "description": "LDAP search filter used to match users.\n"
+                },
+                "uidAttr": {
+                    "type": "string",
+                    "description": "Attribute containing the user's unique identifier.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "baseDn",
+                "displayNameAttr",
+                "emailAttr",
+                "groupMembershipAttr",
+                "samAccountNameAttr",
+                "searchFilter",
+                "uidAttr"
             ],
             "language": {
                 "nodejs": {
@@ -77315,6 +77941,107 @@
                 "type": "object"
             }
         },
+        "harness:platform/authenticationSettings:AuthenticationSettings": {
+            "description": "Resource for managing account level authentication settings. Destroying this resource resets two-factor authentication, whitelisted domains and public access to the Harness defaults. Session timeout settings are left unchanged, since the API does not expose a way to restore the platform default.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as harness from \"@pulumi/harness\";\n\n// Manage account level authentication settings.\n// This is a singleton resource: one instance per Harness account.\nconst example = new harness.platform.AuthenticationSettings(\"example\", {\n    twoFactorEnabled: true,\n    whitelistedDomains: [\n        \"harness.io\",\n        \"example.com\",\n    ],\n    sessionTimeoutMinutes: 60,\n    absoluteSessionTimeoutMinutes: 480,\n    publicAccessEnabled: false,\n});\n```\n```python\nimport pulumi\nimport pulumi_harness as harness\n\n# Manage account level authentication settings.\n# This is a singleton resource: one instance per Harness account.\nexample = harness.platform.AuthenticationSettings(\"example\",\n    two_factor_enabled=True,\n    whitelisted_domains=[\n        \"harness.io\",\n        \"example.com\",\n    ],\n    session_timeout_minutes=60,\n    absolute_session_timeout_minutes=480,\n    public_access_enabled=False)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Harness = Pulumi.Harness;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    // Manage account level authentication settings.\n    // This is a singleton resource: one instance per Harness account.\n    var example = new Harness.Platform.AuthenticationSettings(\"example\", new()\n    {\n        TwoFactorEnabled = true,\n        WhitelistedDomains = new[]\n        {\n            \"harness.io\",\n            \"example.com\",\n        },\n        SessionTimeoutMinutes = 60,\n        AbsoluteSessionTimeoutMinutes = 480,\n        PublicAccessEnabled = false,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-harness/sdk/go/harness/platform\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t// Manage account level authentication settings.\n\t\t// This is a singleton resource: one instance per Harness account.\n\t\t_, err := platform.NewAuthenticationSettings(ctx, \"example\", \u0026platform.AuthenticationSettingsArgs{\n\t\t\tTwoFactorEnabled: pulumi.Bool(true),\n\t\t\tWhitelistedDomains: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"harness.io\"),\n\t\t\t\tpulumi.String(\"example.com\"),\n\t\t\t},\n\t\t\tSessionTimeoutMinutes:         pulumi.Int(60),\n\t\t\tAbsoluteSessionTimeoutMinutes: pulumi.Int(480),\n\t\t\tPublicAccessEnabled:           pulumi.Bool(false),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    harness = {\n      source = \"pulumi/harness\"\n    }\n  }\n}\n\n# Manage account level authentication settings.\n# This is a singleton resource: one instance per Harness account.\nresource \"harness_platform_authentication_settings\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  two_factor_enabled               = true\n  whitelisted_domains              = [\"harness.io\", \"example.com\"]\n  session_timeout_minutes          = 60\n  absolute_session_timeout_minutes = 480\n  public_access_enabled            = false\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.harness.platform.AuthenticationSettings;\nimport com.pulumi.harness.platform.AuthenticationSettingsArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        // Manage account level authentication settings.\n        // This is a singleton resource: one instance per Harness account.\n        var example = new AuthenticationSettings(\"example\", AuthenticationSettingsArgs.builder()\n            .twoFactorEnabled(true)\n            .whitelistedDomains(            \n                \"harness.io\",\n                \"example.com\")\n            .sessionTimeoutMinutes(60)\n            .absoluteSessionTimeoutMinutes(480)\n            .publicAccessEnabled(false)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  # Manage account level authentication settings.\n  # This is a singleton resource: one instance per Harness account.\n  example:\n    type: harness:platform:AuthenticationSettings\n    properties:\n      twoFactorEnabled: true\n      whitelistedDomains:\n        - harness.io\n        - example.com\n      sessionTimeoutMinutes: 60\n      absoluteSessionTimeoutMinutes: 480\n      publicAccessEnabled: false\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nImport account level authentication settings using the account id\n\n```sh\n$ pulumi import harness:platform/authenticationSettings:AuthenticationSettings example \u003caccount_id\u003e\n```\n\n",
+            "properties": {
+                "absoluteSessionTimeoutMinutes": {
+                    "type": "integer",
+                    "description": "Users are logged out after this many minutes regardless of activity. Maximum: 4320. When not set in the configuration, the current account value is kept (read from the API and sent back on updates, like the Harness UI).\n"
+                },
+                "authenticationMechanism": {
+                    "type": "string",
+                    "description": "Authentication mechanism configured for the account. One of `USER_PASSWORD`, `SAML`, `LDAP`, `OAUTH`, `OIDC`.\n"
+                },
+                "publicAccessEnabled": {
+                    "type": "boolean",
+                    "description": "Whether public access is enabled for the account. When not set in the configuration, the current account value is kept (read from the API, like the Harness UI).\n"
+                },
+                "sessionTimeoutMinutes": {
+                    "type": "integer",
+                    "description": "Users are logged out after this many minutes of inactivity. Valid range: 30 to 4320. When not set in the configuration, the current account value is kept (read from the API and sent back on updates, like the Harness UI).\n"
+                },
+                "twoFactorEnabled": {
+                    "type": "boolean",
+                    "description": "Whether two-factor authentication is enforced for all users in the account.\n"
+                },
+                "whitelistedDomains": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of whitelisted domains for the account. Domain names only - IP addresses, CIDR ranges and URLs with a scheme prefix are rejected. A `www.` prefix is allowed and is stripped by the API before storing; this schema hashes entries the same way, so `www.example.com` in config matches `example.com` returned by the API without a spurious diff. When not set in the configuration, the current account value is kept (read from the API, like the Harness UI). Set to an empty list to clear all whitelisted domains.\n"
+                }
+            },
+            "required": [
+                "absoluteSessionTimeoutMinutes",
+                "authenticationMechanism",
+                "publicAccessEnabled",
+                "sessionTimeoutMinutes",
+                "twoFactorEnabled",
+                "whitelistedDomains"
+            ],
+            "inputProperties": {
+                "absoluteSessionTimeoutMinutes": {
+                    "type": "integer",
+                    "description": "Users are logged out after this many minutes regardless of activity. Maximum: 4320. When not set in the configuration, the current account value is kept (read from the API and sent back on updates, like the Harness UI).\n"
+                },
+                "publicAccessEnabled": {
+                    "type": "boolean",
+                    "description": "Whether public access is enabled for the account. When not set in the configuration, the current account value is kept (read from the API, like the Harness UI).\n"
+                },
+                "sessionTimeoutMinutes": {
+                    "type": "integer",
+                    "description": "Users are logged out after this many minutes of inactivity. Valid range: 30 to 4320. When not set in the configuration, the current account value is kept (read from the API and sent back on updates, like the Harness UI).\n"
+                },
+                "twoFactorEnabled": {
+                    "type": "boolean",
+                    "description": "Whether two-factor authentication is enforced for all users in the account.\n"
+                },
+                "whitelistedDomains": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of whitelisted domains for the account. Domain names only - IP addresses, CIDR ranges and URLs with a scheme prefix are rejected. A `www.` prefix is allowed and is stripped by the API before storing; this schema hashes entries the same way, so `www.example.com` in config matches `example.com` returned by the API without a spurious diff. When not set in the configuration, the current account value is kept (read from the API, like the Harness UI). Set to an empty list to clear all whitelisted domains.\n"
+                }
+            },
+            "requiredInputs": [
+                "twoFactorEnabled"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering AuthenticationSettings resources.\n",
+                "properties": {
+                    "absoluteSessionTimeoutMinutes": {
+                        "type": "integer",
+                        "description": "Users are logged out after this many minutes regardless of activity. Maximum: 4320. When not set in the configuration, the current account value is kept (read from the API and sent back on updates, like the Harness UI).\n"
+                    },
+                    "authenticationMechanism": {
+                        "type": "string",
+                        "description": "Authentication mechanism configured for the account. One of `USER_PASSWORD`, `SAML`, `LDAP`, `OAUTH`, `OIDC`.\n"
+                    },
+                    "publicAccessEnabled": {
+                        "type": "boolean",
+                        "description": "Whether public access is enabled for the account. When not set in the configuration, the current account value is kept (read from the API, like the Harness UI).\n"
+                    },
+                    "sessionTimeoutMinutes": {
+                        "type": "integer",
+                        "description": "Users are logged out after this many minutes of inactivity. Valid range: 30 to 4320. When not set in the configuration, the current account value is kept (read from the API and sent back on updates, like the Harness UI).\n"
+                    },
+                    "twoFactorEnabled": {
+                        "type": "boolean",
+                        "description": "Whether two-factor authentication is enforced for all users in the account.\n"
+                    },
+                    "whitelistedDomains": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "List of whitelisted domains for the account. Domain names only - IP addresses, CIDR ranges and URLs with a scheme prefix are rejected. A `www.` prefix is allowed and is stripped by the API before storing; this schema hashes entries the same way, so `www.example.com` in config matches `example.com` returned by the API without a spurious diff. When not set in the configuration, the current account value is kept (read from the API, like the Harness UI). Set to an empty list to clear all whitelisted domains.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
         "harness:platform/awsCCConnector:AwsCCConnector": {
             "description": "Resource for creating an AWS Cloud Cost connector.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as harness from \"@pulumi/harness\";\n\nconst test = new harness.platform.AwsCCConnector(\"test\", {\n    crossAccountAccess: {\n        roleArn: \"role_arn\",\n        externalId: \"external_id\",\n    },\n    identifier: \"identifier\",\n    name: \"name\",\n    description: \"test\",\n    tags: [\"foo:bar\"],\n    accountId: \"account_id\",\n    reportName: \"report_name\",\n    reportType: \"CUR2.0\",\n    region: \"us-east-1\",\n    s3Bucket: \"s3bucket\",\n    s3Prefix: \"cur\",\n    featuresEnableds: [\n        \"OPTIMIZATION\",\n        \"VISIBILITY\",\n        \"BILLING\",\n    ],\n});\n```\n```python\nimport pulumi\nimport pulumi_harness as harness\n\ntest = harness.platform.AwsCCConnector(\"test\",\n    cross_account_access={\n        \"role_arn\": \"role_arn\",\n        \"external_id\": \"external_id\",\n    },\n    identifier=\"identifier\",\n    name=\"name\",\n    description=\"test\",\n    tags=[\"foo:bar\"],\n    account_id=\"account_id\",\n    report_name=\"report_name\",\n    report_type=\"CUR2.0\",\n    region=\"us-east-1\",\n    s3_bucket=\"s3bucket\",\n    s3_prefix=\"cur\",\n    features_enableds=[\n        \"OPTIMIZATION\",\n        \"VISIBILITY\",\n        \"BILLING\",\n    ])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Harness = Pulumi.Harness;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var test = new Harness.Platform.AwsCCConnector(\"test\", new()\n    {\n        CrossAccountAccess = new Harness.Platform.Inputs.AwsCCConnectorCrossAccountAccessArgs\n        {\n            RoleArn = \"role_arn\",\n            ExternalId = \"external_id\",\n        },\n        Identifier = \"identifier\",\n        Name = \"name\",\n        Description = \"test\",\n        Tags = new[]\n        {\n            \"foo:bar\",\n        },\n        AccountId = \"account_id\",\n        ReportName = \"report_name\",\n        ReportType = \"CUR2.0\",\n        Region = \"us-east-1\",\n        S3Bucket = \"s3bucket\",\n        S3Prefix = \"cur\",\n        FeaturesEnableds = new[]\n        {\n            \"OPTIMIZATION\",\n            \"VISIBILITY\",\n            \"BILLING\",\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-harness/sdk/go/harness/platform\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := platform.NewAwsCCConnector(ctx, \"test\", \u0026platform.AwsCCConnectorArgs{\n\t\t\tCrossAccountAccess: \u0026platform.AwsCCConnectorCrossAccountAccessArgs{\n\t\t\t\tRoleArn:    pulumi.String(\"role_arn\"),\n\t\t\t\tExternalId: pulumi.String(\"external_id\"),\n\t\t\t},\n\t\t\tIdentifier:  pulumi.String(\"identifier\"),\n\t\t\tName:        pulumi.String(\"name\"),\n\t\t\tDescription: pulumi.String(\"test\"),\n\t\t\tTags: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"foo:bar\"),\n\t\t\t},\n\t\t\tAccountId:  pulumi.String(\"account_id\"),\n\t\t\tReportName: pulumi.String(\"report_name\"),\n\t\t\tReportType: pulumi.String(\"CUR2.0\"),\n\t\t\tRegion:     pulumi.String(\"us-east-1\"),\n\t\t\tS3Bucket:   pulumi.String(\"s3bucket\"),\n\t\t\tS3Prefix:   pulumi.String(\"cur\"),\n\t\t\tFeaturesEnableds: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"OPTIMIZATION\"),\n\t\t\t\tpulumi.String(\"VISIBILITY\"),\n\t\t\t\tpulumi.String(\"BILLING\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    harness = {\n      source = \"pulumi/harness\"\n    }\n  }\n}\n\nresource \"harness_platform_aws_c_c_connector\" \"test\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  cross_account_access = {\n    role_arn    = \"role_arn\"\n    external_id = \"external_id\"\n  }\n  identifier        = \"identifier\"\n  name              = \"name\"\n  description       = \"test\"\n  tags              = [\"foo:bar\"]\n  account_id        = \"account_id\"\n  report_name       = \"report_name\"\n  report_type       = \"CUR2.0\"\n  region            = \"us-east-1\"\n  s3_bucket         = \"s3bucket\"\n  s3_prefix         = \"cur\"\n  features_enableds = [\"OPTIMIZATION\", \"VISIBILITY\", \"BILLING\"]\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.harness.platform.AwsCCConnector;\nimport com.pulumi.harness.platform.AwsCCConnectorArgs;\nimport com.pulumi.harness.platform.inputs.AwsCCConnectorCrossAccountAccessArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var test = new AwsCCConnector(\"test\", AwsCCConnectorArgs.builder()\n            .crossAccountAccess(AwsCCConnectorCrossAccountAccessArgs.builder()\n                .roleArn(\"role_arn\")\n                .externalId(\"external_id\")\n                .build())\n            .identifier(\"identifier\")\n            .name(\"name\")\n            .description(\"test\")\n            .tags(\"foo:bar\")\n            .accountId(\"account_id\")\n            .reportName(\"report_name\")\n            .reportType(\"CUR2.0\")\n            .region(\"us-east-1\")\n            .s3Bucket(\"s3bucket\")\n            .s3Prefix(\"cur\")\n            .featuresEnableds(            \n                \"OPTIMIZATION\",\n                \"VISIBILITY\",\n                \"BILLING\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  test:\n    type: harness:platform:AwsCCConnector\n    properties:\n      crossAccountAccess:\n        roleArn: role_arn\n        externalId: external_id\n      identifier: identifier\n      name: name\n      description: test\n      tags:\n        - foo:bar\n      accountId: account_id\n      reportName: report_name\n      reportType: CUR2.0\n      region: us-east-1\n      s3Bucket: s3bucket\n      s3Prefix: cur\n      featuresEnableds:\n        - OPTIMIZATION\n        - VISIBILITY\n        - BILLING\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nImport account level aws cloud cost connector\n\n```sh\n$ pulumi import harness:platform/awsCCConnector:AwsCCConnector example \u003cconnector_id\u003e\n```\n\nImport org level aws cloud cost connector\n\n```sh\n$ pulumi import harness:platform/awsCCConnector:AwsCCConnector example \u003cord_id\u003e/\u003cconnector_id\u003e\n```\n\nImport project level aws cloud cost connector\n\n```sh\n$ pulumi import harness:platform/awsCCConnector:AwsCCConnector example \u003corg_id\u003e/\u003cproject_id\u003e/\u003cconnector_id\u003e\n```\n\n",
             "properties": {
@@ -88732,6 +89459,147 @@
                 "type": "object"
             }
         },
+        "harness:platform/iacmWorkspaceDriftConfig:IacmWorkspaceDriftConfig": {
+            "description": "Resource for IaCM workspace-level drift detection configuration\n",
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether workspace-level drift automation is currently enabled.\n"
+                },
+                "orgId": {
+                    "type": "string",
+                    "description": "Organization identifier where the project resides.\n"
+                },
+                "pipelineId": {
+                    "type": "string",
+                    "description": "Pipeline to run for drift detection.\n"
+                },
+                "projectId": {
+                    "type": "string",
+                    "description": "Project identifier where the workspace resides.\n"
+                },
+                "provisionerType": {
+                    "type": "string",
+                    "description": "Provisioner type to enable drift detection for (terraform, opentofu, terragrunt, awscdk).\n"
+                },
+                "runEvery": {
+                    "type": "integer",
+                    "description": "Repeat interval — run drift detection every N units (see run*every*unit).\n"
+                },
+                "runEveryUnit": {
+                    "type": "string",
+                    "description": "Unit for the\u003cspan pulumi-lang-nodejs=\" runEvery \" pulumi-lang-dotnet=\" RunEvery \" pulumi-lang-go=\" runEvery \" pulumi-lang-python=\" run_every \" pulumi-lang-yaml=\" runEvery \" pulumi-lang-java=\" runEvery \" pulumi-lang-hcl=\" run_every \"\u003e runEvery \u003c/span\u003einterval. Valid values: seconds (1–59), minutes (1–59), hours (1–24), days (1–31).\n"
+                },
+                "triggerId": {
+                    "type": "string",
+                    "description": "Generated trigger identifier assigned by the backend when drift is enabled.\n"
+                },
+                "workspaceId": {
+                    "type": "string",
+                    "description": "Workspace identifier to configure drift detection for.\n"
+                }
+            },
+            "required": [
+                "enabled",
+                "orgId",
+                "pipelineId",
+                "projectId",
+                "provisionerType",
+                "runEvery",
+                "runEveryUnit",
+                "triggerId",
+                "workspaceId"
+            ],
+            "inputProperties": {
+                "orgId": {
+                    "type": "string",
+                    "description": "Organization identifier where the project resides.\n",
+                    "willReplaceOnChanges": true
+                },
+                "pipelineId": {
+                    "type": "string",
+                    "description": "Pipeline to run for drift detection.\n"
+                },
+                "projectId": {
+                    "type": "string",
+                    "description": "Project identifier where the workspace resides.\n",
+                    "willReplaceOnChanges": true
+                },
+                "provisionerType": {
+                    "type": "string",
+                    "description": "Provisioner type to enable drift detection for (terraform, opentofu, terragrunt, awscdk).\n",
+                    "willReplaceOnChanges": true
+                },
+                "runEvery": {
+                    "type": "integer",
+                    "description": "Repeat interval — run drift detection every N units (see run*every*unit).\n"
+                },
+                "runEveryUnit": {
+                    "type": "string",
+                    "description": "Unit for the\u003cspan pulumi-lang-nodejs=\" runEvery \" pulumi-lang-dotnet=\" RunEvery \" pulumi-lang-go=\" runEvery \" pulumi-lang-python=\" run_every \" pulumi-lang-yaml=\" runEvery \" pulumi-lang-java=\" runEvery \" pulumi-lang-hcl=\" run_every \"\u003e runEvery \u003c/span\u003einterval. Valid values: seconds (1–59), minutes (1–59), hours (1–24), days (1–31).\n"
+                },
+                "workspaceId": {
+                    "type": "string",
+                    "description": "Workspace identifier to configure drift detection for.\n",
+                    "willReplaceOnChanges": true
+                }
+            },
+            "requiredInputs": [
+                "orgId",
+                "pipelineId",
+                "projectId",
+                "provisionerType",
+                "runEvery",
+                "runEveryUnit",
+                "workspaceId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering IacmWorkspaceDriftConfig resources.\n",
+                "properties": {
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Whether workspace-level drift automation is currently enabled.\n"
+                    },
+                    "orgId": {
+                        "type": "string",
+                        "description": "Organization identifier where the project resides.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "pipelineId": {
+                        "type": "string",
+                        "description": "Pipeline to run for drift detection.\n"
+                    },
+                    "projectId": {
+                        "type": "string",
+                        "description": "Project identifier where the workspace resides.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "provisionerType": {
+                        "type": "string",
+                        "description": "Provisioner type to enable drift detection for (terraform, opentofu, terragrunt, awscdk).\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "runEvery": {
+                        "type": "integer",
+                        "description": "Repeat interval — run drift detection every N units (see run*every*unit).\n"
+                    },
+                    "runEveryUnit": {
+                        "type": "string",
+                        "description": "Unit for the\u003cspan pulumi-lang-nodejs=\" runEvery \" pulumi-lang-dotnet=\" RunEvery \" pulumi-lang-go=\" runEvery \" pulumi-lang-python=\" run_every \" pulumi-lang-yaml=\" runEvery \" pulumi-lang-java=\" runEvery \" pulumi-lang-hcl=\" run_every \"\u003e runEvery \u003c/span\u003einterval. Valid values: seconds (1–59), minutes (1–59), hours (1–24), days (1–31).\n"
+                    },
+                    "triggerId": {
+                        "type": "string",
+                        "description": "Generated trigger identifier assigned by the backend when drift is enabled.\n"
+                    },
+                    "workspaceId": {
+                        "type": "string",
+                        "description": "Workspace identifier to configure drift detection for.\n",
+                        "willReplaceOnChanges": true
+                    }
+                },
+                "type": "object"
+            }
+        },
         "harness:platform/iacmWorkspaceTemplate:IacmWorkspaceTemplate": {
             "description": "Resource for managing workspace template associations in IaCM.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as harness from \"@pulumi/harness\";\n\nconst example = new harness.platform.IacmWorkspaceTemplate(\"example\", {\n    orgId: test.id,\n    projectId: testHarnessPlatformProject.id,\n    workspaceId: exampleHarnessPlatformWorkspace.identifier,\n    templateId: \"my_template\",\n    version: \"v1.0.0\",\n});\n```\n```python\nimport pulumi\nimport pulumi_harness as harness\n\nexample = harness.platform.IacmWorkspaceTemplate(\"example\",\n    org_id=test[\"id\"],\n    project_id=test_harness_platform_project[\"id\"],\n    workspace_id=example_harness_platform_workspace[\"identifier\"],\n    template_id=\"my_template\",\n    version=\"v1.0.0\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Harness = Pulumi.Harness;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new Harness.Platform.IacmWorkspaceTemplate(\"example\", new()\n    {\n        OrgId = test.Id,\n        ProjectId = testHarnessPlatformProject.Id,\n        WorkspaceId = exampleHarnessPlatformWorkspace.Identifier,\n        TemplateId = \"my_template\",\n        Version = \"v1.0.0\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-harness/sdk/go/harness/platform\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := platform.NewIacmWorkspaceTemplate(ctx, \"example\", \u0026platform.IacmWorkspaceTemplateArgs{\n\t\t\tOrgId:       pulumi.Any(test.Id),\n\t\t\tProjectId:   pulumi.Any(testHarnessPlatformProject.Id),\n\t\t\tWorkspaceId: pulumi.Any(exampleHarnessPlatformWorkspace.Identifier),\n\t\t\tTemplateId:  pulumi.String(\"my_template\"),\n\t\t\tVersion:     pulumi.String(\"v1.0.0\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    harness = {\n      source = \"pulumi/harness\"\n    }\n  }\n}\n\nresource \"harness_platform_iacm_workspace_template\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  org_id       = test.id\n  project_id   = testHarnessPlatformProject.id\n  workspace_id = exampleHarnessPlatformWorkspace.identifier\n  template_id  = \"my_template\"\n  version      = \"v1.0.0\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.harness.platform.IacmWorkspaceTemplate;\nimport com.pulumi.harness.platform.IacmWorkspaceTemplateArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new IacmWorkspaceTemplate(\"example\", IacmWorkspaceTemplateArgs.builder()\n            .orgId(test.get(\"id\"))\n            .projectId(testHarnessPlatformProject.get(\"id\"))\n            .workspaceId(exampleHarnessPlatformWorkspace.get(\"identifier\"))\n            .templateId(\"my_template\")\n            .version(\"v1.0.0\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: harness:platform:IacmWorkspaceTemplate\n    properties:\n      orgId: ${test.id}\n      projectId: ${testHarnessPlatformProject.id}\n      workspaceId: ${exampleHarnessPlatformWorkspace.identifier}\n      templateId: my_template\n      version: v1.0.0\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\n```sh\n$ pulumi import harness:platform/iacmWorkspaceTemplate:IacmWorkspaceTemplate example \u003corg_id\u003e/\u003cproject_id\u003e/\u003ctemplate_id\u003e/\u003cworkspace_id\u003e\n```\n\n",
             "properties": {
@@ -92850,6 +93718,84 @@
                 "type": "object"
             }
         },
+        "harness:platform/loginSettings:LoginSettings": {
+            "description": "Resource for managing the login settings of a Harness account (password strength policy, user lockout policy and password expiration policy). Destroying this resource resets the policies to the Harness defaults.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as harness from \"@pulumi/harness\";\n\n// Manage the login settings of a Harness account.\n// This is a singleton resource: one instance per Harness account.\nconst example = new harness.platform.LoginSettings(\"example\", {\n    passwordStrengthPolicy: {\n        enabled: true,\n        minNumberOfCharacters: 12,\n        minNumberOfUppercaseCharacters: 1,\n        minNumberOfLowercaseCharacters: 1,\n        minNumberOfSpecialCharacters: 1,\n        minNumberOfDigits: 1,\n    },\n    userLockoutPolicy: {\n        enableLockoutPolicy: true,\n        numberOfFailedAttemptsBeforeLockout: 5,\n        lockoutPeriod: 24,\n        notifyUser: true,\n    },\n    passwordExpirationPolicy: {\n        enabled: true,\n        daysBeforePasswordExpires: 90,\n        daysBeforeUserNotifiedOfPasswordExpiration: 5,\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_harness as harness\n\n# Manage the login settings of a Harness account.\n# This is a singleton resource: one instance per Harness account.\nexample = harness.platform.LoginSettings(\"example\",\n    password_strength_policy={\n        \"enabled\": True,\n        \"min_number_of_characters\": 12,\n        \"min_number_of_uppercase_characters\": 1,\n        \"min_number_of_lowercase_characters\": 1,\n        \"min_number_of_special_characters\": 1,\n        \"min_number_of_digits\": 1,\n    },\n    user_lockout_policy={\n        \"enable_lockout_policy\": True,\n        \"number_of_failed_attempts_before_lockout\": 5,\n        \"lockout_period\": 24,\n        \"notify_user\": True,\n    },\n    password_expiration_policy={\n        \"enabled\": True,\n        \"days_before_password_expires\": 90,\n        \"days_before_user_notified_of_password_expiration\": 5,\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Harness = Pulumi.Harness;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    // Manage the login settings of a Harness account.\n    // This is a singleton resource: one instance per Harness account.\n    var example = new Harness.Platform.LoginSettings(\"example\", new()\n    {\n        PasswordStrengthPolicy = new Harness.Platform.Inputs.LoginSettingsPasswordStrengthPolicyArgs\n        {\n            Enabled = true,\n            MinNumberOfCharacters = 12,\n            MinNumberOfUppercaseCharacters = 1,\n            MinNumberOfLowercaseCharacters = 1,\n            MinNumberOfSpecialCharacters = 1,\n            MinNumberOfDigits = 1,\n        },\n        UserLockoutPolicy = new Harness.Platform.Inputs.LoginSettingsUserLockoutPolicyArgs\n        {\n            EnableLockoutPolicy = true,\n            NumberOfFailedAttemptsBeforeLockout = 5,\n            LockoutPeriod = 24,\n            NotifyUser = true,\n        },\n        PasswordExpirationPolicy = new Harness.Platform.Inputs.LoginSettingsPasswordExpirationPolicyArgs\n        {\n            Enabled = true,\n            DaysBeforePasswordExpires = 90,\n            DaysBeforeUserNotifiedOfPasswordExpiration = 5,\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-harness/sdk/go/harness/platform\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t// Manage the login settings of a Harness account.\n\t\t// This is a singleton resource: one instance per Harness account.\n\t\t_, err := platform.NewLoginSettings(ctx, \"example\", \u0026platform.LoginSettingsArgs{\n\t\t\tPasswordStrengthPolicy: \u0026platform.LoginSettingsPasswordStrengthPolicyArgs{\n\t\t\t\tEnabled:                        pulumi.Bool(true),\n\t\t\t\tMinNumberOfCharacters:          pulumi.Int(12),\n\t\t\t\tMinNumberOfUppercaseCharacters: pulumi.Int(1),\n\t\t\t\tMinNumberOfLowercaseCharacters: pulumi.Int(1),\n\t\t\t\tMinNumberOfSpecialCharacters:   pulumi.Int(1),\n\t\t\t\tMinNumberOfDigits:              pulumi.Int(1),\n\t\t\t},\n\t\t\tUserLockoutPolicy: \u0026platform.LoginSettingsUserLockoutPolicyArgs{\n\t\t\t\tEnableLockoutPolicy:                 pulumi.Bool(true),\n\t\t\t\tNumberOfFailedAttemptsBeforeLockout: pulumi.Int(5),\n\t\t\t\tLockoutPeriod:                       pulumi.Int(24),\n\t\t\t\tNotifyUser:                          pulumi.Bool(true),\n\t\t\t},\n\t\t\tPasswordExpirationPolicy: \u0026platform.LoginSettingsPasswordExpirationPolicyArgs{\n\t\t\t\tEnabled:                   pulumi.Bool(true),\n\t\t\t\tDaysBeforePasswordExpires: pulumi.Int(90),\n\t\t\t\tDaysBeforeUserNotifiedOfPasswordExpiration: pulumi.Int(5),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    harness = {\n      source = \"pulumi/harness\"\n    }\n  }\n}\n\n# Manage the login settings of a Harness account.\n# This is a singleton resource: one instance per Harness account.\nresource \"harness_platform_login_settings\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  password_strength_policy {\n    enabled                            = true\n    min_number_of_characters           = 12\n    min_number_of_uppercase_characters = 1\n    min_number_of_lowercase_characters = 1\n    min_number_of_special_characters   = 1\n    min_number_of_digits               = 1\n  }\n  user_lockout_policy {\n    enable_lockout_policy                    = true\n    number_of_failed_attempts_before_lockout = 5\n    lockout_period                           = 24\n    notify_user                              = true\n  }\n  password_expiration_policy {\n    enabled                                          = true\n    days_before_password_expires                     = 90\n    days_before_user_notified_of_password_expiration = 5\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.harness.platform.LoginSettings;\nimport com.pulumi.harness.platform.LoginSettingsArgs;\nimport com.pulumi.harness.platform.inputs.LoginSettingsPasswordStrengthPolicyArgs;\nimport com.pulumi.harness.platform.inputs.LoginSettingsUserLockoutPolicyArgs;\nimport com.pulumi.harness.platform.inputs.LoginSettingsPasswordExpirationPolicyArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        // Manage the login settings of a Harness account.\n        // This is a singleton resource: one instance per Harness account.\n        var example = new LoginSettings(\"example\", LoginSettingsArgs.builder()\n            .passwordStrengthPolicy(LoginSettingsPasswordStrengthPolicyArgs.builder()\n                .enabled(true)\n                .minNumberOfCharacters(12)\n                .minNumberOfUppercaseCharacters(1)\n                .minNumberOfLowercaseCharacters(1)\n                .minNumberOfSpecialCharacters(1)\n                .minNumberOfDigits(1)\n                .build())\n            .userLockoutPolicy(LoginSettingsUserLockoutPolicyArgs.builder()\n                .enableLockoutPolicy(true)\n                .numberOfFailedAttemptsBeforeLockout(5)\n                .lockoutPeriod(24)\n                .notifyUser(true)\n                .build())\n            .passwordExpirationPolicy(LoginSettingsPasswordExpirationPolicyArgs.builder()\n                .enabled(true)\n                .daysBeforePasswordExpires(90)\n                .daysBeforeUserNotifiedOfPasswordExpiration(5)\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  # Manage the login settings of a Harness account.\n  # This is a singleton resource: one instance per Harness account.\n  example:\n    type: harness:platform:LoginSettings\n    properties:\n      passwordStrengthPolicy:\n        enabled: true\n        minNumberOfCharacters: 12\n        minNumberOfUppercaseCharacters: 1\n        minNumberOfLowercaseCharacters: 1\n        minNumberOfSpecialCharacters: 1\n        minNumberOfDigits: 1\n      userLockoutPolicy:\n        enableLockoutPolicy: true\n        numberOfFailedAttemptsBeforeLockout: 5\n        lockoutPeriod: 24\n        notifyUser: true\n      passwordExpirationPolicy:\n        enabled: true\n        daysBeforePasswordExpires: 90\n        daysBeforeUserNotifiedOfPasswordExpiration: 5\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nImport the login settings using the account id\n\n```sh\n$ pulumi import harness:platform/loginSettings:LoginSettings example \u003caccount_id\u003e\n```\n\n",
+            "properties": {
+                "lastUpdatedAt": {
+                    "type": "integer",
+                    "description": "Epoch timestamp (milliseconds) of the last update to the login settings (server-managed).\n"
+                },
+                "lastUpdatedBies": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/harness:platform/LoginSettingsLastUpdatedBy:LoginSettingsLastUpdatedBy"
+                    },
+                    "description": "User who last updated the login settings, as returned by the API. Empty until the settings have been updated at least once.\n"
+                },
+                "passwordExpirationPolicy": {
+                    "$ref": "#/types/harness:platform/LoginSettingsPasswordExpirationPolicy:LoginSettingsPasswordExpirationPolicy",
+                    "description": "Password expiration policy of the account. If omitted, the existing policy is left untouched and its current values are readable from state (same behavior as the UI).\n"
+                },
+                "passwordStrengthPolicy": {
+                    "$ref": "#/types/harness:platform/LoginSettingsPasswordStrengthPolicy:LoginSettingsPasswordStrengthPolicy",
+                    "description": "Password strength policy of the account. If omitted, the existing policy is left untouched and its current values are readable from state (same behavior as the UI).\n"
+                },
+                "userLockoutPolicy": {
+                    "$ref": "#/types/harness:platform/LoginSettingsUserLockoutPolicy:LoginSettingsUserLockoutPolicy",
+                    "description": "User lockout policy of the account. If omitted, the existing policy is left untouched and its current values are readable from state (same behavior as the UI).\n"
+                }
+            },
+            "required": [
+                "lastUpdatedAt",
+                "lastUpdatedBies",
+                "passwordExpirationPolicy",
+                "passwordStrengthPolicy",
+                "userLockoutPolicy"
+            ],
+            "inputProperties": {
+                "passwordExpirationPolicy": {
+                    "$ref": "#/types/harness:platform/LoginSettingsPasswordExpirationPolicy:LoginSettingsPasswordExpirationPolicy",
+                    "description": "Password expiration policy of the account. If omitted, the existing policy is left untouched and its current values are readable from state (same behavior as the UI).\n"
+                },
+                "passwordStrengthPolicy": {
+                    "$ref": "#/types/harness:platform/LoginSettingsPasswordStrengthPolicy:LoginSettingsPasswordStrengthPolicy",
+                    "description": "Password strength policy of the account. If omitted, the existing policy is left untouched and its current values are readable from state (same behavior as the UI).\n"
+                },
+                "userLockoutPolicy": {
+                    "$ref": "#/types/harness:platform/LoginSettingsUserLockoutPolicy:LoginSettingsUserLockoutPolicy",
+                    "description": "User lockout policy of the account. If omitted, the existing policy is left untouched and its current values are readable from state (same behavior as the UI).\n"
+                }
+            },
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering LoginSettings resources.\n",
+                "properties": {
+                    "lastUpdatedAt": {
+                        "type": "integer",
+                        "description": "Epoch timestamp (milliseconds) of the last update to the login settings (server-managed).\n"
+                    },
+                    "lastUpdatedBies": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/harness:platform/LoginSettingsLastUpdatedBy:LoginSettingsLastUpdatedBy"
+                        },
+                        "description": "User who last updated the login settings, as returned by the API. Empty until the settings have been updated at least once.\n"
+                    },
+                    "passwordExpirationPolicy": {
+                        "$ref": "#/types/harness:platform/LoginSettingsPasswordExpirationPolicy:LoginSettingsPasswordExpirationPolicy",
+                        "description": "Password expiration policy of the account. If omitted, the existing policy is left untouched and its current values are readable from state (same behavior as the UI).\n"
+                    },
+                    "passwordStrengthPolicy": {
+                        "$ref": "#/types/harness:platform/LoginSettingsPasswordStrengthPolicy:LoginSettingsPasswordStrengthPolicy",
+                        "description": "Password strength policy of the account. If omitted, the existing policy is left untouched and its current values are readable from state (same behavior as the UI).\n"
+                    },
+                    "userLockoutPolicy": {
+                        "$ref": "#/types/harness:platform/LoginSettingsUserLockoutPolicy:LoginSettingsUserLockoutPolicy",
+                        "description": "User lockout policy of the account. If omitted, the existing policy is left untouched and its current values are readable from state (same behavior as the UI).\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
         "harness:platform/manualFreeze:ManualFreeze": {
             "description": "Resource for Manual Deployment Freeze Window.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as harness from \"@pulumi/harness\";\n\nconst example = new harness.platform.ManualFreeze(\"example\", {\n    identifier: \"identifier\",\n    orgId: \"orgIdentifier\",\n    projectId: \"projectIdentifier\",\n    accountId: \"accountIdentifier\",\n    yaml: `freeze:\n  name: freezeName\n  identifier: identifier\n  entityConfigs:\n    - name: r1\n      entities:\n        - filterType: All\n          type: Org\n        - filterType: All\n          type: Project\n        - filterType: All\n          type: Service\n        - filterType: All\n          type: EnvType\n  status: Disabled\n  description: hi\n  windows:\n  - timeZone: Asia/Calcutta\n    startTime: 2023-05-03 04:16 PM\n    duration: 30m\n    recurrence:\n      type: Daily\n  notificationRules: []\n  tags: {}\n`,\n});\n```\n```python\nimport pulumi\nimport pulumi_harness as harness\n\nexample = harness.platform.ManualFreeze(\"example\",\n    identifier=\"identifier\",\n    org_id=\"orgIdentifier\",\n    project_id=\"projectIdentifier\",\n    account_id=\"accountIdentifier\",\n    yaml=\"\"\"freeze:\n  name: freezeName\n  identifier: identifier\n  entityConfigs:\n    - name: r1\n      entities:\n        - filterType: All\n          type: Org\n        - filterType: All\n          type: Project\n        - filterType: All\n          type: Service\n        - filterType: All\n          type: EnvType\n  status: Disabled\n  description: hi\n  windows:\n  - timeZone: Asia/Calcutta\n    startTime: 2023-05-03 04:16 PM\n    duration: 30m\n    recurrence:\n      type: Daily\n  notificationRules: []\n  tags: {}\n\"\"\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Harness = Pulumi.Harness;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new Harness.Platform.ManualFreeze(\"example\", new()\n    {\n        Identifier = \"identifier\",\n        OrgId = \"orgIdentifier\",\n        ProjectId = \"projectIdentifier\",\n        AccountId = \"accountIdentifier\",\n        Yaml = @\"freeze:\n  name: freezeName\n  identifier: identifier\n  entityConfigs:\n    - name: r1\n      entities:\n        - filterType: All\n          type: Org\n        - filterType: All\n          type: Project\n        - filterType: All\n          type: Service\n        - filterType: All\n          type: EnvType\n  status: Disabled\n  description: hi\n  windows:\n  - timeZone: Asia/Calcutta\n    startTime: 2023-05-03 04:16 PM\n    duration: 30m\n    recurrence:\n      type: Daily\n  notificationRules: []\n  tags: {}\n\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-harness/sdk/go/harness/platform\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := platform.NewManualFreeze(ctx, \"example\", \u0026platform.ManualFreezeArgs{\n\t\t\tIdentifier: pulumi.String(\"identifier\"),\n\t\t\tOrgId:      pulumi.String(\"orgIdentifier\"),\n\t\t\tProjectId:  pulumi.String(\"projectIdentifier\"),\n\t\t\tAccountId:  pulumi.String(\"accountIdentifier\"),\n\t\t\tYaml: pulumi.String(`freeze:\n  name: freezeName\n  identifier: identifier\n  entityConfigs:\n    - name: r1\n      entities:\n        - filterType: All\n          type: Org\n        - filterType: All\n          type: Project\n        - filterType: All\n          type: Service\n        - filterType: All\n          type: EnvType\n  status: Disabled\n  description: hi\n  windows:\n  - timeZone: Asia/Calcutta\n    startTime: 2023-05-03 04:16 PM\n    duration: 30m\n    recurrence:\n      type: Daily\n  notificationRules: []\n  tags: {}\n`),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    harness = {\n      source = \"pulumi/harness\"\n    }\n  }\n}\n\nresource \"harness_platform_manual_freeze\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  identifier = \"identifier\"\n  org_id     = \"orgIdentifier\"\n  project_id = \"projectIdentifier\"\n  account_id = \"accountIdentifier\"\n  yaml       = \u003c\u003c-EOT\nfreeze:\n  name: freezeName\n  identifier: identifier\n  entityConfigs:\n    - name: r1\n      entities:\n        - filterType: All\n          type: Org\n        - filterType: All\n          type: Project\n        - filterType: All\n          type: Service\n        - filterType: All\n          type: EnvType\n  status: Disabled\n  description: hi\n  windows:\n  - timeZone: Asia/Calcutta\n    startTime: 2023-05-03 04:16 PM\n    duration: 30m\n    recurrence:\n      type: Daily\n  notificationRules: []\n  tags: {}\nEOT\n\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.harness.platform.ManualFreeze;\nimport com.pulumi.harness.platform.ManualFreezeArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new ManualFreeze(\"example\", ManualFreezeArgs.builder()\n            .identifier(\"identifier\")\n            .orgId(\"orgIdentifier\")\n            .projectId(\"projectIdentifier\")\n            .accountId(\"accountIdentifier\")\n            .yaml(\"\"\"\nfreeze:\n  name: freezeName\n  identifier: identifier\n  entityConfigs:\n    - name: r1\n      entities:\n        - filterType: All\n          type: Org\n        - filterType: All\n          type: Project\n        - filterType: All\n          type: Service\n        - filterType: All\n          type: EnvType\n  status: Disabled\n  description: hi\n  windows:\n  - timeZone: Asia/Calcutta\n    startTime: 2023-05-03 04:16 PM\n    duration: 30m\n    recurrence:\n      type: Daily\n  notificationRules: []\n  tags: {}\n            \"\"\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: harness:platform:ManualFreeze\n    properties:\n      identifier: identifier\n      orgId: orgIdentifier\n      projectId: projectIdentifier\n      accountId: accountIdentifier\n      yaml: |\n        freeze:\n          name: freezeName\n          identifier: identifier\n          entityConfigs:\n            - name: r1\n              entities:\n                - filterType: All\n                  type: Org\n                - filterType: All\n                  type: Project\n                - filterType: All\n                  type: Service\n                - filterType: All\n                  type: EnvType\n          status: Disabled\n          description: hi\n          windows:\n          - timeZone: Asia/Calcutta\n            startTime: 2023-05-03 04:16 PM\n            duration: 30m\n            recurrence:\n              type: Daily\n          notificationRules: []\n          tags: {}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nImport an account level freeze\n\n```sh\n$ pulumi import harness:platform/manualFreeze:ManualFreeze example \u003cfreeze_id\u003e\n```\n\nImport an organization level freeze\n\n```sh\n$ pulumi import harness:platform/manualFreeze:ManualFreeze example \u003corg_id\u003e/\u003cfreeze_id\u003e\n```\n\nImport project level freeze\n\n```sh\n$ pulumi import harness:platform/manualFreeze:ManualFreeze example \u003corg_id\u003e/\u003cproject_id\u003e/\u003cfreeze_id\u003e\n```\n\n",
             "properties": {
@@ -95593,7 +96539,11 @@
                 },
                 "repoIdentifier": {
                     "type": "string",
-                    "description": "Repo identifier of the repository.\n"
+                    "description": "Repo identifier of the repository. Omit to manage a rule at the org or project scope.\n"
+                },
+                "repoTarget": {
+                    "$ref": "#/types/harness:platform/RepoRuleBranchRepoTarget:RepoRuleBranchRepoTarget",
+                    "description": "Repositories to which an org or project rule applies.\n"
                 },
                 "state": {
                     "type": "string",
@@ -95614,7 +96564,6 @@
                 "createdBy",
                 "identifier",
                 "policies",
-                "repoIdentifier",
                 "state",
                 "updated",
                 "updatedBy"
@@ -95659,7 +96608,12 @@
                 },
                 "repoIdentifier": {
                     "type": "string",
-                    "description": "Repo identifier of the repository.\n"
+                    "description": "Repo identifier of the repository. Omit to manage a rule at the org or project scope.\n",
+                    "willReplaceOnChanges": true
+                },
+                "repoTarget": {
+                    "$ref": "#/types/harness:platform/RepoRuleBranchRepoTarget:RepoRuleBranchRepoTarget",
+                    "description": "Repositories to which an org or project rule applies.\n"
                 },
                 "state": {
                     "type": "string",
@@ -95670,7 +96624,6 @@
                 "bypasses",
                 "identifier",
                 "policies",
-                "repoIdentifier",
                 "state"
             ],
             "stateInputs": {
@@ -95723,7 +96676,12 @@
                     },
                     "repoIdentifier": {
                         "type": "string",
-                        "description": "Repo identifier of the repository.\n"
+                        "description": "Repo identifier of the repository. Omit to manage a rule at the org or project scope.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "repoTarget": {
+                        "$ref": "#/types/harness:platform/RepoRuleBranchRepoTarget:RepoRuleBranchRepoTarget",
+                        "description": "Repositories to which an org or project rule applies.\n"
                     },
                     "state": {
                         "type": "string",
@@ -98239,6 +99197,407 @@
                             "type": "string"
                         },
                         "description": "Tags to associate with the resource.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "harness:platform/ssoLdap:SsoLdap": {
+            "description": "Resource for managing account-level LDAP SSO settings via the NextGen LDAP APIs. Requires the `PL_ENABLE_NG_LDAP_SETTINGS` feature flag to be enabled on the account. Exactly one LDAP configuration exists per account.\n\nThe Terraform resource ID is the account ID. The API requires a non-null identifier in the request body and never generates one server-side; when \u003cspan pulumi-lang-nodejs=\"`identifier`\" pulumi-lang-dotnet=\"`Identifier`\" pulumi-lang-go=\"`identifier`\" pulumi-lang-python=\"`identifier`\" pulumi-lang-yaml=\"`identifier`\" pulumi-lang-java=\"`identifier`\" pulumi-lang-hcl=\"`identifier`\"\u003e`identifier`\u003c/span\u003e is not configured it is derived from \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e (trimmed, spaces replaced with underscores), and it is immutable afterwards. If \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e contains special characters, set \u003cspan pulumi-lang-nodejs=\"`identifier`\" pulumi-lang-dotnet=\"`Identifier`\" pulumi-lang-go=\"`identifier`\" pulumi-lang-python=\"`identifier`\" pulumi-lang-yaml=\"`identifier`\" pulumi-lang-java=\"`identifier`\" pulumi-lang-hcl=\"`identifier`\"\u003e`identifier`\u003c/span\u003e explicitly. Destroying this resource deletes the LDAP configuration in Harness; as in the UI, deletion is rejected while user groups are linked to the configuration.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as harness from \"@pulumi/harness\";\n\nconst config = new pulumi.Config();\n// Password of the LDAP bind user.\nconst ldapBindPassword = config.require(\"ldapBindPassword\");\n// Manage the account-level LDAP SSO configuration of a Harness account via the\n// NextGen LDAP APIs. Requires the PL_ENABLE_NG_LDAP_SETTINGS feature flag to be\n// enabled on the account. Exactly one LDAP configuration exists per account.\n// The bind password is referenced via an account-level Harness secret.\nconst ldapBindPasswordSecretText = new harness.platform.SecretText(\"ldap_bind_password\", {\n    identifier: \"ldap_bind_password\",\n    name: \"ldap_bind_password\",\n    description: \"Password of the LDAP bind user\",\n    tags: [],\n    secretManagerIdentifier: \"harnessSecretManager\",\n    valueType: \"Inline\",\n    value: ldapBindPassword,\n});\nconst example = new harness.platform.SsoLdap(\"example\", {\n    connectionSettings: {\n        host: \"ldap.example.com\",\n        port: 636,\n        sslEnabled: true,\n        bindDn: \"cn=admin,dc=example,dc=com\",\n        secretRefPath: pulumi.interpolate`account.${ldapBindPasswordSecretText.identifier}`,\n    },\n    groupSettings: {\n        baseDn: \"ou=groups,dc=example,dc=com\",\n        searchFilter: \"(objectClass=group)\",\n    },\n    userSettings: [{\n        baseDn: \"ou=users,dc=example,dc=com\",\n        searchFilter: \"(objectClass=person)\",\n    }],\n    name: \"Example LDAP\",\n    cronExpression: \"0 0 */1 ? * * *\",\n    disabled: false,\n});\n```\n```python\nimport pulumi\nimport pulumi_harness as harness\n\nconfig = pulumi.Config()\n# Password of the LDAP bind user.\nldap_bind_password = config.require(\"ldapBindPassword\")\n# Manage the account-level LDAP SSO configuration of a Harness account via the\n# NextGen LDAP APIs. Requires the PL_ENABLE_NG_LDAP_SETTINGS feature flag to be\n# enabled on the account. Exactly one LDAP configuration exists per account.\n# The bind password is referenced via an account-level Harness secret.\nldap_bind_password_secret_text = harness.platform.SecretText(\"ldap_bind_password\",\n    identifier=\"ldap_bind_password\",\n    name=\"ldap_bind_password\",\n    description=\"Password of the LDAP bind user\",\n    tags=[],\n    secret_manager_identifier=\"harnessSecretManager\",\n    value_type=\"Inline\",\n    value=ldap_bind_password)\nexample = harness.platform.SsoLdap(\"example\",\n    connection_settings={\n        \"host\": \"ldap.example.com\",\n        \"port\": 636,\n        \"ssl_enabled\": True,\n        \"bind_dn\": \"cn=admin,dc=example,dc=com\",\n        \"secret_ref_path\": ldap_bind_password_secret_text.identifier.apply(lambda identifier: f\"account.{identifier}\"),\n    },\n    group_settings={\n        \"base_dn\": \"ou=groups,dc=example,dc=com\",\n        \"search_filter\": \"(objectClass=group)\",\n    },\n    user_settings=[{\n        \"base_dn\": \"ou=users,dc=example,dc=com\",\n        \"search_filter\": \"(objectClass=person)\",\n    }],\n    name=\"Example LDAP\",\n    cron_expression=\"0 0 */1 ? * * *\",\n    disabled=False)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Harness = Pulumi.Harness;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var config = new Config();\n    // Password of the LDAP bind user.\n    var ldapBindPassword = config.Require(\"ldapBindPassword\");\n    // Manage the account-level LDAP SSO configuration of a Harness account via the\n    // NextGen LDAP APIs. Requires the PL_ENABLE_NG_LDAP_SETTINGS feature flag to be\n    // enabled on the account. Exactly one LDAP configuration exists per account.\n    // The bind password is referenced via an account-level Harness secret.\n    var ldapBindPasswordSecretText = new Harness.Platform.SecretText(\"ldap_bind_password\", new()\n    {\n        Identifier = \"ldap_bind_password\",\n        Name = \"ldap_bind_password\",\n        Description = \"Password of the LDAP bind user\",\n        Tags = new() {},\n        SecretManagerIdentifier = \"harnessSecretManager\",\n        ValueType = \"Inline\",\n        Value = ldapBindPassword,\n    });\n\n    var example = new Harness.Platform.SsoLdap(\"example\", new()\n    {\n        ConnectionSettings = new Harness.Platform.Inputs.SsoLdapConnectionSettingsArgs\n        {\n            Host = \"ldap.example.com\",\n            Port = 636,\n            SslEnabled = true,\n            BindDn = \"cn=admin,dc=example,dc=com\",\n            SecretRefPath = ldapBindPasswordSecretText.Identifier.Apply(identifier =\u003e $\"account.{identifier}\"),\n        },\n        GroupSettings = new Harness.Platform.Inputs.SsoLdapGroupSettingsArgs\n        {\n            BaseDn = \"ou=groups,dc=example,dc=com\",\n            SearchFilter = \"(objectClass=group)\",\n        },\n        UserSettings = new[]\n        {\n            new Harness.Platform.Inputs.SsoLdapUserSettingArgs\n            {\n                BaseDn = \"ou=users,dc=example,dc=com\",\n                SearchFilter = \"(objectClass=person)\",\n            },\n        },\n        Name = \"Example LDAP\",\n        CronExpression = \"0 0 */1 ? * * *\",\n        Disabled = false,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"fmt\"\n\n\t\"github.com/pulumi/pulumi-harness/sdk/go/harness/platform\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tcfg := config.New(ctx, \"\")\n\t\t// Password of the LDAP bind user.\n\t\tldapBindPassword := cfg.Require(\"ldapBindPassword\")\n\t\t// Manage the account-level LDAP SSO configuration of a Harness account via the\n\t\t// NextGen LDAP APIs. Requires the PL_ENABLE_NG_LDAP_SETTINGS feature flag to be\n\t\t// enabled on the account. Exactly one LDAP configuration exists per account.\n\t\t// The bind password is referenced via an account-level Harness secret.\n\t\tldapBindPasswordSecretText, err := platform.NewSecretText(ctx, \"ldap_bind_password\", \u0026platform.SecretTextArgs{\n\t\t\tIdentifier:              pulumi.String(\"ldap_bind_password\"),\n\t\t\tName:                    pulumi.String(\"ldap_bind_password\"),\n\t\t\tDescription:             pulumi.String(\"Password of the LDAP bind user\"),\n\t\t\tTags:                    pulumi.StringArray{},\n\t\t\tSecretManagerIdentifier: pulumi.String(\"harnessSecretManager\"),\n\t\t\tValueType:               pulumi.String(\"Inline\"),\n\t\t\tValue:                   pulumi.String(ldapBindPassword),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = platform.NewSsoLdap(ctx, \"example\", \u0026platform.SsoLdapArgs{\n\t\t\tConnectionSettings: \u0026platform.SsoLdapConnectionSettingsArgs{\n\t\t\t\tHost:       pulumi.String(\"ldap.example.com\"),\n\t\t\t\tPort:       pulumi.Int(636),\n\t\t\t\tSslEnabled: pulumi.Bool(true),\n\t\t\t\tBindDn:     pulumi.String(\"cn=admin,dc=example,dc=com\"),\n\t\t\t\tSecretRefPath: ldapBindPasswordSecretText.Identifier.ApplyT(func(identifier string) (string, error) {\n\t\t\t\t\treturn fmt.Sprintf(\"account.%v\", identifier), nil\n\t\t\t\t}).(pulumi.StringOutput),\n\t\t\t},\n\t\t\tGroupSettings: \u0026platform.SsoLdapGroupSettingsArgs{\n\t\t\t\tBaseDn:       pulumi.String(\"ou=groups,dc=example,dc=com\"),\n\t\t\t\tSearchFilter: pulumi.String(\"(objectClass=group)\"),\n\t\t\t},\n\t\t\tUserSettings: platform.SsoLdapUserSettingArray{\n\t\t\t\t\u0026platform.SsoLdapUserSettingArgs{\n\t\t\t\t\tBaseDn:       pulumi.String(\"ou=users,dc=example,dc=com\"),\n\t\t\t\t\tSearchFilter: pulumi.String(\"(objectClass=person)\"),\n\t\t\t\t},\n\t\t\t},\n\t\t\tName:           pulumi.String(\"Example LDAP\"),\n\t\t\tCronExpression: pulumi.String(\"0 0 */1 ? * * *\"),\n\t\t\tDisabled:       pulumi.Bool(false),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    harness = {\n      source = \"pulumi/harness\"\n    }\n  }\n}\n\n# Manage the account-level LDAP SSO configuration of a Harness account via the\n# NextGen LDAP APIs. Requires the PL_ENABLE_NG_LDAP_SETTINGS feature flag to be\n# enabled on the account. Exactly one LDAP configuration exists per account.\n# The bind password is referenced via an account-level Harness secret.\nresource \"harness_platform_secret_text\" \"ldap_bind_password\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  identifier                = \"ldap_bind_password\"\n  name                      = \"ldap_bind_password\"\n  description               = \"Password of the LDAP bind user\"\n  tags                      = []\n  secret_manager_identifier = \"harnessSecretManager\"\n  value_type                = \"Inline\"\n  value                     = var.ldapBindPassword\n}\nresource \"harness_platform_sso_ldap\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  connection_settings {\n    host            = \"ldap.example.com\"\n    port            = 636\n    ssl_enabled     = true\n    bind_dn         = \"cn=admin,dc=example,dc=com\"\n    secret_ref_path =\"account.${harness_platform_secret_text.ldap_bind_password.identifier}\"\n  }\n  group_settings {\n    base_dn       = \"ou=groups,dc=example,dc=com\"\n    search_filter = \"(objectClass=group)\"\n  }\n  user_settings {\n    base_dn       = \"ou=users,dc=example,dc=com\"\n    search_filter = \"(objectClass=person)\"\n  }\n  name            = \"Example LDAP\"\n  cron_expression = \"0 0 */1 ? * * *\"\n  disabled        = false\n}\nvariable \"ldapBindPassword\" {\n  type        = string\n  description = \"Password of the LDAP bind user.\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.harness.platform.SecretText;\nimport com.pulumi.harness.platform.SecretTextArgs;\nimport com.pulumi.harness.platform.SsoLdap;\nimport com.pulumi.harness.platform.SsoLdapArgs;\nimport com.pulumi.harness.platform.inputs.SsoLdapConnectionSettingsArgs;\nimport com.pulumi.harness.platform.inputs.SsoLdapGroupSettingsArgs;\nimport com.pulumi.harness.platform.inputs.SsoLdapUserSettingArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var config = ctx.config();\n        final var ldapBindPassword = config.require(\"ldapBindPassword\");\n        // Manage the account-level LDAP SSO configuration of a Harness account via the\n        // NextGen LDAP APIs. Requires the PL_ENABLE_NG_LDAP_SETTINGS feature flag to be\n        // enabled on the account. Exactly one LDAP configuration exists per account.\n        // The bind password is referenced via an account-level Harness secret.\n        var ldapBindPasswordSecretText = new SecretText(\"ldapBindPasswordSecretText\", SecretTextArgs.builder()\n            .identifier(\"ldap_bind_password\")\n            .name(\"ldap_bind_password\")\n            .description(\"Password of the LDAP bind user\")\n            .tags()\n            .secretManagerIdentifier(\"harnessSecretManager\")\n            .valueType(\"Inline\")\n            .value(ldapBindPassword)\n            .build());\n\n        var example = new SsoLdap(\"example\", SsoLdapArgs.builder()\n            .connectionSettings(SsoLdapConnectionSettingsArgs.builder()\n                .host(\"ldap.example.com\")\n                .port(636)\n                .sslEnabled(true)\n                .bindDn(\"cn=admin,dc=example,dc=com\")\n                .secretRefPath(ldapBindPasswordSecretText.identifier().applyValue(_identifier -\u003e String.format(\"account.%s\", _identifier)))\n                .build())\n            .groupSettings(SsoLdapGroupSettingsArgs.builder()\n                .baseDn(\"ou=groups,dc=example,dc=com\")\n                .searchFilter(\"(objectClass=group)\")\n                .build())\n            .userSettings(SsoLdapUserSettingArgs.builder()\n                .baseDn(\"ou=users,dc=example,dc=com\")\n                .searchFilter(\"(objectClass=person)\")\n                .build())\n            .name(\"Example LDAP\")\n            .cronExpression(\"0 0 */1 ? * * *\")\n            .disabled(false)\n            .build());\n\n    }\n}\n```\n```yaml\nconfiguration:\n  ldapBindPassword:\n    type: string\nresources:\n  # Manage the account-level LDAP SSO configuration of a Harness account via the\n  # NextGen LDAP APIs. Requires the PL_ENABLE_NG_LDAP_SETTINGS feature flag to be\n  # enabled on the account. Exactly one LDAP configuration exists per account.\n\n  # The bind password is referenced via an account-level Harness secret.\n  ldapBindPasswordSecretText:\n    type: harness:platform:SecretText\n    name: ldap_bind_password\n    properties:\n      identifier: ldap_bind_password\n      name: ldap_bind_password\n      description: Password of the LDAP bind user\n      tags: []\n      secretManagerIdentifier: harnessSecretManager\n      valueType: Inline\n      value: ${ldapBindPassword}\n  example:\n    type: harness:platform:SsoLdap\n    properties:\n      connectionSettings:\n        host: ldap.example.com\n        port: 636\n        sslEnabled: true\n        bindDn: cn=admin,dc=example,dc=com\n        secretRefPath: account.${ldapBindPasswordSecretText.identifier}\n      groupSettings:\n        baseDn: ou=groups,dc=example,dc=com\n        searchFilter: (objectClass=group)\n      userSettings:\n        - baseDn: ou=users,dc=example,dc=com\n          searchFilter: (objectClass=person)\n      name: Example LDAP\n      cronExpression: 0 0 */1 ? * * *\n      disabled: false\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nImport the account-level LDAP SSO settings using the account ID\n(exactly one LDAP configuration exists per account).\n\n```sh\n$ pulumi import harness:platform/ssoLdap:SsoLdap example \u003caccount_id\u003e\n```\n\n",
+            "properties": {
+                "connectionSettings": {
+                    "$ref": "#/types/harness:platform/SsoLdapConnectionSettings:SsoLdapConnectionSettings",
+                    "description": "LDAP connection settings.\n"
+                },
+                "cronExpression": {
+                    "type": "string",
+                    "description": "Cron expression for periodic synchronization of user groups from the LDAP directory.\n"
+                },
+                "disabled": {
+                    "type": "boolean",
+                    "description": "Whether the LDAP SSO configuration is disabled. LDAP sync and LDAP login do not run while disabled.\n"
+                },
+                "groupSettings": {
+                    "$ref": "#/types/harness:platform/SsoLdapGroupSettings:SsoLdapGroupSettings",
+                    "description": "LDAP group query settings. When omitted, an empty group query list is sent, matching the direct API behavior for accounts without group synchronization (the API accepts \"no group query\" only as an empty list).\n"
+                },
+                "identifier": {
+                    "type": "string",
+                    "description": "Identifier of the LDAP SSO configuration. Immutable once created. When not set, it is derived from \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e (leading/trailing whitespace trimmed, spaces replaced with underscores) — the same convention the Harness backend uses when migrating legacy LDAP configurations to the NextGen store. If \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e contains special characters (anything other than letters, digits, spaces and underscores), set \u003cspan pulumi-lang-nodejs=\"`identifier`\" pulumi-lang-dotnet=\"`Identifier`\" pulumi-lang-go=\"`identifier`\" pulumi-lang-python=\"`identifier`\" pulumi-lang-yaml=\"`identifier`\" pulumi-lang-java=\"`identifier`\" pulumi-lang-hcl=\"`identifier`\"\u003e`identifier`\u003c/span\u003e explicitly to control the stored value.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the LDAP SSO configuration. When \u003cspan pulumi-lang-nodejs=\"`identifier`\" pulumi-lang-dotnet=\"`Identifier`\" pulumi-lang-go=\"`identifier`\" pulumi-lang-python=\"`identifier`\" pulumi-lang-yaml=\"`identifier`\" pulumi-lang-java=\"`identifier`\" pulumi-lang-hcl=\"`identifier`\"\u003e`identifier`\u003c/span\u003e is not set, the identifier is derived from the name used at create time.\n"
+                },
+                "url": {
+                    "type": "string",
+                    "description": "URL of the LDAP server (e.g. `ldaps://ldap.example.com:636`). Stored as-is; the server does not derive it.\n"
+                },
+                "userSettings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/harness:platform/SsoLdapUserSetting:SsoLdapUserSetting"
+                    },
+                    "description": "LDAP user query settings. At least one block is required.\n"
+                }
+            },
+            "required": [
+                "connectionSettings",
+                "identifier",
+                "name",
+                "url",
+                "userSettings"
+            ],
+            "inputProperties": {
+                "connectionSettings": {
+                    "$ref": "#/types/harness:platform/SsoLdapConnectionSettings:SsoLdapConnectionSettings",
+                    "description": "LDAP connection settings.\n"
+                },
+                "cronExpression": {
+                    "type": "string",
+                    "description": "Cron expression for periodic synchronization of user groups from the LDAP directory.\n"
+                },
+                "disabled": {
+                    "type": "boolean",
+                    "description": "Whether the LDAP SSO configuration is disabled. LDAP sync and LDAP login do not run while disabled.\n"
+                },
+                "groupSettings": {
+                    "$ref": "#/types/harness:platform/SsoLdapGroupSettings:SsoLdapGroupSettings",
+                    "description": "LDAP group query settings. When omitted, an empty group query list is sent, matching the direct API behavior for accounts without group synchronization (the API accepts \"no group query\" only as an empty list).\n"
+                },
+                "identifier": {
+                    "type": "string",
+                    "description": "Identifier of the LDAP SSO configuration. Immutable once created. When not set, it is derived from \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e (leading/trailing whitespace trimmed, spaces replaced with underscores) — the same convention the Harness backend uses when migrating legacy LDAP configurations to the NextGen store. If \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e contains special characters (anything other than letters, digits, spaces and underscores), set \u003cspan pulumi-lang-nodejs=\"`identifier`\" pulumi-lang-dotnet=\"`Identifier`\" pulumi-lang-go=\"`identifier`\" pulumi-lang-python=\"`identifier`\" pulumi-lang-yaml=\"`identifier`\" pulumi-lang-java=\"`identifier`\" pulumi-lang-hcl=\"`identifier`\"\u003e`identifier`\u003c/span\u003e explicitly to control the stored value.\n",
+                    "willReplaceOnChanges": true
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the LDAP SSO configuration. When \u003cspan pulumi-lang-nodejs=\"`identifier`\" pulumi-lang-dotnet=\"`Identifier`\" pulumi-lang-go=\"`identifier`\" pulumi-lang-python=\"`identifier`\" pulumi-lang-yaml=\"`identifier`\" pulumi-lang-java=\"`identifier`\" pulumi-lang-hcl=\"`identifier`\"\u003e`identifier`\u003c/span\u003e is not set, the identifier is derived from the name used at create time.\n"
+                },
+                "url": {
+                    "type": "string",
+                    "description": "URL of the LDAP server (e.g. `ldaps://ldap.example.com:636`). Stored as-is; the server does not derive it.\n"
+                },
+                "userSettings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/harness:platform/SsoLdapUserSetting:SsoLdapUserSetting"
+                    },
+                    "description": "LDAP user query settings. At least one block is required.\n"
+                }
+            },
+            "requiredInputs": [
+                "connectionSettings",
+                "userSettings"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering SsoLdap resources.\n",
+                "properties": {
+                    "connectionSettings": {
+                        "$ref": "#/types/harness:platform/SsoLdapConnectionSettings:SsoLdapConnectionSettings",
+                        "description": "LDAP connection settings.\n"
+                    },
+                    "cronExpression": {
+                        "type": "string",
+                        "description": "Cron expression for periodic synchronization of user groups from the LDAP directory.\n"
+                    },
+                    "disabled": {
+                        "type": "boolean",
+                        "description": "Whether the LDAP SSO configuration is disabled. LDAP sync and LDAP login do not run while disabled.\n"
+                    },
+                    "groupSettings": {
+                        "$ref": "#/types/harness:platform/SsoLdapGroupSettings:SsoLdapGroupSettings",
+                        "description": "LDAP group query settings. When omitted, an empty group query list is sent, matching the direct API behavior for accounts without group synchronization (the API accepts \"no group query\" only as an empty list).\n"
+                    },
+                    "identifier": {
+                        "type": "string",
+                        "description": "Identifier of the LDAP SSO configuration. Immutable once created. When not set, it is derived from \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e (leading/trailing whitespace trimmed, spaces replaced with underscores) — the same convention the Harness backend uses when migrating legacy LDAP configurations to the NextGen store. If \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e contains special characters (anything other than letters, digits, spaces and underscores), set \u003cspan pulumi-lang-nodejs=\"`identifier`\" pulumi-lang-dotnet=\"`Identifier`\" pulumi-lang-go=\"`identifier`\" pulumi-lang-python=\"`identifier`\" pulumi-lang-yaml=\"`identifier`\" pulumi-lang-java=\"`identifier`\" pulumi-lang-hcl=\"`identifier`\"\u003e`identifier`\u003c/span\u003e explicitly to control the stored value.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the LDAP SSO configuration. When \u003cspan pulumi-lang-nodejs=\"`identifier`\" pulumi-lang-dotnet=\"`Identifier`\" pulumi-lang-go=\"`identifier`\" pulumi-lang-python=\"`identifier`\" pulumi-lang-yaml=\"`identifier`\" pulumi-lang-java=\"`identifier`\" pulumi-lang-hcl=\"`identifier`\"\u003e`identifier`\u003c/span\u003e is not set, the identifier is derived from the name used at create time.\n"
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "URL of the LDAP server (e.g. `ldaps://ldap.example.com:636`). Stored as-is; the server does not derive it.\n"
+                    },
+                    "userSettings": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/harness:platform/SsoLdapUserSetting:SsoLdapUserSetting"
+                        },
+                        "description": "LDAP user query settings. At least one block is required.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "harness:platform/ssoOauth:SsoOauth": {
+            "description": "Resource for managing the OAuth SSO configuration of a Harness account, i.e. the set of OAuth providers users are allowed to sign in with. Destroying this resource removes the OAuth mechanism from the account; it fails while the account's authentication mechanism is OAUTH, so switch the login mechanism first. Note: this resource only configures the allowed OAuth providers. Enabling OAuth as the account's login mechanism (equivalent to the OAuth toggle in the UI) is managed separately via the account authentication settings.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as harness from \"@pulumi/harness\";\n\n// Manage the OAuth SSO configuration of a Harness account.\n// This is a singleton resource: one instance per Harness account.\n// Note: this only configures the allowed OAuth providers; enabling OAuth as the\n// account's login mechanism is managed separately via account authentication settings.\nconst example = new harness.platform.SsoOauth(\"example\", {allowedProviders: [\n    \"GOOGLE\",\n    \"GITHUB\",\n    \"AZURE\",\n]});\n```\n```python\nimport pulumi\nimport pulumi_harness as harness\n\n# Manage the OAuth SSO configuration of a Harness account.\n# This is a singleton resource: one instance per Harness account.\n# Note: this only configures the allowed OAuth providers; enabling OAuth as the\n# account's login mechanism is managed separately via account authentication settings.\nexample = harness.platform.SsoOauth(\"example\", allowed_providers=[\n    \"GOOGLE\",\n    \"GITHUB\",\n    \"AZURE\",\n])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Harness = Pulumi.Harness;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    // Manage the OAuth SSO configuration of a Harness account.\n    // This is a singleton resource: one instance per Harness account.\n    // Note: this only configures the allowed OAuth providers; enabling OAuth as the\n    // account's login mechanism is managed separately via account authentication settings.\n    var example = new Harness.Platform.SsoOauth(\"example\", new()\n    {\n        AllowedProviders = new[]\n        {\n            \"GOOGLE\",\n            \"GITHUB\",\n            \"AZURE\",\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-harness/sdk/go/harness/platform\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t// Manage the OAuth SSO configuration of a Harness account.\n\t\t// This is a singleton resource: one instance per Harness account.\n\t\t// Note: this only configures the allowed OAuth providers; enabling OAuth as the\n\t\t// account's login mechanism is managed separately via account authentication settings.\n\t\t_, err := platform.NewSsoOauth(ctx, \"example\", \u0026platform.SsoOauthArgs{\n\t\t\tAllowedProviders: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"GOOGLE\"),\n\t\t\t\tpulumi.String(\"GITHUB\"),\n\t\t\t\tpulumi.String(\"AZURE\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    harness = {\n      source = \"pulumi/harness\"\n    }\n  }\n}\n\n# Manage the OAuth SSO configuration of a Harness account.\n# This is a singleton resource: one instance per Harness account.\n# Note: this only configures the allowed OAuth providers; enabling OAuth as the\n# account's login mechanism is managed separately via account authentication settings.\nresource \"harness_platform_sso_oauth\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  allowed_providers = [\"GOOGLE\", \"GITHUB\", \"AZURE\"]\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.harness.platform.SsoOauth;\nimport com.pulumi.harness.platform.SsoOauthArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        // Manage the OAuth SSO configuration of a Harness account.\n        // This is a singleton resource: one instance per Harness account.\n        // Note: this only configures the allowed OAuth providers; enabling OAuth as the\n        // account's login mechanism is managed separately via account authentication settings.\n        var example = new SsoOauth(\"example\", SsoOauthArgs.builder()\n            .allowedProviders(            \n                \"GOOGLE\",\n                \"GITHUB\",\n                \"AZURE\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  # Manage the OAuth SSO configuration of a Harness account.\n  # This is a singleton resource: one instance per Harness account.\n  # Note: this only configures the allowed OAuth providers; enabling OAuth as the\n  # account's login mechanism is managed separately via account authentication settings.\n  example:\n    type: harness:platform:SsoOauth\n    properties:\n      allowedProviders:\n        - GOOGLE\n        - GITHUB\n        - AZURE\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nImport the OAuth SSO configuration using the account id\n\n```sh\n$ pulumi import harness:platform/ssoOauth:SsoOauth example \u003caccount_id\u003e\n```\n\n",
+            "properties": {
+                "allowedProviders": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "OAuth providers users are allowed to sign in with. Valid values: `AZURE`, `BITBUCKET`, `GITHUB`, `GITLAB`, `GOOGLE`, `LINKEDIN`.\n"
+                },
+                "filter": {
+                    "type": "string",
+                    "description": "Filter applied to the available OAuth providers.\n"
+                }
+            },
+            "required": [
+                "allowedProviders",
+                "filter"
+            ],
+            "inputProperties": {
+                "allowedProviders": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "OAuth providers users are allowed to sign in with. Valid values: `AZURE`, `BITBUCKET`, `GITHUB`, `GITLAB`, `GOOGLE`, `LINKEDIN`.\n"
+                },
+                "filter": {
+                    "type": "string",
+                    "description": "Filter applied to the available OAuth providers.\n"
+                }
+            },
+            "requiredInputs": [
+                "allowedProviders"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering SsoOauth resources.\n",
+                "properties": {
+                    "allowedProviders": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "OAuth providers users are allowed to sign in with. Valid values: `AZURE`, `BITBUCKET`, `GITHUB`, `GITLAB`, `GOOGLE`, `LINKEDIN`.\n"
+                    },
+                    "filter": {
+                        "type": "string",
+                        "description": "Filter applied to the available OAuth providers.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "harness:platform/ssoSaml:SsoSaml": {
+            "description": "Resource for managing a SAML SSO configuration of a Harness account. Multiple SAML configurations are supported per account (requires the `PL_ENABLE_MULTIPLE_IDP_SUPPORT` feature flag on the account). The Azure client secret, when used, is the raw client secret value of the Azure AD app registration; Harness stores it encrypted in the account's default secret manager. Destroying this resource deletes the SAML configuration in Harness; as in the UI, deletion is rejected while user groups are linked to the configuration, and when no remaining SAML configuration has login enabled, Harness switches the account's authentication mechanism back to username/password. Note that \u003cspan pulumi-lang-nodejs=\"`authenticationEnabled`\" pulumi-lang-dotnet=\"`AuthenticationEnabled`\" pulumi-lang-go=\"`authenticationEnabled`\" pulumi-lang-python=\"`authentication_enabled`\" pulumi-lang-yaml=\"`authenticationEnabled`\" pulumi-lang-java=\"`authenticationEnabled`\" pulumi-lang-hcl=\"`authentication_enabled`\"\u003e`authenticationEnabled`\u003c/span\u003e only allows login via this configuration; it does not select SAML as the account's authentication mechanism. Switching the account's authentication mechanism is a separate setting (in the Harness UI, the \"Login via SAML\" option) and is not managed by this resource.\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nImport a SAML SSO configuration using its identifier (samlSSOId)\n\n```sh\n$ pulumi import harness:platform/ssoSaml:SsoSaml example \u003csaml_sso_identifier\u003e\n```\n\n",
+            "properties": {
+                "authenticationEnabled": {
+                    "type": "boolean",
+                    "description": "Whether login via this SAML configuration is enabled. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e when creating a configuration; when omitted on update, the value stored in Harness is kept.\n"
+                },
+                "authorizationEnabled": {
+                    "type": "boolean",
+                    "description": "Whether group-based authorization is enabled. Derived by Harness from the presence of \u003cspan pulumi-lang-nodejs=\"`groupMembershipAttr`\" pulumi-lang-dotnet=\"`GroupMembershipAttr`\" pulumi-lang-go=\"`groupMembershipAttr`\" pulumi-lang-python=\"`group_membership_attr`\" pulumi-lang-yaml=\"`groupMembershipAttr`\" pulumi-lang-java=\"`groupMembershipAttr`\" pulumi-lang-hcl=\"`group_membership_attr`\"\u003e`groupMembershipAttr`\u003c/span\u003e.\n"
+                },
+                "clientId": {
+                    "type": "string",
+                    "description": "Optional clientId for Azure SSO. Must be set together with \u003cspan pulumi-lang-nodejs=\"`clientSecret`\" pulumi-lang-dotnet=\"`ClientSecret`\" pulumi-lang-go=\"`clientSecret`\" pulumi-lang-python=\"`client_secret`\" pulumi-lang-yaml=\"`clientSecret`\" pulumi-lang-java=\"`clientSecret`\" pulumi-lang-hcl=\"`client_secret`\"\u003e`clientSecret`\u003c/span\u003e. On update, when only the clientId is known (e.g. after import), the stored client secret is preserved, mirroring the Harness UI behavior.\n"
+                },
+                "clientSecret": {
+                    "type": "string",
+                    "description": "Optional client secret value of the Azure AD app registration used for Azure SSO group resolution. This is the raw secret value, not a reference to a Harness secret; Harness stores it encrypted in the account's default secret manager. Must be set together with \u003cspan pulumi-lang-nodejs=\"`clientId`\" pulumi-lang-dotnet=\"`ClientId`\" pulumi-lang-go=\"`clientId`\" pulumi-lang-python=\"`client_id`\" pulumi-lang-yaml=\"`clientId`\" pulumi-lang-java=\"`clientId`\" pulumi-lang-hcl=\"`client_id`\"\u003e`clientId`\u003c/span\u003e. Not returned by the read API; the configured value is kept in state. After import, leave this unset to keep the secret stored in Harness.\n",
+                    "secret": true
+                },
+                "displayName": {
+                    "type": "string",
+                    "description": "Display name of the SAML SSO configuration.\n"
+                },
+                "entityIdentifier": {
+                    "type": "string",
+                    "description": "Entity identifier of the SAML service provider. When not set, Harness uses its default service provider entity identifier. As with the API and the UI, removing it from the configuration clears it, reverting to the Harness default.\n"
+                },
+                "friendlySamlName": {
+                    "type": "string",
+                    "description": "Friendly name of the app on the SAML SSO provider end in Harness.\n"
+                },
+                "groupMembershipAttr": {
+                    "type": "string",
+                    "description": "Attribute in the SAML assertion containing the user's group memberships. Setting this enables group-based authorization. When omitted, the value stored in Harness is kept.\n"
+                },
+                "identifier": {
+                    "type": "string",
+                    "description": "Unique identifier of the SAML SSO configuration, generated by Harness.\n"
+                },
+                "jitEnabled": {
+                    "type": "boolean",
+                    "description": "Whether Just in time user provisioning is enabled. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e when creating a configuration; when omitted on update, the value stored in Harness is kept.\n"
+                },
+                "jitValidationKey": {
+                    "type": "string",
+                    "description": "Optional key to match in the SAML assertion for Just in time user provisioning. When omitted, the value stored in Harness is kept.\n"
+                },
+                "jitValidationValue": {
+                    "type": "string",
+                    "description": "Optional value to match in the SAML assertion for Just in time user provisioning. When omitted, the value stored in Harness is kept.\n"
+                },
+                "logoutUrl": {
+                    "type": "string",
+                    "description": "Logout URL of the SAML identity provider. When omitted, the value stored in Harness is kept.\n"
+                },
+                "metadataXml": {
+                    "type": "string",
+                    "description": "SAML IdP metadata XML. Required when creating a SAML SSO configuration. When set, it is re-sent on every update; when unset (e.g. after import), updates keep the metadata already stored in Harness, mirroring the direct API behavior. Not returned by the read API; the configured value is kept in state.\n",
+                    "secret": true
+                },
+                "origin": {
+                    "type": "string",
+                    "description": "Origin URL derived from the uploaded SAML metadata.\n"
+                },
+                "samlProviderType": {
+                    "type": "string",
+                    "description": "SAML provider type. Valid values: `AZURE`, `OKTA`, `ONELOGIN`, `OTHER` (case-insensitive). Defaults to `OTHER` when not set.\n"
+                }
+            },
+            "required": [
+                "authenticationEnabled",
+                "authorizationEnabled",
+                "clientId",
+                "displayName",
+                "friendlySamlName",
+                "groupMembershipAttr",
+                "identifier",
+                "jitEnabled",
+                "jitValidationKey",
+                "jitValidationValue",
+                "logoutUrl",
+                "origin",
+                "samlProviderType"
+            ],
+            "inputProperties": {
+                "authenticationEnabled": {
+                    "type": "boolean",
+                    "description": "Whether login via this SAML configuration is enabled. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e when creating a configuration; when omitted on update, the value stored in Harness is kept.\n"
+                },
+                "clientId": {
+                    "type": "string",
+                    "description": "Optional clientId for Azure SSO. Must be set together with \u003cspan pulumi-lang-nodejs=\"`clientSecret`\" pulumi-lang-dotnet=\"`ClientSecret`\" pulumi-lang-go=\"`clientSecret`\" pulumi-lang-python=\"`client_secret`\" pulumi-lang-yaml=\"`clientSecret`\" pulumi-lang-java=\"`clientSecret`\" pulumi-lang-hcl=\"`client_secret`\"\u003e`clientSecret`\u003c/span\u003e. On update, when only the clientId is known (e.g. after import), the stored client secret is preserved, mirroring the Harness UI behavior.\n"
+                },
+                "clientSecret": {
+                    "type": "string",
+                    "description": "Optional client secret value of the Azure AD app registration used for Azure SSO group resolution. This is the raw secret value, not a reference to a Harness secret; Harness stores it encrypted in the account's default secret manager. Must be set together with \u003cspan pulumi-lang-nodejs=\"`clientId`\" pulumi-lang-dotnet=\"`ClientId`\" pulumi-lang-go=\"`clientId`\" pulumi-lang-python=\"`client_id`\" pulumi-lang-yaml=\"`clientId`\" pulumi-lang-java=\"`clientId`\" pulumi-lang-hcl=\"`client_id`\"\u003e`clientId`\u003c/span\u003e. Not returned by the read API; the configured value is kept in state. After import, leave this unset to keep the secret stored in Harness.\n",
+                    "secret": true
+                },
+                "displayName": {
+                    "type": "string",
+                    "description": "Display name of the SAML SSO configuration.\n"
+                },
+                "entityIdentifier": {
+                    "type": "string",
+                    "description": "Entity identifier of the SAML service provider. When not set, Harness uses its default service provider entity identifier. As with the API and the UI, removing it from the configuration clears it, reverting to the Harness default.\n"
+                },
+                "friendlySamlName": {
+                    "type": "string",
+                    "description": "Friendly name of the app on the SAML SSO provider end in Harness.\n"
+                },
+                "groupMembershipAttr": {
+                    "type": "string",
+                    "description": "Attribute in the SAML assertion containing the user's group memberships. Setting this enables group-based authorization. When omitted, the value stored in Harness is kept.\n"
+                },
+                "jitEnabled": {
+                    "type": "boolean",
+                    "description": "Whether Just in time user provisioning is enabled. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e when creating a configuration; when omitted on update, the value stored in Harness is kept.\n"
+                },
+                "jitValidationKey": {
+                    "type": "string",
+                    "description": "Optional key to match in the SAML assertion for Just in time user provisioning. When omitted, the value stored in Harness is kept.\n"
+                },
+                "jitValidationValue": {
+                    "type": "string",
+                    "description": "Optional value to match in the SAML assertion for Just in time user provisioning. When omitted, the value stored in Harness is kept.\n"
+                },
+                "logoutUrl": {
+                    "type": "string",
+                    "description": "Logout URL of the SAML identity provider. When omitted, the value stored in Harness is kept.\n"
+                },
+                "metadataXml": {
+                    "type": "string",
+                    "description": "SAML IdP metadata XML. Required when creating a SAML SSO configuration. When set, it is re-sent on every update; when unset (e.g. after import), updates keep the metadata already stored in Harness, mirroring the direct API behavior. Not returned by the read API; the configured value is kept in state.\n",
+                    "secret": true
+                },
+                "samlProviderType": {
+                    "type": "string",
+                    "description": "SAML provider type. Valid values: `AZURE`, `OKTA`, `ONELOGIN`, `OTHER` (case-insensitive). Defaults to `OTHER` when not set.\n"
+                }
+            },
+            "requiredInputs": [
+                "displayName"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering SsoSaml resources.\n",
+                "properties": {
+                    "authenticationEnabled": {
+                        "type": "boolean",
+                        "description": "Whether login via this SAML configuration is enabled. Defaults to \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e when creating a configuration; when omitted on update, the value stored in Harness is kept.\n"
+                    },
+                    "authorizationEnabled": {
+                        "type": "boolean",
+                        "description": "Whether group-based authorization is enabled. Derived by Harness from the presence of \u003cspan pulumi-lang-nodejs=\"`groupMembershipAttr`\" pulumi-lang-dotnet=\"`GroupMembershipAttr`\" pulumi-lang-go=\"`groupMembershipAttr`\" pulumi-lang-python=\"`group_membership_attr`\" pulumi-lang-yaml=\"`groupMembershipAttr`\" pulumi-lang-java=\"`groupMembershipAttr`\" pulumi-lang-hcl=\"`group_membership_attr`\"\u003e`groupMembershipAttr`\u003c/span\u003e.\n"
+                    },
+                    "clientId": {
+                        "type": "string",
+                        "description": "Optional clientId for Azure SSO. Must be set together with \u003cspan pulumi-lang-nodejs=\"`clientSecret`\" pulumi-lang-dotnet=\"`ClientSecret`\" pulumi-lang-go=\"`clientSecret`\" pulumi-lang-python=\"`client_secret`\" pulumi-lang-yaml=\"`clientSecret`\" pulumi-lang-java=\"`clientSecret`\" pulumi-lang-hcl=\"`client_secret`\"\u003e`clientSecret`\u003c/span\u003e. On update, when only the clientId is known (e.g. after import), the stored client secret is preserved, mirroring the Harness UI behavior.\n"
+                    },
+                    "clientSecret": {
+                        "type": "string",
+                        "description": "Optional client secret value of the Azure AD app registration used for Azure SSO group resolution. This is the raw secret value, not a reference to a Harness secret; Harness stores it encrypted in the account's default secret manager. Must be set together with \u003cspan pulumi-lang-nodejs=\"`clientId`\" pulumi-lang-dotnet=\"`ClientId`\" pulumi-lang-go=\"`clientId`\" pulumi-lang-python=\"`client_id`\" pulumi-lang-yaml=\"`clientId`\" pulumi-lang-java=\"`clientId`\" pulumi-lang-hcl=\"`client_id`\"\u003e`clientId`\u003c/span\u003e. Not returned by the read API; the configured value is kept in state. After import, leave this unset to keep the secret stored in Harness.\n",
+                        "secret": true
+                    },
+                    "displayName": {
+                        "type": "string",
+                        "description": "Display name of the SAML SSO configuration.\n"
+                    },
+                    "entityIdentifier": {
+                        "type": "string",
+                        "description": "Entity identifier of the SAML service provider. When not set, Harness uses its default service provider entity identifier. As with the API and the UI, removing it from the configuration clears it, reverting to the Harness default.\n"
+                    },
+                    "friendlySamlName": {
+                        "type": "string",
+                        "description": "Friendly name of the app on the SAML SSO provider end in Harness.\n"
+                    },
+                    "groupMembershipAttr": {
+                        "type": "string",
+                        "description": "Attribute in the SAML assertion containing the user's group memberships. Setting this enables group-based authorization. When omitted, the value stored in Harness is kept.\n"
+                    },
+                    "identifier": {
+                        "type": "string",
+                        "description": "Unique identifier of the SAML SSO configuration, generated by Harness.\n"
+                    },
+                    "jitEnabled": {
+                        "type": "boolean",
+                        "description": "Whether Just in time user provisioning is enabled. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e when creating a configuration; when omitted on update, the value stored in Harness is kept.\n"
+                    },
+                    "jitValidationKey": {
+                        "type": "string",
+                        "description": "Optional key to match in the SAML assertion for Just in time user provisioning. When omitted, the value stored in Harness is kept.\n"
+                    },
+                    "jitValidationValue": {
+                        "type": "string",
+                        "description": "Optional value to match in the SAML assertion for Just in time user provisioning. When omitted, the value stored in Harness is kept.\n"
+                    },
+                    "logoutUrl": {
+                        "type": "string",
+                        "description": "Logout URL of the SAML identity provider. When omitted, the value stored in Harness is kept.\n"
+                    },
+                    "metadataXml": {
+                        "type": "string",
+                        "description": "SAML IdP metadata XML. Required when creating a SAML SSO configuration. When set, it is re-sent on every update; when unset (e.g. after import), updates keep the metadata already stored in Harness, mirroring the direct API behavior. Not returned by the read API; the configured value is kept in state.\n",
+                        "secret": true
+                    },
+                    "origin": {
+                        "type": "string",
+                        "description": "Origin URL derived from the uploaded SAML metadata.\n"
+                    },
+                    "samlProviderType": {
+                        "type": "string",
+                        "description": "SAML provider type. Valid values: `AZURE`, `OKTA`, `ONELOGIN`, `OTHER` (case-insensitive). Defaults to `OTHER` when not set.\n"
                     }
                 },
                 "type": "object"
@@ -108288,6 +109647,55 @@
                 "type": "object"
             }
         },
+        "harness:platform/getAuthenticationSettings:getAuthenticationSettings": {
+            "description": "Data source for retrieving the account level authentication settings.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as harness from \"@pulumi/harness\";\n\nconst example = harness.platform.getAuthenticationSettings({});\n```\n```python\nimport pulumi\nimport pulumi_harness as harness\n\nexample = harness.platform.get_authentication_settings()\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Harness = Pulumi.Harness;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = Harness.Platform.GetAuthenticationSettings.Invoke();\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-harness/sdk/go/harness/platform\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := platform.LookupAuthenticationSettings(ctx, map[string]interface{}{}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    harness = {\n      source = \"pulumi/harness\"\n    }\n  }\n}\n\ndata \"harness_platform_authentication_settings\" \"example\" {\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.harness.platform.PlatformFunctions;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var example = PlatformFunctions.getAuthenticationSettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);\n\n    }\n}\n```\n```yaml\nvariables:\n  example:\n    fn::invoke:\n      function: harness:platform:getAuthenticationSettings\n      arguments: {}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "outputs": {
+                "description": "A collection of values returned by getAuthenticationSettings.\n",
+                "properties": {
+                    "absoluteSessionTimeoutMinutes": {
+                        "description": "Users are logged out after this many minutes regardless of activity.\n",
+                        "type": "integer"
+                    },
+                    "authenticationMechanism": {
+                        "description": "Authentication mechanism configured for the account. One of `USER_PASSWORD`, `SAML`, `LDAP`, `OAUTH`, `OIDC`.\n",
+                        "type": "string"
+                    },
+                    "id": {
+                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "type": "string"
+                    },
+                    "publicAccessEnabled": {
+                        "description": "Whether public access is enabled for the account.\n",
+                        "type": "boolean"
+                    },
+                    "sessionTimeoutMinutes": {
+                        "description": "Users are logged out after this many minutes of inactivity.\n",
+                        "type": "integer"
+                    },
+                    "twoFactorEnabled": {
+                        "description": "Whether two-factor authentication is enforced for all users in the account.\n",
+                        "type": "boolean"
+                    },
+                    "whitelistedDomains": {
+                        "description": "List of whitelisted domains for the account.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "absoluteSessionTimeoutMinutes",
+                    "authenticationMechanism",
+                    "publicAccessEnabled",
+                    "sessionTimeoutMinutes",
+                    "twoFactorEnabled",
+                    "whitelistedDomains",
+                    "id"
+                ],
+                "type": "object"
+            }
+        },
         "harness:platform/getAwsCCConnector:getAwsCCConnector": {
             "description": "Datasource for looking up an AWS Cloud Cost connector.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as harness from \"@pulumi/harness\";\n\nconst example = harness.platform.getAwsCCConnector({\n    identifier: \"identifier\",\n});\n```\n```python\nimport pulumi\nimport pulumi_harness as harness\n\nexample = harness.platform.get_aws_cc_connector(identifier=\"identifier\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Harness = Pulumi.Harness;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = Harness.Platform.GetAwsCCConnector.Invoke(new()\n    {\n        Identifier = \"identifier\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-harness/sdk/go/harness/platform\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := platform.LookupAwsCCConnector(ctx, \u0026platform.LookupAwsCCConnectorArgs{\n\t\t\tIdentifier: \"identifier\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    harness = {\n      source = \"pulumi/harness\"\n    }\n  }\n}\n\ndata \"harness_platform_aws_c_c_connector\" \"example\" {\n  identifier = \"identifier\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.harness.platform.PlatformFunctions;\nimport com.pulumi.harness.platform.inputs.GetAwsCCConnectorArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var example = PlatformFunctions.getAwsCCConnector(GetAwsCCConnectorArgs.builder()\n            .identifier(\"identifier\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  example:\n    fn::invoke:\n      function: harness:platform:getAwsCCConnector\n      arguments:\n        identifier: identifier\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
             "inputs": {
@@ -115067,6 +116475,95 @@
                 "type": "object"
             }
         },
+        "harness:platform/getIacmWorkspaceDriftConfig:getIacmWorkspaceDriftConfig": {
+            "description": "Data source for retrieving IaCM workspace-level drift detection configuration.\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getIacmWorkspaceDriftConfig.\n",
+                "properties": {
+                    "orgId": {
+                        "type": "string",
+                        "description": "Organization identifier where the project resides.\n"
+                    },
+                    "projectId": {
+                        "type": "string",
+                        "description": "Project identifier where the workspace resides.\n"
+                    },
+                    "provisionerType": {
+                        "type": "string",
+                        "description": "Provisioner type to retrieve drift configuration for (terraform, opentofu, terragrunt, awscdk).\n"
+                    },
+                    "workspaceId": {
+                        "type": "string",
+                        "description": "Workspace identifier to retrieve drift configuration for.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "orgId",
+                    "projectId",
+                    "provisionerType",
+                    "workspaceId"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getIacmWorkspaceDriftConfig.\n",
+                "properties": {
+                    "enabled": {
+                        "description": "Whether workspace-level drift automation is currently enabled.\n",
+                        "type": "boolean"
+                    },
+                    "id": {
+                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "type": "string"
+                    },
+                    "orgId": {
+                        "description": "Organization identifier where the project resides.\n",
+                        "type": "string"
+                    },
+                    "pipelineId": {
+                        "description": "Pipeline configured for drift detection.\n",
+                        "type": "string"
+                    },
+                    "projectId": {
+                        "description": "Project identifier where the workspace resides.\n",
+                        "type": "string"
+                    },
+                    "provisionerType": {
+                        "description": "Provisioner type to retrieve drift configuration for (terraform, opentofu, terragrunt, awscdk).\n",
+                        "type": "string"
+                    },
+                    "runEvery": {
+                        "description": "Repeat interval — run drift detection every N units.\n",
+                        "type": "integer"
+                    },
+                    "runEveryUnit": {
+                        "description": "Unit for the\u003cspan pulumi-lang-nodejs=\" runEvery \" pulumi-lang-dotnet=\" RunEvery \" pulumi-lang-go=\" runEvery \" pulumi-lang-python=\" run_every \" pulumi-lang-yaml=\" runEvery \" pulumi-lang-java=\" runEvery \" pulumi-lang-hcl=\" run_every \"\u003e runEvery \u003c/span\u003einterval. Valid values: seconds (1–59), minutes (1–59), hours (1–24), days (1–31).\n",
+                        "type": "string"
+                    },
+                    "triggerId": {
+                        "description": "Generated trigger identifier assigned by the backend when drift is enabled.\n",
+                        "type": "string"
+                    },
+                    "workspaceId": {
+                        "description": "Workspace identifier to retrieve drift configuration for.\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "enabled",
+                    "orgId",
+                    "pipelineId",
+                    "projectId",
+                    "provisionerType",
+                    "runEvery",
+                    "runEveryUnit",
+                    "triggerId",
+                    "workspaceId",
+                    "id"
+                ],
+                "type": "object"
+            }
+        },
         "harness:platform/getIdpCatalogEntity:getIdpCatalogEntity": {
             "description": "Data source for retrieving Harness catalog entities.\n",
             "inputs": {
@@ -117535,6 +119032,59 @@
                 "type": "object"
             }
         },
+        "harness:platform/getLoginSettings:getLoginSettings": {
+            "description": "Data source for retrieving the login settings of a Harness account.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as harness from \"@pulumi/harness\";\n\nconst example = harness.platform.getLoginSettings({});\n```\n```python\nimport pulumi\nimport pulumi_harness as harness\n\nexample = harness.platform.get_login_settings()\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Harness = Pulumi.Harness;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = Harness.Platform.GetLoginSettings.Invoke();\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-harness/sdk/go/harness/platform\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := platform.LookupLoginSettings(ctx, map[string]interface{}{}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    harness = {\n      source = \"pulumi/harness\"\n    }\n  }\n}\n\ndata \"harness_platform_login_settings\" \"example\" {\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.harness.platform.PlatformFunctions;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var example = PlatformFunctions.getLoginSettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);\n\n    }\n}\n```\n```yaml\nvariables:\n  example:\n    fn::invoke:\n      function: harness:platform:getLoginSettings\n      arguments: {}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "outputs": {
+                "description": "A collection of values returned by getLoginSettings.\n",
+                "properties": {
+                    "id": {
+                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "type": "string"
+                    },
+                    "lastUpdatedAt": {
+                        "description": "Epoch timestamp (milliseconds) of the last update to the login settings (server-managed).\n",
+                        "type": "integer"
+                    },
+                    "lastUpdatedBies": {
+                        "description": "User who last updated the login settings, as returned by the API. Empty until the settings have been updated at least once.\n",
+                        "items": {
+                            "$ref": "#/types/harness:platform/getLoginSettingsLastUpdatedBy:getLoginSettingsLastUpdatedBy"
+                        },
+                        "type": "array"
+                    },
+                    "passwordExpirationPolicies": {
+                        "description": "Password expiration policy of the account.\n",
+                        "items": {
+                            "$ref": "#/types/harness:platform/getLoginSettingsPasswordExpirationPolicy:getLoginSettingsPasswordExpirationPolicy"
+                        },
+                        "type": "array"
+                    },
+                    "passwordStrengthPolicies": {
+                        "description": "Password strength policy of the account.\n",
+                        "items": {
+                            "$ref": "#/types/harness:platform/getLoginSettingsPasswordStrengthPolicy:getLoginSettingsPasswordStrengthPolicy"
+                        },
+                        "type": "array"
+                    },
+                    "userLockoutPolicies": {
+                        "description": "User lockout policy of the account.\n",
+                        "items": {
+                            "$ref": "#/types/harness:platform/getLoginSettingsUserLockoutPolicy:getLoginSettingsUserLockoutPolicy"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "lastUpdatedAt",
+                    "lastUpdatedBies",
+                    "passwordExpirationPolicies",
+                    "passwordStrengthPolicies",
+                    "userLockoutPolicies",
+                    "id"
+                ],
+                "type": "object"
+            }
+        },
         "harness:platform/getManualFreeze:getManualFreeze": {
             "description": "DataSource for deployment freeze in harness.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as harness from \"@pulumi/harness\";\n\nconst example = harness.platform.getPipeline({\n    identifier: \"identifier\",\n    orgId: \"org_id\",\n    projectId: \"project_id\",\n    accountId: \"account_id\",\n});\n```\n```python\nimport pulumi\nimport pulumi_harness as harness\n\nexample = harness.platform.get_pipeline(identifier=\"identifier\",\n    org_id=\"org_id\",\n    project_id=\"project_id\",\n    account_id=\"account_id\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Harness = Pulumi.Harness;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = Harness.Platform.GetPipeline.Invoke(new()\n    {\n        Identifier = \"identifier\",\n        OrgId = \"org_id\",\n        ProjectId = \"project_id\",\n        AccountId = \"account_id\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-harness/sdk/go/harness/platform\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := platform.LookupPipeline(ctx, \u0026platform.LookupPipelineArgs{\n\t\t\tIdentifier: pulumi.StringRef(\"identifier\"),\n\t\t\tOrgId:      \"org_id\",\n\t\t\tProjectId:  \"project_id\",\n\t\t\tAccountId:  \"account_id\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    harness = {\n      source = \"pulumi/harness\"\n    }\n  }\n}\n\ndata \"harness_platform_pipeline\" \"example\" {\n  identifier = \"identifier\"\n  org_id     = \"org_id\"\n  project_id = \"project_id\"\n  account_id = \"account_id\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.harness.platform.PlatformFunctions;\nimport com.pulumi.harness.platform.inputs.GetPipelineArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var example = PlatformFunctions.getPipeline(GetPipelineArgs.builder()\n            .identifier(\"identifier\")\n            .orgId(\"org_id\")\n            .projectId(\"project_id\")\n            .accountId(\"account_id\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  example:\n    fn::invoke:\n      function: harness:platform:getPipeline\n      arguments:\n        identifier: identifier\n        orgId: org_id\n        projectId: project_id\n        accountId: account_id\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
             "inputs": {
@@ -119287,7 +120837,12 @@
                     },
                     "repoIdentifier": {
                         "type": "string",
-                        "description": "Repo identifier of the repository.\n"
+                        "description": "Repo identifier of the repository. Omit to manage a rule at the org or project scope.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "repoTarget": {
+                        "$ref": "#/types/harness:platform/getRepoRuleBranchRepoTarget:getRepoRuleBranchRepoTarget",
+                        "description": "Repositories to which an org or project rule applies.\n"
                     },
                     "state": {
                         "type": "string",
@@ -119299,7 +120854,6 @@
                     "bypasses",
                     "identifier",
                     "policies",
-                    "repoIdentifier",
                     "state"
                 ]
             },
@@ -119356,8 +120910,12 @@
                         "type": "string"
                     },
                     "repoIdentifier": {
-                        "description": "Repo identifier of the repository.\n",
+                        "description": "Repo identifier of the repository. Omit to manage a rule at the org or project scope.\n",
                         "type": "string"
+                    },
+                    "repoTarget": {
+                        "$ref": "#/types/harness:platform/getRepoRuleBranchRepoTarget:getRepoRuleBranchRepoTarget",
+                        "description": "Repositories to which an org or project rule applies.\n"
                     },
                     "state": {
                         "description": "State of the rule (active, disable, monitor).\n",
@@ -119378,7 +120936,6 @@
                     "createdBy",
                     "identifier",
                     "policies",
-                    "repoIdentifier",
                     "state",
                     "updated",
                     "updatedBy",
@@ -120884,6 +122441,199 @@
                     "identifier",
                     "permanentTokens",
                     "tags",
+                    "id"
+                ],
+                "type": "object"
+            }
+        },
+        "harness:platform/getSsoLdap:getSsoLdap": {
+            "description": "Data source for retrieving the account-level LDAP SSO settings via the NextGen LDAP APIs. Requires the `PL_ENABLE_NG_LDAP_SETTINGS` feature flag to be enabled on the account.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as harness from \"@pulumi/harness\";\n\n// Read the account-level LDAP SSO configuration of a Harness account.\n// Exactly one LDAP configuration exists per account, so no arguments are needed.\nconst example = harness.platform.getSsoLdap({});\n```\n```python\nimport pulumi\nimport pulumi_harness as harness\n\n# Read the account-level LDAP SSO configuration of a Harness account.\n# Exactly one LDAP configuration exists per account, so no arguments are needed.\nexample = harness.platform.get_sso_ldap()\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Harness = Pulumi.Harness;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    // Read the account-level LDAP SSO configuration of a Harness account.\n    // Exactly one LDAP configuration exists per account, so no arguments are needed.\n    var example = Harness.Platform.GetSsoLdap.Invoke();\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-harness/sdk/go/harness/platform\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t// Read the account-level LDAP SSO configuration of a Harness account.\n\t\t// Exactly one LDAP configuration exists per account, so no arguments are needed.\n\t\t_, err := platform.LookupSsoLdap(ctx, map[string]interface{}{}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    harness = {\n      source = \"pulumi/harness\"\n    }\n  }\n}\n\ndata \"harness_platform_sso_ldap\" \"example\" {\n}\n\n# Read the account-level LDAP SSO configuration of a Harness account.\n# Exactly one LDAP configuration exists per account, so no arguments are needed.\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.harness.platform.PlatformFunctions;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        // Read the account-level LDAP SSO configuration of a Harness account.\n        // Exactly one LDAP configuration exists per account, so no arguments are needed.\n        final var example = PlatformFunctions.getSsoLdap(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);\n\n    }\n}\n```\n```yaml\nvariables:\n  # Read the account-level LDAP SSO configuration of a Harness account.\n  # Exactly one LDAP configuration exists per account, so no arguments are needed.\n  example:\n    fn::invoke:\n      function: harness:platform:getSsoLdap\n      arguments: {}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "outputs": {
+                "description": "A collection of values returned by getSsoLdap.\n",
+                "properties": {
+                    "connectionSettings": {
+                        "description": "LDAP connection settings.\n",
+                        "items": {
+                            "$ref": "#/types/harness:platform/getSsoLdapConnectionSetting:getSsoLdapConnectionSetting"
+                        },
+                        "type": "array"
+                    },
+                    "cronExpression": {
+                        "description": "Cron expression for periodic synchronization of user groups from the LDAP directory.\n",
+                        "type": "string"
+                    },
+                    "disabled": {
+                        "description": "Whether the LDAP SSO configuration is disabled.\n",
+                        "type": "boolean"
+                    },
+                    "groupSettings": {
+                        "description": "LDAP group query settings.\n",
+                        "items": {
+                            "$ref": "#/types/harness:platform/getSsoLdapGroupSetting:getSsoLdapGroupSetting"
+                        },
+                        "type": "array"
+                    },
+                    "id": {
+                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "type": "string"
+                    },
+                    "identifier": {
+                        "description": "Identifier of the LDAP SSO configuration.\n",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "Name of the LDAP SSO configuration.\n",
+                        "type": "string"
+                    },
+                    "url": {
+                        "description": "URL of the LDAP server.\n",
+                        "type": "string"
+                    },
+                    "userSettings": {
+                        "description": "LDAP user query settings.\n",
+                        "items": {
+                            "$ref": "#/types/harness:platform/getSsoLdapUserSetting:getSsoLdapUserSetting"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "connectionSettings",
+                    "cronExpression",
+                    "disabled",
+                    "groupSettings",
+                    "identifier",
+                    "name",
+                    "url",
+                    "userSettings",
+                    "id"
+                ],
+                "type": "object"
+            }
+        },
+        "harness:platform/getSsoOauth:getSsoOauth": {
+            "description": "Data source for retrieving the OAuth SSO configuration of a Harness account.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as harness from \"@pulumi/harness\";\n\nconst example = harness.platform.getSsoOauth({});\n```\n```python\nimport pulumi\nimport pulumi_harness as harness\n\nexample = harness.platform.get_sso_oauth()\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Harness = Pulumi.Harness;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = Harness.Platform.GetSsoOauth.Invoke();\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-harness/sdk/go/harness/platform\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := platform.LookupSsoOauth(ctx, map[string]interface{}{}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    harness = {\n      source = \"pulumi/harness\"\n    }\n  }\n}\n\ndata \"harness_platform_sso_oauth\" \"example\" {\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.harness.platform.PlatformFunctions;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var example = PlatformFunctions.getSsoOauth(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);\n\n    }\n}\n```\n```yaml\nvariables:\n  example:\n    fn::invoke:\n      function: harness:platform:getSsoOauth\n      arguments: {}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "outputs": {
+                "description": "A collection of values returned by getSsoOauth.\n",
+                "properties": {
+                    "allowedProviders": {
+                        "description": "OAuth providers users are allowed to sign in with.\n",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "filter": {
+                        "description": "Filter applied to the available OAuth providers.\n",
+                        "type": "string"
+                    },
+                    "id": {
+                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "allowedProviders",
+                    "filter",
+                    "id"
+                ],
+                "type": "object"
+            }
+        },
+        "harness:platform/getSsoSaml:getSsoSaml": {
+            "description": "Data source for retrieving a SAML SSO configuration of a Harness account. The SAML metadata XML and the Azure client secret are not returned by the API.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as harness from \"@pulumi/harness\";\n\nconst example = harness.platform.getSsoSaml({\n    identifier: \"\u003csaml_sso_identifier\u003e\",\n});\n```\n```python\nimport pulumi\nimport pulumi_harness as harness\n\nexample = harness.platform.get_sso_saml(identifier=\"\u003csaml_sso_identifier\u003e\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Harness = Pulumi.Harness;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = Harness.Platform.GetSsoSaml.Invoke(new()\n    {\n        Identifier = \"\u003csaml_sso_identifier\u003e\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-harness/sdk/go/harness/platform\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := platform.LookupSsoSaml(ctx, \u0026platform.LookupSsoSamlArgs{\n\t\t\tIdentifier: \"\u003csaml_sso_identifier\u003e\",\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    harness = {\n      source = \"pulumi/harness\"\n    }\n  }\n}\n\ndata \"harness_platform_sso_saml\" \"example\" {\n  identifier = \"\u003csaml_sso_identifier\u003e\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.harness.platform.PlatformFunctions;\nimport com.pulumi.harness.platform.inputs.GetSsoSamlArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var example = PlatformFunctions.getSsoSaml(GetSsoSamlArgs.builder()\n            .identifier(\"\u003csaml_sso_identifier\u003e\")\n            .build());\n\n    }\n}\n```\n```yaml\nvariables:\n  example:\n    fn::invoke:\n      function: harness:platform:getSsoSaml\n      arguments:\n        identifier: \u003csaml_sso_identifier\u003e\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getSsoSaml.\n",
+                "properties": {
+                    "identifier": {
+                        "type": "string",
+                        "description": "Unique identifier of the SAML SSO configuration.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "identifier"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getSsoSaml.\n",
+                "properties": {
+                    "authenticationEnabled": {
+                        "description": "Whether login via this SAML configuration is enabled.\n",
+                        "type": "boolean"
+                    },
+                    "authorizationEnabled": {
+                        "description": "Whether group-based authorization is enabled.\n",
+                        "type": "boolean"
+                    },
+                    "clientId": {
+                        "description": "Optional clientId for Azure SSO.\n",
+                        "type": "string"
+                    },
+                    "displayName": {
+                        "description": "Display name of the SAML SSO configuration.\n",
+                        "type": "string"
+                    },
+                    "entityIdentifier": {
+                        "description": "Entity identifier of the SAML service provider.\n",
+                        "type": "string"
+                    },
+                    "friendlySamlName": {
+                        "description": "Friendly name of the app on the SAML SSO provider end in Harness.\n",
+                        "type": "string"
+                    },
+                    "groupMembershipAttr": {
+                        "description": "Attribute in the SAML assertion containing the user's group memberships.\n",
+                        "type": "string"
+                    },
+                    "id": {
+                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "type": "string"
+                    },
+                    "identifier": {
+                        "description": "Unique identifier of the SAML SSO configuration.\n",
+                        "type": "string"
+                    },
+                    "jitEnabled": {
+                        "description": "Whether Just in time user provisioning is enabled.\n",
+                        "type": "boolean"
+                    },
+                    "jitValidationKey": {
+                        "description": "Optional key to match in the SAML assertion for Just in time user provisioning.\n",
+                        "type": "string"
+                    },
+                    "jitValidationValue": {
+                        "description": "Optional value to match in the SAML assertion for Just in time user provisioning.\n",
+                        "type": "string"
+                    },
+                    "logoutUrl": {
+                        "description": "Logout URL of the SAML identity provider.\n",
+                        "type": "string"
+                    },
+                    "origin": {
+                        "description": "Origin URL derived from the uploaded SAML metadata.\n",
+                        "type": "string"
+                    },
+                    "samlProviderType": {
+                        "description": "SAML provider type.\n",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "authenticationEnabled",
+                    "authorizationEnabled",
+                    "clientId",
+                    "displayName",
+                    "entityIdentifier",
+                    "friendlySamlName",
+                    "groupMembershipAttr",
+                    "identifier",
+                    "jitEnabled",
+                    "jitValidationKey",
+                    "jitValidationValue",
+                    "logoutUrl",
+                    "origin",
+                    "samlProviderType",
                     "id"
                 ],
                 "type": "object"
