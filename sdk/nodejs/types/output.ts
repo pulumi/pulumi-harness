@@ -12139,6 +12139,86 @@ export namespace platform {
         usernameRef: string;
     }
 
+    export interface GetLoginSettingsLastUpdatedBy {
+        /**
+         * Email of the user.
+         */
+        email: string;
+        /**
+         * Identifier of the user in the external identity provider, when applicable.
+         */
+        externalUserId: string;
+        /**
+         * Name of the user.
+         */
+        name: string;
+        /**
+         * Unique identifier of the user.
+         */
+        uuid: string;
+    }
+
+    export interface GetLoginSettingsPasswordExpirationPolicy {
+        /**
+         * Number of days before a password expires.
+         */
+        daysBeforePasswordExpires: number;
+        /**
+         * Number of days before expiration the user is notified.
+         */
+        daysBeforeUserNotifiedOfPasswordExpiration: number;
+        /**
+         * Whether the password expiration policy is enabled.
+         */
+        enabled: boolean;
+    }
+
+    export interface GetLoginSettingsPasswordStrengthPolicy {
+        /**
+         * Whether the password strength policy is enabled.
+         */
+        enabled: boolean;
+        /**
+         * Minimum number of characters required in a password.
+         */
+        minNumberOfCharacters: number;
+        /**
+         * Minimum number of digits required in a password.
+         */
+        minNumberOfDigits: number;
+        /**
+         * Minimum number of lowercase characters required in a password.
+         */
+        minNumberOfLowercaseCharacters: number;
+        /**
+         * Minimum number of special characters required in a password.
+         */
+        minNumberOfSpecialCharacters: number;
+        /**
+         * Minimum number of uppercase characters required in a password.
+         */
+        minNumberOfUppercaseCharacters: number;
+    }
+
+    export interface GetLoginSettingsUserLockoutPolicy {
+        /**
+         * Whether the lockout policy is enabled.
+         */
+        enableLockoutPolicy: boolean;
+        /**
+         * Lockout period in hours.
+         */
+        lockoutPeriod: number;
+        /**
+         * Whether the user is notified about the lockout.
+         */
+        notifyUser: boolean;
+        /**
+         * Number of failed login attempts before a user is locked out.
+         */
+        numberOfFailedAttemptsBeforeLockout: number;
+    }
+
     export interface GetManualFreezeCurrentOrUpcomingWindow {
         /**
          * End time of the freeze window
@@ -12582,6 +12662,39 @@ export namespace platform {
          * Selected status checks must pass before a pull request can be merged.
          */
         requireStatusChecks?: string[];
+    }
+
+    export interface GetRepoRuleBranchRepoTarget {
+        /**
+         * Repositories to exclude from the rule.
+         */
+        exclude?: outputs.platform.GetRepoRuleBranchRepoTargetExclude;
+        /**
+         * Repositories to include in the rule.
+         */
+        include?: outputs.platform.GetRepoRuleBranchRepoTargetInclude;
+    }
+
+    export interface GetRepoRuleBranchRepoTargetExclude {
+        /**
+         * Numeric repository IDs.
+         */
+        ids?: number[];
+        /**
+         * Globstar repository name patterns.
+         */
+        patterns?: string[];
+    }
+
+    export interface GetRepoRuleBranchRepoTargetInclude {
+        /**
+         * Numeric repository IDs.
+         */
+        ids?: number[];
+        /**
+         * Globstar repository name patterns.
+         */
+        patterns?: string[];
     }
 
     export interface GetRepoSource {
@@ -13076,6 +13189,111 @@ export namespace platform {
          * Reference to the Harness secret containing the spot account id. To reference a secret at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a secret at the account scope, prefix 'account` to the expression: account.{identifier}.
          */
         spotAccountIdRef: string;
+    }
+
+    export interface GetSsoLdapConnectionSetting {
+        /**
+         * Distinguished name used to bind to the LDAP directory.
+         */
+        bindDn: string;
+        /**
+         * Connection timeout in milliseconds.
+         */
+        connectionTimeout: number;
+        /**
+         * Delegate selectors used to route LDAP connectivity.
+         */
+        delegateSelectors: string[];
+        /**
+         * Hostname of the LDAP server.
+         */
+        host: string;
+        /**
+         * Maximum number of referral hops to follow.
+         */
+        maxReferralHops: number;
+        /**
+         * Port of the LDAP server.
+         */
+        port: number;
+        /**
+         * Whether LDAP referrals are followed.
+         */
+        referralsEnabled: boolean;
+        /**
+         * Response timeout in milliseconds.
+         */
+        responseTimeout: number;
+        /**
+         * Reference path to the account-level Harness secret containing the LDAP bind password.
+         */
+        secretRefPath: string;
+        /**
+         * Whether SSL is used when connecting to the LDAP server.
+         */
+        sslEnabled: boolean;
+        /**
+         * Whether recursive group membership search is used.
+         */
+        useRecursiveGroupMembershipSearch: boolean;
+    }
+
+    export interface GetSsoLdapGroupSetting {
+        /**
+         * Base distinguished name under which groups are searched.
+         */
+        baseDn: string;
+        /**
+         * Attribute containing the group's description.
+         */
+        descriptionAttr: string;
+        /**
+         * Attribute containing the group's name.
+         */
+        nameAttr: string;
+        /**
+         * Attribute on a member entry referencing the user.
+         */
+        referencedUserAttr: string;
+        /**
+         * LDAP search filter used to match groups.
+         */
+        searchFilter: string;
+        /**
+         * Attribute on the group entry listing its members.
+         */
+        userMembershipAttr: string;
+    }
+
+    export interface GetSsoLdapUserSetting {
+        /**
+         * Base distinguished name under which users are searched.
+         */
+        baseDn: string;
+        /**
+         * Attribute containing the user's display name.
+         */
+        displayNameAttr: string;
+        /**
+         * Attribute containing the user's email address.
+         */
+        emailAttr: string;
+        /**
+         * Attribute containing the user's group memberships.
+         */
+        groupMembershipAttr: string;
+        /**
+         * Attribute containing the user's sAMAccountName.
+         */
+        samAccountNameAttr: string;
+        /**
+         * LDAP search filter used to match users.
+         */
+        searchFilter: string;
+        /**
+         * Attribute containing the user's unique identifier.
+         */
+        uidAttr: string;
     }
 
     export interface GetTasConnectorCredential {
@@ -42831,6 +43049,86 @@ export namespace platform {
         usernameRef?: string;
     }
 
+    export interface LoginSettingsLastUpdatedBy {
+        /**
+         * Email of the user.
+         */
+        email: string;
+        /**
+         * Identifier of the user in the external identity provider, when applicable.
+         */
+        externalUserId: string;
+        /**
+         * Name of the user.
+         */
+        name: string;
+        /**
+         * Unique identifier of the user.
+         */
+        uuid: string;
+    }
+
+    export interface LoginSettingsPasswordExpirationPolicy {
+        /**
+         * Number of days before a password expires.
+         */
+        daysBeforePasswordExpires?: number;
+        /**
+         * Number of days before expiration the user is notified.
+         */
+        daysBeforeUserNotifiedOfPasswordExpiration?: number;
+        /**
+         * Whether the password expiration policy is enabled.
+         */
+        enabled: boolean;
+    }
+
+    export interface LoginSettingsPasswordStrengthPolicy {
+        /**
+         * Whether the password strength policy is enabled.
+         */
+        enabled: boolean;
+        /**
+         * Minimum number of characters required in a password. Must be at least 1 when the policy is enabled (enforced by the API); 0 disables the length check.
+         */
+        minNumberOfCharacters?: number;
+        /**
+         * Minimum number of digits required in a password. 0 disables the digit check.
+         */
+        minNumberOfDigits?: number;
+        /**
+         * Minimum number of lowercase characters required in a password. 0 disables the lowercase check.
+         */
+        minNumberOfLowercaseCharacters?: number;
+        /**
+         * Minimum number of special characters required in a password. 0 disables the special character check.
+         */
+        minNumberOfSpecialCharacters?: number;
+        /**
+         * Minimum number of uppercase characters required in a password. 0 disables the uppercase check.
+         */
+        minNumberOfUppercaseCharacters?: number;
+    }
+
+    export interface LoginSettingsUserLockoutPolicy {
+        /**
+         * Whether the lockout policy is enabled.
+         */
+        enableLockoutPolicy: boolean;
+        /**
+         * Lockout period in hours.
+         */
+        lockoutPeriod?: number;
+        /**
+         * Whether the user is notified about the lockout.
+         */
+        notifyUser?: boolean;
+        /**
+         * Number of failed login attempts before a user is locked out.
+         */
+        numberOfFailedAttemptsBeforeLockout?: number;
+    }
+
     export interface ManualFreezeCurrentOrUpcomingWindow {
         /**
          * End time of the freeze window
@@ -43522,6 +43820,39 @@ export namespace platform {
         requireStatusChecks?: string[];
     }
 
+    export interface RepoRuleBranchRepoTarget {
+        /**
+         * Repositories to exclude from the rule.
+         */
+        exclude?: outputs.platform.RepoRuleBranchRepoTargetExclude;
+        /**
+         * Repositories to include in the rule.
+         */
+        include?: outputs.platform.RepoRuleBranchRepoTargetInclude;
+    }
+
+    export interface RepoRuleBranchRepoTargetExclude {
+        /**
+         * Numeric repository IDs.
+         */
+        ids?: number[];
+        /**
+         * Globstar repository name patterns.
+         */
+        patterns?: string[];
+    }
+
+    export interface RepoRuleBranchRepoTargetInclude {
+        /**
+         * Numeric repository IDs.
+         */
+        ids?: number[];
+        /**
+         * Globstar repository name patterns.
+         */
+        patterns?: string[];
+    }
+
     export interface RepoSource {
         /**
          * The host URL for the import source.
@@ -44146,6 +44477,111 @@ export namespace platform {
          * Reference to the Harness secret containing the spot account id. To reference a secret at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a secret at the account scope, prefix 'account` to the expression: account.{identifier}.
          */
         spotAccountIdRef?: string;
+    }
+
+    export interface SsoLdapConnectionSettings {
+        /**
+         * Distinguished name used to bind to the LDAP directory.
+         */
+        bindDn: string;
+        /**
+         * Connection timeout in milliseconds.
+         */
+        connectionTimeout?: number;
+        /**
+         * Delegate selectors used to route LDAP connectivity.
+         */
+        delegateSelectors?: string[];
+        /**
+         * Hostname of the LDAP server.
+         */
+        host: string;
+        /**
+         * Maximum number of referral hops to follow.
+         */
+        maxReferralHops?: number;
+        /**
+         * Port of the LDAP server.
+         */
+        port?: number;
+        /**
+         * Whether LDAP referrals are followed.
+         */
+        referralsEnabled?: boolean;
+        /**
+         * Response timeout in milliseconds.
+         */
+        responseTimeout?: number;
+        /**
+         * Reference path to the account-level Harness secret containing the LDAP bind password (e.g. `account.my-secret`).
+         */
+        secretRefPath: string;
+        /**
+         * Whether SSL is used when connecting to the LDAP server.
+         */
+        sslEnabled?: boolean;
+        /**
+         * Whether recursive group membership search is used.
+         */
+        useRecursiveGroupMembershipSearch?: boolean;
+    }
+
+    export interface SsoLdapGroupSettings {
+        /**
+         * Base distinguished name under which groups are searched.
+         */
+        baseDn: string;
+        /**
+         * Attribute containing the group's description.
+         */
+        descriptionAttr?: string;
+        /**
+         * Attribute containing the group's name.
+         */
+        nameAttr?: string;
+        /**
+         * Attribute on a member entry referencing the user.
+         */
+        referencedUserAttr?: string;
+        /**
+         * LDAP search filter used to match groups.
+         */
+        searchFilter?: string;
+        /**
+         * Attribute on the group entry listing its members.
+         */
+        userMembershipAttr?: string;
+    }
+
+    export interface SsoLdapUserSetting {
+        /**
+         * Base distinguished name under which users are searched.
+         */
+        baseDn: string;
+        /**
+         * Attribute containing the user's display name.
+         */
+        displayNameAttr?: string;
+        /**
+         * Attribute containing the user's email address.
+         */
+        emailAttr?: string;
+        /**
+         * Attribute containing the user's group memberships.
+         */
+        groupMembershipAttr?: string;
+        /**
+         * Attribute containing the user's sAMAccountName (Active Directory).
+         */
+        samAccountNameAttr?: string;
+        /**
+         * LDAP search filter used to match users.
+         */
+        searchFilter?: string;
+        /**
+         * Attribute containing the user's unique identifier.
+         */
+        uidAttr?: string;
     }
 
     export interface TasConnectorCredentials {

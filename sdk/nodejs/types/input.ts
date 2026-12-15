@@ -9543,6 +9543,72 @@ export namespace platform {
         requireStatusChecks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
+    export interface GetRepoRuleBranchRepoTarget {
+        /**
+         * Repositories to exclude from the rule.
+         */
+        exclude?: inputs.platform.GetRepoRuleBranchRepoTargetExclude;
+        /**
+         * Repositories to include in the rule.
+         */
+        include?: inputs.platform.GetRepoRuleBranchRepoTargetInclude;
+    }
+
+    export interface GetRepoRuleBranchRepoTargetArgs {
+        /**
+         * Repositories to exclude from the rule.
+         */
+        exclude?: pulumi.Input<inputs.platform.GetRepoRuleBranchRepoTargetExcludeArgs | undefined>;
+        /**
+         * Repositories to include in the rule.
+         */
+        include?: pulumi.Input<inputs.platform.GetRepoRuleBranchRepoTargetIncludeArgs | undefined>;
+    }
+
+    export interface GetRepoRuleBranchRepoTargetExclude {
+        /**
+         * Numeric repository IDs.
+         */
+        ids?: number[];
+        /**
+         * Globstar repository name patterns.
+         */
+        patterns?: string[];
+    }
+
+    export interface GetRepoRuleBranchRepoTargetExcludeArgs {
+        /**
+         * Numeric repository IDs.
+         */
+        ids?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+        /**
+         * Globstar repository name patterns.
+         */
+        patterns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GetRepoRuleBranchRepoTargetInclude {
+        /**
+         * Numeric repository IDs.
+         */
+        ids?: number[];
+        /**
+         * Globstar repository name patterns.
+         */
+        patterns?: string[];
+    }
+
+    export interface GetRepoRuleBranchRepoTargetIncludeArgs {
+        /**
+         * Numeric repository IDs.
+         */
+        ids?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+        /**
+         * Globstar repository name patterns.
+         */
+        patterns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
     export interface GetRepoSource {
         /**
          * The host URL for the import source.
@@ -39516,6 +39582,86 @@ export namespace platform {
         usernameRef?: pulumi.Input<string | undefined>;
     }
 
+    export interface LoginSettingsLastUpdatedBy {
+        /**
+         * Email of the user.
+         */
+        email?: pulumi.Input<string | undefined>;
+        /**
+         * Identifier of the user in the external identity provider, when applicable.
+         */
+        externalUserId?: pulumi.Input<string | undefined>;
+        /**
+         * Name of the user.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Unique identifier of the user.
+         */
+        uuid?: pulumi.Input<string | undefined>;
+    }
+
+    export interface LoginSettingsPasswordExpirationPolicy {
+        /**
+         * Number of days before a password expires.
+         */
+        daysBeforePasswordExpires?: pulumi.Input<number | undefined>;
+        /**
+         * Number of days before expiration the user is notified.
+         */
+        daysBeforeUserNotifiedOfPasswordExpiration?: pulumi.Input<number | undefined>;
+        /**
+         * Whether the password expiration policy is enabled.
+         */
+        enabled: pulumi.Input<boolean>;
+    }
+
+    export interface LoginSettingsPasswordStrengthPolicy {
+        /**
+         * Whether the password strength policy is enabled.
+         */
+        enabled: pulumi.Input<boolean>;
+        /**
+         * Minimum number of characters required in a password. Must be at least 1 when the policy is enabled (enforced by the API); 0 disables the length check.
+         */
+        minNumberOfCharacters?: pulumi.Input<number | undefined>;
+        /**
+         * Minimum number of digits required in a password. 0 disables the digit check.
+         */
+        minNumberOfDigits?: pulumi.Input<number | undefined>;
+        /**
+         * Minimum number of lowercase characters required in a password. 0 disables the lowercase check.
+         */
+        minNumberOfLowercaseCharacters?: pulumi.Input<number | undefined>;
+        /**
+         * Minimum number of special characters required in a password. 0 disables the special character check.
+         */
+        minNumberOfSpecialCharacters?: pulumi.Input<number | undefined>;
+        /**
+         * Minimum number of uppercase characters required in a password. 0 disables the uppercase check.
+         */
+        minNumberOfUppercaseCharacters?: pulumi.Input<number | undefined>;
+    }
+
+    export interface LoginSettingsUserLockoutPolicy {
+        /**
+         * Whether the lockout policy is enabled.
+         */
+        enableLockoutPolicy: pulumi.Input<boolean>;
+        /**
+         * Lockout period in hours.
+         */
+        lockoutPeriod?: pulumi.Input<number | undefined>;
+        /**
+         * Whether the user is notified about the lockout.
+         */
+        notifyUser?: pulumi.Input<boolean | undefined>;
+        /**
+         * Number of failed login attempts before a user is locked out.
+         */
+        numberOfFailedAttemptsBeforeLockout?: pulumi.Input<number | undefined>;
+    }
+
     export interface ManualFreezeCurrentOrUpcomingWindow {
         /**
          * End time of the freeze window
@@ -40207,6 +40353,39 @@ export namespace platform {
         requireStatusChecks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
+    export interface RepoRuleBranchRepoTarget {
+        /**
+         * Repositories to exclude from the rule.
+         */
+        exclude?: pulumi.Input<inputs.platform.RepoRuleBranchRepoTargetExclude | undefined>;
+        /**
+         * Repositories to include in the rule.
+         */
+        include?: pulumi.Input<inputs.platform.RepoRuleBranchRepoTargetInclude | undefined>;
+    }
+
+    export interface RepoRuleBranchRepoTargetExclude {
+        /**
+         * Numeric repository IDs.
+         */
+        ids?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+        /**
+         * Globstar repository name patterns.
+         */
+        patterns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface RepoRuleBranchRepoTargetInclude {
+        /**
+         * Numeric repository IDs.
+         */
+        ids?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+        /**
+         * Globstar repository name patterns.
+         */
+        patterns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
     export interface RepoSource {
         /**
          * The host URL for the import source.
@@ -40831,6 +41010,111 @@ export namespace platform {
          * Reference to the Harness secret containing the spot account id. To reference a secret at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a secret at the account scope, prefix 'account` to the expression: account.{identifier}.
          */
         spotAccountIdRef?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SsoLdapConnectionSettings {
+        /**
+         * Distinguished name used to bind to the LDAP directory.
+         */
+        bindDn: pulumi.Input<string>;
+        /**
+         * Connection timeout in milliseconds.
+         */
+        connectionTimeout?: pulumi.Input<number | undefined>;
+        /**
+         * Delegate selectors used to route LDAP connectivity.
+         */
+        delegateSelectors?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Hostname of the LDAP server.
+         */
+        host: pulumi.Input<string>;
+        /**
+         * Maximum number of referral hops to follow.
+         */
+        maxReferralHops?: pulumi.Input<number | undefined>;
+        /**
+         * Port of the LDAP server.
+         */
+        port?: pulumi.Input<number | undefined>;
+        /**
+         * Whether LDAP referrals are followed.
+         */
+        referralsEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Response timeout in milliseconds.
+         */
+        responseTimeout?: pulumi.Input<number | undefined>;
+        /**
+         * Reference path to the account-level Harness secret containing the LDAP bind password (e.g. `account.my-secret`).
+         */
+        secretRefPath: pulumi.Input<string>;
+        /**
+         * Whether SSL is used when connecting to the LDAP server.
+         */
+        sslEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether recursive group membership search is used.
+         */
+        useRecursiveGroupMembershipSearch?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface SsoLdapGroupSettings {
+        /**
+         * Base distinguished name under which groups are searched.
+         */
+        baseDn: pulumi.Input<string>;
+        /**
+         * Attribute containing the group's description.
+         */
+        descriptionAttr?: pulumi.Input<string | undefined>;
+        /**
+         * Attribute containing the group's name.
+         */
+        nameAttr?: pulumi.Input<string | undefined>;
+        /**
+         * Attribute on a member entry referencing the user.
+         */
+        referencedUserAttr?: pulumi.Input<string | undefined>;
+        /**
+         * LDAP search filter used to match groups.
+         */
+        searchFilter?: pulumi.Input<string | undefined>;
+        /**
+         * Attribute on the group entry listing its members.
+         */
+        userMembershipAttr?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SsoLdapUserSetting {
+        /**
+         * Base distinguished name under which users are searched.
+         */
+        baseDn: pulumi.Input<string>;
+        /**
+         * Attribute containing the user's display name.
+         */
+        displayNameAttr?: pulumi.Input<string | undefined>;
+        /**
+         * Attribute containing the user's email address.
+         */
+        emailAttr?: pulumi.Input<string | undefined>;
+        /**
+         * Attribute containing the user's group memberships.
+         */
+        groupMembershipAttr?: pulumi.Input<string | undefined>;
+        /**
+         * Attribute containing the user's sAMAccountName (Active Directory).
+         */
+        samAccountNameAttr?: pulumi.Input<string | undefined>;
+        /**
+         * LDAP search filter used to match users.
+         */
+        searchFilter?: pulumi.Input<string | undefined>;
+        /**
+         * Attribute containing the user's unique identifier.
+         */
+        uidAttr?: pulumi.Input<string | undefined>;
     }
 
     export interface TasConnectorCredentials {

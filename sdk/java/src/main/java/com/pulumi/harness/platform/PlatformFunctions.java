@@ -151,6 +151,8 @@ import com.pulumi.harness.platform.inputs.GetIacmAnsiblePlaybookArgs;
 import com.pulumi.harness.platform.inputs.GetIacmAnsiblePlaybookPlainArgs;
 import com.pulumi.harness.platform.inputs.GetIacmDefaultPipelineArgs;
 import com.pulumi.harness.platform.inputs.GetIacmDefaultPipelinePlainArgs;
+import com.pulumi.harness.platform.inputs.GetIacmWorkspaceDriftConfigArgs;
+import com.pulumi.harness.platform.inputs.GetIacmWorkspaceDriftConfigPlainArgs;
 import com.pulumi.harness.platform.inputs.GetIdpCatalogEntityArgs;
 import com.pulumi.harness.platform.inputs.GetIdpCatalogEntityPlainArgs;
 import com.pulumi.harness.platform.inputs.GetIdpEnvironmentArgs;
@@ -267,6 +269,8 @@ import com.pulumi.harness.platform.inputs.GetSplunkConnectorArgs;
 import com.pulumi.harness.platform.inputs.GetSplunkConnectorPlainArgs;
 import com.pulumi.harness.platform.inputs.GetSpotConnectorArgs;
 import com.pulumi.harness.platform.inputs.GetSpotConnectorPlainArgs;
+import com.pulumi.harness.platform.inputs.GetSsoSamlArgs;
+import com.pulumi.harness.platform.inputs.GetSsoSamlPlainArgs;
 import com.pulumi.harness.platform.inputs.GetSumologicConnectorArgs;
 import com.pulumi.harness.platform.inputs.GetSumologicConnectorPlainArgs;
 import com.pulumi.harness.platform.inputs.GetTasConnectorArgs;
@@ -298,6 +302,7 @@ import com.pulumi.harness.platform.inputs.GetWorkspacesPlainArgs;
 import com.pulumi.harness.platform.outputs.GetApiKeyResult;
 import com.pulumi.harness.platform.outputs.GetAppDynamicsConnectorResult;
 import com.pulumi.harness.platform.outputs.GetArtifactoryConnectorResult;
+import com.pulumi.harness.platform.outputs.GetAuthenticationSettingsResult;
 import com.pulumi.harness.platform.outputs.GetAwsCCConnectorResult;
 import com.pulumi.harness.platform.outputs.GetAwsConnectorResult;
 import com.pulumi.harness.platform.outputs.GetAwsKmsConnectorResult;
@@ -367,6 +372,7 @@ import com.pulumi.harness.platform.outputs.GetHelmConnectorResult;
 import com.pulumi.harness.platform.outputs.GetIacmAnsibleInventoryResult;
 import com.pulumi.harness.platform.outputs.GetIacmAnsiblePlaybookResult;
 import com.pulumi.harness.platform.outputs.GetIacmDefaultPipelineResult;
+import com.pulumi.harness.platform.outputs.GetIacmWorkspaceDriftConfigResult;
 import com.pulumi.harness.platform.outputs.GetIdpCatalogEntityResult;
 import com.pulumi.harness.platform.outputs.GetIdpEnvironmentBlueprintResult;
 import com.pulumi.harness.platform.outputs.GetIdpEnvironmentResult;
@@ -391,6 +397,7 @@ import com.pulumi.harness.platform.outputs.GetJenkinsConnectorResult;
 import com.pulumi.harness.platform.outputs.GetJiraConnectorResult;
 import com.pulumi.harness.platform.outputs.GetKubernetesCloudCostConnectorResult;
 import com.pulumi.harness.platform.outputs.GetKubernetesConnectorResult;
+import com.pulumi.harness.platform.outputs.GetLoginSettingsResult;
 import com.pulumi.harness.platform.outputs.GetManualFreezeResult;
 import com.pulumi.harness.platform.outputs.GetMonitoredServiceResult;
 import com.pulumi.harness.platform.outputs.GetNexusConnectorResult;
@@ -428,6 +435,9 @@ import com.pulumi.harness.platform.outputs.GetServiceResult;
 import com.pulumi.harness.platform.outputs.GetSloResult;
 import com.pulumi.harness.platform.outputs.GetSplunkConnectorResult;
 import com.pulumi.harness.platform.outputs.GetSpotConnectorResult;
+import com.pulumi.harness.platform.outputs.GetSsoLdapResult;
+import com.pulumi.harness.platform.outputs.GetSsoOauthResult;
+import com.pulumi.harness.platform.outputs.GetSsoSamlResult;
 import com.pulumi.harness.platform.outputs.GetSumologicConnectorResult;
 import com.pulumi.harness.platform.outputs.GetTasConnectorResult;
 import com.pulumi.harness.platform.outputs.GetTemplateFiltersResult;
@@ -960,6 +970,265 @@ public final class PlatformFunctions {
      */
     public static CompletableFuture<GetArtifactoryConnectorResult> getArtifactoryConnectorPlain(GetArtifactoryConnectorPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("harness:platform/getArtifactoryConnector:getArtifactoryConnector", TypeShape.of(GetArtifactoryConnectorResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving the account level authentication settings.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getAuthenticationSettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAuthenticationSettingsResult> getAuthenticationSettings() {
+        return getAuthenticationSettings(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving the account level authentication settings.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getAuthenticationSettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAuthenticationSettingsResult> getAuthenticationSettingsPlain() {
+        return getAuthenticationSettingsPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving the account level authentication settings.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getAuthenticationSettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAuthenticationSettingsResult> getAuthenticationSettings(InvokeArgs args) {
+        return getAuthenticationSettings(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving the account level authentication settings.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getAuthenticationSettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAuthenticationSettingsResult> getAuthenticationSettingsPlain(InvokeArgs args) {
+        return getAuthenticationSettingsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving the account level authentication settings.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getAuthenticationSettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAuthenticationSettingsResult> getAuthenticationSettings(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("harness:platform/getAuthenticationSettings:getAuthenticationSettings", TypeShape.of(GetAuthenticationSettingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving the account level authentication settings.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getAuthenticationSettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAuthenticationSettingsResult> getAuthenticationSettings(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("harness:platform/getAuthenticationSettings:getAuthenticationSettings", TypeShape.of(GetAuthenticationSettingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving the account level authentication settings.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getAuthenticationSettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAuthenticationSettingsResult> getAuthenticationSettingsPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("harness:platform/getAuthenticationSettings:getAuthenticationSettings", TypeShape.of(GetAuthenticationSettingsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Datasource for looking up an AWS Cloud Cost connector.
@@ -15172,6 +15441,41 @@ public final class PlatformFunctions {
         return Deployment.getInstance().invokeAsync("harness:platform/getIacmDefaultPipeline:getIacmDefaultPipeline", TypeShape.of(GetIacmDefaultPipelineResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Data source for retrieving IaCM workspace-level drift detection configuration.
+     * 
+     */
+    public static Output<GetIacmWorkspaceDriftConfigResult> getIacmWorkspaceDriftConfig(GetIacmWorkspaceDriftConfigArgs args) {
+        return getIacmWorkspaceDriftConfig(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving IaCM workspace-level drift detection configuration.
+     * 
+     */
+    public static CompletableFuture<GetIacmWorkspaceDriftConfigResult> getIacmWorkspaceDriftConfigPlain(GetIacmWorkspaceDriftConfigPlainArgs args) {
+        return getIacmWorkspaceDriftConfigPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving IaCM workspace-level drift detection configuration.
+     * 
+     */
+    public static Output<GetIacmWorkspaceDriftConfigResult> getIacmWorkspaceDriftConfig(GetIacmWorkspaceDriftConfigArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("harness:platform/getIacmWorkspaceDriftConfig:getIacmWorkspaceDriftConfig", TypeShape.of(GetIacmWorkspaceDriftConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving IaCM workspace-level drift detection configuration.
+     * 
+     */
+    public static Output<GetIacmWorkspaceDriftConfigResult> getIacmWorkspaceDriftConfig(GetIacmWorkspaceDriftConfigArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("harness:platform/getIacmWorkspaceDriftConfig:getIacmWorkspaceDriftConfig", TypeShape.of(GetIacmWorkspaceDriftConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving IaCM workspace-level drift detection configuration.
+     * 
+     */
+    public static CompletableFuture<GetIacmWorkspaceDriftConfigResult> getIacmWorkspaceDriftConfigPlain(GetIacmWorkspaceDriftConfigPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("harness:platform/getIacmWorkspaceDriftConfig:getIacmWorkspaceDriftConfig", TypeShape.of(GetIacmWorkspaceDriftConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * Data source for retrieving Harness catalog entities.
      * 
      */
@@ -19005,6 +19309,265 @@ public final class PlatformFunctions {
      */
     public static CompletableFuture<GetKubernetesConnectorResult> getKubernetesConnectorPlain(GetKubernetesConnectorPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("harness:platform/getKubernetesConnector:getKubernetesConnector", TypeShape.of(GetKubernetesConnectorResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving the login settings of a Harness account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getLoginSettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoginSettingsResult> getLoginSettings() {
+        return getLoginSettings(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving the login settings of a Harness account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getLoginSettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoginSettingsResult> getLoginSettingsPlain() {
+        return getLoginSettingsPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving the login settings of a Harness account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getLoginSettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoginSettingsResult> getLoginSettings(InvokeArgs args) {
+        return getLoginSettings(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving the login settings of a Harness account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getLoginSettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoginSettingsResult> getLoginSettingsPlain(InvokeArgs args) {
+        return getLoginSettingsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving the login settings of a Harness account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getLoginSettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoginSettingsResult> getLoginSettings(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("harness:platform/getLoginSettings:getLoginSettings", TypeShape.of(GetLoginSettingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving the login settings of a Harness account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getLoginSettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoginSettingsResult> getLoginSettings(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("harness:platform/getLoginSettings:getLoginSettings", TypeShape.of(GetLoginSettingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving the login settings of a Harness account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getLoginSettings(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoginSettingsResult> getLoginSettingsPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("harness:platform/getLoginSettings:getLoginSettings", TypeShape.of(GetLoginSettingsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * DataSource for deployment freeze in harness.
@@ -25871,6 +26434,738 @@ public final class PlatformFunctions {
      */
     public static CompletableFuture<GetSpotConnectorResult> getSpotConnectorPlain(GetSpotConnectorPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("harness:platform/getSpotConnector:getSpotConnector", TypeShape.of(GetSpotConnectorResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving the account-level LDAP SSO settings via the NextGen LDAP APIs. Requires the `PL_ENABLE_NG_LDAP_SETTINGS` feature flag to be enabled on the account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Read the account-level LDAP SSO configuration of a Harness account.
+     *         // Exactly one LDAP configuration exists per account, so no arguments are needed.
+     *         final var example = PlatformFunctions.getSsoLdap(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSsoLdapResult> getSsoLdap() {
+        return getSsoLdap(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving the account-level LDAP SSO settings via the NextGen LDAP APIs. Requires the `PL_ENABLE_NG_LDAP_SETTINGS` feature flag to be enabled on the account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Read the account-level LDAP SSO configuration of a Harness account.
+     *         // Exactly one LDAP configuration exists per account, so no arguments are needed.
+     *         final var example = PlatformFunctions.getSsoLdap(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSsoLdapResult> getSsoLdapPlain() {
+        return getSsoLdapPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving the account-level LDAP SSO settings via the NextGen LDAP APIs. Requires the `PL_ENABLE_NG_LDAP_SETTINGS` feature flag to be enabled on the account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Read the account-level LDAP SSO configuration of a Harness account.
+     *         // Exactly one LDAP configuration exists per account, so no arguments are needed.
+     *         final var example = PlatformFunctions.getSsoLdap(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSsoLdapResult> getSsoLdap(InvokeArgs args) {
+        return getSsoLdap(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving the account-level LDAP SSO settings via the NextGen LDAP APIs. Requires the `PL_ENABLE_NG_LDAP_SETTINGS` feature flag to be enabled on the account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Read the account-level LDAP SSO configuration of a Harness account.
+     *         // Exactly one LDAP configuration exists per account, so no arguments are needed.
+     *         final var example = PlatformFunctions.getSsoLdap(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSsoLdapResult> getSsoLdapPlain(InvokeArgs args) {
+        return getSsoLdapPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving the account-level LDAP SSO settings via the NextGen LDAP APIs. Requires the `PL_ENABLE_NG_LDAP_SETTINGS` feature flag to be enabled on the account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Read the account-level LDAP SSO configuration of a Harness account.
+     *         // Exactly one LDAP configuration exists per account, so no arguments are needed.
+     *         final var example = PlatformFunctions.getSsoLdap(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSsoLdapResult> getSsoLdap(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("harness:platform/getSsoLdap:getSsoLdap", TypeShape.of(GetSsoLdapResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving the account-level LDAP SSO settings via the NextGen LDAP APIs. Requires the `PL_ENABLE_NG_LDAP_SETTINGS` feature flag to be enabled on the account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Read the account-level LDAP SSO configuration of a Harness account.
+     *         // Exactly one LDAP configuration exists per account, so no arguments are needed.
+     *         final var example = PlatformFunctions.getSsoLdap(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSsoLdapResult> getSsoLdap(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("harness:platform/getSsoLdap:getSsoLdap", TypeShape.of(GetSsoLdapResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving the account-level LDAP SSO settings via the NextGen LDAP APIs. Requires the `PL_ENABLE_NG_LDAP_SETTINGS` feature flag to be enabled on the account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         // Read the account-level LDAP SSO configuration of a Harness account.
+     *         // Exactly one LDAP configuration exists per account, so no arguments are needed.
+     *         final var example = PlatformFunctions.getSsoLdap(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSsoLdapResult> getSsoLdapPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("harness:platform/getSsoLdap:getSsoLdap", TypeShape.of(GetSsoLdapResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving the OAuth SSO configuration of a Harness account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getSsoOauth(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSsoOauthResult> getSsoOauth() {
+        return getSsoOauth(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving the OAuth SSO configuration of a Harness account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getSsoOauth(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSsoOauthResult> getSsoOauthPlain() {
+        return getSsoOauthPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving the OAuth SSO configuration of a Harness account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getSsoOauth(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSsoOauthResult> getSsoOauth(InvokeArgs args) {
+        return getSsoOauth(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving the OAuth SSO configuration of a Harness account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getSsoOauth(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSsoOauthResult> getSsoOauthPlain(InvokeArgs args) {
+        return getSsoOauthPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving the OAuth SSO configuration of a Harness account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getSsoOauth(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSsoOauthResult> getSsoOauth(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("harness:platform/getSsoOauth:getSsoOauth", TypeShape.of(GetSsoOauthResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving the OAuth SSO configuration of a Harness account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getSsoOauth(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSsoOauthResult> getSsoOauth(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("harness:platform/getSsoOauth:getSsoOauth", TypeShape.of(GetSsoOauthResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving the OAuth SSO configuration of a Harness account.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getSsoOauth(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSsoOauthResult> getSsoOauthPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("harness:platform/getSsoOauth:getSsoOauth", TypeShape.of(GetSsoOauthResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving a SAML SSO configuration of a Harness account. The SAML metadata XML and the Azure client secret are not returned by the API.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import com.pulumi.harness.platform.inputs.GetSsoSamlArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getSsoSaml(GetSsoSamlArgs.builder()
+     *             .identifier("<saml_sso_identifier>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSsoSamlResult> getSsoSaml(GetSsoSamlArgs args) {
+        return getSsoSaml(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving a SAML SSO configuration of a Harness account. The SAML metadata XML and the Azure client secret are not returned by the API.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import com.pulumi.harness.platform.inputs.GetSsoSamlArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getSsoSaml(GetSsoSamlArgs.builder()
+     *             .identifier("<saml_sso_identifier>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSsoSamlResult> getSsoSamlPlain(GetSsoSamlPlainArgs args) {
+        return getSsoSamlPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data source for retrieving a SAML SSO configuration of a Harness account. The SAML metadata XML and the Azure client secret are not returned by the API.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import com.pulumi.harness.platform.inputs.GetSsoSamlArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getSsoSaml(GetSsoSamlArgs.builder()
+     *             .identifier("<saml_sso_identifier>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSsoSamlResult> getSsoSaml(GetSsoSamlArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("harness:platform/getSsoSaml:getSsoSaml", TypeShape.of(GetSsoSamlResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving a SAML SSO configuration of a Harness account. The SAML metadata XML and the Azure client secret are not returned by the API.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import com.pulumi.harness.platform.inputs.GetSsoSamlArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getSsoSaml(GetSsoSamlArgs.builder()
+     *             .identifier("<saml_sso_identifier>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetSsoSamlResult> getSsoSaml(GetSsoSamlArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("harness:platform/getSsoSaml:getSsoSaml", TypeShape.of(GetSsoSamlResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data source for retrieving a SAML SSO configuration of a Harness account. The SAML metadata XML and the Azure client secret are not returned by the API.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.harness.platform.PlatformFunctions;
+     * import com.pulumi.harness.platform.inputs.GetSsoSamlArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PlatformFunctions.getSsoSaml(GetSsoSamlArgs.builder()
+     *             .identifier("<saml_sso_identifier>")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetSsoSamlResult> getSsoSamlPlain(GetSsoSamlPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("harness:platform/getSsoSaml:getSsoSaml", TypeShape.of(GetSsoSamlResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Datasource for looking up a Sumologic connector.

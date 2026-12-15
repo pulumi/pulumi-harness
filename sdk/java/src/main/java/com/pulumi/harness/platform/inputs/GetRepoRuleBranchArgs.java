@@ -9,6 +9,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.harness.platform.inputs.GetRepoRuleBranchBypassArgs;
 import com.pulumi.harness.platform.inputs.GetRepoRuleBranchPatternArgs;
 import com.pulumi.harness.platform.inputs.GetRepoRuleBranchPolicyArgs;
+import com.pulumi.harness.platform.inputs.GetRepoRuleBranchRepoTargetArgs;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -126,18 +127,33 @@ public final class GetRepoRuleBranchArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * Repo identifier of the repository.
+     * Repo identifier of the repository. Omit to manage a rule at the org or project scope.
      * 
      */
-    @Import(name="repoIdentifier", required=true)
-    private Output<String> repoIdentifier;
+    @Import(name="repoIdentifier")
+    private @Nullable Output<String> repoIdentifier;
 
     /**
-     * @return Repo identifier of the repository.
+     * @return Repo identifier of the repository. Omit to manage a rule at the org or project scope.
      * 
      */
-    public Output<String> repoIdentifier() {
-        return this.repoIdentifier;
+    public Optional<Output<String>> repoIdentifier() {
+        return Optional.ofNullable(this.repoIdentifier);
+    }
+
+    /**
+     * Repositories to which an org or project rule applies.
+     * 
+     */
+    @Import(name="repoTarget")
+    private @Nullable Output<GetRepoRuleBranchRepoTargetArgs> repoTarget;
+
+    /**
+     * @return Repositories to which an org or project rule applies.
+     * 
+     */
+    public Optional<Output<GetRepoRuleBranchRepoTargetArgs>> repoTarget() {
+        return Optional.ofNullable(this.repoTarget);
     }
 
     /**
@@ -166,6 +182,7 @@ public final class GetRepoRuleBranchArgs extends com.pulumi.resources.InvokeArgs
         this.policies = $.policies;
         this.projectId = $.projectId;
         this.repoIdentifier = $.repoIdentifier;
+        this.repoTarget = $.repoTarget;
         this.state = $.state;
     }
 
@@ -365,24 +382,45 @@ public final class GetRepoRuleBranchArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param repoIdentifier Repo identifier of the repository.
+         * @param repoIdentifier Repo identifier of the repository. Omit to manage a rule at the org or project scope.
          * 
          * @return builder
          * 
          */
-        public Builder repoIdentifier(Output<String> repoIdentifier) {
+        public Builder repoIdentifier(@Nullable Output<String> repoIdentifier) {
             $.repoIdentifier = repoIdentifier;
             return this;
         }
 
         /**
-         * @param repoIdentifier Repo identifier of the repository.
+         * @param repoIdentifier Repo identifier of the repository. Omit to manage a rule at the org or project scope.
          * 
          * @return builder
          * 
          */
         public Builder repoIdentifier(String repoIdentifier) {
             return repoIdentifier(Output.of(repoIdentifier));
+        }
+
+        /**
+         * @param repoTarget Repositories to which an org or project rule applies.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder repoTarget(@Nullable Output<GetRepoRuleBranchRepoTargetArgs> repoTarget) {
+            $.repoTarget = repoTarget;
+            return this;
+        }
+
+        /**
+         * @param repoTarget Repositories to which an org or project rule applies.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder repoTarget(GetRepoRuleBranchRepoTargetArgs repoTarget) {
+            return repoTarget(Output.of(repoTarget));
         }
 
         /**
@@ -415,9 +453,6 @@ public final class GetRepoRuleBranchArgs extends com.pulumi.resources.InvokeArgs
             }
             if ($.policies == null) {
                 throw new MissingRequiredPropertyException("GetRepoRuleBranchArgs", "policies");
-            }
-            if ($.repoIdentifier == null) {
-                throw new MissingRequiredPropertyException("GetRepoRuleBranchArgs", "repoIdentifier");
             }
             if ($.state == null) {
                 throw new MissingRequiredPropertyException("GetRepoRuleBranchArgs", "state");

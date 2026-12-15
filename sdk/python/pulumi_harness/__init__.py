@@ -728,6 +728,14 @@ _utilities.register(
  },
  {
   "pkg": "harness",
+  "mod": "platform/authenticationSettings",
+  "fqn": "pulumi_harness.platform",
+  "classes": {
+   "harness:platform/authenticationSettings:AuthenticationSettings": "AuthenticationSettings"
+  }
+ },
+ {
+  "pkg": "harness",
   "mod": "platform/awsCCConnector",
   "fqn": "pulumi_harness.platform",
   "classes": {
@@ -1272,6 +1280,14 @@ _utilities.register(
  },
  {
   "pkg": "harness",
+  "mod": "platform/iacmWorkspaceDriftConfig",
+  "fqn": "pulumi_harness.platform",
+  "classes": {
+   "harness:platform/iacmWorkspaceDriftConfig:IacmWorkspaceDriftConfig": "IacmWorkspaceDriftConfig"
+  }
+ },
+ {
+  "pkg": "harness",
   "mod": "platform/iacmWorkspaceTemplate",
   "fqn": "pulumi_harness.platform",
   "classes": {
@@ -1460,6 +1476,14 @@ _utilities.register(
   "fqn": "pulumi_harness.platform",
   "classes": {
    "harness:platform/kubernetesConnector:KubernetesConnector": "KubernetesConnector"
+  }
+ },
+ {
+  "pkg": "harness",
+  "mod": "platform/loginSettings",
+  "fqn": "pulumi_harness.platform",
+  "classes": {
+   "harness:platform/loginSettings:LoginSettings": "LoginSettings"
   }
  },
  {
@@ -1740,6 +1764,30 @@ _utilities.register(
   "fqn": "pulumi_harness.platform",
   "classes": {
    "harness:platform/spotConnector:SpotConnector": "SpotConnector"
+  }
+ },
+ {
+  "pkg": "harness",
+  "mod": "platform/ssoLdap",
+  "fqn": "pulumi_harness.platform",
+  "classes": {
+   "harness:platform/ssoLdap:SsoLdap": "SsoLdap"
+  }
+ },
+ {
+  "pkg": "harness",
+  "mod": "platform/ssoOauth",
+  "fqn": "pulumi_harness.platform",
+  "classes": {
+   "harness:platform/ssoOauth:SsoOauth": "SsoOauth"
+  }
+ },
+ {
+  "pkg": "harness",
+  "mod": "platform/ssoSaml",
+  "fqn": "pulumi_harness.platform",
+  "classes": {
+   "harness:platform/ssoSaml:SsoSaml": "SsoSaml"
   }
  },
  {

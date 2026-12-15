@@ -70,10 +70,16 @@ namespace Pulumi.Harness.Platform
         public Output<string?> ProjectId { get; private set; } = null!;
 
         /// <summary>
-        /// Repo identifier of the repository.
+        /// Repo identifier of the repository. Omit to manage a rule at the org or project scope.
         /// </summary>
         [Output("repoIdentifier")]
-        public Output<string> RepoIdentifier { get; private set; } = null!;
+        public Output<string?> RepoIdentifier { get; private set; } = null!;
+
+        /// <summary>
+        /// Repositories to which an org or project rule applies.
+        /// </summary>
+        [Output("repoTarget")]
+        public Output<Outputs.RepoRuleBranchRepoTarget?> RepoTarget { get; private set; } = null!;
 
         /// <summary>
         /// State of the rule (active, disable, monitor).
@@ -201,10 +207,16 @@ namespace Pulumi.Harness.Platform
         public Input<string>? ProjectId { get; set; }
 
         /// <summary>
-        /// Repo identifier of the repository.
+        /// Repo identifier of the repository. Omit to manage a rule at the org or project scope.
         /// </summary>
-        [Input("repoIdentifier", required: true)]
-        public Input<string> RepoIdentifier { get; set; } = null!;
+        [Input("repoIdentifier")]
+        public Input<string>? RepoIdentifier { get; set; }
+
+        /// <summary>
+        /// Repositories to which an org or project rule applies.
+        /// </summary>
+        [Input("repoTarget")]
+        public Input<Inputs.RepoRuleBranchRepoTargetArgs>? RepoTarget { get; set; }
 
         /// <summary>
         /// State of the rule (active, disable, monitor).
@@ -293,10 +305,16 @@ namespace Pulumi.Harness.Platform
         public Input<string>? ProjectId { get; set; }
 
         /// <summary>
-        /// Repo identifier of the repository.
+        /// Repo identifier of the repository. Omit to manage a rule at the org or project scope.
         /// </summary>
         [Input("repoIdentifier")]
         public Input<string>? RepoIdentifier { get; set; }
+
+        /// <summary>
+        /// Repositories to which an org or project rule applies.
+        /// </summary>
+        [Input("repoTarget")]
+        public Input<Inputs.RepoRuleBranchRepoTargetGetArgs>? RepoTarget { get; set; }
 
         /// <summary>
         /// State of the rule (active, disable, monitor).

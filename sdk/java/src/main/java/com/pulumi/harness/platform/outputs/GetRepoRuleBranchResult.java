@@ -8,6 +8,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.harness.platform.outputs.GetRepoRuleBranchBypass;
 import com.pulumi.harness.platform.outputs.GetRepoRuleBranchPattern;
 import com.pulumi.harness.platform.outputs.GetRepoRuleBranchPolicy;
+import com.pulumi.harness.platform.outputs.GetRepoRuleBranchRepoTarget;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -68,10 +69,15 @@ public final class GetRepoRuleBranchResult {
      */
     private @Nullable String projectId;
     /**
-     * @return Repo identifier of the repository.
+     * @return Repo identifier of the repository. Omit to manage a rule at the org or project scope.
      * 
      */
-    private String repoIdentifier;
+    private @Nullable String repoIdentifier;
+    /**
+     * @return Repositories to which an org or project rule applies.
+     * 
+     */
+    private @Nullable GetRepoRuleBranchRepoTarget repoTarget;
     /**
      * @return State of the rule (active, disable, monitor).
      * 
@@ -160,11 +166,18 @@ public final class GetRepoRuleBranchResult {
         return Optional.ofNullable(this.projectId);
     }
     /**
-     * @return Repo identifier of the repository.
+     * @return Repo identifier of the repository. Omit to manage a rule at the org or project scope.
      * 
      */
-    public String repoIdentifier() {
-        return this.repoIdentifier;
+    public Optional<String> repoIdentifier() {
+        return Optional.ofNullable(this.repoIdentifier);
+    }
+    /**
+     * @return Repositories to which an org or project rule applies.
+     * 
+     */
+    public Optional<GetRepoRuleBranchRepoTarget> repoTarget() {
+        return Optional.ofNullable(this.repoTarget);
     }
     /**
      * @return State of the rule (active, disable, monitor).
@@ -207,7 +220,8 @@ public final class GetRepoRuleBranchResult {
         private @Nullable List<GetRepoRuleBranchPattern> patterns;
         private List<GetRepoRuleBranchPolicy> policies;
         private @Nullable String projectId;
-        private String repoIdentifier;
+        private @Nullable String repoIdentifier;
+        private @Nullable GetRepoRuleBranchRepoTarget repoTarget;
         private String state;
         private Integer updated;
         private Integer updatedBy;
@@ -225,6 +239,7 @@ public final class GetRepoRuleBranchResult {
     	      this.policies = defaults.policies;
     	      this.projectId = defaults.projectId;
     	      this.repoIdentifier = defaults.repoIdentifier;
+    	      this.repoTarget = defaults.repoTarget;
     	      this.state = defaults.state;
     	      this.updated = defaults.updated;
     	      this.updatedBy = defaults.updatedBy;
@@ -312,11 +327,15 @@ public final class GetRepoRuleBranchResult {
             return this;
         }
         @CustomType.Setter
-        public Builder repoIdentifier(String repoIdentifier) {
-            if (repoIdentifier == null) {
-              throw new MissingRequiredPropertyException("GetRepoRuleBranchResult", "repoIdentifier");
-            }
+        public Builder repoIdentifier(@Nullable String repoIdentifier) {
+
             this.repoIdentifier = repoIdentifier;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder repoTarget(@Nullable GetRepoRuleBranchRepoTarget repoTarget) {
+
+            this.repoTarget = repoTarget;
             return this;
         }
         @CustomType.Setter
@@ -356,6 +375,7 @@ public final class GetRepoRuleBranchResult {
             _resultValue.policies = policies;
             _resultValue.projectId = projectId;
             _resultValue.repoIdentifier = repoIdentifier;
+            _resultValue.repoTarget = repoTarget;
             _resultValue.state = state;
             _resultValue.updated = updated;
             _resultValue.updatedBy = updatedBy;

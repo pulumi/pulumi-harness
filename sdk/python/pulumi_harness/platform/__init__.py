@@ -8,6 +8,7 @@ import typing
 # Export this package's modules as members:
 from .app_dynamics_connector import *
 from .artifactory_connector import *
+from .authentication_settings import *
 from .aws_cc_connector import *
 from .aws_connector import *
 from .aws_kms_connector import *
@@ -57,6 +58,7 @@ from .gcp_secret_manager_connector import *
 from .get_api_key import *
 from .get_app_dynamics_connector import *
 from .get_artifactory_connector import *
+from .get_authentication_settings import *
 from .get_aws_cc_connector import *
 from .get_aws_connector import *
 from .get_aws_kms_connector import *
@@ -126,6 +128,7 @@ from .get_helm_connector import *
 from .get_iacm_ansible_inventory import *
 from .get_iacm_ansible_playbook import *
 from .get_iacm_default_pipeline import *
+from .get_iacm_workspace_drift_config import *
 from .get_idp_catalog_entity import *
 from .get_idp_environment import *
 from .get_idp_environment_blueprint import *
@@ -150,6 +153,7 @@ from .get_jenkins_connector import *
 from .get_jira_connector import *
 from .get_kubernetes_cloud_cost_connector import *
 from .get_kubernetes_connector import *
+from .get_login_settings import *
 from .get_manual_freeze import *
 from .get_monitored_service import *
 from .get_nexus_connector import *
@@ -187,6 +191,9 @@ from .get_service_overrides_v2 import *
 from .get_slo import *
 from .get_splunk_connector import *
 from .get_spot_connector import *
+from .get_sso_ldap import *
+from .get_sso_oauth import *
+from .get_sso_saml import *
 from .get_sumologic_connector import *
 from .get_tas_connector import *
 from .get_template import *
@@ -223,6 +230,7 @@ from .helm_connector import *
 from .iacm_ansible_inventory import *
 from .iacm_ansible_playbook import *
 from .iacm_default_pipeline import *
+from .iacm_workspace_drift_config import *
 from .iacm_workspace_template import *
 from .idp_catalog_entity import *
 from .idp_environment import *
@@ -247,6 +255,7 @@ from .jenkins_connector import *
 from .jira_connector import *
 from .kubernetes_cloud_cost_connector import *
 from .kubernetes_connector import *
+from .login_settings import *
 from .manual_freeze import *
 from .monitored_service import *
 from .newrelic_connector import *
@@ -282,6 +291,9 @@ from .setting import *
 from .slo import *
 from .splunk_connector import *
 from .spot_connector import *
+from .sso_ldap import *
+from .sso_oauth import *
+from .sso_saml import *
 from .sumologic_connector import *
 from .tas_connector import *
 from .template import *

@@ -22061,6 +22061,733 @@ func (o KubernetesConnectorUsernamePasswordPtrOutput) UsernameRef() pulumi.Strin
 	}).(pulumi.StringPtrOutput)
 }
 
+type LoginSettingsLastUpdatedBy struct {
+	// Email of the user.
+	Email *string `pulumi:"email"`
+	// Identifier of the user in the external identity provider, when applicable.
+	ExternalUserId *string `pulumi:"externalUserId"`
+	// Name of the user.
+	Name *string `pulumi:"name"`
+	// Unique identifier of the user.
+	Uuid *string `pulumi:"uuid"`
+}
+
+// LoginSettingsLastUpdatedByInput is an input type that accepts LoginSettingsLastUpdatedByArgs and LoginSettingsLastUpdatedByOutput values.
+// You can construct a concrete instance of `LoginSettingsLastUpdatedByInput` via:
+//
+//	LoginSettingsLastUpdatedByArgs{...}
+type LoginSettingsLastUpdatedByInput interface {
+	pulumi.Input
+
+	ToLoginSettingsLastUpdatedByOutput() LoginSettingsLastUpdatedByOutput
+	ToLoginSettingsLastUpdatedByOutputWithContext(context.Context) LoginSettingsLastUpdatedByOutput
+}
+
+type LoginSettingsLastUpdatedByArgs struct {
+	// Email of the user.
+	Email pulumi.StringPtrInput `pulumi:"email"`
+	// Identifier of the user in the external identity provider, when applicable.
+	ExternalUserId pulumi.StringPtrInput `pulumi:"externalUserId"`
+	// Name of the user.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Unique identifier of the user.
+	Uuid pulumi.StringPtrInput `pulumi:"uuid"`
+}
+
+func (LoginSettingsLastUpdatedByArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoginSettingsLastUpdatedBy)(nil)).Elem()
+}
+
+func (i LoginSettingsLastUpdatedByArgs) ToLoginSettingsLastUpdatedByOutput() LoginSettingsLastUpdatedByOutput {
+	return i.ToLoginSettingsLastUpdatedByOutputWithContext(context.Background())
+}
+
+func (i LoginSettingsLastUpdatedByArgs) ToLoginSettingsLastUpdatedByOutputWithContext(ctx context.Context) LoginSettingsLastUpdatedByOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoginSettingsLastUpdatedByOutput)
+}
+
+// LoginSettingsLastUpdatedByArrayInput is an input type that accepts LoginSettingsLastUpdatedByArray and LoginSettingsLastUpdatedByArrayOutput values.
+// You can construct a concrete instance of `LoginSettingsLastUpdatedByArrayInput` via:
+//
+//	LoginSettingsLastUpdatedByArray{ LoginSettingsLastUpdatedByArgs{...} }
+type LoginSettingsLastUpdatedByArrayInput interface {
+	pulumi.Input
+
+	ToLoginSettingsLastUpdatedByArrayOutput() LoginSettingsLastUpdatedByArrayOutput
+	ToLoginSettingsLastUpdatedByArrayOutputWithContext(context.Context) LoginSettingsLastUpdatedByArrayOutput
+}
+
+type LoginSettingsLastUpdatedByArray []LoginSettingsLastUpdatedByInput
+
+func (LoginSettingsLastUpdatedByArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoginSettingsLastUpdatedBy)(nil)).Elem()
+}
+
+func (i LoginSettingsLastUpdatedByArray) ToLoginSettingsLastUpdatedByArrayOutput() LoginSettingsLastUpdatedByArrayOutput {
+	return i.ToLoginSettingsLastUpdatedByArrayOutputWithContext(context.Background())
+}
+
+func (i LoginSettingsLastUpdatedByArray) ToLoginSettingsLastUpdatedByArrayOutputWithContext(ctx context.Context) LoginSettingsLastUpdatedByArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoginSettingsLastUpdatedByArrayOutput)
+}
+
+type LoginSettingsLastUpdatedByOutput struct{ *pulumi.OutputState }
+
+func (LoginSettingsLastUpdatedByOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoginSettingsLastUpdatedBy)(nil)).Elem()
+}
+
+func (o LoginSettingsLastUpdatedByOutput) ToLoginSettingsLastUpdatedByOutput() LoginSettingsLastUpdatedByOutput {
+	return o
+}
+
+func (o LoginSettingsLastUpdatedByOutput) ToLoginSettingsLastUpdatedByOutputWithContext(ctx context.Context) LoginSettingsLastUpdatedByOutput {
+	return o
+}
+
+// Email of the user.
+func (o LoginSettingsLastUpdatedByOutput) Email() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoginSettingsLastUpdatedBy) *string { return v.Email }).(pulumi.StringPtrOutput)
+}
+
+// Identifier of the user in the external identity provider, when applicable.
+func (o LoginSettingsLastUpdatedByOutput) ExternalUserId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoginSettingsLastUpdatedBy) *string { return v.ExternalUserId }).(pulumi.StringPtrOutput)
+}
+
+// Name of the user.
+func (o LoginSettingsLastUpdatedByOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoginSettingsLastUpdatedBy) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Unique identifier of the user.
+func (o LoginSettingsLastUpdatedByOutput) Uuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoginSettingsLastUpdatedBy) *string { return v.Uuid }).(pulumi.StringPtrOutput)
+}
+
+type LoginSettingsLastUpdatedByArrayOutput struct{ *pulumi.OutputState }
+
+func (LoginSettingsLastUpdatedByArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoginSettingsLastUpdatedBy)(nil)).Elem()
+}
+
+func (o LoginSettingsLastUpdatedByArrayOutput) ToLoginSettingsLastUpdatedByArrayOutput() LoginSettingsLastUpdatedByArrayOutput {
+	return o
+}
+
+func (o LoginSettingsLastUpdatedByArrayOutput) ToLoginSettingsLastUpdatedByArrayOutputWithContext(ctx context.Context) LoginSettingsLastUpdatedByArrayOutput {
+	return o
+}
+
+func (o LoginSettingsLastUpdatedByArrayOutput) Index(i pulumi.IntInput) LoginSettingsLastUpdatedByOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoginSettingsLastUpdatedBy {
+		return vs[0].([]LoginSettingsLastUpdatedBy)[vs[1].(int)]
+	}).(LoginSettingsLastUpdatedByOutput)
+}
+
+type LoginSettingsPasswordExpirationPolicy struct {
+	// Number of days before a password expires.
+	DaysBeforePasswordExpires *int `pulumi:"daysBeforePasswordExpires"`
+	// Number of days before expiration the user is notified.
+	DaysBeforeUserNotifiedOfPasswordExpiration *int `pulumi:"daysBeforeUserNotifiedOfPasswordExpiration"`
+	// Whether the password expiration policy is enabled.
+	Enabled bool `pulumi:"enabled"`
+}
+
+// LoginSettingsPasswordExpirationPolicyInput is an input type that accepts LoginSettingsPasswordExpirationPolicyArgs and LoginSettingsPasswordExpirationPolicyOutput values.
+// You can construct a concrete instance of `LoginSettingsPasswordExpirationPolicyInput` via:
+//
+//	LoginSettingsPasswordExpirationPolicyArgs{...}
+type LoginSettingsPasswordExpirationPolicyInput interface {
+	pulumi.Input
+
+	ToLoginSettingsPasswordExpirationPolicyOutput() LoginSettingsPasswordExpirationPolicyOutput
+	ToLoginSettingsPasswordExpirationPolicyOutputWithContext(context.Context) LoginSettingsPasswordExpirationPolicyOutput
+}
+
+type LoginSettingsPasswordExpirationPolicyArgs struct {
+	// Number of days before a password expires.
+	DaysBeforePasswordExpires pulumi.IntPtrInput `pulumi:"daysBeforePasswordExpires"`
+	// Number of days before expiration the user is notified.
+	DaysBeforeUserNotifiedOfPasswordExpiration pulumi.IntPtrInput `pulumi:"daysBeforeUserNotifiedOfPasswordExpiration"`
+	// Whether the password expiration policy is enabled.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+}
+
+func (LoginSettingsPasswordExpirationPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoginSettingsPasswordExpirationPolicy)(nil)).Elem()
+}
+
+func (i LoginSettingsPasswordExpirationPolicyArgs) ToLoginSettingsPasswordExpirationPolicyOutput() LoginSettingsPasswordExpirationPolicyOutput {
+	return i.ToLoginSettingsPasswordExpirationPolicyOutputWithContext(context.Background())
+}
+
+func (i LoginSettingsPasswordExpirationPolicyArgs) ToLoginSettingsPasswordExpirationPolicyOutputWithContext(ctx context.Context) LoginSettingsPasswordExpirationPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoginSettingsPasswordExpirationPolicyOutput)
+}
+
+func (i LoginSettingsPasswordExpirationPolicyArgs) ToLoginSettingsPasswordExpirationPolicyPtrOutput() LoginSettingsPasswordExpirationPolicyPtrOutput {
+	return i.ToLoginSettingsPasswordExpirationPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i LoginSettingsPasswordExpirationPolicyArgs) ToLoginSettingsPasswordExpirationPolicyPtrOutputWithContext(ctx context.Context) LoginSettingsPasswordExpirationPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoginSettingsPasswordExpirationPolicyOutput).ToLoginSettingsPasswordExpirationPolicyPtrOutputWithContext(ctx)
+}
+
+// LoginSettingsPasswordExpirationPolicyPtrInput is an input type that accepts LoginSettingsPasswordExpirationPolicyArgs, LoginSettingsPasswordExpirationPolicyPtr and LoginSettingsPasswordExpirationPolicyPtrOutput values.
+// You can construct a concrete instance of `LoginSettingsPasswordExpirationPolicyPtrInput` via:
+//
+//	        LoginSettingsPasswordExpirationPolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type LoginSettingsPasswordExpirationPolicyPtrInput interface {
+	pulumi.Input
+
+	ToLoginSettingsPasswordExpirationPolicyPtrOutput() LoginSettingsPasswordExpirationPolicyPtrOutput
+	ToLoginSettingsPasswordExpirationPolicyPtrOutputWithContext(context.Context) LoginSettingsPasswordExpirationPolicyPtrOutput
+}
+
+type loginSettingsPasswordExpirationPolicyPtrType LoginSettingsPasswordExpirationPolicyArgs
+
+func LoginSettingsPasswordExpirationPolicyPtr(v *LoginSettingsPasswordExpirationPolicyArgs) LoginSettingsPasswordExpirationPolicyPtrInput {
+	return (*loginSettingsPasswordExpirationPolicyPtrType)(v)
+}
+
+func (*loginSettingsPasswordExpirationPolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoginSettingsPasswordExpirationPolicy)(nil)).Elem()
+}
+
+func (i *loginSettingsPasswordExpirationPolicyPtrType) ToLoginSettingsPasswordExpirationPolicyPtrOutput() LoginSettingsPasswordExpirationPolicyPtrOutput {
+	return i.ToLoginSettingsPasswordExpirationPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *loginSettingsPasswordExpirationPolicyPtrType) ToLoginSettingsPasswordExpirationPolicyPtrOutputWithContext(ctx context.Context) LoginSettingsPasswordExpirationPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoginSettingsPasswordExpirationPolicyPtrOutput)
+}
+
+type LoginSettingsPasswordExpirationPolicyOutput struct{ *pulumi.OutputState }
+
+func (LoginSettingsPasswordExpirationPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoginSettingsPasswordExpirationPolicy)(nil)).Elem()
+}
+
+func (o LoginSettingsPasswordExpirationPolicyOutput) ToLoginSettingsPasswordExpirationPolicyOutput() LoginSettingsPasswordExpirationPolicyOutput {
+	return o
+}
+
+func (o LoginSettingsPasswordExpirationPolicyOutput) ToLoginSettingsPasswordExpirationPolicyOutputWithContext(ctx context.Context) LoginSettingsPasswordExpirationPolicyOutput {
+	return o
+}
+
+func (o LoginSettingsPasswordExpirationPolicyOutput) ToLoginSettingsPasswordExpirationPolicyPtrOutput() LoginSettingsPasswordExpirationPolicyPtrOutput {
+	return o.ToLoginSettingsPasswordExpirationPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o LoginSettingsPasswordExpirationPolicyOutput) ToLoginSettingsPasswordExpirationPolicyPtrOutputWithContext(ctx context.Context) LoginSettingsPasswordExpirationPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoginSettingsPasswordExpirationPolicy) *LoginSettingsPasswordExpirationPolicy {
+		return &v
+	}).(LoginSettingsPasswordExpirationPolicyPtrOutput)
+}
+
+// Number of days before a password expires.
+func (o LoginSettingsPasswordExpirationPolicyOutput) DaysBeforePasswordExpires() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoginSettingsPasswordExpirationPolicy) *int { return v.DaysBeforePasswordExpires }).(pulumi.IntPtrOutput)
+}
+
+// Number of days before expiration the user is notified.
+func (o LoginSettingsPasswordExpirationPolicyOutput) DaysBeforeUserNotifiedOfPasswordExpiration() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoginSettingsPasswordExpirationPolicy) *int {
+		return v.DaysBeforeUserNotifiedOfPasswordExpiration
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether the password expiration policy is enabled.
+func (o LoginSettingsPasswordExpirationPolicyOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v LoginSettingsPasswordExpirationPolicy) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+type LoginSettingsPasswordExpirationPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (LoginSettingsPasswordExpirationPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoginSettingsPasswordExpirationPolicy)(nil)).Elem()
+}
+
+func (o LoginSettingsPasswordExpirationPolicyPtrOutput) ToLoginSettingsPasswordExpirationPolicyPtrOutput() LoginSettingsPasswordExpirationPolicyPtrOutput {
+	return o
+}
+
+func (o LoginSettingsPasswordExpirationPolicyPtrOutput) ToLoginSettingsPasswordExpirationPolicyPtrOutputWithContext(ctx context.Context) LoginSettingsPasswordExpirationPolicyPtrOutput {
+	return o
+}
+
+func (o LoginSettingsPasswordExpirationPolicyPtrOutput) Elem() LoginSettingsPasswordExpirationPolicyOutput {
+	return o.ApplyT(func(v *LoginSettingsPasswordExpirationPolicy) LoginSettingsPasswordExpirationPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret LoginSettingsPasswordExpirationPolicy
+		return ret
+	}).(LoginSettingsPasswordExpirationPolicyOutput)
+}
+
+// Number of days before a password expires.
+func (o LoginSettingsPasswordExpirationPolicyPtrOutput) DaysBeforePasswordExpires() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoginSettingsPasswordExpirationPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.DaysBeforePasswordExpires
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of days before expiration the user is notified.
+func (o LoginSettingsPasswordExpirationPolicyPtrOutput) DaysBeforeUserNotifiedOfPasswordExpiration() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoginSettingsPasswordExpirationPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.DaysBeforeUserNotifiedOfPasswordExpiration
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether the password expiration policy is enabled.
+func (o LoginSettingsPasswordExpirationPolicyPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *LoginSettingsPasswordExpirationPolicy) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type LoginSettingsPasswordStrengthPolicy struct {
+	// Whether the password strength policy is enabled.
+	Enabled bool `pulumi:"enabled"`
+	// Minimum number of characters required in a password. Must be at least 1 when the policy is enabled (enforced by the API); 0 disables the length check.
+	MinNumberOfCharacters *int `pulumi:"minNumberOfCharacters"`
+	// Minimum number of digits required in a password. 0 disables the digit check.
+	MinNumberOfDigits *int `pulumi:"minNumberOfDigits"`
+	// Minimum number of lowercase characters required in a password. 0 disables the lowercase check.
+	MinNumberOfLowercaseCharacters *int `pulumi:"minNumberOfLowercaseCharacters"`
+	// Minimum number of special characters required in a password. 0 disables the special character check.
+	MinNumberOfSpecialCharacters *int `pulumi:"minNumberOfSpecialCharacters"`
+	// Minimum number of uppercase characters required in a password. 0 disables the uppercase check.
+	MinNumberOfUppercaseCharacters *int `pulumi:"minNumberOfUppercaseCharacters"`
+}
+
+// LoginSettingsPasswordStrengthPolicyInput is an input type that accepts LoginSettingsPasswordStrengthPolicyArgs and LoginSettingsPasswordStrengthPolicyOutput values.
+// You can construct a concrete instance of `LoginSettingsPasswordStrengthPolicyInput` via:
+//
+//	LoginSettingsPasswordStrengthPolicyArgs{...}
+type LoginSettingsPasswordStrengthPolicyInput interface {
+	pulumi.Input
+
+	ToLoginSettingsPasswordStrengthPolicyOutput() LoginSettingsPasswordStrengthPolicyOutput
+	ToLoginSettingsPasswordStrengthPolicyOutputWithContext(context.Context) LoginSettingsPasswordStrengthPolicyOutput
+}
+
+type LoginSettingsPasswordStrengthPolicyArgs struct {
+	// Whether the password strength policy is enabled.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Minimum number of characters required in a password. Must be at least 1 when the policy is enabled (enforced by the API); 0 disables the length check.
+	MinNumberOfCharacters pulumi.IntPtrInput `pulumi:"minNumberOfCharacters"`
+	// Minimum number of digits required in a password. 0 disables the digit check.
+	MinNumberOfDigits pulumi.IntPtrInput `pulumi:"minNumberOfDigits"`
+	// Minimum number of lowercase characters required in a password. 0 disables the lowercase check.
+	MinNumberOfLowercaseCharacters pulumi.IntPtrInput `pulumi:"minNumberOfLowercaseCharacters"`
+	// Minimum number of special characters required in a password. 0 disables the special character check.
+	MinNumberOfSpecialCharacters pulumi.IntPtrInput `pulumi:"minNumberOfSpecialCharacters"`
+	// Minimum number of uppercase characters required in a password. 0 disables the uppercase check.
+	MinNumberOfUppercaseCharacters pulumi.IntPtrInput `pulumi:"minNumberOfUppercaseCharacters"`
+}
+
+func (LoginSettingsPasswordStrengthPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoginSettingsPasswordStrengthPolicy)(nil)).Elem()
+}
+
+func (i LoginSettingsPasswordStrengthPolicyArgs) ToLoginSettingsPasswordStrengthPolicyOutput() LoginSettingsPasswordStrengthPolicyOutput {
+	return i.ToLoginSettingsPasswordStrengthPolicyOutputWithContext(context.Background())
+}
+
+func (i LoginSettingsPasswordStrengthPolicyArgs) ToLoginSettingsPasswordStrengthPolicyOutputWithContext(ctx context.Context) LoginSettingsPasswordStrengthPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoginSettingsPasswordStrengthPolicyOutput)
+}
+
+func (i LoginSettingsPasswordStrengthPolicyArgs) ToLoginSettingsPasswordStrengthPolicyPtrOutput() LoginSettingsPasswordStrengthPolicyPtrOutput {
+	return i.ToLoginSettingsPasswordStrengthPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i LoginSettingsPasswordStrengthPolicyArgs) ToLoginSettingsPasswordStrengthPolicyPtrOutputWithContext(ctx context.Context) LoginSettingsPasswordStrengthPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoginSettingsPasswordStrengthPolicyOutput).ToLoginSettingsPasswordStrengthPolicyPtrOutputWithContext(ctx)
+}
+
+// LoginSettingsPasswordStrengthPolicyPtrInput is an input type that accepts LoginSettingsPasswordStrengthPolicyArgs, LoginSettingsPasswordStrengthPolicyPtr and LoginSettingsPasswordStrengthPolicyPtrOutput values.
+// You can construct a concrete instance of `LoginSettingsPasswordStrengthPolicyPtrInput` via:
+//
+//	        LoginSettingsPasswordStrengthPolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type LoginSettingsPasswordStrengthPolicyPtrInput interface {
+	pulumi.Input
+
+	ToLoginSettingsPasswordStrengthPolicyPtrOutput() LoginSettingsPasswordStrengthPolicyPtrOutput
+	ToLoginSettingsPasswordStrengthPolicyPtrOutputWithContext(context.Context) LoginSettingsPasswordStrengthPolicyPtrOutput
+}
+
+type loginSettingsPasswordStrengthPolicyPtrType LoginSettingsPasswordStrengthPolicyArgs
+
+func LoginSettingsPasswordStrengthPolicyPtr(v *LoginSettingsPasswordStrengthPolicyArgs) LoginSettingsPasswordStrengthPolicyPtrInput {
+	return (*loginSettingsPasswordStrengthPolicyPtrType)(v)
+}
+
+func (*loginSettingsPasswordStrengthPolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoginSettingsPasswordStrengthPolicy)(nil)).Elem()
+}
+
+func (i *loginSettingsPasswordStrengthPolicyPtrType) ToLoginSettingsPasswordStrengthPolicyPtrOutput() LoginSettingsPasswordStrengthPolicyPtrOutput {
+	return i.ToLoginSettingsPasswordStrengthPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *loginSettingsPasswordStrengthPolicyPtrType) ToLoginSettingsPasswordStrengthPolicyPtrOutputWithContext(ctx context.Context) LoginSettingsPasswordStrengthPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoginSettingsPasswordStrengthPolicyPtrOutput)
+}
+
+type LoginSettingsPasswordStrengthPolicyOutput struct{ *pulumi.OutputState }
+
+func (LoginSettingsPasswordStrengthPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoginSettingsPasswordStrengthPolicy)(nil)).Elem()
+}
+
+func (o LoginSettingsPasswordStrengthPolicyOutput) ToLoginSettingsPasswordStrengthPolicyOutput() LoginSettingsPasswordStrengthPolicyOutput {
+	return o
+}
+
+func (o LoginSettingsPasswordStrengthPolicyOutput) ToLoginSettingsPasswordStrengthPolicyOutputWithContext(ctx context.Context) LoginSettingsPasswordStrengthPolicyOutput {
+	return o
+}
+
+func (o LoginSettingsPasswordStrengthPolicyOutput) ToLoginSettingsPasswordStrengthPolicyPtrOutput() LoginSettingsPasswordStrengthPolicyPtrOutput {
+	return o.ToLoginSettingsPasswordStrengthPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o LoginSettingsPasswordStrengthPolicyOutput) ToLoginSettingsPasswordStrengthPolicyPtrOutputWithContext(ctx context.Context) LoginSettingsPasswordStrengthPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoginSettingsPasswordStrengthPolicy) *LoginSettingsPasswordStrengthPolicy {
+		return &v
+	}).(LoginSettingsPasswordStrengthPolicyPtrOutput)
+}
+
+// Whether the password strength policy is enabled.
+func (o LoginSettingsPasswordStrengthPolicyOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v LoginSettingsPasswordStrengthPolicy) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Minimum number of characters required in a password. Must be at least 1 when the policy is enabled (enforced by the API); 0 disables the length check.
+func (o LoginSettingsPasswordStrengthPolicyOutput) MinNumberOfCharacters() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoginSettingsPasswordStrengthPolicy) *int { return v.MinNumberOfCharacters }).(pulumi.IntPtrOutput)
+}
+
+// Minimum number of digits required in a password. 0 disables the digit check.
+func (o LoginSettingsPasswordStrengthPolicyOutput) MinNumberOfDigits() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoginSettingsPasswordStrengthPolicy) *int { return v.MinNumberOfDigits }).(pulumi.IntPtrOutput)
+}
+
+// Minimum number of lowercase characters required in a password. 0 disables the lowercase check.
+func (o LoginSettingsPasswordStrengthPolicyOutput) MinNumberOfLowercaseCharacters() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoginSettingsPasswordStrengthPolicy) *int { return v.MinNumberOfLowercaseCharacters }).(pulumi.IntPtrOutput)
+}
+
+// Minimum number of special characters required in a password. 0 disables the special character check.
+func (o LoginSettingsPasswordStrengthPolicyOutput) MinNumberOfSpecialCharacters() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoginSettingsPasswordStrengthPolicy) *int { return v.MinNumberOfSpecialCharacters }).(pulumi.IntPtrOutput)
+}
+
+// Minimum number of uppercase characters required in a password. 0 disables the uppercase check.
+func (o LoginSettingsPasswordStrengthPolicyOutput) MinNumberOfUppercaseCharacters() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoginSettingsPasswordStrengthPolicy) *int { return v.MinNumberOfUppercaseCharacters }).(pulumi.IntPtrOutput)
+}
+
+type LoginSettingsPasswordStrengthPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (LoginSettingsPasswordStrengthPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoginSettingsPasswordStrengthPolicy)(nil)).Elem()
+}
+
+func (o LoginSettingsPasswordStrengthPolicyPtrOutput) ToLoginSettingsPasswordStrengthPolicyPtrOutput() LoginSettingsPasswordStrengthPolicyPtrOutput {
+	return o
+}
+
+func (o LoginSettingsPasswordStrengthPolicyPtrOutput) ToLoginSettingsPasswordStrengthPolicyPtrOutputWithContext(ctx context.Context) LoginSettingsPasswordStrengthPolicyPtrOutput {
+	return o
+}
+
+func (o LoginSettingsPasswordStrengthPolicyPtrOutput) Elem() LoginSettingsPasswordStrengthPolicyOutput {
+	return o.ApplyT(func(v *LoginSettingsPasswordStrengthPolicy) LoginSettingsPasswordStrengthPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret LoginSettingsPasswordStrengthPolicy
+		return ret
+	}).(LoginSettingsPasswordStrengthPolicyOutput)
+}
+
+// Whether the password strength policy is enabled.
+func (o LoginSettingsPasswordStrengthPolicyPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *LoginSettingsPasswordStrengthPolicy) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Minimum number of characters required in a password. Must be at least 1 when the policy is enabled (enforced by the API); 0 disables the length check.
+func (o LoginSettingsPasswordStrengthPolicyPtrOutput) MinNumberOfCharacters() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoginSettingsPasswordStrengthPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MinNumberOfCharacters
+	}).(pulumi.IntPtrOutput)
+}
+
+// Minimum number of digits required in a password. 0 disables the digit check.
+func (o LoginSettingsPasswordStrengthPolicyPtrOutput) MinNumberOfDigits() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoginSettingsPasswordStrengthPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MinNumberOfDigits
+	}).(pulumi.IntPtrOutput)
+}
+
+// Minimum number of lowercase characters required in a password. 0 disables the lowercase check.
+func (o LoginSettingsPasswordStrengthPolicyPtrOutput) MinNumberOfLowercaseCharacters() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoginSettingsPasswordStrengthPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MinNumberOfLowercaseCharacters
+	}).(pulumi.IntPtrOutput)
+}
+
+// Minimum number of special characters required in a password. 0 disables the special character check.
+func (o LoginSettingsPasswordStrengthPolicyPtrOutput) MinNumberOfSpecialCharacters() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoginSettingsPasswordStrengthPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MinNumberOfSpecialCharacters
+	}).(pulumi.IntPtrOutput)
+}
+
+// Minimum number of uppercase characters required in a password. 0 disables the uppercase check.
+func (o LoginSettingsPasswordStrengthPolicyPtrOutput) MinNumberOfUppercaseCharacters() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoginSettingsPasswordStrengthPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MinNumberOfUppercaseCharacters
+	}).(pulumi.IntPtrOutput)
+}
+
+type LoginSettingsUserLockoutPolicy struct {
+	// Whether the lockout policy is enabled.
+	EnableLockoutPolicy bool `pulumi:"enableLockoutPolicy"`
+	// Lockout period in hours.
+	LockoutPeriod *int `pulumi:"lockoutPeriod"`
+	// Whether the user is notified about the lockout.
+	NotifyUser *bool `pulumi:"notifyUser"`
+	// Number of failed login attempts before a user is locked out.
+	NumberOfFailedAttemptsBeforeLockout *int `pulumi:"numberOfFailedAttemptsBeforeLockout"`
+}
+
+// LoginSettingsUserLockoutPolicyInput is an input type that accepts LoginSettingsUserLockoutPolicyArgs and LoginSettingsUserLockoutPolicyOutput values.
+// You can construct a concrete instance of `LoginSettingsUserLockoutPolicyInput` via:
+//
+//	LoginSettingsUserLockoutPolicyArgs{...}
+type LoginSettingsUserLockoutPolicyInput interface {
+	pulumi.Input
+
+	ToLoginSettingsUserLockoutPolicyOutput() LoginSettingsUserLockoutPolicyOutput
+	ToLoginSettingsUserLockoutPolicyOutputWithContext(context.Context) LoginSettingsUserLockoutPolicyOutput
+}
+
+type LoginSettingsUserLockoutPolicyArgs struct {
+	// Whether the lockout policy is enabled.
+	EnableLockoutPolicy pulumi.BoolInput `pulumi:"enableLockoutPolicy"`
+	// Lockout period in hours.
+	LockoutPeriod pulumi.IntPtrInput `pulumi:"lockoutPeriod"`
+	// Whether the user is notified about the lockout.
+	NotifyUser pulumi.BoolPtrInput `pulumi:"notifyUser"`
+	// Number of failed login attempts before a user is locked out.
+	NumberOfFailedAttemptsBeforeLockout pulumi.IntPtrInput `pulumi:"numberOfFailedAttemptsBeforeLockout"`
+}
+
+func (LoginSettingsUserLockoutPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoginSettingsUserLockoutPolicy)(nil)).Elem()
+}
+
+func (i LoginSettingsUserLockoutPolicyArgs) ToLoginSettingsUserLockoutPolicyOutput() LoginSettingsUserLockoutPolicyOutput {
+	return i.ToLoginSettingsUserLockoutPolicyOutputWithContext(context.Background())
+}
+
+func (i LoginSettingsUserLockoutPolicyArgs) ToLoginSettingsUserLockoutPolicyOutputWithContext(ctx context.Context) LoginSettingsUserLockoutPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoginSettingsUserLockoutPolicyOutput)
+}
+
+func (i LoginSettingsUserLockoutPolicyArgs) ToLoginSettingsUserLockoutPolicyPtrOutput() LoginSettingsUserLockoutPolicyPtrOutput {
+	return i.ToLoginSettingsUserLockoutPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i LoginSettingsUserLockoutPolicyArgs) ToLoginSettingsUserLockoutPolicyPtrOutputWithContext(ctx context.Context) LoginSettingsUserLockoutPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoginSettingsUserLockoutPolicyOutput).ToLoginSettingsUserLockoutPolicyPtrOutputWithContext(ctx)
+}
+
+// LoginSettingsUserLockoutPolicyPtrInput is an input type that accepts LoginSettingsUserLockoutPolicyArgs, LoginSettingsUserLockoutPolicyPtr and LoginSettingsUserLockoutPolicyPtrOutput values.
+// You can construct a concrete instance of `LoginSettingsUserLockoutPolicyPtrInput` via:
+//
+//	        LoginSettingsUserLockoutPolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type LoginSettingsUserLockoutPolicyPtrInput interface {
+	pulumi.Input
+
+	ToLoginSettingsUserLockoutPolicyPtrOutput() LoginSettingsUserLockoutPolicyPtrOutput
+	ToLoginSettingsUserLockoutPolicyPtrOutputWithContext(context.Context) LoginSettingsUserLockoutPolicyPtrOutput
+}
+
+type loginSettingsUserLockoutPolicyPtrType LoginSettingsUserLockoutPolicyArgs
+
+func LoginSettingsUserLockoutPolicyPtr(v *LoginSettingsUserLockoutPolicyArgs) LoginSettingsUserLockoutPolicyPtrInput {
+	return (*loginSettingsUserLockoutPolicyPtrType)(v)
+}
+
+func (*loginSettingsUserLockoutPolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoginSettingsUserLockoutPolicy)(nil)).Elem()
+}
+
+func (i *loginSettingsUserLockoutPolicyPtrType) ToLoginSettingsUserLockoutPolicyPtrOutput() LoginSettingsUserLockoutPolicyPtrOutput {
+	return i.ToLoginSettingsUserLockoutPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *loginSettingsUserLockoutPolicyPtrType) ToLoginSettingsUserLockoutPolicyPtrOutputWithContext(ctx context.Context) LoginSettingsUserLockoutPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoginSettingsUserLockoutPolicyPtrOutput)
+}
+
+type LoginSettingsUserLockoutPolicyOutput struct{ *pulumi.OutputState }
+
+func (LoginSettingsUserLockoutPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoginSettingsUserLockoutPolicy)(nil)).Elem()
+}
+
+func (o LoginSettingsUserLockoutPolicyOutput) ToLoginSettingsUserLockoutPolicyOutput() LoginSettingsUserLockoutPolicyOutput {
+	return o
+}
+
+func (o LoginSettingsUserLockoutPolicyOutput) ToLoginSettingsUserLockoutPolicyOutputWithContext(ctx context.Context) LoginSettingsUserLockoutPolicyOutput {
+	return o
+}
+
+func (o LoginSettingsUserLockoutPolicyOutput) ToLoginSettingsUserLockoutPolicyPtrOutput() LoginSettingsUserLockoutPolicyPtrOutput {
+	return o.ToLoginSettingsUserLockoutPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o LoginSettingsUserLockoutPolicyOutput) ToLoginSettingsUserLockoutPolicyPtrOutputWithContext(ctx context.Context) LoginSettingsUserLockoutPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoginSettingsUserLockoutPolicy) *LoginSettingsUserLockoutPolicy {
+		return &v
+	}).(LoginSettingsUserLockoutPolicyPtrOutput)
+}
+
+// Whether the lockout policy is enabled.
+func (o LoginSettingsUserLockoutPolicyOutput) EnableLockoutPolicy() pulumi.BoolOutput {
+	return o.ApplyT(func(v LoginSettingsUserLockoutPolicy) bool { return v.EnableLockoutPolicy }).(pulumi.BoolOutput)
+}
+
+// Lockout period in hours.
+func (o LoginSettingsUserLockoutPolicyOutput) LockoutPeriod() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoginSettingsUserLockoutPolicy) *int { return v.LockoutPeriod }).(pulumi.IntPtrOutput)
+}
+
+// Whether the user is notified about the lockout.
+func (o LoginSettingsUserLockoutPolicyOutput) NotifyUser() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v LoginSettingsUserLockoutPolicy) *bool { return v.NotifyUser }).(pulumi.BoolPtrOutput)
+}
+
+// Number of failed login attempts before a user is locked out.
+func (o LoginSettingsUserLockoutPolicyOutput) NumberOfFailedAttemptsBeforeLockout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LoginSettingsUserLockoutPolicy) *int { return v.NumberOfFailedAttemptsBeforeLockout }).(pulumi.IntPtrOutput)
+}
+
+type LoginSettingsUserLockoutPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (LoginSettingsUserLockoutPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoginSettingsUserLockoutPolicy)(nil)).Elem()
+}
+
+func (o LoginSettingsUserLockoutPolicyPtrOutput) ToLoginSettingsUserLockoutPolicyPtrOutput() LoginSettingsUserLockoutPolicyPtrOutput {
+	return o
+}
+
+func (o LoginSettingsUserLockoutPolicyPtrOutput) ToLoginSettingsUserLockoutPolicyPtrOutputWithContext(ctx context.Context) LoginSettingsUserLockoutPolicyPtrOutput {
+	return o
+}
+
+func (o LoginSettingsUserLockoutPolicyPtrOutput) Elem() LoginSettingsUserLockoutPolicyOutput {
+	return o.ApplyT(func(v *LoginSettingsUserLockoutPolicy) LoginSettingsUserLockoutPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret LoginSettingsUserLockoutPolicy
+		return ret
+	}).(LoginSettingsUserLockoutPolicyOutput)
+}
+
+// Whether the lockout policy is enabled.
+func (o LoginSettingsUserLockoutPolicyPtrOutput) EnableLockoutPolicy() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *LoginSettingsUserLockoutPolicy) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.EnableLockoutPolicy
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Lockout period in hours.
+func (o LoginSettingsUserLockoutPolicyPtrOutput) LockoutPeriod() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoginSettingsUserLockoutPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.LockoutPeriod
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether the user is notified about the lockout.
+func (o LoginSettingsUserLockoutPolicyPtrOutput) NotifyUser() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *LoginSettingsUserLockoutPolicy) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.NotifyUser
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Number of failed login attempts before a user is locked out.
+func (o LoginSettingsUserLockoutPolicyPtrOutput) NumberOfFailedAttemptsBeforeLockout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LoginSettingsUserLockoutPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.NumberOfFailedAttemptsBeforeLockout
+	}).(pulumi.IntPtrOutput)
+}
+
 type ManualFreezeCurrentOrUpcomingWindow struct {
 	// End time of the freeze window
 	EndTime *int `pulumi:"endTime"`
@@ -28042,6 +28769,474 @@ func (o RepoRuleBranchPolicyArrayOutput) Index(i pulumi.IntInput) RepoRuleBranch
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RepoRuleBranchPolicy {
 		return vs[0].([]RepoRuleBranchPolicy)[vs[1].(int)]
 	}).(RepoRuleBranchPolicyOutput)
+}
+
+type RepoRuleBranchRepoTarget struct {
+	// Repositories to exclude from the rule.
+	Exclude *RepoRuleBranchRepoTargetExclude `pulumi:"exclude"`
+	// Repositories to include in the rule.
+	Include *RepoRuleBranchRepoTargetInclude `pulumi:"include"`
+}
+
+// RepoRuleBranchRepoTargetInput is an input type that accepts RepoRuleBranchRepoTargetArgs and RepoRuleBranchRepoTargetOutput values.
+// You can construct a concrete instance of `RepoRuleBranchRepoTargetInput` via:
+//
+//	RepoRuleBranchRepoTargetArgs{...}
+type RepoRuleBranchRepoTargetInput interface {
+	pulumi.Input
+
+	ToRepoRuleBranchRepoTargetOutput() RepoRuleBranchRepoTargetOutput
+	ToRepoRuleBranchRepoTargetOutputWithContext(context.Context) RepoRuleBranchRepoTargetOutput
+}
+
+type RepoRuleBranchRepoTargetArgs struct {
+	// Repositories to exclude from the rule.
+	Exclude RepoRuleBranchRepoTargetExcludePtrInput `pulumi:"exclude"`
+	// Repositories to include in the rule.
+	Include RepoRuleBranchRepoTargetIncludePtrInput `pulumi:"include"`
+}
+
+func (RepoRuleBranchRepoTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RepoRuleBranchRepoTarget)(nil)).Elem()
+}
+
+func (i RepoRuleBranchRepoTargetArgs) ToRepoRuleBranchRepoTargetOutput() RepoRuleBranchRepoTargetOutput {
+	return i.ToRepoRuleBranchRepoTargetOutputWithContext(context.Background())
+}
+
+func (i RepoRuleBranchRepoTargetArgs) ToRepoRuleBranchRepoTargetOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RepoRuleBranchRepoTargetOutput)
+}
+
+func (i RepoRuleBranchRepoTargetArgs) ToRepoRuleBranchRepoTargetPtrOutput() RepoRuleBranchRepoTargetPtrOutput {
+	return i.ToRepoRuleBranchRepoTargetPtrOutputWithContext(context.Background())
+}
+
+func (i RepoRuleBranchRepoTargetArgs) ToRepoRuleBranchRepoTargetPtrOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RepoRuleBranchRepoTargetOutput).ToRepoRuleBranchRepoTargetPtrOutputWithContext(ctx)
+}
+
+// RepoRuleBranchRepoTargetPtrInput is an input type that accepts RepoRuleBranchRepoTargetArgs, RepoRuleBranchRepoTargetPtr and RepoRuleBranchRepoTargetPtrOutput values.
+// You can construct a concrete instance of `RepoRuleBranchRepoTargetPtrInput` via:
+//
+//	        RepoRuleBranchRepoTargetArgs{...}
+//
+//	or:
+//
+//	        nil
+type RepoRuleBranchRepoTargetPtrInput interface {
+	pulumi.Input
+
+	ToRepoRuleBranchRepoTargetPtrOutput() RepoRuleBranchRepoTargetPtrOutput
+	ToRepoRuleBranchRepoTargetPtrOutputWithContext(context.Context) RepoRuleBranchRepoTargetPtrOutput
+}
+
+type repoRuleBranchRepoTargetPtrType RepoRuleBranchRepoTargetArgs
+
+func RepoRuleBranchRepoTargetPtr(v *RepoRuleBranchRepoTargetArgs) RepoRuleBranchRepoTargetPtrInput {
+	return (*repoRuleBranchRepoTargetPtrType)(v)
+}
+
+func (*repoRuleBranchRepoTargetPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RepoRuleBranchRepoTarget)(nil)).Elem()
+}
+
+func (i *repoRuleBranchRepoTargetPtrType) ToRepoRuleBranchRepoTargetPtrOutput() RepoRuleBranchRepoTargetPtrOutput {
+	return i.ToRepoRuleBranchRepoTargetPtrOutputWithContext(context.Background())
+}
+
+func (i *repoRuleBranchRepoTargetPtrType) ToRepoRuleBranchRepoTargetPtrOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RepoRuleBranchRepoTargetPtrOutput)
+}
+
+type RepoRuleBranchRepoTargetOutput struct{ *pulumi.OutputState }
+
+func (RepoRuleBranchRepoTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RepoRuleBranchRepoTarget)(nil)).Elem()
+}
+
+func (o RepoRuleBranchRepoTargetOutput) ToRepoRuleBranchRepoTargetOutput() RepoRuleBranchRepoTargetOutput {
+	return o
+}
+
+func (o RepoRuleBranchRepoTargetOutput) ToRepoRuleBranchRepoTargetOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetOutput {
+	return o
+}
+
+func (o RepoRuleBranchRepoTargetOutput) ToRepoRuleBranchRepoTargetPtrOutput() RepoRuleBranchRepoTargetPtrOutput {
+	return o.ToRepoRuleBranchRepoTargetPtrOutputWithContext(context.Background())
+}
+
+func (o RepoRuleBranchRepoTargetOutput) ToRepoRuleBranchRepoTargetPtrOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RepoRuleBranchRepoTarget) *RepoRuleBranchRepoTarget {
+		return &v
+	}).(RepoRuleBranchRepoTargetPtrOutput)
+}
+
+// Repositories to exclude from the rule.
+func (o RepoRuleBranchRepoTargetOutput) Exclude() RepoRuleBranchRepoTargetExcludePtrOutput {
+	return o.ApplyT(func(v RepoRuleBranchRepoTarget) *RepoRuleBranchRepoTargetExclude { return v.Exclude }).(RepoRuleBranchRepoTargetExcludePtrOutput)
+}
+
+// Repositories to include in the rule.
+func (o RepoRuleBranchRepoTargetOutput) Include() RepoRuleBranchRepoTargetIncludePtrOutput {
+	return o.ApplyT(func(v RepoRuleBranchRepoTarget) *RepoRuleBranchRepoTargetInclude { return v.Include }).(RepoRuleBranchRepoTargetIncludePtrOutput)
+}
+
+type RepoRuleBranchRepoTargetPtrOutput struct{ *pulumi.OutputState }
+
+func (RepoRuleBranchRepoTargetPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RepoRuleBranchRepoTarget)(nil)).Elem()
+}
+
+func (o RepoRuleBranchRepoTargetPtrOutput) ToRepoRuleBranchRepoTargetPtrOutput() RepoRuleBranchRepoTargetPtrOutput {
+	return o
+}
+
+func (o RepoRuleBranchRepoTargetPtrOutput) ToRepoRuleBranchRepoTargetPtrOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetPtrOutput {
+	return o
+}
+
+func (o RepoRuleBranchRepoTargetPtrOutput) Elem() RepoRuleBranchRepoTargetOutput {
+	return o.ApplyT(func(v *RepoRuleBranchRepoTarget) RepoRuleBranchRepoTarget {
+		if v != nil {
+			return *v
+		}
+		var ret RepoRuleBranchRepoTarget
+		return ret
+	}).(RepoRuleBranchRepoTargetOutput)
+}
+
+// Repositories to exclude from the rule.
+func (o RepoRuleBranchRepoTargetPtrOutput) Exclude() RepoRuleBranchRepoTargetExcludePtrOutput {
+	return o.ApplyT(func(v *RepoRuleBranchRepoTarget) *RepoRuleBranchRepoTargetExclude {
+		if v == nil {
+			return nil
+		}
+		return v.Exclude
+	}).(RepoRuleBranchRepoTargetExcludePtrOutput)
+}
+
+// Repositories to include in the rule.
+func (o RepoRuleBranchRepoTargetPtrOutput) Include() RepoRuleBranchRepoTargetIncludePtrOutput {
+	return o.ApplyT(func(v *RepoRuleBranchRepoTarget) *RepoRuleBranchRepoTargetInclude {
+		if v == nil {
+			return nil
+		}
+		return v.Include
+	}).(RepoRuleBranchRepoTargetIncludePtrOutput)
+}
+
+type RepoRuleBranchRepoTargetExclude struct {
+	// Numeric repository IDs.
+	Ids []int `pulumi:"ids"`
+	// Globstar repository name patterns.
+	Patterns []string `pulumi:"patterns"`
+}
+
+// RepoRuleBranchRepoTargetExcludeInput is an input type that accepts RepoRuleBranchRepoTargetExcludeArgs and RepoRuleBranchRepoTargetExcludeOutput values.
+// You can construct a concrete instance of `RepoRuleBranchRepoTargetExcludeInput` via:
+//
+//	RepoRuleBranchRepoTargetExcludeArgs{...}
+type RepoRuleBranchRepoTargetExcludeInput interface {
+	pulumi.Input
+
+	ToRepoRuleBranchRepoTargetExcludeOutput() RepoRuleBranchRepoTargetExcludeOutput
+	ToRepoRuleBranchRepoTargetExcludeOutputWithContext(context.Context) RepoRuleBranchRepoTargetExcludeOutput
+}
+
+type RepoRuleBranchRepoTargetExcludeArgs struct {
+	// Numeric repository IDs.
+	Ids pulumi.IntArrayInput `pulumi:"ids"`
+	// Globstar repository name patterns.
+	Patterns pulumi.StringArrayInput `pulumi:"patterns"`
+}
+
+func (RepoRuleBranchRepoTargetExcludeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RepoRuleBranchRepoTargetExclude)(nil)).Elem()
+}
+
+func (i RepoRuleBranchRepoTargetExcludeArgs) ToRepoRuleBranchRepoTargetExcludeOutput() RepoRuleBranchRepoTargetExcludeOutput {
+	return i.ToRepoRuleBranchRepoTargetExcludeOutputWithContext(context.Background())
+}
+
+func (i RepoRuleBranchRepoTargetExcludeArgs) ToRepoRuleBranchRepoTargetExcludeOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetExcludeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RepoRuleBranchRepoTargetExcludeOutput)
+}
+
+func (i RepoRuleBranchRepoTargetExcludeArgs) ToRepoRuleBranchRepoTargetExcludePtrOutput() RepoRuleBranchRepoTargetExcludePtrOutput {
+	return i.ToRepoRuleBranchRepoTargetExcludePtrOutputWithContext(context.Background())
+}
+
+func (i RepoRuleBranchRepoTargetExcludeArgs) ToRepoRuleBranchRepoTargetExcludePtrOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetExcludePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RepoRuleBranchRepoTargetExcludeOutput).ToRepoRuleBranchRepoTargetExcludePtrOutputWithContext(ctx)
+}
+
+// RepoRuleBranchRepoTargetExcludePtrInput is an input type that accepts RepoRuleBranchRepoTargetExcludeArgs, RepoRuleBranchRepoTargetExcludePtr and RepoRuleBranchRepoTargetExcludePtrOutput values.
+// You can construct a concrete instance of `RepoRuleBranchRepoTargetExcludePtrInput` via:
+//
+//	        RepoRuleBranchRepoTargetExcludeArgs{...}
+//
+//	or:
+//
+//	        nil
+type RepoRuleBranchRepoTargetExcludePtrInput interface {
+	pulumi.Input
+
+	ToRepoRuleBranchRepoTargetExcludePtrOutput() RepoRuleBranchRepoTargetExcludePtrOutput
+	ToRepoRuleBranchRepoTargetExcludePtrOutputWithContext(context.Context) RepoRuleBranchRepoTargetExcludePtrOutput
+}
+
+type repoRuleBranchRepoTargetExcludePtrType RepoRuleBranchRepoTargetExcludeArgs
+
+func RepoRuleBranchRepoTargetExcludePtr(v *RepoRuleBranchRepoTargetExcludeArgs) RepoRuleBranchRepoTargetExcludePtrInput {
+	return (*repoRuleBranchRepoTargetExcludePtrType)(v)
+}
+
+func (*repoRuleBranchRepoTargetExcludePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RepoRuleBranchRepoTargetExclude)(nil)).Elem()
+}
+
+func (i *repoRuleBranchRepoTargetExcludePtrType) ToRepoRuleBranchRepoTargetExcludePtrOutput() RepoRuleBranchRepoTargetExcludePtrOutput {
+	return i.ToRepoRuleBranchRepoTargetExcludePtrOutputWithContext(context.Background())
+}
+
+func (i *repoRuleBranchRepoTargetExcludePtrType) ToRepoRuleBranchRepoTargetExcludePtrOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetExcludePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RepoRuleBranchRepoTargetExcludePtrOutput)
+}
+
+type RepoRuleBranchRepoTargetExcludeOutput struct{ *pulumi.OutputState }
+
+func (RepoRuleBranchRepoTargetExcludeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RepoRuleBranchRepoTargetExclude)(nil)).Elem()
+}
+
+func (o RepoRuleBranchRepoTargetExcludeOutput) ToRepoRuleBranchRepoTargetExcludeOutput() RepoRuleBranchRepoTargetExcludeOutput {
+	return o
+}
+
+func (o RepoRuleBranchRepoTargetExcludeOutput) ToRepoRuleBranchRepoTargetExcludeOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetExcludeOutput {
+	return o
+}
+
+func (o RepoRuleBranchRepoTargetExcludeOutput) ToRepoRuleBranchRepoTargetExcludePtrOutput() RepoRuleBranchRepoTargetExcludePtrOutput {
+	return o.ToRepoRuleBranchRepoTargetExcludePtrOutputWithContext(context.Background())
+}
+
+func (o RepoRuleBranchRepoTargetExcludeOutput) ToRepoRuleBranchRepoTargetExcludePtrOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetExcludePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RepoRuleBranchRepoTargetExclude) *RepoRuleBranchRepoTargetExclude {
+		return &v
+	}).(RepoRuleBranchRepoTargetExcludePtrOutput)
+}
+
+// Numeric repository IDs.
+func (o RepoRuleBranchRepoTargetExcludeOutput) Ids() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v RepoRuleBranchRepoTargetExclude) []int { return v.Ids }).(pulumi.IntArrayOutput)
+}
+
+// Globstar repository name patterns.
+func (o RepoRuleBranchRepoTargetExcludeOutput) Patterns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RepoRuleBranchRepoTargetExclude) []string { return v.Patterns }).(pulumi.StringArrayOutput)
+}
+
+type RepoRuleBranchRepoTargetExcludePtrOutput struct{ *pulumi.OutputState }
+
+func (RepoRuleBranchRepoTargetExcludePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RepoRuleBranchRepoTargetExclude)(nil)).Elem()
+}
+
+func (o RepoRuleBranchRepoTargetExcludePtrOutput) ToRepoRuleBranchRepoTargetExcludePtrOutput() RepoRuleBranchRepoTargetExcludePtrOutput {
+	return o
+}
+
+func (o RepoRuleBranchRepoTargetExcludePtrOutput) ToRepoRuleBranchRepoTargetExcludePtrOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetExcludePtrOutput {
+	return o
+}
+
+func (o RepoRuleBranchRepoTargetExcludePtrOutput) Elem() RepoRuleBranchRepoTargetExcludeOutput {
+	return o.ApplyT(func(v *RepoRuleBranchRepoTargetExclude) RepoRuleBranchRepoTargetExclude {
+		if v != nil {
+			return *v
+		}
+		var ret RepoRuleBranchRepoTargetExclude
+		return ret
+	}).(RepoRuleBranchRepoTargetExcludeOutput)
+}
+
+// Numeric repository IDs.
+func (o RepoRuleBranchRepoTargetExcludePtrOutput) Ids() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v *RepoRuleBranchRepoTargetExclude) []int {
+		if v == nil {
+			return nil
+		}
+		return v.Ids
+	}).(pulumi.IntArrayOutput)
+}
+
+// Globstar repository name patterns.
+func (o RepoRuleBranchRepoTargetExcludePtrOutput) Patterns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *RepoRuleBranchRepoTargetExclude) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Patterns
+	}).(pulumi.StringArrayOutput)
+}
+
+type RepoRuleBranchRepoTargetInclude struct {
+	// Numeric repository IDs.
+	Ids []int `pulumi:"ids"`
+	// Globstar repository name patterns.
+	Patterns []string `pulumi:"patterns"`
+}
+
+// RepoRuleBranchRepoTargetIncludeInput is an input type that accepts RepoRuleBranchRepoTargetIncludeArgs and RepoRuleBranchRepoTargetIncludeOutput values.
+// You can construct a concrete instance of `RepoRuleBranchRepoTargetIncludeInput` via:
+//
+//	RepoRuleBranchRepoTargetIncludeArgs{...}
+type RepoRuleBranchRepoTargetIncludeInput interface {
+	pulumi.Input
+
+	ToRepoRuleBranchRepoTargetIncludeOutput() RepoRuleBranchRepoTargetIncludeOutput
+	ToRepoRuleBranchRepoTargetIncludeOutputWithContext(context.Context) RepoRuleBranchRepoTargetIncludeOutput
+}
+
+type RepoRuleBranchRepoTargetIncludeArgs struct {
+	// Numeric repository IDs.
+	Ids pulumi.IntArrayInput `pulumi:"ids"`
+	// Globstar repository name patterns.
+	Patterns pulumi.StringArrayInput `pulumi:"patterns"`
+}
+
+func (RepoRuleBranchRepoTargetIncludeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RepoRuleBranchRepoTargetInclude)(nil)).Elem()
+}
+
+func (i RepoRuleBranchRepoTargetIncludeArgs) ToRepoRuleBranchRepoTargetIncludeOutput() RepoRuleBranchRepoTargetIncludeOutput {
+	return i.ToRepoRuleBranchRepoTargetIncludeOutputWithContext(context.Background())
+}
+
+func (i RepoRuleBranchRepoTargetIncludeArgs) ToRepoRuleBranchRepoTargetIncludeOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetIncludeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RepoRuleBranchRepoTargetIncludeOutput)
+}
+
+func (i RepoRuleBranchRepoTargetIncludeArgs) ToRepoRuleBranchRepoTargetIncludePtrOutput() RepoRuleBranchRepoTargetIncludePtrOutput {
+	return i.ToRepoRuleBranchRepoTargetIncludePtrOutputWithContext(context.Background())
+}
+
+func (i RepoRuleBranchRepoTargetIncludeArgs) ToRepoRuleBranchRepoTargetIncludePtrOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetIncludePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RepoRuleBranchRepoTargetIncludeOutput).ToRepoRuleBranchRepoTargetIncludePtrOutputWithContext(ctx)
+}
+
+// RepoRuleBranchRepoTargetIncludePtrInput is an input type that accepts RepoRuleBranchRepoTargetIncludeArgs, RepoRuleBranchRepoTargetIncludePtr and RepoRuleBranchRepoTargetIncludePtrOutput values.
+// You can construct a concrete instance of `RepoRuleBranchRepoTargetIncludePtrInput` via:
+//
+//	        RepoRuleBranchRepoTargetIncludeArgs{...}
+//
+//	or:
+//
+//	        nil
+type RepoRuleBranchRepoTargetIncludePtrInput interface {
+	pulumi.Input
+
+	ToRepoRuleBranchRepoTargetIncludePtrOutput() RepoRuleBranchRepoTargetIncludePtrOutput
+	ToRepoRuleBranchRepoTargetIncludePtrOutputWithContext(context.Context) RepoRuleBranchRepoTargetIncludePtrOutput
+}
+
+type repoRuleBranchRepoTargetIncludePtrType RepoRuleBranchRepoTargetIncludeArgs
+
+func RepoRuleBranchRepoTargetIncludePtr(v *RepoRuleBranchRepoTargetIncludeArgs) RepoRuleBranchRepoTargetIncludePtrInput {
+	return (*repoRuleBranchRepoTargetIncludePtrType)(v)
+}
+
+func (*repoRuleBranchRepoTargetIncludePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RepoRuleBranchRepoTargetInclude)(nil)).Elem()
+}
+
+func (i *repoRuleBranchRepoTargetIncludePtrType) ToRepoRuleBranchRepoTargetIncludePtrOutput() RepoRuleBranchRepoTargetIncludePtrOutput {
+	return i.ToRepoRuleBranchRepoTargetIncludePtrOutputWithContext(context.Background())
+}
+
+func (i *repoRuleBranchRepoTargetIncludePtrType) ToRepoRuleBranchRepoTargetIncludePtrOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetIncludePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RepoRuleBranchRepoTargetIncludePtrOutput)
+}
+
+type RepoRuleBranchRepoTargetIncludeOutput struct{ *pulumi.OutputState }
+
+func (RepoRuleBranchRepoTargetIncludeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RepoRuleBranchRepoTargetInclude)(nil)).Elem()
+}
+
+func (o RepoRuleBranchRepoTargetIncludeOutput) ToRepoRuleBranchRepoTargetIncludeOutput() RepoRuleBranchRepoTargetIncludeOutput {
+	return o
+}
+
+func (o RepoRuleBranchRepoTargetIncludeOutput) ToRepoRuleBranchRepoTargetIncludeOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetIncludeOutput {
+	return o
+}
+
+func (o RepoRuleBranchRepoTargetIncludeOutput) ToRepoRuleBranchRepoTargetIncludePtrOutput() RepoRuleBranchRepoTargetIncludePtrOutput {
+	return o.ToRepoRuleBranchRepoTargetIncludePtrOutputWithContext(context.Background())
+}
+
+func (o RepoRuleBranchRepoTargetIncludeOutput) ToRepoRuleBranchRepoTargetIncludePtrOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetIncludePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RepoRuleBranchRepoTargetInclude) *RepoRuleBranchRepoTargetInclude {
+		return &v
+	}).(RepoRuleBranchRepoTargetIncludePtrOutput)
+}
+
+// Numeric repository IDs.
+func (o RepoRuleBranchRepoTargetIncludeOutput) Ids() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v RepoRuleBranchRepoTargetInclude) []int { return v.Ids }).(pulumi.IntArrayOutput)
+}
+
+// Globstar repository name patterns.
+func (o RepoRuleBranchRepoTargetIncludeOutput) Patterns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RepoRuleBranchRepoTargetInclude) []string { return v.Patterns }).(pulumi.StringArrayOutput)
+}
+
+type RepoRuleBranchRepoTargetIncludePtrOutput struct{ *pulumi.OutputState }
+
+func (RepoRuleBranchRepoTargetIncludePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RepoRuleBranchRepoTargetInclude)(nil)).Elem()
+}
+
+func (o RepoRuleBranchRepoTargetIncludePtrOutput) ToRepoRuleBranchRepoTargetIncludePtrOutput() RepoRuleBranchRepoTargetIncludePtrOutput {
+	return o
+}
+
+func (o RepoRuleBranchRepoTargetIncludePtrOutput) ToRepoRuleBranchRepoTargetIncludePtrOutputWithContext(ctx context.Context) RepoRuleBranchRepoTargetIncludePtrOutput {
+	return o
+}
+
+func (o RepoRuleBranchRepoTargetIncludePtrOutput) Elem() RepoRuleBranchRepoTargetIncludeOutput {
+	return o.ApplyT(func(v *RepoRuleBranchRepoTargetInclude) RepoRuleBranchRepoTargetInclude {
+		if v != nil {
+			return *v
+		}
+		var ret RepoRuleBranchRepoTargetInclude
+		return ret
+	}).(RepoRuleBranchRepoTargetIncludeOutput)
+}
+
+// Numeric repository IDs.
+func (o RepoRuleBranchRepoTargetIncludePtrOutput) Ids() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v *RepoRuleBranchRepoTargetInclude) []int {
+		if v == nil {
+			return nil
+		}
+		return v.Ids
+	}).(pulumi.IntArrayOutput)
+}
+
+// Globstar repository name patterns.
+func (o RepoRuleBranchRepoTargetIncludePtrOutput) Patterns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *RepoRuleBranchRepoTargetInclude) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Patterns
+	}).(pulumi.StringArrayOutput)
 }
 
 type RepoSource struct {
@@ -34137,6 +35332,716 @@ func (o SpotConnectorPermanentTokenPtrOutput) SpotAccountIdRef() pulumi.StringPt
 		}
 		return v.SpotAccountIdRef
 	}).(pulumi.StringPtrOutput)
+}
+
+type SsoLdapConnectionSettings struct {
+	// Distinguished name used to bind to the LDAP directory.
+	BindDn string `pulumi:"bindDn"`
+	// Connection timeout in milliseconds.
+	ConnectionTimeout *int `pulumi:"connectionTimeout"`
+	// Delegate selectors used to route LDAP connectivity.
+	DelegateSelectors []string `pulumi:"delegateSelectors"`
+	// Hostname of the LDAP server.
+	Host string `pulumi:"host"`
+	// Maximum number of referral hops to follow.
+	MaxReferralHops *int `pulumi:"maxReferralHops"`
+	// Port of the LDAP server.
+	Port *int `pulumi:"port"`
+	// Whether LDAP referrals are followed.
+	ReferralsEnabled *bool `pulumi:"referralsEnabled"`
+	// Response timeout in milliseconds.
+	ResponseTimeout *int `pulumi:"responseTimeout"`
+	// Reference path to the account-level Harness secret containing the LDAP bind password (e.g. `account.my-secret`).
+	SecretRefPath string `pulumi:"secretRefPath"`
+	// Whether SSL is used when connecting to the LDAP server.
+	SslEnabled *bool `pulumi:"sslEnabled"`
+	// Whether recursive group membership search is used.
+	UseRecursiveGroupMembershipSearch *bool `pulumi:"useRecursiveGroupMembershipSearch"`
+}
+
+// SsoLdapConnectionSettingsInput is an input type that accepts SsoLdapConnectionSettingsArgs and SsoLdapConnectionSettingsOutput values.
+// You can construct a concrete instance of `SsoLdapConnectionSettingsInput` via:
+//
+//	SsoLdapConnectionSettingsArgs{...}
+type SsoLdapConnectionSettingsInput interface {
+	pulumi.Input
+
+	ToSsoLdapConnectionSettingsOutput() SsoLdapConnectionSettingsOutput
+	ToSsoLdapConnectionSettingsOutputWithContext(context.Context) SsoLdapConnectionSettingsOutput
+}
+
+type SsoLdapConnectionSettingsArgs struct {
+	// Distinguished name used to bind to the LDAP directory.
+	BindDn pulumi.StringInput `pulumi:"bindDn"`
+	// Connection timeout in milliseconds.
+	ConnectionTimeout pulumi.IntPtrInput `pulumi:"connectionTimeout"`
+	// Delegate selectors used to route LDAP connectivity.
+	DelegateSelectors pulumi.StringArrayInput `pulumi:"delegateSelectors"`
+	// Hostname of the LDAP server.
+	Host pulumi.StringInput `pulumi:"host"`
+	// Maximum number of referral hops to follow.
+	MaxReferralHops pulumi.IntPtrInput `pulumi:"maxReferralHops"`
+	// Port of the LDAP server.
+	Port pulumi.IntPtrInput `pulumi:"port"`
+	// Whether LDAP referrals are followed.
+	ReferralsEnabled pulumi.BoolPtrInput `pulumi:"referralsEnabled"`
+	// Response timeout in milliseconds.
+	ResponseTimeout pulumi.IntPtrInput `pulumi:"responseTimeout"`
+	// Reference path to the account-level Harness secret containing the LDAP bind password (e.g. `account.my-secret`).
+	SecretRefPath pulumi.StringInput `pulumi:"secretRefPath"`
+	// Whether SSL is used when connecting to the LDAP server.
+	SslEnabled pulumi.BoolPtrInput `pulumi:"sslEnabled"`
+	// Whether recursive group membership search is used.
+	UseRecursiveGroupMembershipSearch pulumi.BoolPtrInput `pulumi:"useRecursiveGroupMembershipSearch"`
+}
+
+func (SsoLdapConnectionSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SsoLdapConnectionSettings)(nil)).Elem()
+}
+
+func (i SsoLdapConnectionSettingsArgs) ToSsoLdapConnectionSettingsOutput() SsoLdapConnectionSettingsOutput {
+	return i.ToSsoLdapConnectionSettingsOutputWithContext(context.Background())
+}
+
+func (i SsoLdapConnectionSettingsArgs) ToSsoLdapConnectionSettingsOutputWithContext(ctx context.Context) SsoLdapConnectionSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SsoLdapConnectionSettingsOutput)
+}
+
+func (i SsoLdapConnectionSettingsArgs) ToSsoLdapConnectionSettingsPtrOutput() SsoLdapConnectionSettingsPtrOutput {
+	return i.ToSsoLdapConnectionSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i SsoLdapConnectionSettingsArgs) ToSsoLdapConnectionSettingsPtrOutputWithContext(ctx context.Context) SsoLdapConnectionSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SsoLdapConnectionSettingsOutput).ToSsoLdapConnectionSettingsPtrOutputWithContext(ctx)
+}
+
+// SsoLdapConnectionSettingsPtrInput is an input type that accepts SsoLdapConnectionSettingsArgs, SsoLdapConnectionSettingsPtr and SsoLdapConnectionSettingsPtrOutput values.
+// You can construct a concrete instance of `SsoLdapConnectionSettingsPtrInput` via:
+//
+//	        SsoLdapConnectionSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type SsoLdapConnectionSettingsPtrInput interface {
+	pulumi.Input
+
+	ToSsoLdapConnectionSettingsPtrOutput() SsoLdapConnectionSettingsPtrOutput
+	ToSsoLdapConnectionSettingsPtrOutputWithContext(context.Context) SsoLdapConnectionSettingsPtrOutput
+}
+
+type ssoLdapConnectionSettingsPtrType SsoLdapConnectionSettingsArgs
+
+func SsoLdapConnectionSettingsPtr(v *SsoLdapConnectionSettingsArgs) SsoLdapConnectionSettingsPtrInput {
+	return (*ssoLdapConnectionSettingsPtrType)(v)
+}
+
+func (*ssoLdapConnectionSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SsoLdapConnectionSettings)(nil)).Elem()
+}
+
+func (i *ssoLdapConnectionSettingsPtrType) ToSsoLdapConnectionSettingsPtrOutput() SsoLdapConnectionSettingsPtrOutput {
+	return i.ToSsoLdapConnectionSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *ssoLdapConnectionSettingsPtrType) ToSsoLdapConnectionSettingsPtrOutputWithContext(ctx context.Context) SsoLdapConnectionSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SsoLdapConnectionSettingsPtrOutput)
+}
+
+type SsoLdapConnectionSettingsOutput struct{ *pulumi.OutputState }
+
+func (SsoLdapConnectionSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SsoLdapConnectionSettings)(nil)).Elem()
+}
+
+func (o SsoLdapConnectionSettingsOutput) ToSsoLdapConnectionSettingsOutput() SsoLdapConnectionSettingsOutput {
+	return o
+}
+
+func (o SsoLdapConnectionSettingsOutput) ToSsoLdapConnectionSettingsOutputWithContext(ctx context.Context) SsoLdapConnectionSettingsOutput {
+	return o
+}
+
+func (o SsoLdapConnectionSettingsOutput) ToSsoLdapConnectionSettingsPtrOutput() SsoLdapConnectionSettingsPtrOutput {
+	return o.ToSsoLdapConnectionSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o SsoLdapConnectionSettingsOutput) ToSsoLdapConnectionSettingsPtrOutputWithContext(ctx context.Context) SsoLdapConnectionSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SsoLdapConnectionSettings) *SsoLdapConnectionSettings {
+		return &v
+	}).(SsoLdapConnectionSettingsPtrOutput)
+}
+
+// Distinguished name used to bind to the LDAP directory.
+func (o SsoLdapConnectionSettingsOutput) BindDn() pulumi.StringOutput {
+	return o.ApplyT(func(v SsoLdapConnectionSettings) string { return v.BindDn }).(pulumi.StringOutput)
+}
+
+// Connection timeout in milliseconds.
+func (o SsoLdapConnectionSettingsOutput) ConnectionTimeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SsoLdapConnectionSettings) *int { return v.ConnectionTimeout }).(pulumi.IntPtrOutput)
+}
+
+// Delegate selectors used to route LDAP connectivity.
+func (o SsoLdapConnectionSettingsOutput) DelegateSelectors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SsoLdapConnectionSettings) []string { return v.DelegateSelectors }).(pulumi.StringArrayOutput)
+}
+
+// Hostname of the LDAP server.
+func (o SsoLdapConnectionSettingsOutput) Host() pulumi.StringOutput {
+	return o.ApplyT(func(v SsoLdapConnectionSettings) string { return v.Host }).(pulumi.StringOutput)
+}
+
+// Maximum number of referral hops to follow.
+func (o SsoLdapConnectionSettingsOutput) MaxReferralHops() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SsoLdapConnectionSettings) *int { return v.MaxReferralHops }).(pulumi.IntPtrOutput)
+}
+
+// Port of the LDAP server.
+func (o SsoLdapConnectionSettingsOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SsoLdapConnectionSettings) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+// Whether LDAP referrals are followed.
+func (o SsoLdapConnectionSettingsOutput) ReferralsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SsoLdapConnectionSettings) *bool { return v.ReferralsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Response timeout in milliseconds.
+func (o SsoLdapConnectionSettingsOutput) ResponseTimeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SsoLdapConnectionSettings) *int { return v.ResponseTimeout }).(pulumi.IntPtrOutput)
+}
+
+// Reference path to the account-level Harness secret containing the LDAP bind password (e.g. `account.my-secret`).
+func (o SsoLdapConnectionSettingsOutput) SecretRefPath() pulumi.StringOutput {
+	return o.ApplyT(func(v SsoLdapConnectionSettings) string { return v.SecretRefPath }).(pulumi.StringOutput)
+}
+
+// Whether SSL is used when connecting to the LDAP server.
+func (o SsoLdapConnectionSettingsOutput) SslEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SsoLdapConnectionSettings) *bool { return v.SslEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Whether recursive group membership search is used.
+func (o SsoLdapConnectionSettingsOutput) UseRecursiveGroupMembershipSearch() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SsoLdapConnectionSettings) *bool { return v.UseRecursiveGroupMembershipSearch }).(pulumi.BoolPtrOutput)
+}
+
+type SsoLdapConnectionSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (SsoLdapConnectionSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SsoLdapConnectionSettings)(nil)).Elem()
+}
+
+func (o SsoLdapConnectionSettingsPtrOutput) ToSsoLdapConnectionSettingsPtrOutput() SsoLdapConnectionSettingsPtrOutput {
+	return o
+}
+
+func (o SsoLdapConnectionSettingsPtrOutput) ToSsoLdapConnectionSettingsPtrOutputWithContext(ctx context.Context) SsoLdapConnectionSettingsPtrOutput {
+	return o
+}
+
+func (o SsoLdapConnectionSettingsPtrOutput) Elem() SsoLdapConnectionSettingsOutput {
+	return o.ApplyT(func(v *SsoLdapConnectionSettings) SsoLdapConnectionSettings {
+		if v != nil {
+			return *v
+		}
+		var ret SsoLdapConnectionSettings
+		return ret
+	}).(SsoLdapConnectionSettingsOutput)
+}
+
+// Distinguished name used to bind to the LDAP directory.
+func (o SsoLdapConnectionSettingsPtrOutput) BindDn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SsoLdapConnectionSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.BindDn
+	}).(pulumi.StringPtrOutput)
+}
+
+// Connection timeout in milliseconds.
+func (o SsoLdapConnectionSettingsPtrOutput) ConnectionTimeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SsoLdapConnectionSettings) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ConnectionTimeout
+	}).(pulumi.IntPtrOutput)
+}
+
+// Delegate selectors used to route LDAP connectivity.
+func (o SsoLdapConnectionSettingsPtrOutput) DelegateSelectors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SsoLdapConnectionSettings) []string {
+		if v == nil {
+			return nil
+		}
+		return v.DelegateSelectors
+	}).(pulumi.StringArrayOutput)
+}
+
+// Hostname of the LDAP server.
+func (o SsoLdapConnectionSettingsPtrOutput) Host() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SsoLdapConnectionSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Host
+	}).(pulumi.StringPtrOutput)
+}
+
+// Maximum number of referral hops to follow.
+func (o SsoLdapConnectionSettingsPtrOutput) MaxReferralHops() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SsoLdapConnectionSettings) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxReferralHops
+	}).(pulumi.IntPtrOutput)
+}
+
+// Port of the LDAP server.
+func (o SsoLdapConnectionSettingsPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SsoLdapConnectionSettings) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether LDAP referrals are followed.
+func (o SsoLdapConnectionSettingsPtrOutput) ReferralsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *SsoLdapConnectionSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ReferralsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Response timeout in milliseconds.
+func (o SsoLdapConnectionSettingsPtrOutput) ResponseTimeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SsoLdapConnectionSettings) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ResponseTimeout
+	}).(pulumi.IntPtrOutput)
+}
+
+// Reference path to the account-level Harness secret containing the LDAP bind password (e.g. `account.my-secret`).
+func (o SsoLdapConnectionSettingsPtrOutput) SecretRefPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SsoLdapConnectionSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SecretRefPath
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether SSL is used when connecting to the LDAP server.
+func (o SsoLdapConnectionSettingsPtrOutput) SslEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *SsoLdapConnectionSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SslEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether recursive group membership search is used.
+func (o SsoLdapConnectionSettingsPtrOutput) UseRecursiveGroupMembershipSearch() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *SsoLdapConnectionSettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UseRecursiveGroupMembershipSearch
+	}).(pulumi.BoolPtrOutput)
+}
+
+type SsoLdapGroupSettings struct {
+	// Base distinguished name under which groups are searched.
+	BaseDn string `pulumi:"baseDn"`
+	// Attribute containing the group's description.
+	DescriptionAttr *string `pulumi:"descriptionAttr"`
+	// Attribute containing the group's name.
+	NameAttr *string `pulumi:"nameAttr"`
+	// Attribute on a member entry referencing the user.
+	ReferencedUserAttr *string `pulumi:"referencedUserAttr"`
+	// LDAP search filter used to match groups.
+	SearchFilter *string `pulumi:"searchFilter"`
+	// Attribute on the group entry listing its members.
+	UserMembershipAttr *string `pulumi:"userMembershipAttr"`
+}
+
+// SsoLdapGroupSettingsInput is an input type that accepts SsoLdapGroupSettingsArgs and SsoLdapGroupSettingsOutput values.
+// You can construct a concrete instance of `SsoLdapGroupSettingsInput` via:
+//
+//	SsoLdapGroupSettingsArgs{...}
+type SsoLdapGroupSettingsInput interface {
+	pulumi.Input
+
+	ToSsoLdapGroupSettingsOutput() SsoLdapGroupSettingsOutput
+	ToSsoLdapGroupSettingsOutputWithContext(context.Context) SsoLdapGroupSettingsOutput
+}
+
+type SsoLdapGroupSettingsArgs struct {
+	// Base distinguished name under which groups are searched.
+	BaseDn pulumi.StringInput `pulumi:"baseDn"`
+	// Attribute containing the group's description.
+	DescriptionAttr pulumi.StringPtrInput `pulumi:"descriptionAttr"`
+	// Attribute containing the group's name.
+	NameAttr pulumi.StringPtrInput `pulumi:"nameAttr"`
+	// Attribute on a member entry referencing the user.
+	ReferencedUserAttr pulumi.StringPtrInput `pulumi:"referencedUserAttr"`
+	// LDAP search filter used to match groups.
+	SearchFilter pulumi.StringPtrInput `pulumi:"searchFilter"`
+	// Attribute on the group entry listing its members.
+	UserMembershipAttr pulumi.StringPtrInput `pulumi:"userMembershipAttr"`
+}
+
+func (SsoLdapGroupSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SsoLdapGroupSettings)(nil)).Elem()
+}
+
+func (i SsoLdapGroupSettingsArgs) ToSsoLdapGroupSettingsOutput() SsoLdapGroupSettingsOutput {
+	return i.ToSsoLdapGroupSettingsOutputWithContext(context.Background())
+}
+
+func (i SsoLdapGroupSettingsArgs) ToSsoLdapGroupSettingsOutputWithContext(ctx context.Context) SsoLdapGroupSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SsoLdapGroupSettingsOutput)
+}
+
+func (i SsoLdapGroupSettingsArgs) ToSsoLdapGroupSettingsPtrOutput() SsoLdapGroupSettingsPtrOutput {
+	return i.ToSsoLdapGroupSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i SsoLdapGroupSettingsArgs) ToSsoLdapGroupSettingsPtrOutputWithContext(ctx context.Context) SsoLdapGroupSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SsoLdapGroupSettingsOutput).ToSsoLdapGroupSettingsPtrOutputWithContext(ctx)
+}
+
+// SsoLdapGroupSettingsPtrInput is an input type that accepts SsoLdapGroupSettingsArgs, SsoLdapGroupSettingsPtr and SsoLdapGroupSettingsPtrOutput values.
+// You can construct a concrete instance of `SsoLdapGroupSettingsPtrInput` via:
+//
+//	        SsoLdapGroupSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type SsoLdapGroupSettingsPtrInput interface {
+	pulumi.Input
+
+	ToSsoLdapGroupSettingsPtrOutput() SsoLdapGroupSettingsPtrOutput
+	ToSsoLdapGroupSettingsPtrOutputWithContext(context.Context) SsoLdapGroupSettingsPtrOutput
+}
+
+type ssoLdapGroupSettingsPtrType SsoLdapGroupSettingsArgs
+
+func SsoLdapGroupSettingsPtr(v *SsoLdapGroupSettingsArgs) SsoLdapGroupSettingsPtrInput {
+	return (*ssoLdapGroupSettingsPtrType)(v)
+}
+
+func (*ssoLdapGroupSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SsoLdapGroupSettings)(nil)).Elem()
+}
+
+func (i *ssoLdapGroupSettingsPtrType) ToSsoLdapGroupSettingsPtrOutput() SsoLdapGroupSettingsPtrOutput {
+	return i.ToSsoLdapGroupSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *ssoLdapGroupSettingsPtrType) ToSsoLdapGroupSettingsPtrOutputWithContext(ctx context.Context) SsoLdapGroupSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SsoLdapGroupSettingsPtrOutput)
+}
+
+type SsoLdapGroupSettingsOutput struct{ *pulumi.OutputState }
+
+func (SsoLdapGroupSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SsoLdapGroupSettings)(nil)).Elem()
+}
+
+func (o SsoLdapGroupSettingsOutput) ToSsoLdapGroupSettingsOutput() SsoLdapGroupSettingsOutput {
+	return o
+}
+
+func (o SsoLdapGroupSettingsOutput) ToSsoLdapGroupSettingsOutputWithContext(ctx context.Context) SsoLdapGroupSettingsOutput {
+	return o
+}
+
+func (o SsoLdapGroupSettingsOutput) ToSsoLdapGroupSettingsPtrOutput() SsoLdapGroupSettingsPtrOutput {
+	return o.ToSsoLdapGroupSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o SsoLdapGroupSettingsOutput) ToSsoLdapGroupSettingsPtrOutputWithContext(ctx context.Context) SsoLdapGroupSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SsoLdapGroupSettings) *SsoLdapGroupSettings {
+		return &v
+	}).(SsoLdapGroupSettingsPtrOutput)
+}
+
+// Base distinguished name under which groups are searched.
+func (o SsoLdapGroupSettingsOutput) BaseDn() pulumi.StringOutput {
+	return o.ApplyT(func(v SsoLdapGroupSettings) string { return v.BaseDn }).(pulumi.StringOutput)
+}
+
+// Attribute containing the group's description.
+func (o SsoLdapGroupSettingsOutput) DescriptionAttr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SsoLdapGroupSettings) *string { return v.DescriptionAttr }).(pulumi.StringPtrOutput)
+}
+
+// Attribute containing the group's name.
+func (o SsoLdapGroupSettingsOutput) NameAttr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SsoLdapGroupSettings) *string { return v.NameAttr }).(pulumi.StringPtrOutput)
+}
+
+// Attribute on a member entry referencing the user.
+func (o SsoLdapGroupSettingsOutput) ReferencedUserAttr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SsoLdapGroupSettings) *string { return v.ReferencedUserAttr }).(pulumi.StringPtrOutput)
+}
+
+// LDAP search filter used to match groups.
+func (o SsoLdapGroupSettingsOutput) SearchFilter() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SsoLdapGroupSettings) *string { return v.SearchFilter }).(pulumi.StringPtrOutput)
+}
+
+// Attribute on the group entry listing its members.
+func (o SsoLdapGroupSettingsOutput) UserMembershipAttr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SsoLdapGroupSettings) *string { return v.UserMembershipAttr }).(pulumi.StringPtrOutput)
+}
+
+type SsoLdapGroupSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (SsoLdapGroupSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SsoLdapGroupSettings)(nil)).Elem()
+}
+
+func (o SsoLdapGroupSettingsPtrOutput) ToSsoLdapGroupSettingsPtrOutput() SsoLdapGroupSettingsPtrOutput {
+	return o
+}
+
+func (o SsoLdapGroupSettingsPtrOutput) ToSsoLdapGroupSettingsPtrOutputWithContext(ctx context.Context) SsoLdapGroupSettingsPtrOutput {
+	return o
+}
+
+func (o SsoLdapGroupSettingsPtrOutput) Elem() SsoLdapGroupSettingsOutput {
+	return o.ApplyT(func(v *SsoLdapGroupSettings) SsoLdapGroupSettings {
+		if v != nil {
+			return *v
+		}
+		var ret SsoLdapGroupSettings
+		return ret
+	}).(SsoLdapGroupSettingsOutput)
+}
+
+// Base distinguished name under which groups are searched.
+func (o SsoLdapGroupSettingsPtrOutput) BaseDn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SsoLdapGroupSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.BaseDn
+	}).(pulumi.StringPtrOutput)
+}
+
+// Attribute containing the group's description.
+func (o SsoLdapGroupSettingsPtrOutput) DescriptionAttr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SsoLdapGroupSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DescriptionAttr
+	}).(pulumi.StringPtrOutput)
+}
+
+// Attribute containing the group's name.
+func (o SsoLdapGroupSettingsPtrOutput) NameAttr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SsoLdapGroupSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NameAttr
+	}).(pulumi.StringPtrOutput)
+}
+
+// Attribute on a member entry referencing the user.
+func (o SsoLdapGroupSettingsPtrOutput) ReferencedUserAttr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SsoLdapGroupSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ReferencedUserAttr
+	}).(pulumi.StringPtrOutput)
+}
+
+// LDAP search filter used to match groups.
+func (o SsoLdapGroupSettingsPtrOutput) SearchFilter() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SsoLdapGroupSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SearchFilter
+	}).(pulumi.StringPtrOutput)
+}
+
+// Attribute on the group entry listing its members.
+func (o SsoLdapGroupSettingsPtrOutput) UserMembershipAttr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SsoLdapGroupSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UserMembershipAttr
+	}).(pulumi.StringPtrOutput)
+}
+
+type SsoLdapUserSetting struct {
+	// Base distinguished name under which users are searched.
+	BaseDn string `pulumi:"baseDn"`
+	// Attribute containing the user's display name.
+	DisplayNameAttr *string `pulumi:"displayNameAttr"`
+	// Attribute containing the user's email address.
+	EmailAttr *string `pulumi:"emailAttr"`
+	// Attribute containing the user's group memberships.
+	GroupMembershipAttr *string `pulumi:"groupMembershipAttr"`
+	// Attribute containing the user's sAMAccountName (Active Directory).
+	SamAccountNameAttr *string `pulumi:"samAccountNameAttr"`
+	// LDAP search filter used to match users.
+	SearchFilter *string `pulumi:"searchFilter"`
+	// Attribute containing the user's unique identifier.
+	UidAttr *string `pulumi:"uidAttr"`
+}
+
+// SsoLdapUserSettingInput is an input type that accepts SsoLdapUserSettingArgs and SsoLdapUserSettingOutput values.
+// You can construct a concrete instance of `SsoLdapUserSettingInput` via:
+//
+//	SsoLdapUserSettingArgs{...}
+type SsoLdapUserSettingInput interface {
+	pulumi.Input
+
+	ToSsoLdapUserSettingOutput() SsoLdapUserSettingOutput
+	ToSsoLdapUserSettingOutputWithContext(context.Context) SsoLdapUserSettingOutput
+}
+
+type SsoLdapUserSettingArgs struct {
+	// Base distinguished name under which users are searched.
+	BaseDn pulumi.StringInput `pulumi:"baseDn"`
+	// Attribute containing the user's display name.
+	DisplayNameAttr pulumi.StringPtrInput `pulumi:"displayNameAttr"`
+	// Attribute containing the user's email address.
+	EmailAttr pulumi.StringPtrInput `pulumi:"emailAttr"`
+	// Attribute containing the user's group memberships.
+	GroupMembershipAttr pulumi.StringPtrInput `pulumi:"groupMembershipAttr"`
+	// Attribute containing the user's sAMAccountName (Active Directory).
+	SamAccountNameAttr pulumi.StringPtrInput `pulumi:"samAccountNameAttr"`
+	// LDAP search filter used to match users.
+	SearchFilter pulumi.StringPtrInput `pulumi:"searchFilter"`
+	// Attribute containing the user's unique identifier.
+	UidAttr pulumi.StringPtrInput `pulumi:"uidAttr"`
+}
+
+func (SsoLdapUserSettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SsoLdapUserSetting)(nil)).Elem()
+}
+
+func (i SsoLdapUserSettingArgs) ToSsoLdapUserSettingOutput() SsoLdapUserSettingOutput {
+	return i.ToSsoLdapUserSettingOutputWithContext(context.Background())
+}
+
+func (i SsoLdapUserSettingArgs) ToSsoLdapUserSettingOutputWithContext(ctx context.Context) SsoLdapUserSettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SsoLdapUserSettingOutput)
+}
+
+// SsoLdapUserSettingArrayInput is an input type that accepts SsoLdapUserSettingArray and SsoLdapUserSettingArrayOutput values.
+// You can construct a concrete instance of `SsoLdapUserSettingArrayInput` via:
+//
+//	SsoLdapUserSettingArray{ SsoLdapUserSettingArgs{...} }
+type SsoLdapUserSettingArrayInput interface {
+	pulumi.Input
+
+	ToSsoLdapUserSettingArrayOutput() SsoLdapUserSettingArrayOutput
+	ToSsoLdapUserSettingArrayOutputWithContext(context.Context) SsoLdapUserSettingArrayOutput
+}
+
+type SsoLdapUserSettingArray []SsoLdapUserSettingInput
+
+func (SsoLdapUserSettingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SsoLdapUserSetting)(nil)).Elem()
+}
+
+func (i SsoLdapUserSettingArray) ToSsoLdapUserSettingArrayOutput() SsoLdapUserSettingArrayOutput {
+	return i.ToSsoLdapUserSettingArrayOutputWithContext(context.Background())
+}
+
+func (i SsoLdapUserSettingArray) ToSsoLdapUserSettingArrayOutputWithContext(ctx context.Context) SsoLdapUserSettingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SsoLdapUserSettingArrayOutput)
+}
+
+type SsoLdapUserSettingOutput struct{ *pulumi.OutputState }
+
+func (SsoLdapUserSettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SsoLdapUserSetting)(nil)).Elem()
+}
+
+func (o SsoLdapUserSettingOutput) ToSsoLdapUserSettingOutput() SsoLdapUserSettingOutput {
+	return o
+}
+
+func (o SsoLdapUserSettingOutput) ToSsoLdapUserSettingOutputWithContext(ctx context.Context) SsoLdapUserSettingOutput {
+	return o
+}
+
+// Base distinguished name under which users are searched.
+func (o SsoLdapUserSettingOutput) BaseDn() pulumi.StringOutput {
+	return o.ApplyT(func(v SsoLdapUserSetting) string { return v.BaseDn }).(pulumi.StringOutput)
+}
+
+// Attribute containing the user's display name.
+func (o SsoLdapUserSettingOutput) DisplayNameAttr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SsoLdapUserSetting) *string { return v.DisplayNameAttr }).(pulumi.StringPtrOutput)
+}
+
+// Attribute containing the user's email address.
+func (o SsoLdapUserSettingOutput) EmailAttr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SsoLdapUserSetting) *string { return v.EmailAttr }).(pulumi.StringPtrOutput)
+}
+
+// Attribute containing the user's group memberships.
+func (o SsoLdapUserSettingOutput) GroupMembershipAttr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SsoLdapUserSetting) *string { return v.GroupMembershipAttr }).(pulumi.StringPtrOutput)
+}
+
+// Attribute containing the user's sAMAccountName (Active Directory).
+func (o SsoLdapUserSettingOutput) SamAccountNameAttr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SsoLdapUserSetting) *string { return v.SamAccountNameAttr }).(pulumi.StringPtrOutput)
+}
+
+// LDAP search filter used to match users.
+func (o SsoLdapUserSettingOutput) SearchFilter() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SsoLdapUserSetting) *string { return v.SearchFilter }).(pulumi.StringPtrOutput)
+}
+
+// Attribute containing the user's unique identifier.
+func (o SsoLdapUserSettingOutput) UidAttr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SsoLdapUserSetting) *string { return v.UidAttr }).(pulumi.StringPtrOutput)
+}
+
+type SsoLdapUserSettingArrayOutput struct{ *pulumi.OutputState }
+
+func (SsoLdapUserSettingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SsoLdapUserSetting)(nil)).Elem()
+}
+
+func (o SsoLdapUserSettingArrayOutput) ToSsoLdapUserSettingArrayOutput() SsoLdapUserSettingArrayOutput {
+	return o
+}
+
+func (o SsoLdapUserSettingArrayOutput) ToSsoLdapUserSettingArrayOutputWithContext(ctx context.Context) SsoLdapUserSettingArrayOutput {
+	return o
+}
+
+func (o SsoLdapUserSettingArrayOutput) Index(i pulumi.IntInput) SsoLdapUserSettingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SsoLdapUserSetting {
+		return vs[0].([]SsoLdapUserSetting)[vs[1].(int)]
+	}).(SsoLdapUserSettingOutput)
 }
 
 type TasConnectorCredentials struct {
@@ -65551,6 +67456,513 @@ func (o GetKubernetesConnectorUsernamePasswordArrayOutput) Index(i pulumi.IntInp
 	}).(GetKubernetesConnectorUsernamePasswordOutput)
 }
 
+type GetLoginSettingsLastUpdatedBy struct {
+	// Email of the user.
+	Email string `pulumi:"email"`
+	// Identifier of the user in the external identity provider, when applicable.
+	ExternalUserId string `pulumi:"externalUserId"`
+	// Name of the user.
+	Name string `pulumi:"name"`
+	// Unique identifier of the user.
+	Uuid string `pulumi:"uuid"`
+}
+
+// GetLoginSettingsLastUpdatedByInput is an input type that accepts GetLoginSettingsLastUpdatedByArgs and GetLoginSettingsLastUpdatedByOutput values.
+// You can construct a concrete instance of `GetLoginSettingsLastUpdatedByInput` via:
+//
+//	GetLoginSettingsLastUpdatedByArgs{...}
+type GetLoginSettingsLastUpdatedByInput interface {
+	pulumi.Input
+
+	ToGetLoginSettingsLastUpdatedByOutput() GetLoginSettingsLastUpdatedByOutput
+	ToGetLoginSettingsLastUpdatedByOutputWithContext(context.Context) GetLoginSettingsLastUpdatedByOutput
+}
+
+type GetLoginSettingsLastUpdatedByArgs struct {
+	// Email of the user.
+	Email pulumi.StringInput `pulumi:"email"`
+	// Identifier of the user in the external identity provider, when applicable.
+	ExternalUserId pulumi.StringInput `pulumi:"externalUserId"`
+	// Name of the user.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Unique identifier of the user.
+	Uuid pulumi.StringInput `pulumi:"uuid"`
+}
+
+func (GetLoginSettingsLastUpdatedByArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoginSettingsLastUpdatedBy)(nil)).Elem()
+}
+
+func (i GetLoginSettingsLastUpdatedByArgs) ToGetLoginSettingsLastUpdatedByOutput() GetLoginSettingsLastUpdatedByOutput {
+	return i.ToGetLoginSettingsLastUpdatedByOutputWithContext(context.Background())
+}
+
+func (i GetLoginSettingsLastUpdatedByArgs) ToGetLoginSettingsLastUpdatedByOutputWithContext(ctx context.Context) GetLoginSettingsLastUpdatedByOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoginSettingsLastUpdatedByOutput)
+}
+
+// GetLoginSettingsLastUpdatedByArrayInput is an input type that accepts GetLoginSettingsLastUpdatedByArray and GetLoginSettingsLastUpdatedByArrayOutput values.
+// You can construct a concrete instance of `GetLoginSettingsLastUpdatedByArrayInput` via:
+//
+//	GetLoginSettingsLastUpdatedByArray{ GetLoginSettingsLastUpdatedByArgs{...} }
+type GetLoginSettingsLastUpdatedByArrayInput interface {
+	pulumi.Input
+
+	ToGetLoginSettingsLastUpdatedByArrayOutput() GetLoginSettingsLastUpdatedByArrayOutput
+	ToGetLoginSettingsLastUpdatedByArrayOutputWithContext(context.Context) GetLoginSettingsLastUpdatedByArrayOutput
+}
+
+type GetLoginSettingsLastUpdatedByArray []GetLoginSettingsLastUpdatedByInput
+
+func (GetLoginSettingsLastUpdatedByArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoginSettingsLastUpdatedBy)(nil)).Elem()
+}
+
+func (i GetLoginSettingsLastUpdatedByArray) ToGetLoginSettingsLastUpdatedByArrayOutput() GetLoginSettingsLastUpdatedByArrayOutput {
+	return i.ToGetLoginSettingsLastUpdatedByArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoginSettingsLastUpdatedByArray) ToGetLoginSettingsLastUpdatedByArrayOutputWithContext(ctx context.Context) GetLoginSettingsLastUpdatedByArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoginSettingsLastUpdatedByArrayOutput)
+}
+
+type GetLoginSettingsLastUpdatedByOutput struct{ *pulumi.OutputState }
+
+func (GetLoginSettingsLastUpdatedByOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoginSettingsLastUpdatedBy)(nil)).Elem()
+}
+
+func (o GetLoginSettingsLastUpdatedByOutput) ToGetLoginSettingsLastUpdatedByOutput() GetLoginSettingsLastUpdatedByOutput {
+	return o
+}
+
+func (o GetLoginSettingsLastUpdatedByOutput) ToGetLoginSettingsLastUpdatedByOutputWithContext(ctx context.Context) GetLoginSettingsLastUpdatedByOutput {
+	return o
+}
+
+// Email of the user.
+func (o GetLoginSettingsLastUpdatedByOutput) Email() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoginSettingsLastUpdatedBy) string { return v.Email }).(pulumi.StringOutput)
+}
+
+// Identifier of the user in the external identity provider, when applicable.
+func (o GetLoginSettingsLastUpdatedByOutput) ExternalUserId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoginSettingsLastUpdatedBy) string { return v.ExternalUserId }).(pulumi.StringOutput)
+}
+
+// Name of the user.
+func (o GetLoginSettingsLastUpdatedByOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoginSettingsLastUpdatedBy) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Unique identifier of the user.
+func (o GetLoginSettingsLastUpdatedByOutput) Uuid() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoginSettingsLastUpdatedBy) string { return v.Uuid }).(pulumi.StringOutput)
+}
+
+type GetLoginSettingsLastUpdatedByArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoginSettingsLastUpdatedByArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoginSettingsLastUpdatedBy)(nil)).Elem()
+}
+
+func (o GetLoginSettingsLastUpdatedByArrayOutput) ToGetLoginSettingsLastUpdatedByArrayOutput() GetLoginSettingsLastUpdatedByArrayOutput {
+	return o
+}
+
+func (o GetLoginSettingsLastUpdatedByArrayOutput) ToGetLoginSettingsLastUpdatedByArrayOutputWithContext(ctx context.Context) GetLoginSettingsLastUpdatedByArrayOutput {
+	return o
+}
+
+func (o GetLoginSettingsLastUpdatedByArrayOutput) Index(i pulumi.IntInput) GetLoginSettingsLastUpdatedByOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoginSettingsLastUpdatedBy {
+		return vs[0].([]GetLoginSettingsLastUpdatedBy)[vs[1].(int)]
+	}).(GetLoginSettingsLastUpdatedByOutput)
+}
+
+type GetLoginSettingsPasswordExpirationPolicy struct {
+	// Number of days before a password expires.
+	DaysBeforePasswordExpires int `pulumi:"daysBeforePasswordExpires"`
+	// Number of days before expiration the user is notified.
+	DaysBeforeUserNotifiedOfPasswordExpiration int `pulumi:"daysBeforeUserNotifiedOfPasswordExpiration"`
+	// Whether the password expiration policy is enabled.
+	Enabled bool `pulumi:"enabled"`
+}
+
+// GetLoginSettingsPasswordExpirationPolicyInput is an input type that accepts GetLoginSettingsPasswordExpirationPolicyArgs and GetLoginSettingsPasswordExpirationPolicyOutput values.
+// You can construct a concrete instance of `GetLoginSettingsPasswordExpirationPolicyInput` via:
+//
+//	GetLoginSettingsPasswordExpirationPolicyArgs{...}
+type GetLoginSettingsPasswordExpirationPolicyInput interface {
+	pulumi.Input
+
+	ToGetLoginSettingsPasswordExpirationPolicyOutput() GetLoginSettingsPasswordExpirationPolicyOutput
+	ToGetLoginSettingsPasswordExpirationPolicyOutputWithContext(context.Context) GetLoginSettingsPasswordExpirationPolicyOutput
+}
+
+type GetLoginSettingsPasswordExpirationPolicyArgs struct {
+	// Number of days before a password expires.
+	DaysBeforePasswordExpires pulumi.IntInput `pulumi:"daysBeforePasswordExpires"`
+	// Number of days before expiration the user is notified.
+	DaysBeforeUserNotifiedOfPasswordExpiration pulumi.IntInput `pulumi:"daysBeforeUserNotifiedOfPasswordExpiration"`
+	// Whether the password expiration policy is enabled.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+}
+
+func (GetLoginSettingsPasswordExpirationPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoginSettingsPasswordExpirationPolicy)(nil)).Elem()
+}
+
+func (i GetLoginSettingsPasswordExpirationPolicyArgs) ToGetLoginSettingsPasswordExpirationPolicyOutput() GetLoginSettingsPasswordExpirationPolicyOutput {
+	return i.ToGetLoginSettingsPasswordExpirationPolicyOutputWithContext(context.Background())
+}
+
+func (i GetLoginSettingsPasswordExpirationPolicyArgs) ToGetLoginSettingsPasswordExpirationPolicyOutputWithContext(ctx context.Context) GetLoginSettingsPasswordExpirationPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoginSettingsPasswordExpirationPolicyOutput)
+}
+
+// GetLoginSettingsPasswordExpirationPolicyArrayInput is an input type that accepts GetLoginSettingsPasswordExpirationPolicyArray and GetLoginSettingsPasswordExpirationPolicyArrayOutput values.
+// You can construct a concrete instance of `GetLoginSettingsPasswordExpirationPolicyArrayInput` via:
+//
+//	GetLoginSettingsPasswordExpirationPolicyArray{ GetLoginSettingsPasswordExpirationPolicyArgs{...} }
+type GetLoginSettingsPasswordExpirationPolicyArrayInput interface {
+	pulumi.Input
+
+	ToGetLoginSettingsPasswordExpirationPolicyArrayOutput() GetLoginSettingsPasswordExpirationPolicyArrayOutput
+	ToGetLoginSettingsPasswordExpirationPolicyArrayOutputWithContext(context.Context) GetLoginSettingsPasswordExpirationPolicyArrayOutput
+}
+
+type GetLoginSettingsPasswordExpirationPolicyArray []GetLoginSettingsPasswordExpirationPolicyInput
+
+func (GetLoginSettingsPasswordExpirationPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoginSettingsPasswordExpirationPolicy)(nil)).Elem()
+}
+
+func (i GetLoginSettingsPasswordExpirationPolicyArray) ToGetLoginSettingsPasswordExpirationPolicyArrayOutput() GetLoginSettingsPasswordExpirationPolicyArrayOutput {
+	return i.ToGetLoginSettingsPasswordExpirationPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoginSettingsPasswordExpirationPolicyArray) ToGetLoginSettingsPasswordExpirationPolicyArrayOutputWithContext(ctx context.Context) GetLoginSettingsPasswordExpirationPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoginSettingsPasswordExpirationPolicyArrayOutput)
+}
+
+type GetLoginSettingsPasswordExpirationPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetLoginSettingsPasswordExpirationPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoginSettingsPasswordExpirationPolicy)(nil)).Elem()
+}
+
+func (o GetLoginSettingsPasswordExpirationPolicyOutput) ToGetLoginSettingsPasswordExpirationPolicyOutput() GetLoginSettingsPasswordExpirationPolicyOutput {
+	return o
+}
+
+func (o GetLoginSettingsPasswordExpirationPolicyOutput) ToGetLoginSettingsPasswordExpirationPolicyOutputWithContext(ctx context.Context) GetLoginSettingsPasswordExpirationPolicyOutput {
+	return o
+}
+
+// Number of days before a password expires.
+func (o GetLoginSettingsPasswordExpirationPolicyOutput) DaysBeforePasswordExpires() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoginSettingsPasswordExpirationPolicy) int { return v.DaysBeforePasswordExpires }).(pulumi.IntOutput)
+}
+
+// Number of days before expiration the user is notified.
+func (o GetLoginSettingsPasswordExpirationPolicyOutput) DaysBeforeUserNotifiedOfPasswordExpiration() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoginSettingsPasswordExpirationPolicy) int {
+		return v.DaysBeforeUserNotifiedOfPasswordExpiration
+	}).(pulumi.IntOutput)
+}
+
+// Whether the password expiration policy is enabled.
+func (o GetLoginSettingsPasswordExpirationPolicyOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetLoginSettingsPasswordExpirationPolicy) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+type GetLoginSettingsPasswordExpirationPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoginSettingsPasswordExpirationPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoginSettingsPasswordExpirationPolicy)(nil)).Elem()
+}
+
+func (o GetLoginSettingsPasswordExpirationPolicyArrayOutput) ToGetLoginSettingsPasswordExpirationPolicyArrayOutput() GetLoginSettingsPasswordExpirationPolicyArrayOutput {
+	return o
+}
+
+func (o GetLoginSettingsPasswordExpirationPolicyArrayOutput) ToGetLoginSettingsPasswordExpirationPolicyArrayOutputWithContext(ctx context.Context) GetLoginSettingsPasswordExpirationPolicyArrayOutput {
+	return o
+}
+
+func (o GetLoginSettingsPasswordExpirationPolicyArrayOutput) Index(i pulumi.IntInput) GetLoginSettingsPasswordExpirationPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoginSettingsPasswordExpirationPolicy {
+		return vs[0].([]GetLoginSettingsPasswordExpirationPolicy)[vs[1].(int)]
+	}).(GetLoginSettingsPasswordExpirationPolicyOutput)
+}
+
+type GetLoginSettingsPasswordStrengthPolicy struct {
+	// Whether the password strength policy is enabled.
+	Enabled bool `pulumi:"enabled"`
+	// Minimum number of characters required in a password.
+	MinNumberOfCharacters int `pulumi:"minNumberOfCharacters"`
+	// Minimum number of digits required in a password.
+	MinNumberOfDigits int `pulumi:"minNumberOfDigits"`
+	// Minimum number of lowercase characters required in a password.
+	MinNumberOfLowercaseCharacters int `pulumi:"minNumberOfLowercaseCharacters"`
+	// Minimum number of special characters required in a password.
+	MinNumberOfSpecialCharacters int `pulumi:"minNumberOfSpecialCharacters"`
+	// Minimum number of uppercase characters required in a password.
+	MinNumberOfUppercaseCharacters int `pulumi:"minNumberOfUppercaseCharacters"`
+}
+
+// GetLoginSettingsPasswordStrengthPolicyInput is an input type that accepts GetLoginSettingsPasswordStrengthPolicyArgs and GetLoginSettingsPasswordStrengthPolicyOutput values.
+// You can construct a concrete instance of `GetLoginSettingsPasswordStrengthPolicyInput` via:
+//
+//	GetLoginSettingsPasswordStrengthPolicyArgs{...}
+type GetLoginSettingsPasswordStrengthPolicyInput interface {
+	pulumi.Input
+
+	ToGetLoginSettingsPasswordStrengthPolicyOutput() GetLoginSettingsPasswordStrengthPolicyOutput
+	ToGetLoginSettingsPasswordStrengthPolicyOutputWithContext(context.Context) GetLoginSettingsPasswordStrengthPolicyOutput
+}
+
+type GetLoginSettingsPasswordStrengthPolicyArgs struct {
+	// Whether the password strength policy is enabled.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Minimum number of characters required in a password.
+	MinNumberOfCharacters pulumi.IntInput `pulumi:"minNumberOfCharacters"`
+	// Minimum number of digits required in a password.
+	MinNumberOfDigits pulumi.IntInput `pulumi:"minNumberOfDigits"`
+	// Minimum number of lowercase characters required in a password.
+	MinNumberOfLowercaseCharacters pulumi.IntInput `pulumi:"minNumberOfLowercaseCharacters"`
+	// Minimum number of special characters required in a password.
+	MinNumberOfSpecialCharacters pulumi.IntInput `pulumi:"minNumberOfSpecialCharacters"`
+	// Minimum number of uppercase characters required in a password.
+	MinNumberOfUppercaseCharacters pulumi.IntInput `pulumi:"minNumberOfUppercaseCharacters"`
+}
+
+func (GetLoginSettingsPasswordStrengthPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoginSettingsPasswordStrengthPolicy)(nil)).Elem()
+}
+
+func (i GetLoginSettingsPasswordStrengthPolicyArgs) ToGetLoginSettingsPasswordStrengthPolicyOutput() GetLoginSettingsPasswordStrengthPolicyOutput {
+	return i.ToGetLoginSettingsPasswordStrengthPolicyOutputWithContext(context.Background())
+}
+
+func (i GetLoginSettingsPasswordStrengthPolicyArgs) ToGetLoginSettingsPasswordStrengthPolicyOutputWithContext(ctx context.Context) GetLoginSettingsPasswordStrengthPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoginSettingsPasswordStrengthPolicyOutput)
+}
+
+// GetLoginSettingsPasswordStrengthPolicyArrayInput is an input type that accepts GetLoginSettingsPasswordStrengthPolicyArray and GetLoginSettingsPasswordStrengthPolicyArrayOutput values.
+// You can construct a concrete instance of `GetLoginSettingsPasswordStrengthPolicyArrayInput` via:
+//
+//	GetLoginSettingsPasswordStrengthPolicyArray{ GetLoginSettingsPasswordStrengthPolicyArgs{...} }
+type GetLoginSettingsPasswordStrengthPolicyArrayInput interface {
+	pulumi.Input
+
+	ToGetLoginSettingsPasswordStrengthPolicyArrayOutput() GetLoginSettingsPasswordStrengthPolicyArrayOutput
+	ToGetLoginSettingsPasswordStrengthPolicyArrayOutputWithContext(context.Context) GetLoginSettingsPasswordStrengthPolicyArrayOutput
+}
+
+type GetLoginSettingsPasswordStrengthPolicyArray []GetLoginSettingsPasswordStrengthPolicyInput
+
+func (GetLoginSettingsPasswordStrengthPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoginSettingsPasswordStrengthPolicy)(nil)).Elem()
+}
+
+func (i GetLoginSettingsPasswordStrengthPolicyArray) ToGetLoginSettingsPasswordStrengthPolicyArrayOutput() GetLoginSettingsPasswordStrengthPolicyArrayOutput {
+	return i.ToGetLoginSettingsPasswordStrengthPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoginSettingsPasswordStrengthPolicyArray) ToGetLoginSettingsPasswordStrengthPolicyArrayOutputWithContext(ctx context.Context) GetLoginSettingsPasswordStrengthPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoginSettingsPasswordStrengthPolicyArrayOutput)
+}
+
+type GetLoginSettingsPasswordStrengthPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetLoginSettingsPasswordStrengthPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoginSettingsPasswordStrengthPolicy)(nil)).Elem()
+}
+
+func (o GetLoginSettingsPasswordStrengthPolicyOutput) ToGetLoginSettingsPasswordStrengthPolicyOutput() GetLoginSettingsPasswordStrengthPolicyOutput {
+	return o
+}
+
+func (o GetLoginSettingsPasswordStrengthPolicyOutput) ToGetLoginSettingsPasswordStrengthPolicyOutputWithContext(ctx context.Context) GetLoginSettingsPasswordStrengthPolicyOutput {
+	return o
+}
+
+// Whether the password strength policy is enabled.
+func (o GetLoginSettingsPasswordStrengthPolicyOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetLoginSettingsPasswordStrengthPolicy) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Minimum number of characters required in a password.
+func (o GetLoginSettingsPasswordStrengthPolicyOutput) MinNumberOfCharacters() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoginSettingsPasswordStrengthPolicy) int { return v.MinNumberOfCharacters }).(pulumi.IntOutput)
+}
+
+// Minimum number of digits required in a password.
+func (o GetLoginSettingsPasswordStrengthPolicyOutput) MinNumberOfDigits() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoginSettingsPasswordStrengthPolicy) int { return v.MinNumberOfDigits }).(pulumi.IntOutput)
+}
+
+// Minimum number of lowercase characters required in a password.
+func (o GetLoginSettingsPasswordStrengthPolicyOutput) MinNumberOfLowercaseCharacters() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoginSettingsPasswordStrengthPolicy) int { return v.MinNumberOfLowercaseCharacters }).(pulumi.IntOutput)
+}
+
+// Minimum number of special characters required in a password.
+func (o GetLoginSettingsPasswordStrengthPolicyOutput) MinNumberOfSpecialCharacters() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoginSettingsPasswordStrengthPolicy) int { return v.MinNumberOfSpecialCharacters }).(pulumi.IntOutput)
+}
+
+// Minimum number of uppercase characters required in a password.
+func (o GetLoginSettingsPasswordStrengthPolicyOutput) MinNumberOfUppercaseCharacters() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoginSettingsPasswordStrengthPolicy) int { return v.MinNumberOfUppercaseCharacters }).(pulumi.IntOutput)
+}
+
+type GetLoginSettingsPasswordStrengthPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoginSettingsPasswordStrengthPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoginSettingsPasswordStrengthPolicy)(nil)).Elem()
+}
+
+func (o GetLoginSettingsPasswordStrengthPolicyArrayOutput) ToGetLoginSettingsPasswordStrengthPolicyArrayOutput() GetLoginSettingsPasswordStrengthPolicyArrayOutput {
+	return o
+}
+
+func (o GetLoginSettingsPasswordStrengthPolicyArrayOutput) ToGetLoginSettingsPasswordStrengthPolicyArrayOutputWithContext(ctx context.Context) GetLoginSettingsPasswordStrengthPolicyArrayOutput {
+	return o
+}
+
+func (o GetLoginSettingsPasswordStrengthPolicyArrayOutput) Index(i pulumi.IntInput) GetLoginSettingsPasswordStrengthPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoginSettingsPasswordStrengthPolicy {
+		return vs[0].([]GetLoginSettingsPasswordStrengthPolicy)[vs[1].(int)]
+	}).(GetLoginSettingsPasswordStrengthPolicyOutput)
+}
+
+type GetLoginSettingsUserLockoutPolicy struct {
+	// Whether the lockout policy is enabled.
+	EnableLockoutPolicy bool `pulumi:"enableLockoutPolicy"`
+	// Lockout period in hours.
+	LockoutPeriod int `pulumi:"lockoutPeriod"`
+	// Whether the user is notified about the lockout.
+	NotifyUser bool `pulumi:"notifyUser"`
+	// Number of failed login attempts before a user is locked out.
+	NumberOfFailedAttemptsBeforeLockout int `pulumi:"numberOfFailedAttemptsBeforeLockout"`
+}
+
+// GetLoginSettingsUserLockoutPolicyInput is an input type that accepts GetLoginSettingsUserLockoutPolicyArgs and GetLoginSettingsUserLockoutPolicyOutput values.
+// You can construct a concrete instance of `GetLoginSettingsUserLockoutPolicyInput` via:
+//
+//	GetLoginSettingsUserLockoutPolicyArgs{...}
+type GetLoginSettingsUserLockoutPolicyInput interface {
+	pulumi.Input
+
+	ToGetLoginSettingsUserLockoutPolicyOutput() GetLoginSettingsUserLockoutPolicyOutput
+	ToGetLoginSettingsUserLockoutPolicyOutputWithContext(context.Context) GetLoginSettingsUserLockoutPolicyOutput
+}
+
+type GetLoginSettingsUserLockoutPolicyArgs struct {
+	// Whether the lockout policy is enabled.
+	EnableLockoutPolicy pulumi.BoolInput `pulumi:"enableLockoutPolicy"`
+	// Lockout period in hours.
+	LockoutPeriod pulumi.IntInput `pulumi:"lockoutPeriod"`
+	// Whether the user is notified about the lockout.
+	NotifyUser pulumi.BoolInput `pulumi:"notifyUser"`
+	// Number of failed login attempts before a user is locked out.
+	NumberOfFailedAttemptsBeforeLockout pulumi.IntInput `pulumi:"numberOfFailedAttemptsBeforeLockout"`
+}
+
+func (GetLoginSettingsUserLockoutPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoginSettingsUserLockoutPolicy)(nil)).Elem()
+}
+
+func (i GetLoginSettingsUserLockoutPolicyArgs) ToGetLoginSettingsUserLockoutPolicyOutput() GetLoginSettingsUserLockoutPolicyOutput {
+	return i.ToGetLoginSettingsUserLockoutPolicyOutputWithContext(context.Background())
+}
+
+func (i GetLoginSettingsUserLockoutPolicyArgs) ToGetLoginSettingsUserLockoutPolicyOutputWithContext(ctx context.Context) GetLoginSettingsUserLockoutPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoginSettingsUserLockoutPolicyOutput)
+}
+
+// GetLoginSettingsUserLockoutPolicyArrayInput is an input type that accepts GetLoginSettingsUserLockoutPolicyArray and GetLoginSettingsUserLockoutPolicyArrayOutput values.
+// You can construct a concrete instance of `GetLoginSettingsUserLockoutPolicyArrayInput` via:
+//
+//	GetLoginSettingsUserLockoutPolicyArray{ GetLoginSettingsUserLockoutPolicyArgs{...} }
+type GetLoginSettingsUserLockoutPolicyArrayInput interface {
+	pulumi.Input
+
+	ToGetLoginSettingsUserLockoutPolicyArrayOutput() GetLoginSettingsUserLockoutPolicyArrayOutput
+	ToGetLoginSettingsUserLockoutPolicyArrayOutputWithContext(context.Context) GetLoginSettingsUserLockoutPolicyArrayOutput
+}
+
+type GetLoginSettingsUserLockoutPolicyArray []GetLoginSettingsUserLockoutPolicyInput
+
+func (GetLoginSettingsUserLockoutPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoginSettingsUserLockoutPolicy)(nil)).Elem()
+}
+
+func (i GetLoginSettingsUserLockoutPolicyArray) ToGetLoginSettingsUserLockoutPolicyArrayOutput() GetLoginSettingsUserLockoutPolicyArrayOutput {
+	return i.ToGetLoginSettingsUserLockoutPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoginSettingsUserLockoutPolicyArray) ToGetLoginSettingsUserLockoutPolicyArrayOutputWithContext(ctx context.Context) GetLoginSettingsUserLockoutPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoginSettingsUserLockoutPolicyArrayOutput)
+}
+
+type GetLoginSettingsUserLockoutPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetLoginSettingsUserLockoutPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoginSettingsUserLockoutPolicy)(nil)).Elem()
+}
+
+func (o GetLoginSettingsUserLockoutPolicyOutput) ToGetLoginSettingsUserLockoutPolicyOutput() GetLoginSettingsUserLockoutPolicyOutput {
+	return o
+}
+
+func (o GetLoginSettingsUserLockoutPolicyOutput) ToGetLoginSettingsUserLockoutPolicyOutputWithContext(ctx context.Context) GetLoginSettingsUserLockoutPolicyOutput {
+	return o
+}
+
+// Whether the lockout policy is enabled.
+func (o GetLoginSettingsUserLockoutPolicyOutput) EnableLockoutPolicy() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetLoginSettingsUserLockoutPolicy) bool { return v.EnableLockoutPolicy }).(pulumi.BoolOutput)
+}
+
+// Lockout period in hours.
+func (o GetLoginSettingsUserLockoutPolicyOutput) LockoutPeriod() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoginSettingsUserLockoutPolicy) int { return v.LockoutPeriod }).(pulumi.IntOutput)
+}
+
+// Whether the user is notified about the lockout.
+func (o GetLoginSettingsUserLockoutPolicyOutput) NotifyUser() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetLoginSettingsUserLockoutPolicy) bool { return v.NotifyUser }).(pulumi.BoolOutput)
+}
+
+// Number of failed login attempts before a user is locked out.
+func (o GetLoginSettingsUserLockoutPolicyOutput) NumberOfFailedAttemptsBeforeLockout() pulumi.IntOutput {
+	return o.ApplyT(func(v GetLoginSettingsUserLockoutPolicy) int { return v.NumberOfFailedAttemptsBeforeLockout }).(pulumi.IntOutput)
+}
+
+type GetLoginSettingsUserLockoutPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoginSettingsUserLockoutPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoginSettingsUserLockoutPolicy)(nil)).Elem()
+}
+
+func (o GetLoginSettingsUserLockoutPolicyArrayOutput) ToGetLoginSettingsUserLockoutPolicyArrayOutput() GetLoginSettingsUserLockoutPolicyArrayOutput {
+	return o
+}
+
+func (o GetLoginSettingsUserLockoutPolicyArrayOutput) ToGetLoginSettingsUserLockoutPolicyArrayOutputWithContext(ctx context.Context) GetLoginSettingsUserLockoutPolicyArrayOutput {
+	return o
+}
+
+func (o GetLoginSettingsUserLockoutPolicyArrayOutput) Index(i pulumi.IntInput) GetLoginSettingsUserLockoutPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoginSettingsUserLockoutPolicy {
+		return vs[0].([]GetLoginSettingsUserLockoutPolicy)[vs[1].(int)]
+	}).(GetLoginSettingsUserLockoutPolicyOutput)
+}
+
 type GetManualFreezeCurrentOrUpcomingWindow struct {
 	// End time of the freeze window
 	EndTime int `pulumi:"endTime"`
@@ -68955,6 +71367,474 @@ func (o GetRepoRuleBranchPolicyArrayOutput) Index(i pulumi.IntInput) GetRepoRule
 	}).(GetRepoRuleBranchPolicyOutput)
 }
 
+type GetRepoRuleBranchRepoTarget struct {
+	// Repositories to exclude from the rule.
+	Exclude *GetRepoRuleBranchRepoTargetExclude `pulumi:"exclude"`
+	// Repositories to include in the rule.
+	Include *GetRepoRuleBranchRepoTargetInclude `pulumi:"include"`
+}
+
+// GetRepoRuleBranchRepoTargetInput is an input type that accepts GetRepoRuleBranchRepoTargetArgs and GetRepoRuleBranchRepoTargetOutput values.
+// You can construct a concrete instance of `GetRepoRuleBranchRepoTargetInput` via:
+//
+//	GetRepoRuleBranchRepoTargetArgs{...}
+type GetRepoRuleBranchRepoTargetInput interface {
+	pulumi.Input
+
+	ToGetRepoRuleBranchRepoTargetOutput() GetRepoRuleBranchRepoTargetOutput
+	ToGetRepoRuleBranchRepoTargetOutputWithContext(context.Context) GetRepoRuleBranchRepoTargetOutput
+}
+
+type GetRepoRuleBranchRepoTargetArgs struct {
+	// Repositories to exclude from the rule.
+	Exclude GetRepoRuleBranchRepoTargetExcludePtrInput `pulumi:"exclude"`
+	// Repositories to include in the rule.
+	Include GetRepoRuleBranchRepoTargetIncludePtrInput `pulumi:"include"`
+}
+
+func (GetRepoRuleBranchRepoTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRepoRuleBranchRepoTarget)(nil)).Elem()
+}
+
+func (i GetRepoRuleBranchRepoTargetArgs) ToGetRepoRuleBranchRepoTargetOutput() GetRepoRuleBranchRepoTargetOutput {
+	return i.ToGetRepoRuleBranchRepoTargetOutputWithContext(context.Background())
+}
+
+func (i GetRepoRuleBranchRepoTargetArgs) ToGetRepoRuleBranchRepoTargetOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRepoRuleBranchRepoTargetOutput)
+}
+
+func (i GetRepoRuleBranchRepoTargetArgs) ToGetRepoRuleBranchRepoTargetPtrOutput() GetRepoRuleBranchRepoTargetPtrOutput {
+	return i.ToGetRepoRuleBranchRepoTargetPtrOutputWithContext(context.Background())
+}
+
+func (i GetRepoRuleBranchRepoTargetArgs) ToGetRepoRuleBranchRepoTargetPtrOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRepoRuleBranchRepoTargetOutput).ToGetRepoRuleBranchRepoTargetPtrOutputWithContext(ctx)
+}
+
+// GetRepoRuleBranchRepoTargetPtrInput is an input type that accepts GetRepoRuleBranchRepoTargetArgs, GetRepoRuleBranchRepoTargetPtr and GetRepoRuleBranchRepoTargetPtrOutput values.
+// You can construct a concrete instance of `GetRepoRuleBranchRepoTargetPtrInput` via:
+//
+//	        GetRepoRuleBranchRepoTargetArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetRepoRuleBranchRepoTargetPtrInput interface {
+	pulumi.Input
+
+	ToGetRepoRuleBranchRepoTargetPtrOutput() GetRepoRuleBranchRepoTargetPtrOutput
+	ToGetRepoRuleBranchRepoTargetPtrOutputWithContext(context.Context) GetRepoRuleBranchRepoTargetPtrOutput
+}
+
+type getRepoRuleBranchRepoTargetPtrType GetRepoRuleBranchRepoTargetArgs
+
+func GetRepoRuleBranchRepoTargetPtr(v *GetRepoRuleBranchRepoTargetArgs) GetRepoRuleBranchRepoTargetPtrInput {
+	return (*getRepoRuleBranchRepoTargetPtrType)(v)
+}
+
+func (*getRepoRuleBranchRepoTargetPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetRepoRuleBranchRepoTarget)(nil)).Elem()
+}
+
+func (i *getRepoRuleBranchRepoTargetPtrType) ToGetRepoRuleBranchRepoTargetPtrOutput() GetRepoRuleBranchRepoTargetPtrOutput {
+	return i.ToGetRepoRuleBranchRepoTargetPtrOutputWithContext(context.Background())
+}
+
+func (i *getRepoRuleBranchRepoTargetPtrType) ToGetRepoRuleBranchRepoTargetPtrOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRepoRuleBranchRepoTargetPtrOutput)
+}
+
+type GetRepoRuleBranchRepoTargetOutput struct{ *pulumi.OutputState }
+
+func (GetRepoRuleBranchRepoTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRepoRuleBranchRepoTarget)(nil)).Elem()
+}
+
+func (o GetRepoRuleBranchRepoTargetOutput) ToGetRepoRuleBranchRepoTargetOutput() GetRepoRuleBranchRepoTargetOutput {
+	return o
+}
+
+func (o GetRepoRuleBranchRepoTargetOutput) ToGetRepoRuleBranchRepoTargetOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetOutput {
+	return o
+}
+
+func (o GetRepoRuleBranchRepoTargetOutput) ToGetRepoRuleBranchRepoTargetPtrOutput() GetRepoRuleBranchRepoTargetPtrOutput {
+	return o.ToGetRepoRuleBranchRepoTargetPtrOutputWithContext(context.Background())
+}
+
+func (o GetRepoRuleBranchRepoTargetOutput) ToGetRepoRuleBranchRepoTargetPtrOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetRepoRuleBranchRepoTarget) *GetRepoRuleBranchRepoTarget {
+		return &v
+	}).(GetRepoRuleBranchRepoTargetPtrOutput)
+}
+
+// Repositories to exclude from the rule.
+func (o GetRepoRuleBranchRepoTargetOutput) Exclude() GetRepoRuleBranchRepoTargetExcludePtrOutput {
+	return o.ApplyT(func(v GetRepoRuleBranchRepoTarget) *GetRepoRuleBranchRepoTargetExclude { return v.Exclude }).(GetRepoRuleBranchRepoTargetExcludePtrOutput)
+}
+
+// Repositories to include in the rule.
+func (o GetRepoRuleBranchRepoTargetOutput) Include() GetRepoRuleBranchRepoTargetIncludePtrOutput {
+	return o.ApplyT(func(v GetRepoRuleBranchRepoTarget) *GetRepoRuleBranchRepoTargetInclude { return v.Include }).(GetRepoRuleBranchRepoTargetIncludePtrOutput)
+}
+
+type GetRepoRuleBranchRepoTargetPtrOutput struct{ *pulumi.OutputState }
+
+func (GetRepoRuleBranchRepoTargetPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetRepoRuleBranchRepoTarget)(nil)).Elem()
+}
+
+func (o GetRepoRuleBranchRepoTargetPtrOutput) ToGetRepoRuleBranchRepoTargetPtrOutput() GetRepoRuleBranchRepoTargetPtrOutput {
+	return o
+}
+
+func (o GetRepoRuleBranchRepoTargetPtrOutput) ToGetRepoRuleBranchRepoTargetPtrOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetPtrOutput {
+	return o
+}
+
+func (o GetRepoRuleBranchRepoTargetPtrOutput) Elem() GetRepoRuleBranchRepoTargetOutput {
+	return o.ApplyT(func(v *GetRepoRuleBranchRepoTarget) GetRepoRuleBranchRepoTarget {
+		if v != nil {
+			return *v
+		}
+		var ret GetRepoRuleBranchRepoTarget
+		return ret
+	}).(GetRepoRuleBranchRepoTargetOutput)
+}
+
+// Repositories to exclude from the rule.
+func (o GetRepoRuleBranchRepoTargetPtrOutput) Exclude() GetRepoRuleBranchRepoTargetExcludePtrOutput {
+	return o.ApplyT(func(v *GetRepoRuleBranchRepoTarget) *GetRepoRuleBranchRepoTargetExclude {
+		if v == nil {
+			return nil
+		}
+		return v.Exclude
+	}).(GetRepoRuleBranchRepoTargetExcludePtrOutput)
+}
+
+// Repositories to include in the rule.
+func (o GetRepoRuleBranchRepoTargetPtrOutput) Include() GetRepoRuleBranchRepoTargetIncludePtrOutput {
+	return o.ApplyT(func(v *GetRepoRuleBranchRepoTarget) *GetRepoRuleBranchRepoTargetInclude {
+		if v == nil {
+			return nil
+		}
+		return v.Include
+	}).(GetRepoRuleBranchRepoTargetIncludePtrOutput)
+}
+
+type GetRepoRuleBranchRepoTargetExclude struct {
+	// Numeric repository IDs.
+	Ids []int `pulumi:"ids"`
+	// Globstar repository name patterns.
+	Patterns []string `pulumi:"patterns"`
+}
+
+// GetRepoRuleBranchRepoTargetExcludeInput is an input type that accepts GetRepoRuleBranchRepoTargetExcludeArgs and GetRepoRuleBranchRepoTargetExcludeOutput values.
+// You can construct a concrete instance of `GetRepoRuleBranchRepoTargetExcludeInput` via:
+//
+//	GetRepoRuleBranchRepoTargetExcludeArgs{...}
+type GetRepoRuleBranchRepoTargetExcludeInput interface {
+	pulumi.Input
+
+	ToGetRepoRuleBranchRepoTargetExcludeOutput() GetRepoRuleBranchRepoTargetExcludeOutput
+	ToGetRepoRuleBranchRepoTargetExcludeOutputWithContext(context.Context) GetRepoRuleBranchRepoTargetExcludeOutput
+}
+
+type GetRepoRuleBranchRepoTargetExcludeArgs struct {
+	// Numeric repository IDs.
+	Ids pulumi.IntArrayInput `pulumi:"ids"`
+	// Globstar repository name patterns.
+	Patterns pulumi.StringArrayInput `pulumi:"patterns"`
+}
+
+func (GetRepoRuleBranchRepoTargetExcludeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRepoRuleBranchRepoTargetExclude)(nil)).Elem()
+}
+
+func (i GetRepoRuleBranchRepoTargetExcludeArgs) ToGetRepoRuleBranchRepoTargetExcludeOutput() GetRepoRuleBranchRepoTargetExcludeOutput {
+	return i.ToGetRepoRuleBranchRepoTargetExcludeOutputWithContext(context.Background())
+}
+
+func (i GetRepoRuleBranchRepoTargetExcludeArgs) ToGetRepoRuleBranchRepoTargetExcludeOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetExcludeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRepoRuleBranchRepoTargetExcludeOutput)
+}
+
+func (i GetRepoRuleBranchRepoTargetExcludeArgs) ToGetRepoRuleBranchRepoTargetExcludePtrOutput() GetRepoRuleBranchRepoTargetExcludePtrOutput {
+	return i.ToGetRepoRuleBranchRepoTargetExcludePtrOutputWithContext(context.Background())
+}
+
+func (i GetRepoRuleBranchRepoTargetExcludeArgs) ToGetRepoRuleBranchRepoTargetExcludePtrOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetExcludePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRepoRuleBranchRepoTargetExcludeOutput).ToGetRepoRuleBranchRepoTargetExcludePtrOutputWithContext(ctx)
+}
+
+// GetRepoRuleBranchRepoTargetExcludePtrInput is an input type that accepts GetRepoRuleBranchRepoTargetExcludeArgs, GetRepoRuleBranchRepoTargetExcludePtr and GetRepoRuleBranchRepoTargetExcludePtrOutput values.
+// You can construct a concrete instance of `GetRepoRuleBranchRepoTargetExcludePtrInput` via:
+//
+//	        GetRepoRuleBranchRepoTargetExcludeArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetRepoRuleBranchRepoTargetExcludePtrInput interface {
+	pulumi.Input
+
+	ToGetRepoRuleBranchRepoTargetExcludePtrOutput() GetRepoRuleBranchRepoTargetExcludePtrOutput
+	ToGetRepoRuleBranchRepoTargetExcludePtrOutputWithContext(context.Context) GetRepoRuleBranchRepoTargetExcludePtrOutput
+}
+
+type getRepoRuleBranchRepoTargetExcludePtrType GetRepoRuleBranchRepoTargetExcludeArgs
+
+func GetRepoRuleBranchRepoTargetExcludePtr(v *GetRepoRuleBranchRepoTargetExcludeArgs) GetRepoRuleBranchRepoTargetExcludePtrInput {
+	return (*getRepoRuleBranchRepoTargetExcludePtrType)(v)
+}
+
+func (*getRepoRuleBranchRepoTargetExcludePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetRepoRuleBranchRepoTargetExclude)(nil)).Elem()
+}
+
+func (i *getRepoRuleBranchRepoTargetExcludePtrType) ToGetRepoRuleBranchRepoTargetExcludePtrOutput() GetRepoRuleBranchRepoTargetExcludePtrOutput {
+	return i.ToGetRepoRuleBranchRepoTargetExcludePtrOutputWithContext(context.Background())
+}
+
+func (i *getRepoRuleBranchRepoTargetExcludePtrType) ToGetRepoRuleBranchRepoTargetExcludePtrOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetExcludePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRepoRuleBranchRepoTargetExcludePtrOutput)
+}
+
+type GetRepoRuleBranchRepoTargetExcludeOutput struct{ *pulumi.OutputState }
+
+func (GetRepoRuleBranchRepoTargetExcludeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRepoRuleBranchRepoTargetExclude)(nil)).Elem()
+}
+
+func (o GetRepoRuleBranchRepoTargetExcludeOutput) ToGetRepoRuleBranchRepoTargetExcludeOutput() GetRepoRuleBranchRepoTargetExcludeOutput {
+	return o
+}
+
+func (o GetRepoRuleBranchRepoTargetExcludeOutput) ToGetRepoRuleBranchRepoTargetExcludeOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetExcludeOutput {
+	return o
+}
+
+func (o GetRepoRuleBranchRepoTargetExcludeOutput) ToGetRepoRuleBranchRepoTargetExcludePtrOutput() GetRepoRuleBranchRepoTargetExcludePtrOutput {
+	return o.ToGetRepoRuleBranchRepoTargetExcludePtrOutputWithContext(context.Background())
+}
+
+func (o GetRepoRuleBranchRepoTargetExcludeOutput) ToGetRepoRuleBranchRepoTargetExcludePtrOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetExcludePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetRepoRuleBranchRepoTargetExclude) *GetRepoRuleBranchRepoTargetExclude {
+		return &v
+	}).(GetRepoRuleBranchRepoTargetExcludePtrOutput)
+}
+
+// Numeric repository IDs.
+func (o GetRepoRuleBranchRepoTargetExcludeOutput) Ids() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v GetRepoRuleBranchRepoTargetExclude) []int { return v.Ids }).(pulumi.IntArrayOutput)
+}
+
+// Globstar repository name patterns.
+func (o GetRepoRuleBranchRepoTargetExcludeOutput) Patterns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRepoRuleBranchRepoTargetExclude) []string { return v.Patterns }).(pulumi.StringArrayOutput)
+}
+
+type GetRepoRuleBranchRepoTargetExcludePtrOutput struct{ *pulumi.OutputState }
+
+func (GetRepoRuleBranchRepoTargetExcludePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetRepoRuleBranchRepoTargetExclude)(nil)).Elem()
+}
+
+func (o GetRepoRuleBranchRepoTargetExcludePtrOutput) ToGetRepoRuleBranchRepoTargetExcludePtrOutput() GetRepoRuleBranchRepoTargetExcludePtrOutput {
+	return o
+}
+
+func (o GetRepoRuleBranchRepoTargetExcludePtrOutput) ToGetRepoRuleBranchRepoTargetExcludePtrOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetExcludePtrOutput {
+	return o
+}
+
+func (o GetRepoRuleBranchRepoTargetExcludePtrOutput) Elem() GetRepoRuleBranchRepoTargetExcludeOutput {
+	return o.ApplyT(func(v *GetRepoRuleBranchRepoTargetExclude) GetRepoRuleBranchRepoTargetExclude {
+		if v != nil {
+			return *v
+		}
+		var ret GetRepoRuleBranchRepoTargetExclude
+		return ret
+	}).(GetRepoRuleBranchRepoTargetExcludeOutput)
+}
+
+// Numeric repository IDs.
+func (o GetRepoRuleBranchRepoTargetExcludePtrOutput) Ids() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v *GetRepoRuleBranchRepoTargetExclude) []int {
+		if v == nil {
+			return nil
+		}
+		return v.Ids
+	}).(pulumi.IntArrayOutput)
+}
+
+// Globstar repository name patterns.
+func (o GetRepoRuleBranchRepoTargetExcludePtrOutput) Patterns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GetRepoRuleBranchRepoTargetExclude) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Patterns
+	}).(pulumi.StringArrayOutput)
+}
+
+type GetRepoRuleBranchRepoTargetInclude struct {
+	// Numeric repository IDs.
+	Ids []int `pulumi:"ids"`
+	// Globstar repository name patterns.
+	Patterns []string `pulumi:"patterns"`
+}
+
+// GetRepoRuleBranchRepoTargetIncludeInput is an input type that accepts GetRepoRuleBranchRepoTargetIncludeArgs and GetRepoRuleBranchRepoTargetIncludeOutput values.
+// You can construct a concrete instance of `GetRepoRuleBranchRepoTargetIncludeInput` via:
+//
+//	GetRepoRuleBranchRepoTargetIncludeArgs{...}
+type GetRepoRuleBranchRepoTargetIncludeInput interface {
+	pulumi.Input
+
+	ToGetRepoRuleBranchRepoTargetIncludeOutput() GetRepoRuleBranchRepoTargetIncludeOutput
+	ToGetRepoRuleBranchRepoTargetIncludeOutputWithContext(context.Context) GetRepoRuleBranchRepoTargetIncludeOutput
+}
+
+type GetRepoRuleBranchRepoTargetIncludeArgs struct {
+	// Numeric repository IDs.
+	Ids pulumi.IntArrayInput `pulumi:"ids"`
+	// Globstar repository name patterns.
+	Patterns pulumi.StringArrayInput `pulumi:"patterns"`
+}
+
+func (GetRepoRuleBranchRepoTargetIncludeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRepoRuleBranchRepoTargetInclude)(nil)).Elem()
+}
+
+func (i GetRepoRuleBranchRepoTargetIncludeArgs) ToGetRepoRuleBranchRepoTargetIncludeOutput() GetRepoRuleBranchRepoTargetIncludeOutput {
+	return i.ToGetRepoRuleBranchRepoTargetIncludeOutputWithContext(context.Background())
+}
+
+func (i GetRepoRuleBranchRepoTargetIncludeArgs) ToGetRepoRuleBranchRepoTargetIncludeOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetIncludeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRepoRuleBranchRepoTargetIncludeOutput)
+}
+
+func (i GetRepoRuleBranchRepoTargetIncludeArgs) ToGetRepoRuleBranchRepoTargetIncludePtrOutput() GetRepoRuleBranchRepoTargetIncludePtrOutput {
+	return i.ToGetRepoRuleBranchRepoTargetIncludePtrOutputWithContext(context.Background())
+}
+
+func (i GetRepoRuleBranchRepoTargetIncludeArgs) ToGetRepoRuleBranchRepoTargetIncludePtrOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetIncludePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRepoRuleBranchRepoTargetIncludeOutput).ToGetRepoRuleBranchRepoTargetIncludePtrOutputWithContext(ctx)
+}
+
+// GetRepoRuleBranchRepoTargetIncludePtrInput is an input type that accepts GetRepoRuleBranchRepoTargetIncludeArgs, GetRepoRuleBranchRepoTargetIncludePtr and GetRepoRuleBranchRepoTargetIncludePtrOutput values.
+// You can construct a concrete instance of `GetRepoRuleBranchRepoTargetIncludePtrInput` via:
+//
+//	        GetRepoRuleBranchRepoTargetIncludeArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetRepoRuleBranchRepoTargetIncludePtrInput interface {
+	pulumi.Input
+
+	ToGetRepoRuleBranchRepoTargetIncludePtrOutput() GetRepoRuleBranchRepoTargetIncludePtrOutput
+	ToGetRepoRuleBranchRepoTargetIncludePtrOutputWithContext(context.Context) GetRepoRuleBranchRepoTargetIncludePtrOutput
+}
+
+type getRepoRuleBranchRepoTargetIncludePtrType GetRepoRuleBranchRepoTargetIncludeArgs
+
+func GetRepoRuleBranchRepoTargetIncludePtr(v *GetRepoRuleBranchRepoTargetIncludeArgs) GetRepoRuleBranchRepoTargetIncludePtrInput {
+	return (*getRepoRuleBranchRepoTargetIncludePtrType)(v)
+}
+
+func (*getRepoRuleBranchRepoTargetIncludePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetRepoRuleBranchRepoTargetInclude)(nil)).Elem()
+}
+
+func (i *getRepoRuleBranchRepoTargetIncludePtrType) ToGetRepoRuleBranchRepoTargetIncludePtrOutput() GetRepoRuleBranchRepoTargetIncludePtrOutput {
+	return i.ToGetRepoRuleBranchRepoTargetIncludePtrOutputWithContext(context.Background())
+}
+
+func (i *getRepoRuleBranchRepoTargetIncludePtrType) ToGetRepoRuleBranchRepoTargetIncludePtrOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetIncludePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRepoRuleBranchRepoTargetIncludePtrOutput)
+}
+
+type GetRepoRuleBranchRepoTargetIncludeOutput struct{ *pulumi.OutputState }
+
+func (GetRepoRuleBranchRepoTargetIncludeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRepoRuleBranchRepoTargetInclude)(nil)).Elem()
+}
+
+func (o GetRepoRuleBranchRepoTargetIncludeOutput) ToGetRepoRuleBranchRepoTargetIncludeOutput() GetRepoRuleBranchRepoTargetIncludeOutput {
+	return o
+}
+
+func (o GetRepoRuleBranchRepoTargetIncludeOutput) ToGetRepoRuleBranchRepoTargetIncludeOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetIncludeOutput {
+	return o
+}
+
+func (o GetRepoRuleBranchRepoTargetIncludeOutput) ToGetRepoRuleBranchRepoTargetIncludePtrOutput() GetRepoRuleBranchRepoTargetIncludePtrOutput {
+	return o.ToGetRepoRuleBranchRepoTargetIncludePtrOutputWithContext(context.Background())
+}
+
+func (o GetRepoRuleBranchRepoTargetIncludeOutput) ToGetRepoRuleBranchRepoTargetIncludePtrOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetIncludePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetRepoRuleBranchRepoTargetInclude) *GetRepoRuleBranchRepoTargetInclude {
+		return &v
+	}).(GetRepoRuleBranchRepoTargetIncludePtrOutput)
+}
+
+// Numeric repository IDs.
+func (o GetRepoRuleBranchRepoTargetIncludeOutput) Ids() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v GetRepoRuleBranchRepoTargetInclude) []int { return v.Ids }).(pulumi.IntArrayOutput)
+}
+
+// Globstar repository name patterns.
+func (o GetRepoRuleBranchRepoTargetIncludeOutput) Patterns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetRepoRuleBranchRepoTargetInclude) []string { return v.Patterns }).(pulumi.StringArrayOutput)
+}
+
+type GetRepoRuleBranchRepoTargetIncludePtrOutput struct{ *pulumi.OutputState }
+
+func (GetRepoRuleBranchRepoTargetIncludePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetRepoRuleBranchRepoTargetInclude)(nil)).Elem()
+}
+
+func (o GetRepoRuleBranchRepoTargetIncludePtrOutput) ToGetRepoRuleBranchRepoTargetIncludePtrOutput() GetRepoRuleBranchRepoTargetIncludePtrOutput {
+	return o
+}
+
+func (o GetRepoRuleBranchRepoTargetIncludePtrOutput) ToGetRepoRuleBranchRepoTargetIncludePtrOutputWithContext(ctx context.Context) GetRepoRuleBranchRepoTargetIncludePtrOutput {
+	return o
+}
+
+func (o GetRepoRuleBranchRepoTargetIncludePtrOutput) Elem() GetRepoRuleBranchRepoTargetIncludeOutput {
+	return o.ApplyT(func(v *GetRepoRuleBranchRepoTargetInclude) GetRepoRuleBranchRepoTargetInclude {
+		if v != nil {
+			return *v
+		}
+		var ret GetRepoRuleBranchRepoTargetInclude
+		return ret
+	}).(GetRepoRuleBranchRepoTargetIncludeOutput)
+}
+
+// Numeric repository IDs.
+func (o GetRepoRuleBranchRepoTargetIncludePtrOutput) Ids() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v *GetRepoRuleBranchRepoTargetInclude) []int {
+		if v == nil {
+			return nil
+		}
+		return v.Ids
+	}).(pulumi.IntArrayOutput)
+}
+
+// Globstar repository name patterns.
+func (o GetRepoRuleBranchRepoTargetIncludePtrOutput) Patterns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GetRepoRuleBranchRepoTargetInclude) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Patterns
+	}).(pulumi.StringArrayOutput)
+}
+
 type GetRepoSource struct {
 	// The host URL for the import source.
 	Host *string `pulumi:"host"`
@@ -69210,1945 +72090,6 @@ func (o GetResourceGroupIncludedScopeArrayOutput) Index(i pulumi.IntInput) GetRe
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetResourceGroupIncludedScope {
 		return vs[0].([]GetResourceGroupIncludedScope)[vs[1].(int)]
 	}).(GetResourceGroupIncludedScopeOutput)
-}
-
-type GetResourceGroupResourceFilter struct {
-	// Include all resource or not
-	IncludeAllResources bool `pulumi:"includeAllResources"`
-	// Resources for a resource group
-	Resources []GetResourceGroupResourceFilterResource `pulumi:"resources"`
-}
-
-// GetResourceGroupResourceFilterInput is an input type that accepts GetResourceGroupResourceFilterArgs and GetResourceGroupResourceFilterOutput values.
-// You can construct a concrete instance of `GetResourceGroupResourceFilterInput` via:
-//
-//	GetResourceGroupResourceFilterArgs{...}
-type GetResourceGroupResourceFilterInput interface {
-	pulumi.Input
-
-	ToGetResourceGroupResourceFilterOutput() GetResourceGroupResourceFilterOutput
-	ToGetResourceGroupResourceFilterOutputWithContext(context.Context) GetResourceGroupResourceFilterOutput
-}
-
-type GetResourceGroupResourceFilterArgs struct {
-	// Include all resource or not
-	IncludeAllResources pulumi.BoolInput `pulumi:"includeAllResources"`
-	// Resources for a resource group
-	Resources GetResourceGroupResourceFilterResourceArrayInput `pulumi:"resources"`
-}
-
-func (GetResourceGroupResourceFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceGroupResourceFilter)(nil)).Elem()
-}
-
-func (i GetResourceGroupResourceFilterArgs) ToGetResourceGroupResourceFilterOutput() GetResourceGroupResourceFilterOutput {
-	return i.ToGetResourceGroupResourceFilterOutputWithContext(context.Background())
-}
-
-func (i GetResourceGroupResourceFilterArgs) ToGetResourceGroupResourceFilterOutputWithContext(ctx context.Context) GetResourceGroupResourceFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceGroupResourceFilterOutput)
-}
-
-// GetResourceGroupResourceFilterArrayInput is an input type that accepts GetResourceGroupResourceFilterArray and GetResourceGroupResourceFilterArrayOutput values.
-// You can construct a concrete instance of `GetResourceGroupResourceFilterArrayInput` via:
-//
-//	GetResourceGroupResourceFilterArray{ GetResourceGroupResourceFilterArgs{...} }
-type GetResourceGroupResourceFilterArrayInput interface {
-	pulumi.Input
-
-	ToGetResourceGroupResourceFilterArrayOutput() GetResourceGroupResourceFilterArrayOutput
-	ToGetResourceGroupResourceFilterArrayOutputWithContext(context.Context) GetResourceGroupResourceFilterArrayOutput
-}
-
-type GetResourceGroupResourceFilterArray []GetResourceGroupResourceFilterInput
-
-func (GetResourceGroupResourceFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceGroupResourceFilter)(nil)).Elem()
-}
-
-func (i GetResourceGroupResourceFilterArray) ToGetResourceGroupResourceFilterArrayOutput() GetResourceGroupResourceFilterArrayOutput {
-	return i.ToGetResourceGroupResourceFilterArrayOutputWithContext(context.Background())
-}
-
-func (i GetResourceGroupResourceFilterArray) ToGetResourceGroupResourceFilterArrayOutputWithContext(ctx context.Context) GetResourceGroupResourceFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceGroupResourceFilterArrayOutput)
-}
-
-type GetResourceGroupResourceFilterOutput struct{ *pulumi.OutputState }
-
-func (GetResourceGroupResourceFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceGroupResourceFilter)(nil)).Elem()
-}
-
-func (o GetResourceGroupResourceFilterOutput) ToGetResourceGroupResourceFilterOutput() GetResourceGroupResourceFilterOutput {
-	return o
-}
-
-func (o GetResourceGroupResourceFilterOutput) ToGetResourceGroupResourceFilterOutputWithContext(ctx context.Context) GetResourceGroupResourceFilterOutput {
-	return o
-}
-
-// Include all resource or not
-func (o GetResourceGroupResourceFilterOutput) IncludeAllResources() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetResourceGroupResourceFilter) bool { return v.IncludeAllResources }).(pulumi.BoolOutput)
-}
-
-// Resources for a resource group
-func (o GetResourceGroupResourceFilterOutput) Resources() GetResourceGroupResourceFilterResourceArrayOutput {
-	return o.ApplyT(func(v GetResourceGroupResourceFilter) []GetResourceGroupResourceFilterResource { return v.Resources }).(GetResourceGroupResourceFilterResourceArrayOutput)
-}
-
-type GetResourceGroupResourceFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetResourceGroupResourceFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceGroupResourceFilter)(nil)).Elem()
-}
-
-func (o GetResourceGroupResourceFilterArrayOutput) ToGetResourceGroupResourceFilterArrayOutput() GetResourceGroupResourceFilterArrayOutput {
-	return o
-}
-
-func (o GetResourceGroupResourceFilterArrayOutput) ToGetResourceGroupResourceFilterArrayOutputWithContext(ctx context.Context) GetResourceGroupResourceFilterArrayOutput {
-	return o
-}
-
-func (o GetResourceGroupResourceFilterArrayOutput) Index(i pulumi.IntInput) GetResourceGroupResourceFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetResourceGroupResourceFilter {
-		return vs[0].([]GetResourceGroupResourceFilter)[vs[1].(int)]
-	}).(GetResourceGroupResourceFilterOutput)
-}
-
-type GetResourceGroupResourceFilterResource struct {
-	// Used to filter resources on their attributes
-	AttributeFilters []GetResourceGroupResourceFilterResourceAttributeFilter `pulumi:"attributeFilters"`
-	// List of the identifiers
-	Identifiers []string `pulumi:"identifiers"`
-	// Type of the resource
-	ResourceType string `pulumi:"resourceType"`
-}
-
-// GetResourceGroupResourceFilterResourceInput is an input type that accepts GetResourceGroupResourceFilterResourceArgs and GetResourceGroupResourceFilterResourceOutput values.
-// You can construct a concrete instance of `GetResourceGroupResourceFilterResourceInput` via:
-//
-//	GetResourceGroupResourceFilterResourceArgs{...}
-type GetResourceGroupResourceFilterResourceInput interface {
-	pulumi.Input
-
-	ToGetResourceGroupResourceFilterResourceOutput() GetResourceGroupResourceFilterResourceOutput
-	ToGetResourceGroupResourceFilterResourceOutputWithContext(context.Context) GetResourceGroupResourceFilterResourceOutput
-}
-
-type GetResourceGroupResourceFilterResourceArgs struct {
-	// Used to filter resources on their attributes
-	AttributeFilters GetResourceGroupResourceFilterResourceAttributeFilterArrayInput `pulumi:"attributeFilters"`
-	// List of the identifiers
-	Identifiers pulumi.StringArrayInput `pulumi:"identifiers"`
-	// Type of the resource
-	ResourceType pulumi.StringInput `pulumi:"resourceType"`
-}
-
-func (GetResourceGroupResourceFilterResourceArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceGroupResourceFilterResource)(nil)).Elem()
-}
-
-func (i GetResourceGroupResourceFilterResourceArgs) ToGetResourceGroupResourceFilterResourceOutput() GetResourceGroupResourceFilterResourceOutput {
-	return i.ToGetResourceGroupResourceFilterResourceOutputWithContext(context.Background())
-}
-
-func (i GetResourceGroupResourceFilterResourceArgs) ToGetResourceGroupResourceFilterResourceOutputWithContext(ctx context.Context) GetResourceGroupResourceFilterResourceOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceGroupResourceFilterResourceOutput)
-}
-
-// GetResourceGroupResourceFilterResourceArrayInput is an input type that accepts GetResourceGroupResourceFilterResourceArray and GetResourceGroupResourceFilterResourceArrayOutput values.
-// You can construct a concrete instance of `GetResourceGroupResourceFilterResourceArrayInput` via:
-//
-//	GetResourceGroupResourceFilterResourceArray{ GetResourceGroupResourceFilterResourceArgs{...} }
-type GetResourceGroupResourceFilterResourceArrayInput interface {
-	pulumi.Input
-
-	ToGetResourceGroupResourceFilterResourceArrayOutput() GetResourceGroupResourceFilterResourceArrayOutput
-	ToGetResourceGroupResourceFilterResourceArrayOutputWithContext(context.Context) GetResourceGroupResourceFilterResourceArrayOutput
-}
-
-type GetResourceGroupResourceFilterResourceArray []GetResourceGroupResourceFilterResourceInput
-
-func (GetResourceGroupResourceFilterResourceArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceGroupResourceFilterResource)(nil)).Elem()
-}
-
-func (i GetResourceGroupResourceFilterResourceArray) ToGetResourceGroupResourceFilterResourceArrayOutput() GetResourceGroupResourceFilterResourceArrayOutput {
-	return i.ToGetResourceGroupResourceFilterResourceArrayOutputWithContext(context.Background())
-}
-
-func (i GetResourceGroupResourceFilterResourceArray) ToGetResourceGroupResourceFilterResourceArrayOutputWithContext(ctx context.Context) GetResourceGroupResourceFilterResourceArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceGroupResourceFilterResourceArrayOutput)
-}
-
-type GetResourceGroupResourceFilterResourceOutput struct{ *pulumi.OutputState }
-
-func (GetResourceGroupResourceFilterResourceOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceGroupResourceFilterResource)(nil)).Elem()
-}
-
-func (o GetResourceGroupResourceFilterResourceOutput) ToGetResourceGroupResourceFilterResourceOutput() GetResourceGroupResourceFilterResourceOutput {
-	return o
-}
-
-func (o GetResourceGroupResourceFilterResourceOutput) ToGetResourceGroupResourceFilterResourceOutputWithContext(ctx context.Context) GetResourceGroupResourceFilterResourceOutput {
-	return o
-}
-
-// Used to filter resources on their attributes
-func (o GetResourceGroupResourceFilterResourceOutput) AttributeFilters() GetResourceGroupResourceFilterResourceAttributeFilterArrayOutput {
-	return o.ApplyT(func(v GetResourceGroupResourceFilterResource) []GetResourceGroupResourceFilterResourceAttributeFilter {
-		return v.AttributeFilters
-	}).(GetResourceGroupResourceFilterResourceAttributeFilterArrayOutput)
-}
-
-// List of the identifiers
-func (o GetResourceGroupResourceFilterResourceOutput) Identifiers() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetResourceGroupResourceFilterResource) []string { return v.Identifiers }).(pulumi.StringArrayOutput)
-}
-
-// Type of the resource
-func (o GetResourceGroupResourceFilterResourceOutput) ResourceType() pulumi.StringOutput {
-	return o.ApplyT(func(v GetResourceGroupResourceFilterResource) string { return v.ResourceType }).(pulumi.StringOutput)
-}
-
-type GetResourceGroupResourceFilterResourceArrayOutput struct{ *pulumi.OutputState }
-
-func (GetResourceGroupResourceFilterResourceArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceGroupResourceFilterResource)(nil)).Elem()
-}
-
-func (o GetResourceGroupResourceFilterResourceArrayOutput) ToGetResourceGroupResourceFilterResourceArrayOutput() GetResourceGroupResourceFilterResourceArrayOutput {
-	return o
-}
-
-func (o GetResourceGroupResourceFilterResourceArrayOutput) ToGetResourceGroupResourceFilterResourceArrayOutputWithContext(ctx context.Context) GetResourceGroupResourceFilterResourceArrayOutput {
-	return o
-}
-
-func (o GetResourceGroupResourceFilterResourceArrayOutput) Index(i pulumi.IntInput) GetResourceGroupResourceFilterResourceOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetResourceGroupResourceFilterResource {
-		return vs[0].([]GetResourceGroupResourceFilterResource)[vs[1].(int)]
-	}).(GetResourceGroupResourceFilterResourceOutput)
-}
-
-type GetResourceGroupResourceFilterResourceAttributeFilter struct {
-	// Name of the attribute
-	AttributeName string `pulumi:"attributeName"`
-	// Value of the attributes
-	AttributeValues []string `pulumi:"attributeValues"`
-}
-
-// GetResourceGroupResourceFilterResourceAttributeFilterInput is an input type that accepts GetResourceGroupResourceFilterResourceAttributeFilterArgs and GetResourceGroupResourceFilterResourceAttributeFilterOutput values.
-// You can construct a concrete instance of `GetResourceGroupResourceFilterResourceAttributeFilterInput` via:
-//
-//	GetResourceGroupResourceFilterResourceAttributeFilterArgs{...}
-type GetResourceGroupResourceFilterResourceAttributeFilterInput interface {
-	pulumi.Input
-
-	ToGetResourceGroupResourceFilterResourceAttributeFilterOutput() GetResourceGroupResourceFilterResourceAttributeFilterOutput
-	ToGetResourceGroupResourceFilterResourceAttributeFilterOutputWithContext(context.Context) GetResourceGroupResourceFilterResourceAttributeFilterOutput
-}
-
-type GetResourceGroupResourceFilterResourceAttributeFilterArgs struct {
-	// Name of the attribute
-	AttributeName pulumi.StringInput `pulumi:"attributeName"`
-	// Value of the attributes
-	AttributeValues pulumi.StringArrayInput `pulumi:"attributeValues"`
-}
-
-func (GetResourceGroupResourceFilterResourceAttributeFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceGroupResourceFilterResourceAttributeFilter)(nil)).Elem()
-}
-
-func (i GetResourceGroupResourceFilterResourceAttributeFilterArgs) ToGetResourceGroupResourceFilterResourceAttributeFilterOutput() GetResourceGroupResourceFilterResourceAttributeFilterOutput {
-	return i.ToGetResourceGroupResourceFilterResourceAttributeFilterOutputWithContext(context.Background())
-}
-
-func (i GetResourceGroupResourceFilterResourceAttributeFilterArgs) ToGetResourceGroupResourceFilterResourceAttributeFilterOutputWithContext(ctx context.Context) GetResourceGroupResourceFilterResourceAttributeFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceGroupResourceFilterResourceAttributeFilterOutput)
-}
-
-// GetResourceGroupResourceFilterResourceAttributeFilterArrayInput is an input type that accepts GetResourceGroupResourceFilterResourceAttributeFilterArray and GetResourceGroupResourceFilterResourceAttributeFilterArrayOutput values.
-// You can construct a concrete instance of `GetResourceGroupResourceFilterResourceAttributeFilterArrayInput` via:
-//
-//	GetResourceGroupResourceFilterResourceAttributeFilterArray{ GetResourceGroupResourceFilterResourceAttributeFilterArgs{...} }
-type GetResourceGroupResourceFilterResourceAttributeFilterArrayInput interface {
-	pulumi.Input
-
-	ToGetResourceGroupResourceFilterResourceAttributeFilterArrayOutput() GetResourceGroupResourceFilterResourceAttributeFilterArrayOutput
-	ToGetResourceGroupResourceFilterResourceAttributeFilterArrayOutputWithContext(context.Context) GetResourceGroupResourceFilterResourceAttributeFilterArrayOutput
-}
-
-type GetResourceGroupResourceFilterResourceAttributeFilterArray []GetResourceGroupResourceFilterResourceAttributeFilterInput
-
-func (GetResourceGroupResourceFilterResourceAttributeFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceGroupResourceFilterResourceAttributeFilter)(nil)).Elem()
-}
-
-func (i GetResourceGroupResourceFilterResourceAttributeFilterArray) ToGetResourceGroupResourceFilterResourceAttributeFilterArrayOutput() GetResourceGroupResourceFilterResourceAttributeFilterArrayOutput {
-	return i.ToGetResourceGroupResourceFilterResourceAttributeFilterArrayOutputWithContext(context.Background())
-}
-
-func (i GetResourceGroupResourceFilterResourceAttributeFilterArray) ToGetResourceGroupResourceFilterResourceAttributeFilterArrayOutputWithContext(ctx context.Context) GetResourceGroupResourceFilterResourceAttributeFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetResourceGroupResourceFilterResourceAttributeFilterArrayOutput)
-}
-
-type GetResourceGroupResourceFilterResourceAttributeFilterOutput struct{ *pulumi.OutputState }
-
-func (GetResourceGroupResourceFilterResourceAttributeFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetResourceGroupResourceFilterResourceAttributeFilter)(nil)).Elem()
-}
-
-func (o GetResourceGroupResourceFilterResourceAttributeFilterOutput) ToGetResourceGroupResourceFilterResourceAttributeFilterOutput() GetResourceGroupResourceFilterResourceAttributeFilterOutput {
-	return o
-}
-
-func (o GetResourceGroupResourceFilterResourceAttributeFilterOutput) ToGetResourceGroupResourceFilterResourceAttributeFilterOutputWithContext(ctx context.Context) GetResourceGroupResourceFilterResourceAttributeFilterOutput {
-	return o
-}
-
-// Name of the attribute
-func (o GetResourceGroupResourceFilterResourceAttributeFilterOutput) AttributeName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetResourceGroupResourceFilterResourceAttributeFilter) string { return v.AttributeName }).(pulumi.StringOutput)
-}
-
-// Value of the attributes
-func (o GetResourceGroupResourceFilterResourceAttributeFilterOutput) AttributeValues() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetResourceGroupResourceFilterResourceAttributeFilter) []string { return v.AttributeValues }).(pulumi.StringArrayOutput)
-}
-
-type GetResourceGroupResourceFilterResourceAttributeFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetResourceGroupResourceFilterResourceAttributeFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetResourceGroupResourceFilterResourceAttributeFilter)(nil)).Elem()
-}
-
-func (o GetResourceGroupResourceFilterResourceAttributeFilterArrayOutput) ToGetResourceGroupResourceFilterResourceAttributeFilterArrayOutput() GetResourceGroupResourceFilterResourceAttributeFilterArrayOutput {
-	return o
-}
-
-func (o GetResourceGroupResourceFilterResourceAttributeFilterArrayOutput) ToGetResourceGroupResourceFilterResourceAttributeFilterArrayOutputWithContext(ctx context.Context) GetResourceGroupResourceFilterResourceAttributeFilterArrayOutput {
-	return o
-}
-
-func (o GetResourceGroupResourceFilterResourceAttributeFilterArrayOutput) Index(i pulumi.IntInput) GetResourceGroupResourceFilterResourceAttributeFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetResourceGroupResourceFilterResourceAttributeFilter {
-		return vs[0].([]GetResourceGroupResourceFilterResourceAttributeFilter)[vs[1].(int)]
-	}).(GetResourceGroupResourceFilterResourceAttributeFilterOutput)
-}
-
-type GetRoleAssignmentsPrincipal struct {
-	// Identifier.
-	Identifier string `pulumi:"identifier"`
-	// Scope level.
-	ScopeLevel string `pulumi:"scopeLevel"`
-	// Type.
-	Type string `pulumi:"type"`
-}
-
-// GetRoleAssignmentsPrincipalInput is an input type that accepts GetRoleAssignmentsPrincipalArgs and GetRoleAssignmentsPrincipalOutput values.
-// You can construct a concrete instance of `GetRoleAssignmentsPrincipalInput` via:
-//
-//	GetRoleAssignmentsPrincipalArgs{...}
-type GetRoleAssignmentsPrincipalInput interface {
-	pulumi.Input
-
-	ToGetRoleAssignmentsPrincipalOutput() GetRoleAssignmentsPrincipalOutput
-	ToGetRoleAssignmentsPrincipalOutputWithContext(context.Context) GetRoleAssignmentsPrincipalOutput
-}
-
-type GetRoleAssignmentsPrincipalArgs struct {
-	// Identifier.
-	Identifier pulumi.StringInput `pulumi:"identifier"`
-	// Scope level.
-	ScopeLevel pulumi.StringInput `pulumi:"scopeLevel"`
-	// Type.
-	Type pulumi.StringInput `pulumi:"type"`
-}
-
-func (GetRoleAssignmentsPrincipalArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRoleAssignmentsPrincipal)(nil)).Elem()
-}
-
-func (i GetRoleAssignmentsPrincipalArgs) ToGetRoleAssignmentsPrincipalOutput() GetRoleAssignmentsPrincipalOutput {
-	return i.ToGetRoleAssignmentsPrincipalOutputWithContext(context.Background())
-}
-
-func (i GetRoleAssignmentsPrincipalArgs) ToGetRoleAssignmentsPrincipalOutputWithContext(ctx context.Context) GetRoleAssignmentsPrincipalOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRoleAssignmentsPrincipalOutput)
-}
-
-// GetRoleAssignmentsPrincipalArrayInput is an input type that accepts GetRoleAssignmentsPrincipalArray and GetRoleAssignmentsPrincipalArrayOutput values.
-// You can construct a concrete instance of `GetRoleAssignmentsPrincipalArrayInput` via:
-//
-//	GetRoleAssignmentsPrincipalArray{ GetRoleAssignmentsPrincipalArgs{...} }
-type GetRoleAssignmentsPrincipalArrayInput interface {
-	pulumi.Input
-
-	ToGetRoleAssignmentsPrincipalArrayOutput() GetRoleAssignmentsPrincipalArrayOutput
-	ToGetRoleAssignmentsPrincipalArrayOutputWithContext(context.Context) GetRoleAssignmentsPrincipalArrayOutput
-}
-
-type GetRoleAssignmentsPrincipalArray []GetRoleAssignmentsPrincipalInput
-
-func (GetRoleAssignmentsPrincipalArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRoleAssignmentsPrincipal)(nil)).Elem()
-}
-
-func (i GetRoleAssignmentsPrincipalArray) ToGetRoleAssignmentsPrincipalArrayOutput() GetRoleAssignmentsPrincipalArrayOutput {
-	return i.ToGetRoleAssignmentsPrincipalArrayOutputWithContext(context.Background())
-}
-
-func (i GetRoleAssignmentsPrincipalArray) ToGetRoleAssignmentsPrincipalArrayOutputWithContext(ctx context.Context) GetRoleAssignmentsPrincipalArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRoleAssignmentsPrincipalArrayOutput)
-}
-
-type GetRoleAssignmentsPrincipalOutput struct{ *pulumi.OutputState }
-
-func (GetRoleAssignmentsPrincipalOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRoleAssignmentsPrincipal)(nil)).Elem()
-}
-
-func (o GetRoleAssignmentsPrincipalOutput) ToGetRoleAssignmentsPrincipalOutput() GetRoleAssignmentsPrincipalOutput {
-	return o
-}
-
-func (o GetRoleAssignmentsPrincipalOutput) ToGetRoleAssignmentsPrincipalOutputWithContext(ctx context.Context) GetRoleAssignmentsPrincipalOutput {
-	return o
-}
-
-// Identifier.
-func (o GetRoleAssignmentsPrincipalOutput) Identifier() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRoleAssignmentsPrincipal) string { return v.Identifier }).(pulumi.StringOutput)
-}
-
-// Scope level.
-func (o GetRoleAssignmentsPrincipalOutput) ScopeLevel() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRoleAssignmentsPrincipal) string { return v.ScopeLevel }).(pulumi.StringOutput)
-}
-
-// Type.
-func (o GetRoleAssignmentsPrincipalOutput) Type() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRoleAssignmentsPrincipal) string { return v.Type }).(pulumi.StringOutput)
-}
-
-type GetRoleAssignmentsPrincipalArrayOutput struct{ *pulumi.OutputState }
-
-func (GetRoleAssignmentsPrincipalArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRoleAssignmentsPrincipal)(nil)).Elem()
-}
-
-func (o GetRoleAssignmentsPrincipalArrayOutput) ToGetRoleAssignmentsPrincipalArrayOutput() GetRoleAssignmentsPrincipalArrayOutput {
-	return o
-}
-
-func (o GetRoleAssignmentsPrincipalArrayOutput) ToGetRoleAssignmentsPrincipalArrayOutputWithContext(ctx context.Context) GetRoleAssignmentsPrincipalArrayOutput {
-	return o
-}
-
-func (o GetRoleAssignmentsPrincipalArrayOutput) Index(i pulumi.IntInput) GetRoleAssignmentsPrincipalOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRoleAssignmentsPrincipal {
-		return vs[0].([]GetRoleAssignmentsPrincipal)[vs[1].(int)]
-	}).(GetRoleAssignmentsPrincipalOutput)
-}
-
-type GetRoleAssignmentsRoleReference struct {
-	// Identifier.
-	Identifier string `pulumi:"identifier"`
-	// Scope level.
-	ScopeLevel string `pulumi:"scopeLevel"`
-}
-
-// GetRoleAssignmentsRoleReferenceInput is an input type that accepts GetRoleAssignmentsRoleReferenceArgs and GetRoleAssignmentsRoleReferenceOutput values.
-// You can construct a concrete instance of `GetRoleAssignmentsRoleReferenceInput` via:
-//
-//	GetRoleAssignmentsRoleReferenceArgs{...}
-type GetRoleAssignmentsRoleReferenceInput interface {
-	pulumi.Input
-
-	ToGetRoleAssignmentsRoleReferenceOutput() GetRoleAssignmentsRoleReferenceOutput
-	ToGetRoleAssignmentsRoleReferenceOutputWithContext(context.Context) GetRoleAssignmentsRoleReferenceOutput
-}
-
-type GetRoleAssignmentsRoleReferenceArgs struct {
-	// Identifier.
-	Identifier pulumi.StringInput `pulumi:"identifier"`
-	// Scope level.
-	ScopeLevel pulumi.StringInput `pulumi:"scopeLevel"`
-}
-
-func (GetRoleAssignmentsRoleReferenceArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRoleAssignmentsRoleReference)(nil)).Elem()
-}
-
-func (i GetRoleAssignmentsRoleReferenceArgs) ToGetRoleAssignmentsRoleReferenceOutput() GetRoleAssignmentsRoleReferenceOutput {
-	return i.ToGetRoleAssignmentsRoleReferenceOutputWithContext(context.Background())
-}
-
-func (i GetRoleAssignmentsRoleReferenceArgs) ToGetRoleAssignmentsRoleReferenceOutputWithContext(ctx context.Context) GetRoleAssignmentsRoleReferenceOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRoleAssignmentsRoleReferenceOutput)
-}
-
-// GetRoleAssignmentsRoleReferenceArrayInput is an input type that accepts GetRoleAssignmentsRoleReferenceArray and GetRoleAssignmentsRoleReferenceArrayOutput values.
-// You can construct a concrete instance of `GetRoleAssignmentsRoleReferenceArrayInput` via:
-//
-//	GetRoleAssignmentsRoleReferenceArray{ GetRoleAssignmentsRoleReferenceArgs{...} }
-type GetRoleAssignmentsRoleReferenceArrayInput interface {
-	pulumi.Input
-
-	ToGetRoleAssignmentsRoleReferenceArrayOutput() GetRoleAssignmentsRoleReferenceArrayOutput
-	ToGetRoleAssignmentsRoleReferenceArrayOutputWithContext(context.Context) GetRoleAssignmentsRoleReferenceArrayOutput
-}
-
-type GetRoleAssignmentsRoleReferenceArray []GetRoleAssignmentsRoleReferenceInput
-
-func (GetRoleAssignmentsRoleReferenceArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRoleAssignmentsRoleReference)(nil)).Elem()
-}
-
-func (i GetRoleAssignmentsRoleReferenceArray) ToGetRoleAssignmentsRoleReferenceArrayOutput() GetRoleAssignmentsRoleReferenceArrayOutput {
-	return i.ToGetRoleAssignmentsRoleReferenceArrayOutputWithContext(context.Background())
-}
-
-func (i GetRoleAssignmentsRoleReferenceArray) ToGetRoleAssignmentsRoleReferenceArrayOutputWithContext(ctx context.Context) GetRoleAssignmentsRoleReferenceArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetRoleAssignmentsRoleReferenceArrayOutput)
-}
-
-type GetRoleAssignmentsRoleReferenceOutput struct{ *pulumi.OutputState }
-
-func (GetRoleAssignmentsRoleReferenceOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetRoleAssignmentsRoleReference)(nil)).Elem()
-}
-
-func (o GetRoleAssignmentsRoleReferenceOutput) ToGetRoleAssignmentsRoleReferenceOutput() GetRoleAssignmentsRoleReferenceOutput {
-	return o
-}
-
-func (o GetRoleAssignmentsRoleReferenceOutput) ToGetRoleAssignmentsRoleReferenceOutputWithContext(ctx context.Context) GetRoleAssignmentsRoleReferenceOutput {
-	return o
-}
-
-// Identifier.
-func (o GetRoleAssignmentsRoleReferenceOutput) Identifier() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRoleAssignmentsRoleReference) string { return v.Identifier }).(pulumi.StringOutput)
-}
-
-// Scope level.
-func (o GetRoleAssignmentsRoleReferenceOutput) ScopeLevel() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRoleAssignmentsRoleReference) string { return v.ScopeLevel }).(pulumi.StringOutput)
-}
-
-type GetRoleAssignmentsRoleReferenceArrayOutput struct{ *pulumi.OutputState }
-
-func (GetRoleAssignmentsRoleReferenceArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetRoleAssignmentsRoleReference)(nil)).Elem()
-}
-
-func (o GetRoleAssignmentsRoleReferenceArrayOutput) ToGetRoleAssignmentsRoleReferenceArrayOutput() GetRoleAssignmentsRoleReferenceArrayOutput {
-	return o
-}
-
-func (o GetRoleAssignmentsRoleReferenceArrayOutput) ToGetRoleAssignmentsRoleReferenceArrayOutputWithContext(ctx context.Context) GetRoleAssignmentsRoleReferenceArrayOutput {
-	return o
-}
-
-func (o GetRoleAssignmentsRoleReferenceArrayOutput) Index(i pulumi.IntInput) GetRoleAssignmentsRoleReferenceOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRoleAssignmentsRoleReference {
-		return vs[0].([]GetRoleAssignmentsRoleReference)[vs[1].(int)]
-	}).(GetRoleAssignmentsRoleReferenceOutput)
-}
-
-type GetSecretFileAdditionalMetadata struct {
-	Values []GetSecretFileAdditionalMetadataValue `pulumi:"values"`
-}
-
-// GetSecretFileAdditionalMetadataInput is an input type that accepts GetSecretFileAdditionalMetadataArgs and GetSecretFileAdditionalMetadataOutput values.
-// You can construct a concrete instance of `GetSecretFileAdditionalMetadataInput` via:
-//
-//	GetSecretFileAdditionalMetadataArgs{...}
-type GetSecretFileAdditionalMetadataInput interface {
-	pulumi.Input
-
-	ToGetSecretFileAdditionalMetadataOutput() GetSecretFileAdditionalMetadataOutput
-	ToGetSecretFileAdditionalMetadataOutputWithContext(context.Context) GetSecretFileAdditionalMetadataOutput
-}
-
-type GetSecretFileAdditionalMetadataArgs struct {
-	Values GetSecretFileAdditionalMetadataValueArrayInput `pulumi:"values"`
-}
-
-func (GetSecretFileAdditionalMetadataArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretFileAdditionalMetadata)(nil)).Elem()
-}
-
-func (i GetSecretFileAdditionalMetadataArgs) ToGetSecretFileAdditionalMetadataOutput() GetSecretFileAdditionalMetadataOutput {
-	return i.ToGetSecretFileAdditionalMetadataOutputWithContext(context.Background())
-}
-
-func (i GetSecretFileAdditionalMetadataArgs) ToGetSecretFileAdditionalMetadataOutputWithContext(ctx context.Context) GetSecretFileAdditionalMetadataOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretFileAdditionalMetadataOutput)
-}
-
-// GetSecretFileAdditionalMetadataArrayInput is an input type that accepts GetSecretFileAdditionalMetadataArray and GetSecretFileAdditionalMetadataArrayOutput values.
-// You can construct a concrete instance of `GetSecretFileAdditionalMetadataArrayInput` via:
-//
-//	GetSecretFileAdditionalMetadataArray{ GetSecretFileAdditionalMetadataArgs{...} }
-type GetSecretFileAdditionalMetadataArrayInput interface {
-	pulumi.Input
-
-	ToGetSecretFileAdditionalMetadataArrayOutput() GetSecretFileAdditionalMetadataArrayOutput
-	ToGetSecretFileAdditionalMetadataArrayOutputWithContext(context.Context) GetSecretFileAdditionalMetadataArrayOutput
-}
-
-type GetSecretFileAdditionalMetadataArray []GetSecretFileAdditionalMetadataInput
-
-func (GetSecretFileAdditionalMetadataArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretFileAdditionalMetadata)(nil)).Elem()
-}
-
-func (i GetSecretFileAdditionalMetadataArray) ToGetSecretFileAdditionalMetadataArrayOutput() GetSecretFileAdditionalMetadataArrayOutput {
-	return i.ToGetSecretFileAdditionalMetadataArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecretFileAdditionalMetadataArray) ToGetSecretFileAdditionalMetadataArrayOutputWithContext(ctx context.Context) GetSecretFileAdditionalMetadataArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretFileAdditionalMetadataArrayOutput)
-}
-
-type GetSecretFileAdditionalMetadataOutput struct{ *pulumi.OutputState }
-
-func (GetSecretFileAdditionalMetadataOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretFileAdditionalMetadata)(nil)).Elem()
-}
-
-func (o GetSecretFileAdditionalMetadataOutput) ToGetSecretFileAdditionalMetadataOutput() GetSecretFileAdditionalMetadataOutput {
-	return o
-}
-
-func (o GetSecretFileAdditionalMetadataOutput) ToGetSecretFileAdditionalMetadataOutputWithContext(ctx context.Context) GetSecretFileAdditionalMetadataOutput {
-	return o
-}
-
-func (o GetSecretFileAdditionalMetadataOutput) Values() GetSecretFileAdditionalMetadataValueArrayOutput {
-	return o.ApplyT(func(v GetSecretFileAdditionalMetadata) []GetSecretFileAdditionalMetadataValue { return v.Values }).(GetSecretFileAdditionalMetadataValueArrayOutput)
-}
-
-type GetSecretFileAdditionalMetadataArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecretFileAdditionalMetadataArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretFileAdditionalMetadata)(nil)).Elem()
-}
-
-func (o GetSecretFileAdditionalMetadataArrayOutput) ToGetSecretFileAdditionalMetadataArrayOutput() GetSecretFileAdditionalMetadataArrayOutput {
-	return o
-}
-
-func (o GetSecretFileAdditionalMetadataArrayOutput) ToGetSecretFileAdditionalMetadataArrayOutputWithContext(ctx context.Context) GetSecretFileAdditionalMetadataArrayOutput {
-	return o
-}
-
-func (o GetSecretFileAdditionalMetadataArrayOutput) Index(i pulumi.IntInput) GetSecretFileAdditionalMetadataOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecretFileAdditionalMetadata {
-		return vs[0].([]GetSecretFileAdditionalMetadata)[vs[1].(int)]
-	}).(GetSecretFileAdditionalMetadataOutput)
-}
-
-type GetSecretFileAdditionalMetadataValue struct {
-	// GCP Project ID (for GCP Secret Manager)
-	GcpProjectId *string `pulumi:"gcpProjectId"`
-	// KMS Key ID (for AWS Secret Manager)
-	KmsKeyId *string `pulumi:"kmsKeyId"`
-	// GCP region for the secret (for GCP Secret Manager)
-	Regions *string `pulumi:"regions"`
-	// Version of the secret (for AWS/Azure Secret Manager)
-	Version *string `pulumi:"version"`
-}
-
-// GetSecretFileAdditionalMetadataValueInput is an input type that accepts GetSecretFileAdditionalMetadataValueArgs and GetSecretFileAdditionalMetadataValueOutput values.
-// You can construct a concrete instance of `GetSecretFileAdditionalMetadataValueInput` via:
-//
-//	GetSecretFileAdditionalMetadataValueArgs{...}
-type GetSecretFileAdditionalMetadataValueInput interface {
-	pulumi.Input
-
-	ToGetSecretFileAdditionalMetadataValueOutput() GetSecretFileAdditionalMetadataValueOutput
-	ToGetSecretFileAdditionalMetadataValueOutputWithContext(context.Context) GetSecretFileAdditionalMetadataValueOutput
-}
-
-type GetSecretFileAdditionalMetadataValueArgs struct {
-	// GCP Project ID (for GCP Secret Manager)
-	GcpProjectId pulumi.StringPtrInput `pulumi:"gcpProjectId"`
-	// KMS Key ID (for AWS Secret Manager)
-	KmsKeyId pulumi.StringPtrInput `pulumi:"kmsKeyId"`
-	// GCP region for the secret (for GCP Secret Manager)
-	Regions pulumi.StringPtrInput `pulumi:"regions"`
-	// Version of the secret (for AWS/Azure Secret Manager)
-	Version pulumi.StringPtrInput `pulumi:"version"`
-}
-
-func (GetSecretFileAdditionalMetadataValueArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretFileAdditionalMetadataValue)(nil)).Elem()
-}
-
-func (i GetSecretFileAdditionalMetadataValueArgs) ToGetSecretFileAdditionalMetadataValueOutput() GetSecretFileAdditionalMetadataValueOutput {
-	return i.ToGetSecretFileAdditionalMetadataValueOutputWithContext(context.Background())
-}
-
-func (i GetSecretFileAdditionalMetadataValueArgs) ToGetSecretFileAdditionalMetadataValueOutputWithContext(ctx context.Context) GetSecretFileAdditionalMetadataValueOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretFileAdditionalMetadataValueOutput)
-}
-
-// GetSecretFileAdditionalMetadataValueArrayInput is an input type that accepts GetSecretFileAdditionalMetadataValueArray and GetSecretFileAdditionalMetadataValueArrayOutput values.
-// You can construct a concrete instance of `GetSecretFileAdditionalMetadataValueArrayInput` via:
-//
-//	GetSecretFileAdditionalMetadataValueArray{ GetSecretFileAdditionalMetadataValueArgs{...} }
-type GetSecretFileAdditionalMetadataValueArrayInput interface {
-	pulumi.Input
-
-	ToGetSecretFileAdditionalMetadataValueArrayOutput() GetSecretFileAdditionalMetadataValueArrayOutput
-	ToGetSecretFileAdditionalMetadataValueArrayOutputWithContext(context.Context) GetSecretFileAdditionalMetadataValueArrayOutput
-}
-
-type GetSecretFileAdditionalMetadataValueArray []GetSecretFileAdditionalMetadataValueInput
-
-func (GetSecretFileAdditionalMetadataValueArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretFileAdditionalMetadataValue)(nil)).Elem()
-}
-
-func (i GetSecretFileAdditionalMetadataValueArray) ToGetSecretFileAdditionalMetadataValueArrayOutput() GetSecretFileAdditionalMetadataValueArrayOutput {
-	return i.ToGetSecretFileAdditionalMetadataValueArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecretFileAdditionalMetadataValueArray) ToGetSecretFileAdditionalMetadataValueArrayOutputWithContext(ctx context.Context) GetSecretFileAdditionalMetadataValueArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretFileAdditionalMetadataValueArrayOutput)
-}
-
-type GetSecretFileAdditionalMetadataValueOutput struct{ *pulumi.OutputState }
-
-func (GetSecretFileAdditionalMetadataValueOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretFileAdditionalMetadataValue)(nil)).Elem()
-}
-
-func (o GetSecretFileAdditionalMetadataValueOutput) ToGetSecretFileAdditionalMetadataValueOutput() GetSecretFileAdditionalMetadataValueOutput {
-	return o
-}
-
-func (o GetSecretFileAdditionalMetadataValueOutput) ToGetSecretFileAdditionalMetadataValueOutputWithContext(ctx context.Context) GetSecretFileAdditionalMetadataValueOutput {
-	return o
-}
-
-// GCP Project ID (for GCP Secret Manager)
-func (o GetSecretFileAdditionalMetadataValueOutput) GcpProjectId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetSecretFileAdditionalMetadataValue) *string { return v.GcpProjectId }).(pulumi.StringPtrOutput)
-}
-
-// KMS Key ID (for AWS Secret Manager)
-func (o GetSecretFileAdditionalMetadataValueOutput) KmsKeyId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetSecretFileAdditionalMetadataValue) *string { return v.KmsKeyId }).(pulumi.StringPtrOutput)
-}
-
-// GCP region for the secret (for GCP Secret Manager)
-func (o GetSecretFileAdditionalMetadataValueOutput) Regions() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetSecretFileAdditionalMetadataValue) *string { return v.Regions }).(pulumi.StringPtrOutput)
-}
-
-// Version of the secret (for AWS/Azure Secret Manager)
-func (o GetSecretFileAdditionalMetadataValueOutput) Version() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetSecretFileAdditionalMetadataValue) *string { return v.Version }).(pulumi.StringPtrOutput)
-}
-
-type GetSecretFileAdditionalMetadataValueArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecretFileAdditionalMetadataValueArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretFileAdditionalMetadataValue)(nil)).Elem()
-}
-
-func (o GetSecretFileAdditionalMetadataValueArrayOutput) ToGetSecretFileAdditionalMetadataValueArrayOutput() GetSecretFileAdditionalMetadataValueArrayOutput {
-	return o
-}
-
-func (o GetSecretFileAdditionalMetadataValueArrayOutput) ToGetSecretFileAdditionalMetadataValueArrayOutputWithContext(ctx context.Context) GetSecretFileAdditionalMetadataValueArrayOutput {
-	return o
-}
-
-func (o GetSecretFileAdditionalMetadataValueArrayOutput) Index(i pulumi.IntInput) GetSecretFileAdditionalMetadataValueOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecretFileAdditionalMetadataValue {
-		return vs[0].([]GetSecretFileAdditionalMetadataValue)[vs[1].(int)]
-	}).(GetSecretFileAdditionalMetadataValueOutput)
-}
-
-type GetSecretSshkeyKerbero struct {
-	// Username to use for authentication.
-	Principal string `pulumi:"principal"`
-	// Reference to a secret containing the password to use for authentication.
-	Realm string `pulumi:"realm"`
-	// Method to generate tgt
-	TgtGenerationMethod string `pulumi:"tgtGenerationMethod"`
-	// Authenticate to App Dynamics using username and password.
-	TgtKeyTabFilePathSpecs []GetSecretSshkeyKerberoTgtKeyTabFilePathSpec `pulumi:"tgtKeyTabFilePathSpecs"`
-	// Authenticate to App Dynamics using username and password.
-	TgtPasswordSpecs []GetSecretSshkeyKerberoTgtPasswordSpec `pulumi:"tgtPasswordSpecs"`
-}
-
-// GetSecretSshkeyKerberoInput is an input type that accepts GetSecretSshkeyKerberoArgs and GetSecretSshkeyKerberoOutput values.
-// You can construct a concrete instance of `GetSecretSshkeyKerberoInput` via:
-//
-//	GetSecretSshkeyKerberoArgs{...}
-type GetSecretSshkeyKerberoInput interface {
-	pulumi.Input
-
-	ToGetSecretSshkeyKerberoOutput() GetSecretSshkeyKerberoOutput
-	ToGetSecretSshkeyKerberoOutputWithContext(context.Context) GetSecretSshkeyKerberoOutput
-}
-
-type GetSecretSshkeyKerberoArgs struct {
-	// Username to use for authentication.
-	Principal pulumi.StringInput `pulumi:"principal"`
-	// Reference to a secret containing the password to use for authentication.
-	Realm pulumi.StringInput `pulumi:"realm"`
-	// Method to generate tgt
-	TgtGenerationMethod pulumi.StringInput `pulumi:"tgtGenerationMethod"`
-	// Authenticate to App Dynamics using username and password.
-	TgtKeyTabFilePathSpecs GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayInput `pulumi:"tgtKeyTabFilePathSpecs"`
-	// Authenticate to App Dynamics using username and password.
-	TgtPasswordSpecs GetSecretSshkeyKerberoTgtPasswordSpecArrayInput `pulumi:"tgtPasswordSpecs"`
-}
-
-func (GetSecretSshkeyKerberoArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretSshkeyKerbero)(nil)).Elem()
-}
-
-func (i GetSecretSshkeyKerberoArgs) ToGetSecretSshkeyKerberoOutput() GetSecretSshkeyKerberoOutput {
-	return i.ToGetSecretSshkeyKerberoOutputWithContext(context.Background())
-}
-
-func (i GetSecretSshkeyKerberoArgs) ToGetSecretSshkeyKerberoOutputWithContext(ctx context.Context) GetSecretSshkeyKerberoOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretSshkeyKerberoOutput)
-}
-
-// GetSecretSshkeyKerberoArrayInput is an input type that accepts GetSecretSshkeyKerberoArray and GetSecretSshkeyKerberoArrayOutput values.
-// You can construct a concrete instance of `GetSecretSshkeyKerberoArrayInput` via:
-//
-//	GetSecretSshkeyKerberoArray{ GetSecretSshkeyKerberoArgs{...} }
-type GetSecretSshkeyKerberoArrayInput interface {
-	pulumi.Input
-
-	ToGetSecretSshkeyKerberoArrayOutput() GetSecretSshkeyKerberoArrayOutput
-	ToGetSecretSshkeyKerberoArrayOutputWithContext(context.Context) GetSecretSshkeyKerberoArrayOutput
-}
-
-type GetSecretSshkeyKerberoArray []GetSecretSshkeyKerberoInput
-
-func (GetSecretSshkeyKerberoArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretSshkeyKerbero)(nil)).Elem()
-}
-
-func (i GetSecretSshkeyKerberoArray) ToGetSecretSshkeyKerberoArrayOutput() GetSecretSshkeyKerberoArrayOutput {
-	return i.ToGetSecretSshkeyKerberoArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecretSshkeyKerberoArray) ToGetSecretSshkeyKerberoArrayOutputWithContext(ctx context.Context) GetSecretSshkeyKerberoArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretSshkeyKerberoArrayOutput)
-}
-
-type GetSecretSshkeyKerberoOutput struct{ *pulumi.OutputState }
-
-func (GetSecretSshkeyKerberoOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretSshkeyKerbero)(nil)).Elem()
-}
-
-func (o GetSecretSshkeyKerberoOutput) ToGetSecretSshkeyKerberoOutput() GetSecretSshkeyKerberoOutput {
-	return o
-}
-
-func (o GetSecretSshkeyKerberoOutput) ToGetSecretSshkeyKerberoOutputWithContext(ctx context.Context) GetSecretSshkeyKerberoOutput {
-	return o
-}
-
-// Username to use for authentication.
-func (o GetSecretSshkeyKerberoOutput) Principal() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretSshkeyKerbero) string { return v.Principal }).(pulumi.StringOutput)
-}
-
-// Reference to a secret containing the password to use for authentication.
-func (o GetSecretSshkeyKerberoOutput) Realm() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretSshkeyKerbero) string { return v.Realm }).(pulumi.StringOutput)
-}
-
-// Method to generate tgt
-func (o GetSecretSshkeyKerberoOutput) TgtGenerationMethod() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretSshkeyKerbero) string { return v.TgtGenerationMethod }).(pulumi.StringOutput)
-}
-
-// Authenticate to App Dynamics using username and password.
-func (o GetSecretSshkeyKerberoOutput) TgtKeyTabFilePathSpecs() GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput {
-	return o.ApplyT(func(v GetSecretSshkeyKerbero) []GetSecretSshkeyKerberoTgtKeyTabFilePathSpec {
-		return v.TgtKeyTabFilePathSpecs
-	}).(GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput)
-}
-
-// Authenticate to App Dynamics using username and password.
-func (o GetSecretSshkeyKerberoOutput) TgtPasswordSpecs() GetSecretSshkeyKerberoTgtPasswordSpecArrayOutput {
-	return o.ApplyT(func(v GetSecretSshkeyKerbero) []GetSecretSshkeyKerberoTgtPasswordSpec { return v.TgtPasswordSpecs }).(GetSecretSshkeyKerberoTgtPasswordSpecArrayOutput)
-}
-
-type GetSecretSshkeyKerberoArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecretSshkeyKerberoArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretSshkeyKerbero)(nil)).Elem()
-}
-
-func (o GetSecretSshkeyKerberoArrayOutput) ToGetSecretSshkeyKerberoArrayOutput() GetSecretSshkeyKerberoArrayOutput {
-	return o
-}
-
-func (o GetSecretSshkeyKerberoArrayOutput) ToGetSecretSshkeyKerberoArrayOutputWithContext(ctx context.Context) GetSecretSshkeyKerberoArrayOutput {
-	return o
-}
-
-func (o GetSecretSshkeyKerberoArrayOutput) Index(i pulumi.IntInput) GetSecretSshkeyKerberoOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecretSshkeyKerbero {
-		return vs[0].([]GetSecretSshkeyKerbero)[vs[1].(int)]
-	}).(GetSecretSshkeyKerberoOutput)
-}
-
-type GetSecretSshkeyKerberoTgtKeyTabFilePathSpec struct {
-	// key path
-	KeyPath string `pulumi:"keyPath"`
-}
-
-// GetSecretSshkeyKerberoTgtKeyTabFilePathSpecInput is an input type that accepts GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArgs and GetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput values.
-// You can construct a concrete instance of `GetSecretSshkeyKerberoTgtKeyTabFilePathSpecInput` via:
-//
-//	GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArgs{...}
-type GetSecretSshkeyKerberoTgtKeyTabFilePathSpecInput interface {
-	pulumi.Input
-
-	ToGetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput() GetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput
-	ToGetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutputWithContext(context.Context) GetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput
-}
-
-type GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArgs struct {
-	// key path
-	KeyPath pulumi.StringInput `pulumi:"keyPath"`
-}
-
-func (GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretSshkeyKerberoTgtKeyTabFilePathSpec)(nil)).Elem()
-}
-
-func (i GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArgs) ToGetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput() GetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput {
-	return i.ToGetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutputWithContext(context.Background())
-}
-
-func (i GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArgs) ToGetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutputWithContext(ctx context.Context) GetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput)
-}
-
-// GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayInput is an input type that accepts GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArray and GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput values.
-// You can construct a concrete instance of `GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayInput` via:
-//
-//	GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArray{ GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArgs{...} }
-type GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayInput interface {
-	pulumi.Input
-
-	ToGetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput() GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput
-	ToGetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutputWithContext(context.Context) GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput
-}
-
-type GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArray []GetSecretSshkeyKerberoTgtKeyTabFilePathSpecInput
-
-func (GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretSshkeyKerberoTgtKeyTabFilePathSpec)(nil)).Elem()
-}
-
-func (i GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArray) ToGetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput() GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput {
-	return i.ToGetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArray) ToGetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutputWithContext(ctx context.Context) GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput)
-}
-
-type GetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput struct{ *pulumi.OutputState }
-
-func (GetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretSshkeyKerberoTgtKeyTabFilePathSpec)(nil)).Elem()
-}
-
-func (o GetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput) ToGetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput() GetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput {
-	return o
-}
-
-func (o GetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput) ToGetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutputWithContext(ctx context.Context) GetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput {
-	return o
-}
-
-// key path
-func (o GetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput) KeyPath() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretSshkeyKerberoTgtKeyTabFilePathSpec) string { return v.KeyPath }).(pulumi.StringOutput)
-}
-
-type GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretSshkeyKerberoTgtKeyTabFilePathSpec)(nil)).Elem()
-}
-
-func (o GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput) ToGetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput() GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput {
-	return o
-}
-
-func (o GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput) ToGetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutputWithContext(ctx context.Context) GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput {
-	return o
-}
-
-func (o GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput) Index(i pulumi.IntInput) GetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecretSshkeyKerberoTgtKeyTabFilePathSpec {
-		return vs[0].([]GetSecretSshkeyKerberoTgtKeyTabFilePathSpec)[vs[1].(int)]
-	}).(GetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput)
-}
-
-type GetSecretSshkeyKerberoTgtPasswordSpec struct {
-	// password
-	Password string `pulumi:"password"`
-}
-
-// GetSecretSshkeyKerberoTgtPasswordSpecInput is an input type that accepts GetSecretSshkeyKerberoTgtPasswordSpecArgs and GetSecretSshkeyKerberoTgtPasswordSpecOutput values.
-// You can construct a concrete instance of `GetSecretSshkeyKerberoTgtPasswordSpecInput` via:
-//
-//	GetSecretSshkeyKerberoTgtPasswordSpecArgs{...}
-type GetSecretSshkeyKerberoTgtPasswordSpecInput interface {
-	pulumi.Input
-
-	ToGetSecretSshkeyKerberoTgtPasswordSpecOutput() GetSecretSshkeyKerberoTgtPasswordSpecOutput
-	ToGetSecretSshkeyKerberoTgtPasswordSpecOutputWithContext(context.Context) GetSecretSshkeyKerberoTgtPasswordSpecOutput
-}
-
-type GetSecretSshkeyKerberoTgtPasswordSpecArgs struct {
-	// password
-	Password pulumi.StringInput `pulumi:"password"`
-}
-
-func (GetSecretSshkeyKerberoTgtPasswordSpecArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretSshkeyKerberoTgtPasswordSpec)(nil)).Elem()
-}
-
-func (i GetSecretSshkeyKerberoTgtPasswordSpecArgs) ToGetSecretSshkeyKerberoTgtPasswordSpecOutput() GetSecretSshkeyKerberoTgtPasswordSpecOutput {
-	return i.ToGetSecretSshkeyKerberoTgtPasswordSpecOutputWithContext(context.Background())
-}
-
-func (i GetSecretSshkeyKerberoTgtPasswordSpecArgs) ToGetSecretSshkeyKerberoTgtPasswordSpecOutputWithContext(ctx context.Context) GetSecretSshkeyKerberoTgtPasswordSpecOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretSshkeyKerberoTgtPasswordSpecOutput)
-}
-
-// GetSecretSshkeyKerberoTgtPasswordSpecArrayInput is an input type that accepts GetSecretSshkeyKerberoTgtPasswordSpecArray and GetSecretSshkeyKerberoTgtPasswordSpecArrayOutput values.
-// You can construct a concrete instance of `GetSecretSshkeyKerberoTgtPasswordSpecArrayInput` via:
-//
-//	GetSecretSshkeyKerberoTgtPasswordSpecArray{ GetSecretSshkeyKerberoTgtPasswordSpecArgs{...} }
-type GetSecretSshkeyKerberoTgtPasswordSpecArrayInput interface {
-	pulumi.Input
-
-	ToGetSecretSshkeyKerberoTgtPasswordSpecArrayOutput() GetSecretSshkeyKerberoTgtPasswordSpecArrayOutput
-	ToGetSecretSshkeyKerberoTgtPasswordSpecArrayOutputWithContext(context.Context) GetSecretSshkeyKerberoTgtPasswordSpecArrayOutput
-}
-
-type GetSecretSshkeyKerberoTgtPasswordSpecArray []GetSecretSshkeyKerberoTgtPasswordSpecInput
-
-func (GetSecretSshkeyKerberoTgtPasswordSpecArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretSshkeyKerberoTgtPasswordSpec)(nil)).Elem()
-}
-
-func (i GetSecretSshkeyKerberoTgtPasswordSpecArray) ToGetSecretSshkeyKerberoTgtPasswordSpecArrayOutput() GetSecretSshkeyKerberoTgtPasswordSpecArrayOutput {
-	return i.ToGetSecretSshkeyKerberoTgtPasswordSpecArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecretSshkeyKerberoTgtPasswordSpecArray) ToGetSecretSshkeyKerberoTgtPasswordSpecArrayOutputWithContext(ctx context.Context) GetSecretSshkeyKerberoTgtPasswordSpecArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretSshkeyKerberoTgtPasswordSpecArrayOutput)
-}
-
-type GetSecretSshkeyKerberoTgtPasswordSpecOutput struct{ *pulumi.OutputState }
-
-func (GetSecretSshkeyKerberoTgtPasswordSpecOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretSshkeyKerberoTgtPasswordSpec)(nil)).Elem()
-}
-
-func (o GetSecretSshkeyKerberoTgtPasswordSpecOutput) ToGetSecretSshkeyKerberoTgtPasswordSpecOutput() GetSecretSshkeyKerberoTgtPasswordSpecOutput {
-	return o
-}
-
-func (o GetSecretSshkeyKerberoTgtPasswordSpecOutput) ToGetSecretSshkeyKerberoTgtPasswordSpecOutputWithContext(ctx context.Context) GetSecretSshkeyKerberoTgtPasswordSpecOutput {
-	return o
-}
-
-// password
-func (o GetSecretSshkeyKerberoTgtPasswordSpecOutput) Password() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretSshkeyKerberoTgtPasswordSpec) string { return v.Password }).(pulumi.StringOutput)
-}
-
-type GetSecretSshkeyKerberoTgtPasswordSpecArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecretSshkeyKerberoTgtPasswordSpecArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretSshkeyKerberoTgtPasswordSpec)(nil)).Elem()
-}
-
-func (o GetSecretSshkeyKerberoTgtPasswordSpecArrayOutput) ToGetSecretSshkeyKerberoTgtPasswordSpecArrayOutput() GetSecretSshkeyKerberoTgtPasswordSpecArrayOutput {
-	return o
-}
-
-func (o GetSecretSshkeyKerberoTgtPasswordSpecArrayOutput) ToGetSecretSshkeyKerberoTgtPasswordSpecArrayOutputWithContext(ctx context.Context) GetSecretSshkeyKerberoTgtPasswordSpecArrayOutput {
-	return o
-}
-
-func (o GetSecretSshkeyKerberoTgtPasswordSpecArrayOutput) Index(i pulumi.IntInput) GetSecretSshkeyKerberoTgtPasswordSpecOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecretSshkeyKerberoTgtPasswordSpec {
-		return vs[0].([]GetSecretSshkeyKerberoTgtPasswordSpec)[vs[1].(int)]
-	}).(GetSecretSshkeyKerberoTgtPasswordSpecOutput)
-}
-
-type GetSecretSshkeySsh struct {
-	// This specifies SSH credential type as Password, KeyPath or KeyReference
-	CredentialType string `pulumi:"credentialType"`
-	// SSH credential of type keyReference
-	SshPasswordCredentials []GetSecretSshkeySshSshPasswordCredential `pulumi:"sshPasswordCredentials"`
-	// SSH credential of type keyPath
-	SshkeyPathCredentials []GetSecretSshkeySshSshkeyPathCredential `pulumi:"sshkeyPathCredentials"`
-	// SSH credential of type keyReference
-	SshkeyReferenceCredentials []GetSecretSshkeySshSshkeyReferenceCredential `pulumi:"sshkeyReferenceCredentials"`
-}
-
-// GetSecretSshkeySshInput is an input type that accepts GetSecretSshkeySshArgs and GetSecretSshkeySshOutput values.
-// You can construct a concrete instance of `GetSecretSshkeySshInput` via:
-//
-//	GetSecretSshkeySshArgs{...}
-type GetSecretSshkeySshInput interface {
-	pulumi.Input
-
-	ToGetSecretSshkeySshOutput() GetSecretSshkeySshOutput
-	ToGetSecretSshkeySshOutputWithContext(context.Context) GetSecretSshkeySshOutput
-}
-
-type GetSecretSshkeySshArgs struct {
-	// This specifies SSH credential type as Password, KeyPath or KeyReference
-	CredentialType pulumi.StringInput `pulumi:"credentialType"`
-	// SSH credential of type keyReference
-	SshPasswordCredentials GetSecretSshkeySshSshPasswordCredentialArrayInput `pulumi:"sshPasswordCredentials"`
-	// SSH credential of type keyPath
-	SshkeyPathCredentials GetSecretSshkeySshSshkeyPathCredentialArrayInput `pulumi:"sshkeyPathCredentials"`
-	// SSH credential of type keyReference
-	SshkeyReferenceCredentials GetSecretSshkeySshSshkeyReferenceCredentialArrayInput `pulumi:"sshkeyReferenceCredentials"`
-}
-
-func (GetSecretSshkeySshArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretSshkeySsh)(nil)).Elem()
-}
-
-func (i GetSecretSshkeySshArgs) ToGetSecretSshkeySshOutput() GetSecretSshkeySshOutput {
-	return i.ToGetSecretSshkeySshOutputWithContext(context.Background())
-}
-
-func (i GetSecretSshkeySshArgs) ToGetSecretSshkeySshOutputWithContext(ctx context.Context) GetSecretSshkeySshOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretSshkeySshOutput)
-}
-
-// GetSecretSshkeySshArrayInput is an input type that accepts GetSecretSshkeySshArray and GetSecretSshkeySshArrayOutput values.
-// You can construct a concrete instance of `GetSecretSshkeySshArrayInput` via:
-//
-//	GetSecretSshkeySshArray{ GetSecretSshkeySshArgs{...} }
-type GetSecretSshkeySshArrayInput interface {
-	pulumi.Input
-
-	ToGetSecretSshkeySshArrayOutput() GetSecretSshkeySshArrayOutput
-	ToGetSecretSshkeySshArrayOutputWithContext(context.Context) GetSecretSshkeySshArrayOutput
-}
-
-type GetSecretSshkeySshArray []GetSecretSshkeySshInput
-
-func (GetSecretSshkeySshArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretSshkeySsh)(nil)).Elem()
-}
-
-func (i GetSecretSshkeySshArray) ToGetSecretSshkeySshArrayOutput() GetSecretSshkeySshArrayOutput {
-	return i.ToGetSecretSshkeySshArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecretSshkeySshArray) ToGetSecretSshkeySshArrayOutputWithContext(ctx context.Context) GetSecretSshkeySshArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretSshkeySshArrayOutput)
-}
-
-type GetSecretSshkeySshOutput struct{ *pulumi.OutputState }
-
-func (GetSecretSshkeySshOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretSshkeySsh)(nil)).Elem()
-}
-
-func (o GetSecretSshkeySshOutput) ToGetSecretSshkeySshOutput() GetSecretSshkeySshOutput {
-	return o
-}
-
-func (o GetSecretSshkeySshOutput) ToGetSecretSshkeySshOutputWithContext(ctx context.Context) GetSecretSshkeySshOutput {
-	return o
-}
-
-// This specifies SSH credential type as Password, KeyPath or KeyReference
-func (o GetSecretSshkeySshOutput) CredentialType() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretSshkeySsh) string { return v.CredentialType }).(pulumi.StringOutput)
-}
-
-// SSH credential of type keyReference
-func (o GetSecretSshkeySshOutput) SshPasswordCredentials() GetSecretSshkeySshSshPasswordCredentialArrayOutput {
-	return o.ApplyT(func(v GetSecretSshkeySsh) []GetSecretSshkeySshSshPasswordCredential { return v.SshPasswordCredentials }).(GetSecretSshkeySshSshPasswordCredentialArrayOutput)
-}
-
-// SSH credential of type keyPath
-func (o GetSecretSshkeySshOutput) SshkeyPathCredentials() GetSecretSshkeySshSshkeyPathCredentialArrayOutput {
-	return o.ApplyT(func(v GetSecretSshkeySsh) []GetSecretSshkeySshSshkeyPathCredential { return v.SshkeyPathCredentials }).(GetSecretSshkeySshSshkeyPathCredentialArrayOutput)
-}
-
-// SSH credential of type keyReference
-func (o GetSecretSshkeySshOutput) SshkeyReferenceCredentials() GetSecretSshkeySshSshkeyReferenceCredentialArrayOutput {
-	return o.ApplyT(func(v GetSecretSshkeySsh) []GetSecretSshkeySshSshkeyReferenceCredential {
-		return v.SshkeyReferenceCredentials
-	}).(GetSecretSshkeySshSshkeyReferenceCredentialArrayOutput)
-}
-
-type GetSecretSshkeySshArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecretSshkeySshArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretSshkeySsh)(nil)).Elem()
-}
-
-func (o GetSecretSshkeySshArrayOutput) ToGetSecretSshkeySshArrayOutput() GetSecretSshkeySshArrayOutput {
-	return o
-}
-
-func (o GetSecretSshkeySshArrayOutput) ToGetSecretSshkeySshArrayOutputWithContext(ctx context.Context) GetSecretSshkeySshArrayOutput {
-	return o
-}
-
-func (o GetSecretSshkeySshArrayOutput) Index(i pulumi.IntInput) GetSecretSshkeySshOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecretSshkeySsh {
-		return vs[0].([]GetSecretSshkeySsh)[vs[1].(int)]
-	}).(GetSecretSshkeySshOutput)
-}
-
-type GetSecretSshkeySshSshPasswordCredential struct {
-	// SSH Password.
-	Password string `pulumi:"password"`
-	// SSH Username.
-	UserName string `pulumi:"userName"`
-}
-
-// GetSecretSshkeySshSshPasswordCredentialInput is an input type that accepts GetSecretSshkeySshSshPasswordCredentialArgs and GetSecretSshkeySshSshPasswordCredentialOutput values.
-// You can construct a concrete instance of `GetSecretSshkeySshSshPasswordCredentialInput` via:
-//
-//	GetSecretSshkeySshSshPasswordCredentialArgs{...}
-type GetSecretSshkeySshSshPasswordCredentialInput interface {
-	pulumi.Input
-
-	ToGetSecretSshkeySshSshPasswordCredentialOutput() GetSecretSshkeySshSshPasswordCredentialOutput
-	ToGetSecretSshkeySshSshPasswordCredentialOutputWithContext(context.Context) GetSecretSshkeySshSshPasswordCredentialOutput
-}
-
-type GetSecretSshkeySshSshPasswordCredentialArgs struct {
-	// SSH Password.
-	Password pulumi.StringInput `pulumi:"password"`
-	// SSH Username.
-	UserName pulumi.StringInput `pulumi:"userName"`
-}
-
-func (GetSecretSshkeySshSshPasswordCredentialArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretSshkeySshSshPasswordCredential)(nil)).Elem()
-}
-
-func (i GetSecretSshkeySshSshPasswordCredentialArgs) ToGetSecretSshkeySshSshPasswordCredentialOutput() GetSecretSshkeySshSshPasswordCredentialOutput {
-	return i.ToGetSecretSshkeySshSshPasswordCredentialOutputWithContext(context.Background())
-}
-
-func (i GetSecretSshkeySshSshPasswordCredentialArgs) ToGetSecretSshkeySshSshPasswordCredentialOutputWithContext(ctx context.Context) GetSecretSshkeySshSshPasswordCredentialOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretSshkeySshSshPasswordCredentialOutput)
-}
-
-// GetSecretSshkeySshSshPasswordCredentialArrayInput is an input type that accepts GetSecretSshkeySshSshPasswordCredentialArray and GetSecretSshkeySshSshPasswordCredentialArrayOutput values.
-// You can construct a concrete instance of `GetSecretSshkeySshSshPasswordCredentialArrayInput` via:
-//
-//	GetSecretSshkeySshSshPasswordCredentialArray{ GetSecretSshkeySshSshPasswordCredentialArgs{...} }
-type GetSecretSshkeySshSshPasswordCredentialArrayInput interface {
-	pulumi.Input
-
-	ToGetSecretSshkeySshSshPasswordCredentialArrayOutput() GetSecretSshkeySshSshPasswordCredentialArrayOutput
-	ToGetSecretSshkeySshSshPasswordCredentialArrayOutputWithContext(context.Context) GetSecretSshkeySshSshPasswordCredentialArrayOutput
-}
-
-type GetSecretSshkeySshSshPasswordCredentialArray []GetSecretSshkeySshSshPasswordCredentialInput
-
-func (GetSecretSshkeySshSshPasswordCredentialArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretSshkeySshSshPasswordCredential)(nil)).Elem()
-}
-
-func (i GetSecretSshkeySshSshPasswordCredentialArray) ToGetSecretSshkeySshSshPasswordCredentialArrayOutput() GetSecretSshkeySshSshPasswordCredentialArrayOutput {
-	return i.ToGetSecretSshkeySshSshPasswordCredentialArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecretSshkeySshSshPasswordCredentialArray) ToGetSecretSshkeySshSshPasswordCredentialArrayOutputWithContext(ctx context.Context) GetSecretSshkeySshSshPasswordCredentialArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretSshkeySshSshPasswordCredentialArrayOutput)
-}
-
-type GetSecretSshkeySshSshPasswordCredentialOutput struct{ *pulumi.OutputState }
-
-func (GetSecretSshkeySshSshPasswordCredentialOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretSshkeySshSshPasswordCredential)(nil)).Elem()
-}
-
-func (o GetSecretSshkeySshSshPasswordCredentialOutput) ToGetSecretSshkeySshSshPasswordCredentialOutput() GetSecretSshkeySshSshPasswordCredentialOutput {
-	return o
-}
-
-func (o GetSecretSshkeySshSshPasswordCredentialOutput) ToGetSecretSshkeySshSshPasswordCredentialOutputWithContext(ctx context.Context) GetSecretSshkeySshSshPasswordCredentialOutput {
-	return o
-}
-
-// SSH Password.
-func (o GetSecretSshkeySshSshPasswordCredentialOutput) Password() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretSshkeySshSshPasswordCredential) string { return v.Password }).(pulumi.StringOutput)
-}
-
-// SSH Username.
-func (o GetSecretSshkeySshSshPasswordCredentialOutput) UserName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretSshkeySshSshPasswordCredential) string { return v.UserName }).(pulumi.StringOutput)
-}
-
-type GetSecretSshkeySshSshPasswordCredentialArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecretSshkeySshSshPasswordCredentialArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretSshkeySshSshPasswordCredential)(nil)).Elem()
-}
-
-func (o GetSecretSshkeySshSshPasswordCredentialArrayOutput) ToGetSecretSshkeySshSshPasswordCredentialArrayOutput() GetSecretSshkeySshSshPasswordCredentialArrayOutput {
-	return o
-}
-
-func (o GetSecretSshkeySshSshPasswordCredentialArrayOutput) ToGetSecretSshkeySshSshPasswordCredentialArrayOutputWithContext(ctx context.Context) GetSecretSshkeySshSshPasswordCredentialArrayOutput {
-	return o
-}
-
-func (o GetSecretSshkeySshSshPasswordCredentialArrayOutput) Index(i pulumi.IntInput) GetSecretSshkeySshSshPasswordCredentialOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecretSshkeySshSshPasswordCredential {
-		return vs[0].([]GetSecretSshkeySshSshPasswordCredential)[vs[1].(int)]
-	}).(GetSecretSshkeySshSshPasswordCredentialOutput)
-}
-
-type GetSecretSshkeySshSshkeyPathCredential struct {
-	// Encrypted Passphrase
-	EncryptedPassphrase string `pulumi:"encryptedPassphrase"`
-	// Path of the key file.
-	KeyPath string `pulumi:"keyPath"`
-	// SSH Username.
-	UserName string `pulumi:"userName"`
-}
-
-// GetSecretSshkeySshSshkeyPathCredentialInput is an input type that accepts GetSecretSshkeySshSshkeyPathCredentialArgs and GetSecretSshkeySshSshkeyPathCredentialOutput values.
-// You can construct a concrete instance of `GetSecretSshkeySshSshkeyPathCredentialInput` via:
-//
-//	GetSecretSshkeySshSshkeyPathCredentialArgs{...}
-type GetSecretSshkeySshSshkeyPathCredentialInput interface {
-	pulumi.Input
-
-	ToGetSecretSshkeySshSshkeyPathCredentialOutput() GetSecretSshkeySshSshkeyPathCredentialOutput
-	ToGetSecretSshkeySshSshkeyPathCredentialOutputWithContext(context.Context) GetSecretSshkeySshSshkeyPathCredentialOutput
-}
-
-type GetSecretSshkeySshSshkeyPathCredentialArgs struct {
-	// Encrypted Passphrase
-	EncryptedPassphrase pulumi.StringInput `pulumi:"encryptedPassphrase"`
-	// Path of the key file.
-	KeyPath pulumi.StringInput `pulumi:"keyPath"`
-	// SSH Username.
-	UserName pulumi.StringInput `pulumi:"userName"`
-}
-
-func (GetSecretSshkeySshSshkeyPathCredentialArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretSshkeySshSshkeyPathCredential)(nil)).Elem()
-}
-
-func (i GetSecretSshkeySshSshkeyPathCredentialArgs) ToGetSecretSshkeySshSshkeyPathCredentialOutput() GetSecretSshkeySshSshkeyPathCredentialOutput {
-	return i.ToGetSecretSshkeySshSshkeyPathCredentialOutputWithContext(context.Background())
-}
-
-func (i GetSecretSshkeySshSshkeyPathCredentialArgs) ToGetSecretSshkeySshSshkeyPathCredentialOutputWithContext(ctx context.Context) GetSecretSshkeySshSshkeyPathCredentialOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretSshkeySshSshkeyPathCredentialOutput)
-}
-
-// GetSecretSshkeySshSshkeyPathCredentialArrayInput is an input type that accepts GetSecretSshkeySshSshkeyPathCredentialArray and GetSecretSshkeySshSshkeyPathCredentialArrayOutput values.
-// You can construct a concrete instance of `GetSecretSshkeySshSshkeyPathCredentialArrayInput` via:
-//
-//	GetSecretSshkeySshSshkeyPathCredentialArray{ GetSecretSshkeySshSshkeyPathCredentialArgs{...} }
-type GetSecretSshkeySshSshkeyPathCredentialArrayInput interface {
-	pulumi.Input
-
-	ToGetSecretSshkeySshSshkeyPathCredentialArrayOutput() GetSecretSshkeySshSshkeyPathCredentialArrayOutput
-	ToGetSecretSshkeySshSshkeyPathCredentialArrayOutputWithContext(context.Context) GetSecretSshkeySshSshkeyPathCredentialArrayOutput
-}
-
-type GetSecretSshkeySshSshkeyPathCredentialArray []GetSecretSshkeySshSshkeyPathCredentialInput
-
-func (GetSecretSshkeySshSshkeyPathCredentialArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretSshkeySshSshkeyPathCredential)(nil)).Elem()
-}
-
-func (i GetSecretSshkeySshSshkeyPathCredentialArray) ToGetSecretSshkeySshSshkeyPathCredentialArrayOutput() GetSecretSshkeySshSshkeyPathCredentialArrayOutput {
-	return i.ToGetSecretSshkeySshSshkeyPathCredentialArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecretSshkeySshSshkeyPathCredentialArray) ToGetSecretSshkeySshSshkeyPathCredentialArrayOutputWithContext(ctx context.Context) GetSecretSshkeySshSshkeyPathCredentialArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretSshkeySshSshkeyPathCredentialArrayOutput)
-}
-
-type GetSecretSshkeySshSshkeyPathCredentialOutput struct{ *pulumi.OutputState }
-
-func (GetSecretSshkeySshSshkeyPathCredentialOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretSshkeySshSshkeyPathCredential)(nil)).Elem()
-}
-
-func (o GetSecretSshkeySshSshkeyPathCredentialOutput) ToGetSecretSshkeySshSshkeyPathCredentialOutput() GetSecretSshkeySshSshkeyPathCredentialOutput {
-	return o
-}
-
-func (o GetSecretSshkeySshSshkeyPathCredentialOutput) ToGetSecretSshkeySshSshkeyPathCredentialOutputWithContext(ctx context.Context) GetSecretSshkeySshSshkeyPathCredentialOutput {
-	return o
-}
-
-// Encrypted Passphrase
-func (o GetSecretSshkeySshSshkeyPathCredentialOutput) EncryptedPassphrase() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretSshkeySshSshkeyPathCredential) string { return v.EncryptedPassphrase }).(pulumi.StringOutput)
-}
-
-// Path of the key file.
-func (o GetSecretSshkeySshSshkeyPathCredentialOutput) KeyPath() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretSshkeySshSshkeyPathCredential) string { return v.KeyPath }).(pulumi.StringOutput)
-}
-
-// SSH Username.
-func (o GetSecretSshkeySshSshkeyPathCredentialOutput) UserName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretSshkeySshSshkeyPathCredential) string { return v.UserName }).(pulumi.StringOutput)
-}
-
-type GetSecretSshkeySshSshkeyPathCredentialArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecretSshkeySshSshkeyPathCredentialArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretSshkeySshSshkeyPathCredential)(nil)).Elem()
-}
-
-func (o GetSecretSshkeySshSshkeyPathCredentialArrayOutput) ToGetSecretSshkeySshSshkeyPathCredentialArrayOutput() GetSecretSshkeySshSshkeyPathCredentialArrayOutput {
-	return o
-}
-
-func (o GetSecretSshkeySshSshkeyPathCredentialArrayOutput) ToGetSecretSshkeySshSshkeyPathCredentialArrayOutputWithContext(ctx context.Context) GetSecretSshkeySshSshkeyPathCredentialArrayOutput {
-	return o
-}
-
-func (o GetSecretSshkeySshSshkeyPathCredentialArrayOutput) Index(i pulumi.IntInput) GetSecretSshkeySshSshkeyPathCredentialOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecretSshkeySshSshkeyPathCredential {
-		return vs[0].([]GetSecretSshkeySshSshkeyPathCredential)[vs[1].(int)]
-	}).(GetSecretSshkeySshSshkeyPathCredentialOutput)
-}
-
-type GetSecretSshkeySshSshkeyReferenceCredential struct {
-	// Encrypted Passphrase
-	EncryptedAssphrase string `pulumi:"encryptedAssphrase"`
-	// SSH key.
-	Key string `pulumi:"key"`
-	// SSH Username.
-	UserName string `pulumi:"userName"`
-}
-
-// GetSecretSshkeySshSshkeyReferenceCredentialInput is an input type that accepts GetSecretSshkeySshSshkeyReferenceCredentialArgs and GetSecretSshkeySshSshkeyReferenceCredentialOutput values.
-// You can construct a concrete instance of `GetSecretSshkeySshSshkeyReferenceCredentialInput` via:
-//
-//	GetSecretSshkeySshSshkeyReferenceCredentialArgs{...}
-type GetSecretSshkeySshSshkeyReferenceCredentialInput interface {
-	pulumi.Input
-
-	ToGetSecretSshkeySshSshkeyReferenceCredentialOutput() GetSecretSshkeySshSshkeyReferenceCredentialOutput
-	ToGetSecretSshkeySshSshkeyReferenceCredentialOutputWithContext(context.Context) GetSecretSshkeySshSshkeyReferenceCredentialOutput
-}
-
-type GetSecretSshkeySshSshkeyReferenceCredentialArgs struct {
-	// Encrypted Passphrase
-	EncryptedAssphrase pulumi.StringInput `pulumi:"encryptedAssphrase"`
-	// SSH key.
-	Key pulumi.StringInput `pulumi:"key"`
-	// SSH Username.
-	UserName pulumi.StringInput `pulumi:"userName"`
-}
-
-func (GetSecretSshkeySshSshkeyReferenceCredentialArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretSshkeySshSshkeyReferenceCredential)(nil)).Elem()
-}
-
-func (i GetSecretSshkeySshSshkeyReferenceCredentialArgs) ToGetSecretSshkeySshSshkeyReferenceCredentialOutput() GetSecretSshkeySshSshkeyReferenceCredentialOutput {
-	return i.ToGetSecretSshkeySshSshkeyReferenceCredentialOutputWithContext(context.Background())
-}
-
-func (i GetSecretSshkeySshSshkeyReferenceCredentialArgs) ToGetSecretSshkeySshSshkeyReferenceCredentialOutputWithContext(ctx context.Context) GetSecretSshkeySshSshkeyReferenceCredentialOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretSshkeySshSshkeyReferenceCredentialOutput)
-}
-
-// GetSecretSshkeySshSshkeyReferenceCredentialArrayInput is an input type that accepts GetSecretSshkeySshSshkeyReferenceCredentialArray and GetSecretSshkeySshSshkeyReferenceCredentialArrayOutput values.
-// You can construct a concrete instance of `GetSecretSshkeySshSshkeyReferenceCredentialArrayInput` via:
-//
-//	GetSecretSshkeySshSshkeyReferenceCredentialArray{ GetSecretSshkeySshSshkeyReferenceCredentialArgs{...} }
-type GetSecretSshkeySshSshkeyReferenceCredentialArrayInput interface {
-	pulumi.Input
-
-	ToGetSecretSshkeySshSshkeyReferenceCredentialArrayOutput() GetSecretSshkeySshSshkeyReferenceCredentialArrayOutput
-	ToGetSecretSshkeySshSshkeyReferenceCredentialArrayOutputWithContext(context.Context) GetSecretSshkeySshSshkeyReferenceCredentialArrayOutput
-}
-
-type GetSecretSshkeySshSshkeyReferenceCredentialArray []GetSecretSshkeySshSshkeyReferenceCredentialInput
-
-func (GetSecretSshkeySshSshkeyReferenceCredentialArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretSshkeySshSshkeyReferenceCredential)(nil)).Elem()
-}
-
-func (i GetSecretSshkeySshSshkeyReferenceCredentialArray) ToGetSecretSshkeySshSshkeyReferenceCredentialArrayOutput() GetSecretSshkeySshSshkeyReferenceCredentialArrayOutput {
-	return i.ToGetSecretSshkeySshSshkeyReferenceCredentialArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecretSshkeySshSshkeyReferenceCredentialArray) ToGetSecretSshkeySshSshkeyReferenceCredentialArrayOutputWithContext(ctx context.Context) GetSecretSshkeySshSshkeyReferenceCredentialArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretSshkeySshSshkeyReferenceCredentialArrayOutput)
-}
-
-type GetSecretSshkeySshSshkeyReferenceCredentialOutput struct{ *pulumi.OutputState }
-
-func (GetSecretSshkeySshSshkeyReferenceCredentialOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretSshkeySshSshkeyReferenceCredential)(nil)).Elem()
-}
-
-func (o GetSecretSshkeySshSshkeyReferenceCredentialOutput) ToGetSecretSshkeySshSshkeyReferenceCredentialOutput() GetSecretSshkeySshSshkeyReferenceCredentialOutput {
-	return o
-}
-
-func (o GetSecretSshkeySshSshkeyReferenceCredentialOutput) ToGetSecretSshkeySshSshkeyReferenceCredentialOutputWithContext(ctx context.Context) GetSecretSshkeySshSshkeyReferenceCredentialOutput {
-	return o
-}
-
-// Encrypted Passphrase
-func (o GetSecretSshkeySshSshkeyReferenceCredentialOutput) EncryptedAssphrase() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretSshkeySshSshkeyReferenceCredential) string { return v.EncryptedAssphrase }).(pulumi.StringOutput)
-}
-
-// SSH key.
-func (o GetSecretSshkeySshSshkeyReferenceCredentialOutput) Key() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretSshkeySshSshkeyReferenceCredential) string { return v.Key }).(pulumi.StringOutput)
-}
-
-// SSH Username.
-func (o GetSecretSshkeySshSshkeyReferenceCredentialOutput) UserName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretSshkeySshSshkeyReferenceCredential) string { return v.UserName }).(pulumi.StringOutput)
-}
-
-type GetSecretSshkeySshSshkeyReferenceCredentialArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecretSshkeySshSshkeyReferenceCredentialArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretSshkeySshSshkeyReferenceCredential)(nil)).Elem()
-}
-
-func (o GetSecretSshkeySshSshkeyReferenceCredentialArrayOutput) ToGetSecretSshkeySshSshkeyReferenceCredentialArrayOutput() GetSecretSshkeySshSshkeyReferenceCredentialArrayOutput {
-	return o
-}
-
-func (o GetSecretSshkeySshSshkeyReferenceCredentialArrayOutput) ToGetSecretSshkeySshSshkeyReferenceCredentialArrayOutputWithContext(ctx context.Context) GetSecretSshkeySshSshkeyReferenceCredentialArrayOutput {
-	return o
-}
-
-func (o GetSecretSshkeySshSshkeyReferenceCredentialArrayOutput) Index(i pulumi.IntInput) GetSecretSshkeySshSshkeyReferenceCredentialOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecretSshkeySshSshkeyReferenceCredential {
-		return vs[0].([]GetSecretSshkeySshSshkeyReferenceCredential)[vs[1].(int)]
-	}).(GetSecretSshkeySshSshkeyReferenceCredentialOutput)
-}
-
-type GetSecretTextAdditionalMetadata struct {
-	Values []GetSecretTextAdditionalMetadataValue `pulumi:"values"`
-}
-
-// GetSecretTextAdditionalMetadataInput is an input type that accepts GetSecretTextAdditionalMetadataArgs and GetSecretTextAdditionalMetadataOutput values.
-// You can construct a concrete instance of `GetSecretTextAdditionalMetadataInput` via:
-//
-//	GetSecretTextAdditionalMetadataArgs{...}
-type GetSecretTextAdditionalMetadataInput interface {
-	pulumi.Input
-
-	ToGetSecretTextAdditionalMetadataOutput() GetSecretTextAdditionalMetadataOutput
-	ToGetSecretTextAdditionalMetadataOutputWithContext(context.Context) GetSecretTextAdditionalMetadataOutput
-}
-
-type GetSecretTextAdditionalMetadataArgs struct {
-	Values GetSecretTextAdditionalMetadataValueArrayInput `pulumi:"values"`
-}
-
-func (GetSecretTextAdditionalMetadataArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretTextAdditionalMetadata)(nil)).Elem()
-}
-
-func (i GetSecretTextAdditionalMetadataArgs) ToGetSecretTextAdditionalMetadataOutput() GetSecretTextAdditionalMetadataOutput {
-	return i.ToGetSecretTextAdditionalMetadataOutputWithContext(context.Background())
-}
-
-func (i GetSecretTextAdditionalMetadataArgs) ToGetSecretTextAdditionalMetadataOutputWithContext(ctx context.Context) GetSecretTextAdditionalMetadataOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretTextAdditionalMetadataOutput)
-}
-
-// GetSecretTextAdditionalMetadataArrayInput is an input type that accepts GetSecretTextAdditionalMetadataArray and GetSecretTextAdditionalMetadataArrayOutput values.
-// You can construct a concrete instance of `GetSecretTextAdditionalMetadataArrayInput` via:
-//
-//	GetSecretTextAdditionalMetadataArray{ GetSecretTextAdditionalMetadataArgs{...} }
-type GetSecretTextAdditionalMetadataArrayInput interface {
-	pulumi.Input
-
-	ToGetSecretTextAdditionalMetadataArrayOutput() GetSecretTextAdditionalMetadataArrayOutput
-	ToGetSecretTextAdditionalMetadataArrayOutputWithContext(context.Context) GetSecretTextAdditionalMetadataArrayOutput
-}
-
-type GetSecretTextAdditionalMetadataArray []GetSecretTextAdditionalMetadataInput
-
-func (GetSecretTextAdditionalMetadataArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretTextAdditionalMetadata)(nil)).Elem()
-}
-
-func (i GetSecretTextAdditionalMetadataArray) ToGetSecretTextAdditionalMetadataArrayOutput() GetSecretTextAdditionalMetadataArrayOutput {
-	return i.ToGetSecretTextAdditionalMetadataArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecretTextAdditionalMetadataArray) ToGetSecretTextAdditionalMetadataArrayOutputWithContext(ctx context.Context) GetSecretTextAdditionalMetadataArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretTextAdditionalMetadataArrayOutput)
-}
-
-type GetSecretTextAdditionalMetadataOutput struct{ *pulumi.OutputState }
-
-func (GetSecretTextAdditionalMetadataOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretTextAdditionalMetadata)(nil)).Elem()
-}
-
-func (o GetSecretTextAdditionalMetadataOutput) ToGetSecretTextAdditionalMetadataOutput() GetSecretTextAdditionalMetadataOutput {
-	return o
-}
-
-func (o GetSecretTextAdditionalMetadataOutput) ToGetSecretTextAdditionalMetadataOutputWithContext(ctx context.Context) GetSecretTextAdditionalMetadataOutput {
-	return o
-}
-
-func (o GetSecretTextAdditionalMetadataOutput) Values() GetSecretTextAdditionalMetadataValueArrayOutput {
-	return o.ApplyT(func(v GetSecretTextAdditionalMetadata) []GetSecretTextAdditionalMetadataValue { return v.Values }).(GetSecretTextAdditionalMetadataValueArrayOutput)
-}
-
-type GetSecretTextAdditionalMetadataArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecretTextAdditionalMetadataArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretTextAdditionalMetadata)(nil)).Elem()
-}
-
-func (o GetSecretTextAdditionalMetadataArrayOutput) ToGetSecretTextAdditionalMetadataArrayOutput() GetSecretTextAdditionalMetadataArrayOutput {
-	return o
-}
-
-func (o GetSecretTextAdditionalMetadataArrayOutput) ToGetSecretTextAdditionalMetadataArrayOutputWithContext(ctx context.Context) GetSecretTextAdditionalMetadataArrayOutput {
-	return o
-}
-
-func (o GetSecretTextAdditionalMetadataArrayOutput) Index(i pulumi.IntInput) GetSecretTextAdditionalMetadataOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecretTextAdditionalMetadata {
-		return vs[0].([]GetSecretTextAdditionalMetadata)[vs[1].(int)]
-	}).(GetSecretTextAdditionalMetadataOutput)
-}
-
-type GetSecretTextAdditionalMetadataValue struct {
-	// GCP Project ID (for GCP Secret Manager)
-	GcpProjectId *string `pulumi:"gcpProjectId"`
-	// KMS Key ID (for AWS Secret Manager)
-	KmsKeyId *string `pulumi:"kmsKeyId"`
-	// GCP region for the secret (for GCP Secret Manager)
-	Regions *string `pulumi:"regions"`
-	// Version of the secret (for AWS/Azure Secret Manager)
-	Version *string `pulumi:"version"`
-}
-
-// GetSecretTextAdditionalMetadataValueInput is an input type that accepts GetSecretTextAdditionalMetadataValueArgs and GetSecretTextAdditionalMetadataValueOutput values.
-// You can construct a concrete instance of `GetSecretTextAdditionalMetadataValueInput` via:
-//
-//	GetSecretTextAdditionalMetadataValueArgs{...}
-type GetSecretTextAdditionalMetadataValueInput interface {
-	pulumi.Input
-
-	ToGetSecretTextAdditionalMetadataValueOutput() GetSecretTextAdditionalMetadataValueOutput
-	ToGetSecretTextAdditionalMetadataValueOutputWithContext(context.Context) GetSecretTextAdditionalMetadataValueOutput
-}
-
-type GetSecretTextAdditionalMetadataValueArgs struct {
-	// GCP Project ID (for GCP Secret Manager)
-	GcpProjectId pulumi.StringPtrInput `pulumi:"gcpProjectId"`
-	// KMS Key ID (for AWS Secret Manager)
-	KmsKeyId pulumi.StringPtrInput `pulumi:"kmsKeyId"`
-	// GCP region for the secret (for GCP Secret Manager)
-	Regions pulumi.StringPtrInput `pulumi:"regions"`
-	// Version of the secret (for AWS/Azure Secret Manager)
-	Version pulumi.StringPtrInput `pulumi:"version"`
-}
-
-func (GetSecretTextAdditionalMetadataValueArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretTextAdditionalMetadataValue)(nil)).Elem()
-}
-
-func (i GetSecretTextAdditionalMetadataValueArgs) ToGetSecretTextAdditionalMetadataValueOutput() GetSecretTextAdditionalMetadataValueOutput {
-	return i.ToGetSecretTextAdditionalMetadataValueOutputWithContext(context.Background())
-}
-
-func (i GetSecretTextAdditionalMetadataValueArgs) ToGetSecretTextAdditionalMetadataValueOutputWithContext(ctx context.Context) GetSecretTextAdditionalMetadataValueOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretTextAdditionalMetadataValueOutput)
-}
-
-// GetSecretTextAdditionalMetadataValueArrayInput is an input type that accepts GetSecretTextAdditionalMetadataValueArray and GetSecretTextAdditionalMetadataValueArrayOutput values.
-// You can construct a concrete instance of `GetSecretTextAdditionalMetadataValueArrayInput` via:
-//
-//	GetSecretTextAdditionalMetadataValueArray{ GetSecretTextAdditionalMetadataValueArgs{...} }
-type GetSecretTextAdditionalMetadataValueArrayInput interface {
-	pulumi.Input
-
-	ToGetSecretTextAdditionalMetadataValueArrayOutput() GetSecretTextAdditionalMetadataValueArrayOutput
-	ToGetSecretTextAdditionalMetadataValueArrayOutputWithContext(context.Context) GetSecretTextAdditionalMetadataValueArrayOutput
-}
-
-type GetSecretTextAdditionalMetadataValueArray []GetSecretTextAdditionalMetadataValueInput
-
-func (GetSecretTextAdditionalMetadataValueArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretTextAdditionalMetadataValue)(nil)).Elem()
-}
-
-func (i GetSecretTextAdditionalMetadataValueArray) ToGetSecretTextAdditionalMetadataValueArrayOutput() GetSecretTextAdditionalMetadataValueArrayOutput {
-	return i.ToGetSecretTextAdditionalMetadataValueArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecretTextAdditionalMetadataValueArray) ToGetSecretTextAdditionalMetadataValueArrayOutputWithContext(ctx context.Context) GetSecretTextAdditionalMetadataValueArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretTextAdditionalMetadataValueArrayOutput)
-}
-
-type GetSecretTextAdditionalMetadataValueOutput struct{ *pulumi.OutputState }
-
-func (GetSecretTextAdditionalMetadataValueOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretTextAdditionalMetadataValue)(nil)).Elem()
-}
-
-func (o GetSecretTextAdditionalMetadataValueOutput) ToGetSecretTextAdditionalMetadataValueOutput() GetSecretTextAdditionalMetadataValueOutput {
-	return o
-}
-
-func (o GetSecretTextAdditionalMetadataValueOutput) ToGetSecretTextAdditionalMetadataValueOutputWithContext(ctx context.Context) GetSecretTextAdditionalMetadataValueOutput {
-	return o
-}
-
-// GCP Project ID (for GCP Secret Manager)
-func (o GetSecretTextAdditionalMetadataValueOutput) GcpProjectId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetSecretTextAdditionalMetadataValue) *string { return v.GcpProjectId }).(pulumi.StringPtrOutput)
-}
-
-// KMS Key ID (for AWS Secret Manager)
-func (o GetSecretTextAdditionalMetadataValueOutput) KmsKeyId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetSecretTextAdditionalMetadataValue) *string { return v.KmsKeyId }).(pulumi.StringPtrOutput)
-}
-
-// GCP region for the secret (for GCP Secret Manager)
-func (o GetSecretTextAdditionalMetadataValueOutput) Regions() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetSecretTextAdditionalMetadataValue) *string { return v.Regions }).(pulumi.StringPtrOutput)
-}
-
-// Version of the secret (for AWS/Azure Secret Manager)
-func (o GetSecretTextAdditionalMetadataValueOutput) Version() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetSecretTextAdditionalMetadataValue) *string { return v.Version }).(pulumi.StringPtrOutput)
-}
-
-type GetSecretTextAdditionalMetadataValueArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecretTextAdditionalMetadataValueArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretTextAdditionalMetadataValue)(nil)).Elem()
-}
-
-func (o GetSecretTextAdditionalMetadataValueArrayOutput) ToGetSecretTextAdditionalMetadataValueArrayOutput() GetSecretTextAdditionalMetadataValueArrayOutput {
-	return o
-}
-
-func (o GetSecretTextAdditionalMetadataValueArrayOutput) ToGetSecretTextAdditionalMetadataValueArrayOutputWithContext(ctx context.Context) GetSecretTextAdditionalMetadataValueArrayOutput {
-	return o
-}
-
-func (o GetSecretTextAdditionalMetadataValueArrayOutput) Index(i pulumi.IntInput) GetSecretTextAdditionalMetadataValueOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecretTextAdditionalMetadataValue {
-		return vs[0].([]GetSecretTextAdditionalMetadataValue)[vs[1].(int)]
-	}).(GetSecretTextAdditionalMetadataValueOutput)
-}
-
-type GetSecretWinrmKerbero struct {
-	// Kerberos principal.
-	Principal string `pulumi:"principal"`
-	// Kerberos realm.
-	Realm string `pulumi:"realm"`
-	// Skip certificate verification.
-	SkipCertCheck bool `pulumi:"skipCertCheck"`
-	// Method to generate TGT (Ticket Granting Ticket).
-	TgtGenerationMethod string `pulumi:"tgtGenerationMethod"`
-	// TGT generation using key tab file.
-	TgtKeyTabFilePathSpecs []GetSecretWinrmKerberoTgtKeyTabFilePathSpec `pulumi:"tgtKeyTabFilePathSpecs"`
-	// TGT generation using password.
-	TgtPasswordSpecs []GetSecretWinrmKerberoTgtPasswordSpec `pulumi:"tgtPasswordSpecs"`
-	// Use no profile.
-	UseNoProfile bool `pulumi:"useNoProfile"`
-	// Use SSL/TLS for WinRM communication.
-	UseSsl bool `pulumi:"useSsl"`
-}
-
-// GetSecretWinrmKerberoInput is an input type that accepts GetSecretWinrmKerberoArgs and GetSecretWinrmKerberoOutput values.
-// You can construct a concrete instance of `GetSecretWinrmKerberoInput` via:
-//
-//	GetSecretWinrmKerberoArgs{...}
-type GetSecretWinrmKerberoInput interface {
-	pulumi.Input
-
-	ToGetSecretWinrmKerberoOutput() GetSecretWinrmKerberoOutput
-	ToGetSecretWinrmKerberoOutputWithContext(context.Context) GetSecretWinrmKerberoOutput
-}
-
-type GetSecretWinrmKerberoArgs struct {
-	// Kerberos principal.
-	Principal pulumi.StringInput `pulumi:"principal"`
-	// Kerberos realm.
-	Realm pulumi.StringInput `pulumi:"realm"`
-	// Skip certificate verification.
-	SkipCertCheck pulumi.BoolInput `pulumi:"skipCertCheck"`
-	// Method to generate TGT (Ticket Granting Ticket).
-	TgtGenerationMethod pulumi.StringInput `pulumi:"tgtGenerationMethod"`
-	// TGT generation using key tab file.
-	TgtKeyTabFilePathSpecs GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayInput `pulumi:"tgtKeyTabFilePathSpecs"`
-	// TGT generation using password.
-	TgtPasswordSpecs GetSecretWinrmKerberoTgtPasswordSpecArrayInput `pulumi:"tgtPasswordSpecs"`
-	// Use no profile.
-	UseNoProfile pulumi.BoolInput `pulumi:"useNoProfile"`
-	// Use SSL/TLS for WinRM communication.
-	UseSsl pulumi.BoolInput `pulumi:"useSsl"`
-}
-
-func (GetSecretWinrmKerberoArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretWinrmKerbero)(nil)).Elem()
-}
-
-func (i GetSecretWinrmKerberoArgs) ToGetSecretWinrmKerberoOutput() GetSecretWinrmKerberoOutput {
-	return i.ToGetSecretWinrmKerberoOutputWithContext(context.Background())
-}
-
-func (i GetSecretWinrmKerberoArgs) ToGetSecretWinrmKerberoOutputWithContext(ctx context.Context) GetSecretWinrmKerberoOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretWinrmKerberoOutput)
-}
-
-// GetSecretWinrmKerberoArrayInput is an input type that accepts GetSecretWinrmKerberoArray and GetSecretWinrmKerberoArrayOutput values.
-// You can construct a concrete instance of `GetSecretWinrmKerberoArrayInput` via:
-//
-//	GetSecretWinrmKerberoArray{ GetSecretWinrmKerberoArgs{...} }
-type GetSecretWinrmKerberoArrayInput interface {
-	pulumi.Input
-
-	ToGetSecretWinrmKerberoArrayOutput() GetSecretWinrmKerberoArrayOutput
-	ToGetSecretWinrmKerberoArrayOutputWithContext(context.Context) GetSecretWinrmKerberoArrayOutput
-}
-
-type GetSecretWinrmKerberoArray []GetSecretWinrmKerberoInput
-
-func (GetSecretWinrmKerberoArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretWinrmKerbero)(nil)).Elem()
-}
-
-func (i GetSecretWinrmKerberoArray) ToGetSecretWinrmKerberoArrayOutput() GetSecretWinrmKerberoArrayOutput {
-	return i.ToGetSecretWinrmKerberoArrayOutputWithContext(context.Background())
-}
-
-func (i GetSecretWinrmKerberoArray) ToGetSecretWinrmKerberoArrayOutputWithContext(ctx context.Context) GetSecretWinrmKerberoArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetSecretWinrmKerberoArrayOutput)
-}
-
-type GetSecretWinrmKerberoOutput struct{ *pulumi.OutputState }
-
-func (GetSecretWinrmKerberoOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetSecretWinrmKerbero)(nil)).Elem()
-}
-
-func (o GetSecretWinrmKerberoOutput) ToGetSecretWinrmKerberoOutput() GetSecretWinrmKerberoOutput {
-	return o
-}
-
-func (o GetSecretWinrmKerberoOutput) ToGetSecretWinrmKerberoOutputWithContext(ctx context.Context) GetSecretWinrmKerberoOutput {
-	return o
-}
-
-// Kerberos principal.
-func (o GetSecretWinrmKerberoOutput) Principal() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretWinrmKerbero) string { return v.Principal }).(pulumi.StringOutput)
-}
-
-// Kerberos realm.
-func (o GetSecretWinrmKerberoOutput) Realm() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretWinrmKerbero) string { return v.Realm }).(pulumi.StringOutput)
-}
-
-// Skip certificate verification.
-func (o GetSecretWinrmKerberoOutput) SkipCertCheck() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetSecretWinrmKerbero) bool { return v.SkipCertCheck }).(pulumi.BoolOutput)
-}
-
-// Method to generate TGT (Ticket Granting Ticket).
-func (o GetSecretWinrmKerberoOutput) TgtGenerationMethod() pulumi.StringOutput {
-	return o.ApplyT(func(v GetSecretWinrmKerbero) string { return v.TgtGenerationMethod }).(pulumi.StringOutput)
-}
-
-// TGT generation using key tab file.
-func (o GetSecretWinrmKerberoOutput) TgtKeyTabFilePathSpecs() GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput {
-	return o.ApplyT(func(v GetSecretWinrmKerbero) []GetSecretWinrmKerberoTgtKeyTabFilePathSpec {
-		return v.TgtKeyTabFilePathSpecs
-	}).(GetSecretWinrmKerberoTgtKeyTabFilePathSpecArrayOutput)
-}
-
-// TGT generation using password.
-func (o GetSecretWinrmKerberoOutput) TgtPasswordSpecs() GetSecretWinrmKerberoTgtPasswordSpecArrayOutput {
-	return o.ApplyT(func(v GetSecretWinrmKerbero) []GetSecretWinrmKerberoTgtPasswordSpec { return v.TgtPasswordSpecs }).(GetSecretWinrmKerberoTgtPasswordSpecArrayOutput)
-}
-
-// Use no profile.
-func (o GetSecretWinrmKerberoOutput) UseNoProfile() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetSecretWinrmKerbero) bool { return v.UseNoProfile }).(pulumi.BoolOutput)
-}
-
-// Use SSL/TLS for WinRM communication.
-func (o GetSecretWinrmKerberoOutput) UseSsl() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetSecretWinrmKerbero) bool { return v.UseSsl }).(pulumi.BoolOutput)
-}
-
-type GetSecretWinrmKerberoArrayOutput struct{ *pulumi.OutputState }
-
-func (GetSecretWinrmKerberoArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetSecretWinrmKerbero)(nil)).Elem()
-}
-
-func (o GetSecretWinrmKerberoArrayOutput) ToGetSecretWinrmKerberoArrayOutput() GetSecretWinrmKerberoArrayOutput {
-	return o
-}
-
-func (o GetSecretWinrmKerberoArrayOutput) ToGetSecretWinrmKerberoArrayOutputWithContext(ctx context.Context) GetSecretWinrmKerberoArrayOutput {
-	return o
-}
-
-func (o GetSecretWinrmKerberoArrayOutput) Index(i pulumi.IntInput) GetSecretWinrmKerberoOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecretWinrmKerbero {
-		return vs[0].([]GetSecretWinrmKerbero)[vs[1].(int)]
-	}).(GetSecretWinrmKerberoOutput)
 }
 
 func init() {
@@ -71416,6 +72357,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesConnectorServiceAccountPtrInput)(nil)).Elem(), KubernetesConnectorServiceAccountArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesConnectorUsernamePasswordInput)(nil)).Elem(), KubernetesConnectorUsernamePasswordArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KubernetesConnectorUsernamePasswordPtrInput)(nil)).Elem(), KubernetesConnectorUsernamePasswordArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoginSettingsLastUpdatedByInput)(nil)).Elem(), LoginSettingsLastUpdatedByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoginSettingsLastUpdatedByArrayInput)(nil)).Elem(), LoginSettingsLastUpdatedByArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoginSettingsPasswordExpirationPolicyInput)(nil)).Elem(), LoginSettingsPasswordExpirationPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoginSettingsPasswordExpirationPolicyPtrInput)(nil)).Elem(), LoginSettingsPasswordExpirationPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoginSettingsPasswordStrengthPolicyInput)(nil)).Elem(), LoginSettingsPasswordStrengthPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoginSettingsPasswordStrengthPolicyPtrInput)(nil)).Elem(), LoginSettingsPasswordStrengthPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoginSettingsUserLockoutPolicyInput)(nil)).Elem(), LoginSettingsUserLockoutPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoginSettingsUserLockoutPolicyPtrInput)(nil)).Elem(), LoginSettingsUserLockoutPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManualFreezeCurrentOrUpcomingWindowInput)(nil)).Elem(), ManualFreezeCurrentOrUpcomingWindowArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManualFreezeCurrentOrUpcomingWindowArrayInput)(nil)).Elem(), ManualFreezeCurrentOrUpcomingWindowArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ManualFreezeFreezeWindowInput)(nil)).Elem(), ManualFreezeFreezeWindowArgs{})
@@ -71488,6 +72437,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RepoRuleBranchPatternArrayInput)(nil)).Elem(), RepoRuleBranchPatternArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RepoRuleBranchPolicyInput)(nil)).Elem(), RepoRuleBranchPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RepoRuleBranchPolicyArrayInput)(nil)).Elem(), RepoRuleBranchPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RepoRuleBranchRepoTargetInput)(nil)).Elem(), RepoRuleBranchRepoTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RepoRuleBranchRepoTargetPtrInput)(nil)).Elem(), RepoRuleBranchRepoTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RepoRuleBranchRepoTargetExcludeInput)(nil)).Elem(), RepoRuleBranchRepoTargetExcludeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RepoRuleBranchRepoTargetExcludePtrInput)(nil)).Elem(), RepoRuleBranchRepoTargetExcludeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RepoRuleBranchRepoTargetIncludeInput)(nil)).Elem(), RepoRuleBranchRepoTargetIncludeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RepoRuleBranchRepoTargetIncludePtrInput)(nil)).Elem(), RepoRuleBranchRepoTargetIncludeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RepoSourceInput)(nil)).Elem(), RepoSourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RepoSourceArrayInput)(nil)).Elem(), RepoSourceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ResourceGroupIncludedScopeInput)(nil)).Elem(), ResourceGroupIncludedScopeArgs{})
@@ -71560,6 +72515,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SplunkConnectorUsernamePasswordPtrInput)(nil)).Elem(), SplunkConnectorUsernamePasswordArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SpotConnectorPermanentTokenInput)(nil)).Elem(), SpotConnectorPermanentTokenArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SpotConnectorPermanentTokenPtrInput)(nil)).Elem(), SpotConnectorPermanentTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SsoLdapConnectionSettingsInput)(nil)).Elem(), SsoLdapConnectionSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SsoLdapConnectionSettingsPtrInput)(nil)).Elem(), SsoLdapConnectionSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SsoLdapGroupSettingsInput)(nil)).Elem(), SsoLdapGroupSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SsoLdapGroupSettingsPtrInput)(nil)).Elem(), SsoLdapGroupSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SsoLdapUserSettingInput)(nil)).Elem(), SsoLdapUserSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SsoLdapUserSettingArrayInput)(nil)).Elem(), SsoLdapUserSettingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TasConnectorCredentialsInput)(nil)).Elem(), TasConnectorCredentialsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TasConnectorCredentialsPtrInput)(nil)).Elem(), TasConnectorCredentialsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TasConnectorCredentialsTasManualDetailsInput)(nil)).Elem(), TasConnectorCredentialsTasManualDetailsArgs{})
@@ -72056,6 +73017,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesConnectorServiceAccountArrayInput)(nil)).Elem(), GetKubernetesConnectorServiceAccountArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesConnectorUsernamePasswordInput)(nil)).Elem(), GetKubernetesConnectorUsernamePasswordArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesConnectorUsernamePasswordArrayInput)(nil)).Elem(), GetKubernetesConnectorUsernamePasswordArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoginSettingsLastUpdatedByInput)(nil)).Elem(), GetLoginSettingsLastUpdatedByArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoginSettingsLastUpdatedByArrayInput)(nil)).Elem(), GetLoginSettingsLastUpdatedByArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoginSettingsPasswordExpirationPolicyInput)(nil)).Elem(), GetLoginSettingsPasswordExpirationPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoginSettingsPasswordExpirationPolicyArrayInput)(nil)).Elem(), GetLoginSettingsPasswordExpirationPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoginSettingsPasswordStrengthPolicyInput)(nil)).Elem(), GetLoginSettingsPasswordStrengthPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoginSettingsPasswordStrengthPolicyArrayInput)(nil)).Elem(), GetLoginSettingsPasswordStrengthPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoginSettingsUserLockoutPolicyInput)(nil)).Elem(), GetLoginSettingsUserLockoutPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoginSettingsUserLockoutPolicyArrayInput)(nil)).Elem(), GetLoginSettingsUserLockoutPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetManualFreezeCurrentOrUpcomingWindowInput)(nil)).Elem(), GetManualFreezeCurrentOrUpcomingWindowArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetManualFreezeCurrentOrUpcomingWindowArrayInput)(nil)).Elem(), GetManualFreezeCurrentOrUpcomingWindowArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetManualFreezeFreezeWindowInput)(nil)).Elem(), GetManualFreezeFreezeWindowArgs{})
@@ -72107,44 +73076,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRepoRuleBranchPatternArrayInput)(nil)).Elem(), GetRepoRuleBranchPatternArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRepoRuleBranchPolicyInput)(nil)).Elem(), GetRepoRuleBranchPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRepoRuleBranchPolicyArrayInput)(nil)).Elem(), GetRepoRuleBranchPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRepoRuleBranchRepoTargetInput)(nil)).Elem(), GetRepoRuleBranchRepoTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRepoRuleBranchRepoTargetPtrInput)(nil)).Elem(), GetRepoRuleBranchRepoTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRepoRuleBranchRepoTargetExcludeInput)(nil)).Elem(), GetRepoRuleBranchRepoTargetExcludeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRepoRuleBranchRepoTargetExcludePtrInput)(nil)).Elem(), GetRepoRuleBranchRepoTargetExcludeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRepoRuleBranchRepoTargetIncludeInput)(nil)).Elem(), GetRepoRuleBranchRepoTargetIncludeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRepoRuleBranchRepoTargetIncludePtrInput)(nil)).Elem(), GetRepoRuleBranchRepoTargetIncludeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRepoSourceInput)(nil)).Elem(), GetRepoSourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRepoSourceArrayInput)(nil)).Elem(), GetRepoSourceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceGroupIncludedScopeInput)(nil)).Elem(), GetResourceGroupIncludedScopeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceGroupIncludedScopeArrayInput)(nil)).Elem(), GetResourceGroupIncludedScopeArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceGroupResourceFilterInput)(nil)).Elem(), GetResourceGroupResourceFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceGroupResourceFilterArrayInput)(nil)).Elem(), GetResourceGroupResourceFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceGroupResourceFilterResourceInput)(nil)).Elem(), GetResourceGroupResourceFilterResourceArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceGroupResourceFilterResourceArrayInput)(nil)).Elem(), GetResourceGroupResourceFilterResourceArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceGroupResourceFilterResourceAttributeFilterInput)(nil)).Elem(), GetResourceGroupResourceFilterResourceAttributeFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceGroupResourceFilterResourceAttributeFilterArrayInput)(nil)).Elem(), GetResourceGroupResourceFilterResourceAttributeFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRoleAssignmentsPrincipalInput)(nil)).Elem(), GetRoleAssignmentsPrincipalArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRoleAssignmentsPrincipalArrayInput)(nil)).Elem(), GetRoleAssignmentsPrincipalArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRoleAssignmentsRoleReferenceInput)(nil)).Elem(), GetRoleAssignmentsRoleReferenceArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetRoleAssignmentsRoleReferenceArrayInput)(nil)).Elem(), GetRoleAssignmentsRoleReferenceArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretFileAdditionalMetadataInput)(nil)).Elem(), GetSecretFileAdditionalMetadataArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretFileAdditionalMetadataArrayInput)(nil)).Elem(), GetSecretFileAdditionalMetadataArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretFileAdditionalMetadataValueInput)(nil)).Elem(), GetSecretFileAdditionalMetadataValueArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretFileAdditionalMetadataValueArrayInput)(nil)).Elem(), GetSecretFileAdditionalMetadataValueArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretSshkeyKerberoInput)(nil)).Elem(), GetSecretSshkeyKerberoArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretSshkeyKerberoArrayInput)(nil)).Elem(), GetSecretSshkeyKerberoArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretSshkeyKerberoTgtKeyTabFilePathSpecInput)(nil)).Elem(), GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayInput)(nil)).Elem(), GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretSshkeyKerberoTgtPasswordSpecInput)(nil)).Elem(), GetSecretSshkeyKerberoTgtPasswordSpecArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretSshkeyKerberoTgtPasswordSpecArrayInput)(nil)).Elem(), GetSecretSshkeyKerberoTgtPasswordSpecArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretSshkeySshInput)(nil)).Elem(), GetSecretSshkeySshArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretSshkeySshArrayInput)(nil)).Elem(), GetSecretSshkeySshArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretSshkeySshSshPasswordCredentialInput)(nil)).Elem(), GetSecretSshkeySshSshPasswordCredentialArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretSshkeySshSshPasswordCredentialArrayInput)(nil)).Elem(), GetSecretSshkeySshSshPasswordCredentialArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretSshkeySshSshkeyPathCredentialInput)(nil)).Elem(), GetSecretSshkeySshSshkeyPathCredentialArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretSshkeySshSshkeyPathCredentialArrayInput)(nil)).Elem(), GetSecretSshkeySshSshkeyPathCredentialArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretSshkeySshSshkeyReferenceCredentialInput)(nil)).Elem(), GetSecretSshkeySshSshkeyReferenceCredentialArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretSshkeySshSshkeyReferenceCredentialArrayInput)(nil)).Elem(), GetSecretSshkeySshSshkeyReferenceCredentialArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretTextAdditionalMetadataInput)(nil)).Elem(), GetSecretTextAdditionalMetadataArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretTextAdditionalMetadataArrayInput)(nil)).Elem(), GetSecretTextAdditionalMetadataArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretTextAdditionalMetadataValueInput)(nil)).Elem(), GetSecretTextAdditionalMetadataValueArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretTextAdditionalMetadataValueArrayInput)(nil)).Elem(), GetSecretTextAdditionalMetadataValueArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretWinrmKerberoInput)(nil)).Elem(), GetSecretWinrmKerberoArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretWinrmKerberoArrayInput)(nil)).Elem(), GetSecretWinrmKerberoArray{})
 	pulumi.RegisterOutputType(GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoOutput{})
 	pulumi.RegisterOutputType(GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecInfoArrayOutput{})
 	pulumi.RegisterOutputType(GitopsApplicationsetApplicationsetSpecGeneratorScmProviderTemplateSpecSourceOutput{})
@@ -72409,6 +73350,14 @@ func init() {
 	pulumi.RegisterOutputType(KubernetesConnectorServiceAccountPtrOutput{})
 	pulumi.RegisterOutputType(KubernetesConnectorUsernamePasswordOutput{})
 	pulumi.RegisterOutputType(KubernetesConnectorUsernamePasswordPtrOutput{})
+	pulumi.RegisterOutputType(LoginSettingsLastUpdatedByOutput{})
+	pulumi.RegisterOutputType(LoginSettingsLastUpdatedByArrayOutput{})
+	pulumi.RegisterOutputType(LoginSettingsPasswordExpirationPolicyOutput{})
+	pulumi.RegisterOutputType(LoginSettingsPasswordExpirationPolicyPtrOutput{})
+	pulumi.RegisterOutputType(LoginSettingsPasswordStrengthPolicyOutput{})
+	pulumi.RegisterOutputType(LoginSettingsPasswordStrengthPolicyPtrOutput{})
+	pulumi.RegisterOutputType(LoginSettingsUserLockoutPolicyOutput{})
+	pulumi.RegisterOutputType(LoginSettingsUserLockoutPolicyPtrOutput{})
 	pulumi.RegisterOutputType(ManualFreezeCurrentOrUpcomingWindowOutput{})
 	pulumi.RegisterOutputType(ManualFreezeCurrentOrUpcomingWindowArrayOutput{})
 	pulumi.RegisterOutputType(ManualFreezeFreezeWindowOutput{})
@@ -72481,6 +73430,12 @@ func init() {
 	pulumi.RegisterOutputType(RepoRuleBranchPatternArrayOutput{})
 	pulumi.RegisterOutputType(RepoRuleBranchPolicyOutput{})
 	pulumi.RegisterOutputType(RepoRuleBranchPolicyArrayOutput{})
+	pulumi.RegisterOutputType(RepoRuleBranchRepoTargetOutput{})
+	pulumi.RegisterOutputType(RepoRuleBranchRepoTargetPtrOutput{})
+	pulumi.RegisterOutputType(RepoRuleBranchRepoTargetExcludeOutput{})
+	pulumi.RegisterOutputType(RepoRuleBranchRepoTargetExcludePtrOutput{})
+	pulumi.RegisterOutputType(RepoRuleBranchRepoTargetIncludeOutput{})
+	pulumi.RegisterOutputType(RepoRuleBranchRepoTargetIncludePtrOutput{})
 	pulumi.RegisterOutputType(RepoSourceOutput{})
 	pulumi.RegisterOutputType(RepoSourceArrayOutput{})
 	pulumi.RegisterOutputType(ResourceGroupIncludedScopeOutput{})
@@ -72553,6 +73508,12 @@ func init() {
 	pulumi.RegisterOutputType(SplunkConnectorUsernamePasswordPtrOutput{})
 	pulumi.RegisterOutputType(SpotConnectorPermanentTokenOutput{})
 	pulumi.RegisterOutputType(SpotConnectorPermanentTokenPtrOutput{})
+	pulumi.RegisterOutputType(SsoLdapConnectionSettingsOutput{})
+	pulumi.RegisterOutputType(SsoLdapConnectionSettingsPtrOutput{})
+	pulumi.RegisterOutputType(SsoLdapGroupSettingsOutput{})
+	pulumi.RegisterOutputType(SsoLdapGroupSettingsPtrOutput{})
+	pulumi.RegisterOutputType(SsoLdapUserSettingOutput{})
+	pulumi.RegisterOutputType(SsoLdapUserSettingArrayOutput{})
 	pulumi.RegisterOutputType(TasConnectorCredentialsOutput{})
 	pulumi.RegisterOutputType(TasConnectorCredentialsPtrOutput{})
 	pulumi.RegisterOutputType(TasConnectorCredentialsTasManualDetailsOutput{})
@@ -73049,6 +74010,14 @@ func init() {
 	pulumi.RegisterOutputType(GetKubernetesConnectorServiceAccountArrayOutput{})
 	pulumi.RegisterOutputType(GetKubernetesConnectorUsernamePasswordOutput{})
 	pulumi.RegisterOutputType(GetKubernetesConnectorUsernamePasswordArrayOutput{})
+	pulumi.RegisterOutputType(GetLoginSettingsLastUpdatedByOutput{})
+	pulumi.RegisterOutputType(GetLoginSettingsLastUpdatedByArrayOutput{})
+	pulumi.RegisterOutputType(GetLoginSettingsPasswordExpirationPolicyOutput{})
+	pulumi.RegisterOutputType(GetLoginSettingsPasswordExpirationPolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetLoginSettingsPasswordStrengthPolicyOutput{})
+	pulumi.RegisterOutputType(GetLoginSettingsPasswordStrengthPolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetLoginSettingsUserLockoutPolicyOutput{})
+	pulumi.RegisterOutputType(GetLoginSettingsUserLockoutPolicyArrayOutput{})
 	pulumi.RegisterOutputType(GetManualFreezeCurrentOrUpcomingWindowOutput{})
 	pulumi.RegisterOutputType(GetManualFreezeCurrentOrUpcomingWindowArrayOutput{})
 	pulumi.RegisterOutputType(GetManualFreezeFreezeWindowOutput{})
@@ -73100,42 +74069,14 @@ func init() {
 	pulumi.RegisterOutputType(GetRepoRuleBranchPatternArrayOutput{})
 	pulumi.RegisterOutputType(GetRepoRuleBranchPolicyOutput{})
 	pulumi.RegisterOutputType(GetRepoRuleBranchPolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetRepoRuleBranchRepoTargetOutput{})
+	pulumi.RegisterOutputType(GetRepoRuleBranchRepoTargetPtrOutput{})
+	pulumi.RegisterOutputType(GetRepoRuleBranchRepoTargetExcludeOutput{})
+	pulumi.RegisterOutputType(GetRepoRuleBranchRepoTargetExcludePtrOutput{})
+	pulumi.RegisterOutputType(GetRepoRuleBranchRepoTargetIncludeOutput{})
+	pulumi.RegisterOutputType(GetRepoRuleBranchRepoTargetIncludePtrOutput{})
 	pulumi.RegisterOutputType(GetRepoSourceOutput{})
 	pulumi.RegisterOutputType(GetRepoSourceArrayOutput{})
 	pulumi.RegisterOutputType(GetResourceGroupIncludedScopeOutput{})
 	pulumi.RegisterOutputType(GetResourceGroupIncludedScopeArrayOutput{})
-	pulumi.RegisterOutputType(GetResourceGroupResourceFilterOutput{})
-	pulumi.RegisterOutputType(GetResourceGroupResourceFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetResourceGroupResourceFilterResourceOutput{})
-	pulumi.RegisterOutputType(GetResourceGroupResourceFilterResourceArrayOutput{})
-	pulumi.RegisterOutputType(GetResourceGroupResourceFilterResourceAttributeFilterOutput{})
-	pulumi.RegisterOutputType(GetResourceGroupResourceFilterResourceAttributeFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetRoleAssignmentsPrincipalOutput{})
-	pulumi.RegisterOutputType(GetRoleAssignmentsPrincipalArrayOutput{})
-	pulumi.RegisterOutputType(GetRoleAssignmentsRoleReferenceOutput{})
-	pulumi.RegisterOutputType(GetRoleAssignmentsRoleReferenceArrayOutput{})
-	pulumi.RegisterOutputType(GetSecretFileAdditionalMetadataOutput{})
-	pulumi.RegisterOutputType(GetSecretFileAdditionalMetadataArrayOutput{})
-	pulumi.RegisterOutputType(GetSecretFileAdditionalMetadataValueOutput{})
-	pulumi.RegisterOutputType(GetSecretFileAdditionalMetadataValueArrayOutput{})
-	pulumi.RegisterOutputType(GetSecretSshkeyKerberoOutput{})
-	pulumi.RegisterOutputType(GetSecretSshkeyKerberoArrayOutput{})
-	pulumi.RegisterOutputType(GetSecretSshkeyKerberoTgtKeyTabFilePathSpecOutput{})
-	pulumi.RegisterOutputType(GetSecretSshkeyKerberoTgtKeyTabFilePathSpecArrayOutput{})
-	pulumi.RegisterOutputType(GetSecretSshkeyKerberoTgtPasswordSpecOutput{})
-	pulumi.RegisterOutputType(GetSecretSshkeyKerberoTgtPasswordSpecArrayOutput{})
-	pulumi.RegisterOutputType(GetSecretSshkeySshOutput{})
-	pulumi.RegisterOutputType(GetSecretSshkeySshArrayOutput{})
-	pulumi.RegisterOutputType(GetSecretSshkeySshSshPasswordCredentialOutput{})
-	pulumi.RegisterOutputType(GetSecretSshkeySshSshPasswordCredentialArrayOutput{})
-	pulumi.RegisterOutputType(GetSecretSshkeySshSshkeyPathCredentialOutput{})
-	pulumi.RegisterOutputType(GetSecretSshkeySshSshkeyPathCredentialArrayOutput{})
-	pulumi.RegisterOutputType(GetSecretSshkeySshSshkeyReferenceCredentialOutput{})
-	pulumi.RegisterOutputType(GetSecretSshkeySshSshkeyReferenceCredentialArrayOutput{})
-	pulumi.RegisterOutputType(GetSecretTextAdditionalMetadataOutput{})
-	pulumi.RegisterOutputType(GetSecretTextAdditionalMetadataArrayOutput{})
-	pulumi.RegisterOutputType(GetSecretTextAdditionalMetadataValueOutput{})
-	pulumi.RegisterOutputType(GetSecretTextAdditionalMetadataValueArrayOutput{})
-	pulumi.RegisterOutputType(GetSecretWinrmKerberoOutput{})
-	pulumi.RegisterOutputType(GetSecretWinrmKerberoArrayOutput{})
 }
