@@ -385,8 +385,8 @@ github.com/harness/harness-go-sdk v0.8.49 h1:lclxPU+f4v9CjC9/xgmVzlaL0lTOSRtYA1O
 github.com/harness/harness-go-sdk v0.8.49/go.mod h1:iEAGFfIm0MOFJxN6tqMQSPZiEO/Dz1joLDHrkEU3lps=
 github.com/harness/harness-openapi-go-client v0.0.29 h1:1kxOM0t/ovyGoIqv6fTt28EbdXLos49Up9iJX0rxcWM=
 github.com/harness/harness-openapi-go-client v0.0.29/go.mod h1:u0vqYb994BJGotmEwJevF4L3BNAdU9i8ui2d22gmLPA=
-github.com/harness/terraform-provider-harness v0.48.1 h1:cYorM5U/Cu6zxN96v1tWq9cqiMzW4Cp8WZ2I1lqKhTU=
-github.com/harness/terraform-provider-harness v0.48.1/go.mod h1:xENUzuEPuxqVCLiXxQAGNsT537XOnYcuSkEjJnUoIM8=
+github.com/harness/terraform-provider-harness v0.48.2 h1:PAhrz4eLN0Bh0xsb0Ud21rSN0d06kA/+ZJdto7FhfOM=
+github.com/harness/terraform-provider-harness v0.48.2/go.mod h1:xENUzuEPuxqVCLiXxQAGNsT537XOnYcuSkEjJnUoIM8=
 github.com/hashicorp/aws-sdk-go-base/v2 v2.0.0-beta.72 h1:vTCWu1wbdYo7PEZFem/rlr01+Un+wwVmI7wiegFdRLk=
 github.com/hashicorp/aws-sdk-go-base/v2 v2.0.0-beta.72/go.mod h1:Vn+BBgKQHVQYdVQ4NZDICE1Brb+JfaONyDHr3q07oQc=
 github.com/hashicorp/errwrap v1.0.0/go.mod h1:YH+1FKiLXxHSkmPseP+kNlulaMuP3n2brvKWEqk/Jc4=
