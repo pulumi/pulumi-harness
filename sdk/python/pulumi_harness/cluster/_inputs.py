@@ -761,11 +761,11 @@ class OrchestratorConfigReplacementScheduleWindowDetailsArgs:
 
 
 class GetOrchestratorConfigBinpackingArgsDict(TypedDict):
-    disruption: NotRequired['GetOrchestratorConfigBinpackingDisruptionArgsDict']
+    disruption: NotRequired[pulumi.Input[Optional['GetOrchestratorConfigBinpackingDisruptionArgsDict']]]
     """
     Harness disruption configuration
     """
-    pod_eviction: NotRequired['GetOrchestratorConfigBinpackingPodEvictionArgsDict']
+    pod_eviction: NotRequired[pulumi.Input[Optional['GetOrchestratorConfigBinpackingPodEvictionArgsDict']]]
     """
     Harness Pod Evictor Configuration
     """
@@ -773,11 +773,11 @@ class GetOrchestratorConfigBinpackingArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrchestratorConfigBinpackingArgs:
     def __init__(__self__, *,
-                 disruption: Optional['GetOrchestratorConfigBinpackingDisruptionArgs'] = None,
-                 pod_eviction: Optional['GetOrchestratorConfigBinpackingPodEvictionArgs'] = None):
+                 disruption: pulumi.Input[Optional['GetOrchestratorConfigBinpackingDisruptionArgs']] = None,
+                 pod_eviction: pulumi.Input[Optional['GetOrchestratorConfigBinpackingPodEvictionArgs']] = None):
         """
-        :param 'GetOrchestratorConfigBinpackingDisruptionArgs' disruption: Harness disruption configuration
-        :param 'GetOrchestratorConfigBinpackingPodEvictionArgs' pod_eviction: Harness Pod Evictor Configuration
+        :param pulumi.Input['GetOrchestratorConfigBinpackingDisruptionArgs'] disruption: Harness disruption configuration
+        :param pulumi.Input['GetOrchestratorConfigBinpackingPodEvictionArgs'] pod_eviction: Harness Pod Evictor Configuration
         """
         if disruption is not None:
             pulumi.set(__self__, "disruption", disruption)
@@ -786,39 +786,39 @@ class GetOrchestratorConfigBinpackingArgs:
 
     @_builtins.property
     @pulumi.getter
-    def disruption(self) -> Optional['GetOrchestratorConfigBinpackingDisruptionArgs']:
+    def disruption(self) -> pulumi.Input[Optional['GetOrchestratorConfigBinpackingDisruptionArgs']]:
         """
         Harness disruption configuration
         """
         return pulumi.get(self, "disruption")
 
     @disruption.setter
-    def disruption(self, value: Optional['GetOrchestratorConfigBinpackingDisruptionArgs']):
+    def disruption(self, value: pulumi.Input[Optional['GetOrchestratorConfigBinpackingDisruptionArgs']]):
         pulumi.set(self, "disruption", value)
 
     @_builtins.property
     @pulumi.getter(name="podEviction")
-    def pod_eviction(self) -> Optional['GetOrchestratorConfigBinpackingPodEvictionArgs']:
+    def pod_eviction(self) -> pulumi.Input[Optional['GetOrchestratorConfigBinpackingPodEvictionArgs']]:
         """
         Harness Pod Evictor Configuration
         """
         return pulumi.get(self, "pod_eviction")
 
     @pod_eviction.setter
-    def pod_eviction(self, value: Optional['GetOrchestratorConfigBinpackingPodEvictionArgs']):
+    def pod_eviction(self, value: pulumi.Input[Optional['GetOrchestratorConfigBinpackingPodEvictionArgs']]):
         pulumi.set(self, "pod_eviction", value)
 
 
 class GetOrchestratorConfigBinpackingDisruptionArgsDict(TypedDict):
-    budgets: NotRequired[Sequence['GetOrchestratorConfigBinpackingDisruptionBudgetArgsDict']]
+    budgets: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetOrchestratorConfigBinpackingDisruptionBudgetArgsDict']]]]]
     """
     Budgets for disruption
     """
-    criteria: NotRequired[_builtins.str]
+    criteria: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Criteria for considering a nodes for disruption
     """
-    delay: NotRequired[_builtins.str]
+    delay: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Deletion delay
     """
@@ -826,13 +826,13 @@ class GetOrchestratorConfigBinpackingDisruptionArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrchestratorConfigBinpackingDisruptionArgs:
     def __init__(__self__, *,
-                 budgets: Optional[Sequence['GetOrchestratorConfigBinpackingDisruptionBudgetArgs']] = None,
-                 criteria: Optional[_builtins.str] = None,
-                 delay: Optional[_builtins.str] = None):
+                 budgets: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrchestratorConfigBinpackingDisruptionBudgetArgs']]]] = None,
+                 criteria: pulumi.Input[Optional[_builtins.str]] = None,
+                 delay: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param Sequence['GetOrchestratorConfigBinpackingDisruptionBudgetArgs'] budgets: Budgets for disruption
-        :param _builtins.str criteria: Criteria for considering a nodes for disruption
-        :param _builtins.str delay: Deletion delay
+        :param pulumi.Input[Sequence[pulumi.Input['GetOrchestratorConfigBinpackingDisruptionBudgetArgs']]] budgets: Budgets for disruption
+        :param pulumi.Input[_builtins.str] criteria: Criteria for considering a nodes for disruption
+        :param pulumi.Input[_builtins.str] delay: Deletion delay
         """
         if budgets is not None:
             pulumi.set(__self__, "budgets", budgets)
@@ -843,51 +843,51 @@ class GetOrchestratorConfigBinpackingDisruptionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def budgets(self) -> Optional[Sequence['GetOrchestratorConfigBinpackingDisruptionBudgetArgs']]:
+    def budgets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetOrchestratorConfigBinpackingDisruptionBudgetArgs']]]]:
         """
         Budgets for disruption
         """
         return pulumi.get(self, "budgets")
 
     @budgets.setter
-    def budgets(self, value: Optional[Sequence['GetOrchestratorConfigBinpackingDisruptionBudgetArgs']]):
+    def budgets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrchestratorConfigBinpackingDisruptionBudgetArgs']]]]):
         pulumi.set(self, "budgets", value)
 
     @_builtins.property
     @pulumi.getter
-    def criteria(self) -> Optional[_builtins.str]:
+    def criteria(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Criteria for considering a nodes for disruption
         """
         return pulumi.get(self, "criteria")
 
     @criteria.setter
-    def criteria(self, value: Optional[_builtins.str]):
+    def criteria(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "criteria", value)
 
     @_builtins.property
     @pulumi.getter
-    def delay(self) -> Optional[_builtins.str]:
+    def delay(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Deletion delay
         """
         return pulumi.get(self, "delay")
 
     @delay.setter
-    def delay(self, value: Optional[_builtins.str]):
+    def delay(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "delay", value)
 
 
 class GetOrchestratorConfigBinpackingDisruptionBudgetArgsDict(TypedDict):
-    nodes: _builtins.str
+    nodes: pulumi.Input[_builtins.str]
     """
     Number or percentage of Nodes to consider for disruption
     """
-    reasons: NotRequired[Sequence[_builtins.str]]
+    reasons: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Reasons for disruption
     """
-    schedule: NotRequired['GetOrchestratorConfigBinpackingDisruptionBudgetScheduleArgsDict']
+    schedule: NotRequired[pulumi.Input[Optional['GetOrchestratorConfigBinpackingDisruptionBudgetScheduleArgsDict']]]
     """
     Schedule for disruption budget
     """
@@ -895,13 +895,13 @@ class GetOrchestratorConfigBinpackingDisruptionBudgetArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrchestratorConfigBinpackingDisruptionBudgetArgs:
     def __init__(__self__, *,
-                 nodes: _builtins.str,
-                 reasons: Optional[Sequence[_builtins.str]] = None,
-                 schedule: Optional['GetOrchestratorConfigBinpackingDisruptionBudgetScheduleArgs'] = None):
+                 nodes: pulumi.Input[_builtins.str],
+                 reasons: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 schedule: pulumi.Input[Optional['GetOrchestratorConfigBinpackingDisruptionBudgetScheduleArgs']] = None):
         """
-        :param _builtins.str nodes: Number or percentage of Nodes to consider for disruption
-        :param Sequence[_builtins.str] reasons: Reasons for disruption
-        :param 'GetOrchestratorConfigBinpackingDisruptionBudgetScheduleArgs' schedule: Schedule for disruption budget
+        :param pulumi.Input[_builtins.str] nodes: Number or percentage of Nodes to consider for disruption
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] reasons: Reasons for disruption
+        :param pulumi.Input['GetOrchestratorConfigBinpackingDisruptionBudgetScheduleArgs'] schedule: Schedule for disruption budget
         """
         pulumi.set(__self__, "nodes", nodes)
         if reasons is not None:
@@ -911,47 +911,47 @@ class GetOrchestratorConfigBinpackingDisruptionBudgetArgs:
 
     @_builtins.property
     @pulumi.getter
-    def nodes(self) -> _builtins.str:
+    def nodes(self) -> pulumi.Input[_builtins.str]:
         """
         Number or percentage of Nodes to consider for disruption
         """
         return pulumi.get(self, "nodes")
 
     @nodes.setter
-    def nodes(self, value: _builtins.str):
+    def nodes(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "nodes", value)
 
     @_builtins.property
     @pulumi.getter
-    def reasons(self) -> Optional[Sequence[_builtins.str]]:
+    def reasons(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Reasons for disruption
         """
         return pulumi.get(self, "reasons")
 
     @reasons.setter
-    def reasons(self, value: Optional[Sequence[_builtins.str]]):
+    def reasons(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "reasons", value)
 
     @_builtins.property
     @pulumi.getter
-    def schedule(self) -> Optional['GetOrchestratorConfigBinpackingDisruptionBudgetScheduleArgs']:
+    def schedule(self) -> pulumi.Input[Optional['GetOrchestratorConfigBinpackingDisruptionBudgetScheduleArgs']]:
         """
         Schedule for disruption budget
         """
         return pulumi.get(self, "schedule")
 
     @schedule.setter
-    def schedule(self, value: Optional['GetOrchestratorConfigBinpackingDisruptionBudgetScheduleArgs']):
+    def schedule(self, value: pulumi.Input[Optional['GetOrchestratorConfigBinpackingDisruptionBudgetScheduleArgs']]):
         pulumi.set(self, "schedule", value)
 
 
 class GetOrchestratorConfigBinpackingDisruptionBudgetScheduleArgsDict(TypedDict):
-    duration: _builtins.str
+    duration: pulumi.Input[_builtins.str]
     """
     Duration for disruption budget
     """
-    frequency: _builtins.str
+    frequency: pulumi.Input[_builtins.str]
     """
     Frequency for disruption budget
     """
@@ -959,42 +959,42 @@ class GetOrchestratorConfigBinpackingDisruptionBudgetScheduleArgsDict(TypedDict)
 @pulumi.input_type
 class GetOrchestratorConfigBinpackingDisruptionBudgetScheduleArgs:
     def __init__(__self__, *,
-                 duration: _builtins.str,
-                 frequency: _builtins.str):
+                 duration: pulumi.Input[_builtins.str],
+                 frequency: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str duration: Duration for disruption budget
-        :param _builtins.str frequency: Frequency for disruption budget
+        :param pulumi.Input[_builtins.str] duration: Duration for disruption budget
+        :param pulumi.Input[_builtins.str] frequency: Frequency for disruption budget
         """
         pulumi.set(__self__, "duration", duration)
         pulumi.set(__self__, "frequency", frequency)
 
     @_builtins.property
     @pulumi.getter
-    def duration(self) -> _builtins.str:
+    def duration(self) -> pulumi.Input[_builtins.str]:
         """
         Duration for disruption budget
         """
         return pulumi.get(self, "duration")
 
     @duration.setter
-    def duration(self, value: _builtins.str):
+    def duration(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "duration", value)
 
     @_builtins.property
     @pulumi.getter
-    def frequency(self) -> _builtins.str:
+    def frequency(self) -> pulumi.Input[_builtins.str]:
         """
         Frequency for disruption budget
         """
         return pulumi.get(self, "frequency")
 
     @frequency.setter
-    def frequency(self, value: _builtins.str):
+    def frequency(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "frequency", value)
 
 
 class GetOrchestratorConfigBinpackingPodEvictionArgsDict(TypedDict):
-    threshold: 'GetOrchestratorConfigBinpackingPodEvictionThresholdArgsDict'
+    threshold: pulumi.Input['GetOrchestratorConfigBinpackingPodEvictionThresholdArgsDict']
     """
     Minimum Threshold for considering a node as underutilized
     """
@@ -1002,31 +1002,31 @@ class GetOrchestratorConfigBinpackingPodEvictionArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrchestratorConfigBinpackingPodEvictionArgs:
     def __init__(__self__, *,
-                 threshold: 'GetOrchestratorConfigBinpackingPodEvictionThresholdArgs'):
+                 threshold: pulumi.Input['GetOrchestratorConfigBinpackingPodEvictionThresholdArgs']):
         """
-        :param 'GetOrchestratorConfigBinpackingPodEvictionThresholdArgs' threshold: Minimum Threshold for considering a node as underutilized
+        :param pulumi.Input['GetOrchestratorConfigBinpackingPodEvictionThresholdArgs'] threshold: Minimum Threshold for considering a node as underutilized
         """
         pulumi.set(__self__, "threshold", threshold)
 
     @_builtins.property
     @pulumi.getter
-    def threshold(self) -> 'GetOrchestratorConfigBinpackingPodEvictionThresholdArgs':
+    def threshold(self) -> pulumi.Input['GetOrchestratorConfigBinpackingPodEvictionThresholdArgs']:
         """
         Minimum Threshold for considering a node as underutilized
         """
         return pulumi.get(self, "threshold")
 
     @threshold.setter
-    def threshold(self, value: 'GetOrchestratorConfigBinpackingPodEvictionThresholdArgs'):
+    def threshold(self, value: pulumi.Input['GetOrchestratorConfigBinpackingPodEvictionThresholdArgs']):
         pulumi.set(self, "threshold", value)
 
 
 class GetOrchestratorConfigBinpackingPodEvictionThresholdArgsDict(TypedDict):
-    cpu: _builtins.float
+    cpu: pulumi.Input[_builtins.float]
     """
     CPU percentage for considering a node as underutilized
     """
-    memory: _builtins.float
+    memory: pulumi.Input[_builtins.float]
     """
     Memory percentage for considering a node as underutilized
     """
@@ -1034,46 +1034,46 @@ class GetOrchestratorConfigBinpackingPodEvictionThresholdArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrchestratorConfigBinpackingPodEvictionThresholdArgs:
     def __init__(__self__, *,
-                 cpu: _builtins.float,
-                 memory: _builtins.float):
+                 cpu: pulumi.Input[_builtins.float],
+                 memory: pulumi.Input[_builtins.float]):
         """
-        :param _builtins.float cpu: CPU percentage for considering a node as underutilized
-        :param _builtins.float memory: Memory percentage for considering a node as underutilized
+        :param pulumi.Input[_builtins.float] cpu: CPU percentage for considering a node as underutilized
+        :param pulumi.Input[_builtins.float] memory: Memory percentage for considering a node as underutilized
         """
         pulumi.set(__self__, "cpu", cpu)
         pulumi.set(__self__, "memory", memory)
 
     @_builtins.property
     @pulumi.getter
-    def cpu(self) -> _builtins.float:
+    def cpu(self) -> pulumi.Input[_builtins.float]:
         """
         CPU percentage for considering a node as underutilized
         """
         return pulumi.get(self, "cpu")
 
     @cpu.setter
-    def cpu(self, value: _builtins.float):
+    def cpu(self, value: pulumi.Input[_builtins.float]):
         pulumi.set(self, "cpu", value)
 
     @_builtins.property
     @pulumi.getter
-    def memory(self) -> _builtins.float:
+    def memory(self) -> pulumi.Input[_builtins.float]:
         """
         Memory percentage for considering a node as underutilized
         """
         return pulumi.get(self, "memory")
 
     @memory.setter
-    def memory(self, value: _builtins.float):
+    def memory(self, value: pulumi.Input[_builtins.float]):
         pulumi.set(self, "memory", value)
 
 
 class GetOrchestratorConfigCommitmentIntegrationArgsDict(TypedDict):
-    enabled: _builtins.bool
+    enabled: pulumi.Input[_builtins.bool]
     """
     Flag to enable Commitment Integration
     """
-    master_account_id: _builtins.str
+    master_account_id: pulumi.Input[_builtins.str]
     """
     Master AWS account id for commitment integration
     """
@@ -1081,54 +1081,54 @@ class GetOrchestratorConfigCommitmentIntegrationArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrchestratorConfigCommitmentIntegrationArgs:
     def __init__(__self__, *,
-                 enabled: _builtins.bool,
-                 master_account_id: _builtins.str):
+                 enabled: pulumi.Input[_builtins.bool],
+                 master_account_id: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.bool enabled: Flag to enable Commitment Integration
-        :param _builtins.str master_account_id: Master AWS account id for commitment integration
+        :param pulumi.Input[_builtins.bool] enabled: Flag to enable Commitment Integration
+        :param pulumi.Input[_builtins.str] master_account_id: Master AWS account id for commitment integration
         """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "master_account_id", master_account_id)
 
     @_builtins.property
     @pulumi.getter
-    def enabled(self) -> _builtins.bool:
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
         """
         Flag to enable Commitment Integration
         """
         return pulumi.get(self, "enabled")
 
     @enabled.setter
-    def enabled(self, value: _builtins.bool):
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enabled", value)
 
     @_builtins.property
     @pulumi.getter(name="masterAccountId")
-    def master_account_id(self) -> _builtins.str:
+    def master_account_id(self) -> pulumi.Input[_builtins.str]:
         """
         Master AWS account id for commitment integration
         """
         return pulumi.get(self, "master_account_id")
 
     @master_account_id.setter
-    def master_account_id(self, value: _builtins.str):
+    def master_account_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "master_account_id", value)
 
 
 class GetOrchestratorConfigDistributionArgsDict(TypedDict):
-    ondemand_replica_percentage: _builtins.float
+    ondemand_replica_percentage: pulumi.Input[_builtins.float]
     """
     Percentage of on-demand replicas required for workloads
     """
-    base_ondemand_capacity: NotRequired[_builtins.int]
+    base_ondemand_capacity: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of minimum ondemand replicas required for workloads
     """
-    selector: NotRequired[_builtins.str]
+    selector: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Selector for choosing workloads for distribution
     """
-    strategy: NotRequired[_builtins.str]
+    strategy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Strategy for choosing spot nodes for cluster
     """
@@ -1136,15 +1136,15 @@ class GetOrchestratorConfigDistributionArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrchestratorConfigDistributionArgs:
     def __init__(__self__, *,
-                 ondemand_replica_percentage: _builtins.float,
-                 base_ondemand_capacity: Optional[_builtins.int] = None,
-                 selector: Optional[_builtins.str] = None,
-                 strategy: Optional[_builtins.str] = None):
+                 ondemand_replica_percentage: pulumi.Input[_builtins.float],
+                 base_ondemand_capacity: pulumi.Input[Optional[_builtins.int]] = None,
+                 selector: pulumi.Input[Optional[_builtins.str]] = None,
+                 strategy: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.float ondemand_replica_percentage: Percentage of on-demand replicas required for workloads
-        :param _builtins.int base_ondemand_capacity: Number of minimum ondemand replicas required for workloads
-        :param _builtins.str selector: Selector for choosing workloads for distribution
-        :param _builtins.str strategy: Strategy for choosing spot nodes for cluster
+        :param pulumi.Input[_builtins.float] ondemand_replica_percentage: Percentage of on-demand replicas required for workloads
+        :param pulumi.Input[_builtins.int] base_ondemand_capacity: Number of minimum ondemand replicas required for workloads
+        :param pulumi.Input[_builtins.str] selector: Selector for choosing workloads for distribution
+        :param pulumi.Input[_builtins.str] strategy: Strategy for choosing spot nodes for cluster
         """
         pulumi.set(__self__, "ondemand_replica_percentage", ondemand_replica_percentage)
         if base_ondemand_capacity is not None:
@@ -1156,59 +1156,59 @@ class GetOrchestratorConfigDistributionArgs:
 
     @_builtins.property
     @pulumi.getter(name="ondemandReplicaPercentage")
-    def ondemand_replica_percentage(self) -> _builtins.float:
+    def ondemand_replica_percentage(self) -> pulumi.Input[_builtins.float]:
         """
         Percentage of on-demand replicas required for workloads
         """
         return pulumi.get(self, "ondemand_replica_percentage")
 
     @ondemand_replica_percentage.setter
-    def ondemand_replica_percentage(self, value: _builtins.float):
+    def ondemand_replica_percentage(self, value: pulumi.Input[_builtins.float]):
         pulumi.set(self, "ondemand_replica_percentage", value)
 
     @_builtins.property
     @pulumi.getter(name="baseOndemandCapacity")
-    def base_ondemand_capacity(self) -> Optional[_builtins.int]:
+    def base_ondemand_capacity(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of minimum ondemand replicas required for workloads
         """
         return pulumi.get(self, "base_ondemand_capacity")
 
     @base_ondemand_capacity.setter
-    def base_ondemand_capacity(self, value: Optional[_builtins.int]):
+    def base_ondemand_capacity(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "base_ondemand_capacity", value)
 
     @_builtins.property
     @pulumi.getter
-    def selector(self) -> Optional[_builtins.str]:
+    def selector(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Selector for choosing workloads for distribution
         """
         return pulumi.get(self, "selector")
 
     @selector.setter
-    def selector(self, value: Optional[_builtins.str]):
+    def selector(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "selector", value)
 
     @_builtins.property
     @pulumi.getter
-    def strategy(self) -> Optional[_builtins.str]:
+    def strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Strategy for choosing spot nodes for cluster
         """
         return pulumi.get(self, "strategy")
 
     @strategy.setter
-    def strategy(self, value: Optional[_builtins.str]):
+    def strategy(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "strategy", value)
 
 
 class GetOrchestratorConfigNodePreferencesArgsDict(TypedDict):
-    reverse_fallback_interval: NotRequired[_builtins.str]
+    reverse_fallback_interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Reverse fallback interval
     """
-    ttl: NotRequired[_builtins.str]
+    ttl: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     TTL for nodes
     """
@@ -1216,11 +1216,11 @@ class GetOrchestratorConfigNodePreferencesArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrchestratorConfigNodePreferencesArgs:
     def __init__(__self__, *,
-                 reverse_fallback_interval: Optional[_builtins.str] = None,
-                 ttl: Optional[_builtins.str] = None):
+                 reverse_fallback_interval: pulumi.Input[Optional[_builtins.str]] = None,
+                 ttl: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str reverse_fallback_interval: Reverse fallback interval
-        :param _builtins.str ttl: TTL for nodes
+        :param pulumi.Input[_builtins.str] reverse_fallback_interval: Reverse fallback interval
+        :param pulumi.Input[_builtins.str] ttl: TTL for nodes
         """
         if reverse_fallback_interval is not None:
             pulumi.set(__self__, "reverse_fallback_interval", reverse_fallback_interval)
@@ -1229,49 +1229,49 @@ class GetOrchestratorConfigNodePreferencesArgs:
 
     @_builtins.property
     @pulumi.getter(name="reverseFallbackInterval")
-    def reverse_fallback_interval(self) -> Optional[_builtins.str]:
+    def reverse_fallback_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Reverse fallback interval
         """
         return pulumi.get(self, "reverse_fallback_interval")
 
     @reverse_fallback_interval.setter
-    def reverse_fallback_interval(self, value: Optional[_builtins.str]):
+    def reverse_fallback_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "reverse_fallback_interval", value)
 
     @_builtins.property
     @pulumi.getter
-    def ttl(self) -> Optional[_builtins.str]:
+    def ttl(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         TTL for nodes
         """
         return pulumi.get(self, "ttl")
 
     @ttl.setter
-    def ttl(self, value: Optional[_builtins.str]):
+    def ttl(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ttl", value)
 
 
 class GetOrchestratorConfigReplacementScheduleArgsDict(TypedDict):
-    applies_to: 'GetOrchestratorConfigReplacementScheduleAppliesToArgsDict'
+    applies_to: pulumi.Input['GetOrchestratorConfigReplacementScheduleAppliesToArgsDict']
     """
     Defines the scope of the replacement schedule
     """
-    window_type: _builtins.str
+    window_type: pulumi.Input[_builtins.str]
     """
     Window type for replacement schedule
     """
-    window_details: NotRequired['GetOrchestratorConfigReplacementScheduleWindowDetailsArgsDict']
+    window_details: NotRequired[pulumi.Input[Optional['GetOrchestratorConfigReplacementScheduleWindowDetailsArgsDict']]]
 
 @pulumi.input_type
 class GetOrchestratorConfigReplacementScheduleArgs:
     def __init__(__self__, *,
-                 applies_to: 'GetOrchestratorConfigReplacementScheduleAppliesToArgs',
-                 window_type: _builtins.str,
-                 window_details: Optional['GetOrchestratorConfigReplacementScheduleWindowDetailsArgs'] = None):
+                 applies_to: pulumi.Input['GetOrchestratorConfigReplacementScheduleAppliesToArgs'],
+                 window_type: pulumi.Input[_builtins.str],
+                 window_details: pulumi.Input[Optional['GetOrchestratorConfigReplacementScheduleWindowDetailsArgs']] = None):
         """
-        :param 'GetOrchestratorConfigReplacementScheduleAppliesToArgs' applies_to: Defines the scope of the replacement schedule
-        :param _builtins.str window_type: Window type for replacement schedule
+        :param pulumi.Input['GetOrchestratorConfigReplacementScheduleAppliesToArgs'] applies_to: Defines the scope of the replacement schedule
+        :param pulumi.Input[_builtins.str] window_type: Window type for replacement schedule
         """
         pulumi.set(__self__, "applies_to", applies_to)
         pulumi.set(__self__, "window_type", window_type)
@@ -1280,96 +1280,96 @@ class GetOrchestratorConfigReplacementScheduleArgs:
 
     @_builtins.property
     @pulumi.getter(name="appliesTo")
-    def applies_to(self) -> 'GetOrchestratorConfigReplacementScheduleAppliesToArgs':
+    def applies_to(self) -> pulumi.Input['GetOrchestratorConfigReplacementScheduleAppliesToArgs']:
         """
         Defines the scope of the replacement schedule
         """
         return pulumi.get(self, "applies_to")
 
     @applies_to.setter
-    def applies_to(self, value: 'GetOrchestratorConfigReplacementScheduleAppliesToArgs'):
+    def applies_to(self, value: pulumi.Input['GetOrchestratorConfigReplacementScheduleAppliesToArgs']):
         pulumi.set(self, "applies_to", value)
 
     @_builtins.property
     @pulumi.getter(name="windowType")
-    def window_type(self) -> _builtins.str:
+    def window_type(self) -> pulumi.Input[_builtins.str]:
         """
         Window type for replacement schedule
         """
         return pulumi.get(self, "window_type")
 
     @window_type.setter
-    def window_type(self, value: _builtins.str):
+    def window_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "window_type", value)
 
     @_builtins.property
     @pulumi.getter(name="windowDetails")
-    def window_details(self) -> Optional['GetOrchestratorConfigReplacementScheduleWindowDetailsArgs']:
+    def window_details(self) -> pulumi.Input[Optional['GetOrchestratorConfigReplacementScheduleWindowDetailsArgs']]:
         return pulumi.get(self, "window_details")
 
     @window_details.setter
-    def window_details(self, value: Optional['GetOrchestratorConfigReplacementScheduleWindowDetailsArgs']):
+    def window_details(self, value: pulumi.Input[Optional['GetOrchestratorConfigReplacementScheduleWindowDetailsArgs']]):
         pulumi.set(self, "window_details", value)
 
 
 class GetOrchestratorConfigReplacementScheduleAppliesToArgsDict(TypedDict):
-    consolidation: _builtins.bool
-    harness_pod_eviction: _builtins.bool
-    reverse_fallback: _builtins.bool
+    consolidation: pulumi.Input[_builtins.bool]
+    harness_pod_eviction: pulumi.Input[_builtins.bool]
+    reverse_fallback: pulumi.Input[_builtins.bool]
 
 @pulumi.input_type
 class GetOrchestratorConfigReplacementScheduleAppliesToArgs:
     def __init__(__self__, *,
-                 consolidation: _builtins.bool,
-                 harness_pod_eviction: _builtins.bool,
-                 reverse_fallback: _builtins.bool):
+                 consolidation: pulumi.Input[_builtins.bool],
+                 harness_pod_eviction: pulumi.Input[_builtins.bool],
+                 reverse_fallback: pulumi.Input[_builtins.bool]):
         pulumi.set(__self__, "consolidation", consolidation)
         pulumi.set(__self__, "harness_pod_eviction", harness_pod_eviction)
         pulumi.set(__self__, "reverse_fallback", reverse_fallback)
 
     @_builtins.property
     @pulumi.getter
-    def consolidation(self) -> _builtins.bool:
+    def consolidation(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "consolidation")
 
     @consolidation.setter
-    def consolidation(self, value: _builtins.bool):
+    def consolidation(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "consolidation", value)
 
     @_builtins.property
     @pulumi.getter(name="harnessPodEviction")
-    def harness_pod_eviction(self) -> _builtins.bool:
+    def harness_pod_eviction(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "harness_pod_eviction")
 
     @harness_pod_eviction.setter
-    def harness_pod_eviction(self, value: _builtins.bool):
+    def harness_pod_eviction(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "harness_pod_eviction", value)
 
     @_builtins.property
     @pulumi.getter(name="reverseFallback")
-    def reverse_fallback(self) -> _builtins.bool:
+    def reverse_fallback(self) -> pulumi.Input[_builtins.bool]:
         return pulumi.get(self, "reverse_fallback")
 
     @reverse_fallback.setter
-    def reverse_fallback(self, value: _builtins.bool):
+    def reverse_fallback(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "reverse_fallback", value)
 
 
 class GetOrchestratorConfigReplacementScheduleWindowDetailsArgsDict(TypedDict):
-    days: Sequence[_builtins.str]
+    days: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of days on which schedule need to be active. Valid values are SUN, MON, TUE, WED, THU, FRI and SAT.
     """
-    time_zone: _builtins.str
+    time_zone: pulumi.Input[_builtins.str]
     """
     Time zone in which the schedule needs to be executed. Example Valid values: UTC, America/New*York, Europe/London, Asia/Kolkata, Asia/Tokyo, Asia/Hong*Kong, Asia/Singapore, Australia/Melbourne and Australia/Sydney.
     """
-    all_day: NotRequired[_builtins.bool]
-    end_time: NotRequired[_builtins.str]
+    all_day: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    end_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     End time of schedule in the format HH:MM. Eg : 13:15 for 01:15pm
     """
-    start_time: NotRequired[_builtins.str]
+    start_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Start time of schedule in the format HH:MM. Eg : 13:15 for 01:15pm
     """
@@ -1377,16 +1377,16 @@ class GetOrchestratorConfigReplacementScheduleWindowDetailsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrchestratorConfigReplacementScheduleWindowDetailsArgs:
     def __init__(__self__, *,
-                 days: Sequence[_builtins.str],
-                 time_zone: _builtins.str,
-                 all_day: Optional[_builtins.bool] = None,
-                 end_time: Optional[_builtins.str] = None,
-                 start_time: Optional[_builtins.str] = None):
+                 days: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 time_zone: pulumi.Input[_builtins.str],
+                 all_day: pulumi.Input[Optional[_builtins.bool]] = None,
+                 end_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 start_time: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param Sequence[_builtins.str] days: List of days on which schedule need to be active. Valid values are SUN, MON, TUE, WED, THU, FRI and SAT.
-        :param _builtins.str time_zone: Time zone in which the schedule needs to be executed. Example Valid values: UTC, America/New*York, Europe/London, Asia/Kolkata, Asia/Tokyo, Asia/Hong*Kong, Asia/Singapore, Australia/Melbourne and Australia/Sydney.
-        :param _builtins.str end_time: End time of schedule in the format HH:MM. Eg : 13:15 for 01:15pm
-        :param _builtins.str start_time: Start time of schedule in the format HH:MM. Eg : 13:15 for 01:15pm
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] days: List of days on which schedule need to be active. Valid values are SUN, MON, TUE, WED, THU, FRI and SAT.
+        :param pulumi.Input[_builtins.str] time_zone: Time zone in which the schedule needs to be executed. Example Valid values: UTC, America/New*York, Europe/London, Asia/Kolkata, Asia/Tokyo, Asia/Hong*Kong, Asia/Singapore, Australia/Melbourne and Australia/Sydney.
+        :param pulumi.Input[_builtins.str] end_time: End time of schedule in the format HH:MM. Eg : 13:15 for 01:15pm
+        :param pulumi.Input[_builtins.str] start_time: Start time of schedule in the format HH:MM. Eg : 13:15 for 01:15pm
         """
         pulumi.set(__self__, "days", days)
         pulumi.set(__self__, "time_zone", time_zone)
@@ -1399,59 +1399,59 @@ class GetOrchestratorConfigReplacementScheduleWindowDetailsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def days(self) -> Sequence[_builtins.str]:
+    def days(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of days on which schedule need to be active. Valid values are SUN, MON, TUE, WED, THU, FRI and SAT.
         """
         return pulumi.get(self, "days")
 
     @days.setter
-    def days(self, value: Sequence[_builtins.str]):
+    def days(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "days", value)
 
     @_builtins.property
     @pulumi.getter(name="timeZone")
-    def time_zone(self) -> _builtins.str:
+    def time_zone(self) -> pulumi.Input[_builtins.str]:
         """
         Time zone in which the schedule needs to be executed. Example Valid values: UTC, America/New*York, Europe/London, Asia/Kolkata, Asia/Tokyo, Asia/Hong*Kong, Asia/Singapore, Australia/Melbourne and Australia/Sydney.
         """
         return pulumi.get(self, "time_zone")
 
     @time_zone.setter
-    def time_zone(self, value: _builtins.str):
+    def time_zone(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "time_zone", value)
 
     @_builtins.property
     @pulumi.getter(name="allDay")
-    def all_day(self) -> Optional[_builtins.bool]:
+    def all_day(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "all_day")
 
     @all_day.setter
-    def all_day(self, value: Optional[_builtins.bool]):
+    def all_day(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all_day", value)
 
     @_builtins.property
     @pulumi.getter(name="endTime")
-    def end_time(self) -> Optional[_builtins.str]:
+    def end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         End time of schedule in the format HH:MM. Eg : 13:15 for 01:15pm
         """
         return pulumi.get(self, "end_time")
 
     @end_time.setter
-    def end_time(self, value: Optional[_builtins.str]):
+    def end_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "end_time", value)
 
     @_builtins.property
     @pulumi.getter(name="startTime")
-    def start_time(self) -> Optional[_builtins.str]:
+    def start_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Start time of schedule in the format HH:MM. Eg : 13:15 for 01:15pm
         """
         return pulumi.get(self, "start_time")
 
     @start_time.setter
-    def start_time(self, value: Optional[_builtins.str]):
+    def start_time(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "start_time", value)
 
 

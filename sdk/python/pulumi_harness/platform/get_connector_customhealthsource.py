@@ -244,9 +244,9 @@ def get_connector_customhealthsource(identifier: Optional[_builtins.str] = None,
         validation_body=pulumi.get(__ret__, 'validation_body'),
         validation_path=pulumi.get(__ret__, 'validation_path'))
 def get_connector_customhealthsource_output(identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConnectorCustomhealthsourceResult]:
     """
     Datasource for looking up a Custom Health source connector.

@@ -13150,75 +13150,75 @@ class ServiceOnboardingProbeArgs:
 
 
 class GetActionTemplateContainerActionArgsDict(TypedDict):
-    image: _builtins.str
+    image: pulumi.Input[_builtins.str]
     """
     Container image to use (e.g., 'busybox:latest').
     """
-    annotations: NotRequired[Mapping[str, _builtins.str]]
+    annotations: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Annotations to apply to the container pod.
     """
-    args: NotRequired[_builtins.str]
+    args: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Arguments to pass to the container command.
     """
-    commands: NotRequired[Sequence[_builtins.str]]
+    commands: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Command to run in the container.
     """
-    envs: NotRequired[Sequence['GetActionTemplateContainerActionEnvArgsDict']]
+    envs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateContainerActionEnvArgsDict']]]]]
     """
     Environment variables for the container.
     """
-    host_ipc: NotRequired[_builtins.bool]
+    host_ipc: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Use host IPC namespace.
     """
-    host_network: NotRequired[_builtins.bool]
+    host_network: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Use host network namespace.
     """
-    host_pid: NotRequired[_builtins.bool]
+    host_pid: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Use host PID namespace.
     """
-    image_pull_policy: NotRequired[_builtins.str]
+    image_pull_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Image pull policy (Always, IfNotPresent, Never). Supports runtime inputs like <+input>.allowedValues(...).
     """
-    image_pull_secrets: NotRequired[Sequence[_builtins.str]]
+    image_pull_secrets: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of image pull secrets for private registries.
     """
-    labels: NotRequired[Mapping[str, _builtins.str]]
+    labels: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Labels to apply to the container pod.
     """
-    namespace: NotRequired[_builtins.str]
+    namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Kubernetes namespace for the container.
     """
-    node_selector: NotRequired[Mapping[str, _builtins.str]]
+    node_selector: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Node selector for pod scheduling.
     """
-    resources: NotRequired['GetActionTemplateContainerActionResourcesArgsDict']
+    resources: NotRequired[pulumi.Input[Optional['GetActionTemplateContainerActionResourcesArgsDict']]]
     """
     Resource requirements for the container.
     """
-    service_account_name: NotRequired[_builtins.str]
+    service_account_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Kubernetes service account name.
     """
-    tolerations: NotRequired[Sequence['GetActionTemplateContainerActionTolerationArgsDict']]
+    tolerations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateContainerActionTolerationArgsDict']]]]]
     """
     Tolerations for pod scheduling on tainted nodes.
     """
-    volume_mounts: NotRequired[Sequence['GetActionTemplateContainerActionVolumeMountArgsDict']]
+    volume_mounts: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateContainerActionVolumeMountArgsDict']]]]]
     """
     Volume mounts for the container.
     """
-    volumes: NotRequired[Sequence['GetActionTemplateContainerActionVolumeArgsDict']]
+    volumes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateContainerActionVolumeArgsDict']]]]]
     """
     Volumes to attach to the pod.
     """
@@ -13226,43 +13226,43 @@ class GetActionTemplateContainerActionArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionTemplateContainerActionArgs:
     def __init__(__self__, *,
-                 image: _builtins.str,
-                 annotations: Optional[Mapping[str, _builtins.str]] = None,
-                 args: Optional[_builtins.str] = None,
-                 commands: Optional[Sequence[_builtins.str]] = None,
-                 envs: Optional[Sequence['GetActionTemplateContainerActionEnvArgs']] = None,
-                 host_ipc: Optional[_builtins.bool] = None,
-                 host_network: Optional[_builtins.bool] = None,
-                 host_pid: Optional[_builtins.bool] = None,
-                 image_pull_policy: Optional[_builtins.str] = None,
-                 image_pull_secrets: Optional[Sequence[_builtins.str]] = None,
-                 labels: Optional[Mapping[str, _builtins.str]] = None,
-                 namespace: Optional[_builtins.str] = None,
-                 node_selector: Optional[Mapping[str, _builtins.str]] = None,
-                 resources: Optional['GetActionTemplateContainerActionResourcesArgs'] = None,
-                 service_account_name: Optional[_builtins.str] = None,
-                 tolerations: Optional[Sequence['GetActionTemplateContainerActionTolerationArgs']] = None,
-                 volume_mounts: Optional[Sequence['GetActionTemplateContainerActionVolumeMountArgs']] = None,
-                 volumes: Optional[Sequence['GetActionTemplateContainerActionVolumeArgs']] = None):
+                 image: pulumi.Input[_builtins.str],
+                 annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 args: pulumi.Input[Optional[_builtins.str]] = None,
+                 commands: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 envs: pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateContainerActionEnvArgs']]]] = None,
+                 host_ipc: pulumi.Input[Optional[_builtins.bool]] = None,
+                 host_network: pulumi.Input[Optional[_builtins.bool]] = None,
+                 host_pid: pulumi.Input[Optional[_builtins.bool]] = None,
+                 image_pull_policy: pulumi.Input[Optional[_builtins.str]] = None,
+                 image_pull_secrets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_selector: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 resources: pulumi.Input[Optional['GetActionTemplateContainerActionResourcesArgs']] = None,
+                 service_account_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 tolerations: pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateContainerActionTolerationArgs']]]] = None,
+                 volume_mounts: pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateContainerActionVolumeMountArgs']]]] = None,
+                 volumes: pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateContainerActionVolumeArgs']]]] = None):
         """
-        :param _builtins.str image: Container image to use (e.g., 'busybox:latest').
-        :param Mapping[str, _builtins.str] annotations: Annotations to apply to the container pod.
-        :param _builtins.str args: Arguments to pass to the container command.
-        :param Sequence[_builtins.str] commands: Command to run in the container.
-        :param Sequence['GetActionTemplateContainerActionEnvArgs'] envs: Environment variables for the container.
-        :param _builtins.bool host_ipc: Use host IPC namespace.
-        :param _builtins.bool host_network: Use host network namespace.
-        :param _builtins.bool host_pid: Use host PID namespace.
-        :param _builtins.str image_pull_policy: Image pull policy (Always, IfNotPresent, Never). Supports runtime inputs like <+input>.allowedValues(...).
-        :param Sequence[_builtins.str] image_pull_secrets: List of image pull secrets for private registries.
-        :param Mapping[str, _builtins.str] labels: Labels to apply to the container pod.
-        :param _builtins.str namespace: Kubernetes namespace for the container.
-        :param Mapping[str, _builtins.str] node_selector: Node selector for pod scheduling.
-        :param 'GetActionTemplateContainerActionResourcesArgs' resources: Resource requirements for the container.
-        :param _builtins.str service_account_name: Kubernetes service account name.
-        :param Sequence['GetActionTemplateContainerActionTolerationArgs'] tolerations: Tolerations for pod scheduling on tainted nodes.
-        :param Sequence['GetActionTemplateContainerActionVolumeMountArgs'] volume_mounts: Volume mounts for the container.
-        :param Sequence['GetActionTemplateContainerActionVolumeArgs'] volumes: Volumes to attach to the pod.
+        :param pulumi.Input[_builtins.str] image: Container image to use (e.g., 'busybox:latest').
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations to apply to the container pod.
+        :param pulumi.Input[_builtins.str] args: Arguments to pass to the container command.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] commands: Command to run in the container.
+        :param pulumi.Input[Sequence[pulumi.Input['GetActionTemplateContainerActionEnvArgs']]] envs: Environment variables for the container.
+        :param pulumi.Input[_builtins.bool] host_ipc: Use host IPC namespace.
+        :param pulumi.Input[_builtins.bool] host_network: Use host network namespace.
+        :param pulumi.Input[_builtins.bool] host_pid: Use host PID namespace.
+        :param pulumi.Input[_builtins.str] image_pull_policy: Image pull policy (Always, IfNotPresent, Never). Supports runtime inputs like <+input>.allowedValues(...).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] image_pull_secrets: List of image pull secrets for private registries.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels to apply to the container pod.
+        :param pulumi.Input[_builtins.str] namespace: Kubernetes namespace for the container.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] node_selector: Node selector for pod scheduling.
+        :param pulumi.Input['GetActionTemplateContainerActionResourcesArgs'] resources: Resource requirements for the container.
+        :param pulumi.Input[_builtins.str] service_account_name: Kubernetes service account name.
+        :param pulumi.Input[Sequence[pulumi.Input['GetActionTemplateContainerActionTolerationArgs']]] tolerations: Tolerations for pod scheduling on tainted nodes.
+        :param pulumi.Input[Sequence[pulumi.Input['GetActionTemplateContainerActionVolumeMountArgs']]] volume_mounts: Volume mounts for the container.
+        :param pulumi.Input[Sequence[pulumi.Input['GetActionTemplateContainerActionVolumeArgs']]] volumes: Volumes to attach to the pod.
         """
         pulumi.set(__self__, "image", image)
         if annotations is not None:
@@ -13302,227 +13302,227 @@ class GetActionTemplateContainerActionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def image(self) -> _builtins.str:
+    def image(self) -> pulumi.Input[_builtins.str]:
         """
         Container image to use (e.g., 'busybox:latest').
         """
         return pulumi.get(self, "image")
 
     @image.setter
-    def image(self, value: _builtins.str):
+    def image(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "image", value)
 
     @_builtins.property
     @pulumi.getter
-    def annotations(self) -> Optional[Mapping[str, _builtins.str]]:
+    def annotations(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Annotations to apply to the container pod.
         """
         return pulumi.get(self, "annotations")
 
     @annotations.setter
-    def annotations(self, value: Optional[Mapping[str, _builtins.str]]):
+    def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
 
     @_builtins.property
     @pulumi.getter
-    def args(self) -> Optional[_builtins.str]:
+    def args(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Arguments to pass to the container command.
         """
         return pulumi.get(self, "args")
 
     @args.setter
-    def args(self, value: Optional[_builtins.str]):
+    def args(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "args", value)
 
     @_builtins.property
     @pulumi.getter
-    def commands(self) -> Optional[Sequence[_builtins.str]]:
+    def commands(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Command to run in the container.
         """
         return pulumi.get(self, "commands")
 
     @commands.setter
-    def commands(self, value: Optional[Sequence[_builtins.str]]):
+    def commands(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "commands", value)
 
     @_builtins.property
     @pulumi.getter
-    def envs(self) -> Optional[Sequence['GetActionTemplateContainerActionEnvArgs']]:
+    def envs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateContainerActionEnvArgs']]]]:
         """
         Environment variables for the container.
         """
         return pulumi.get(self, "envs")
 
     @envs.setter
-    def envs(self, value: Optional[Sequence['GetActionTemplateContainerActionEnvArgs']]):
+    def envs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateContainerActionEnvArgs']]]]):
         pulumi.set(self, "envs", value)
 
     @_builtins.property
     @pulumi.getter(name="hostIpc")
-    def host_ipc(self) -> Optional[_builtins.bool]:
+    def host_ipc(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Use host IPC namespace.
         """
         return pulumi.get(self, "host_ipc")
 
     @host_ipc.setter
-    def host_ipc(self, value: Optional[_builtins.bool]):
+    def host_ipc(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "host_ipc", value)
 
     @_builtins.property
     @pulumi.getter(name="hostNetwork")
-    def host_network(self) -> Optional[_builtins.bool]:
+    def host_network(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Use host network namespace.
         """
         return pulumi.get(self, "host_network")
 
     @host_network.setter
-    def host_network(self, value: Optional[_builtins.bool]):
+    def host_network(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "host_network", value)
 
     @_builtins.property
     @pulumi.getter(name="hostPid")
-    def host_pid(self) -> Optional[_builtins.bool]:
+    def host_pid(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Use host PID namespace.
         """
         return pulumi.get(self, "host_pid")
 
     @host_pid.setter
-    def host_pid(self, value: Optional[_builtins.bool]):
+    def host_pid(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "host_pid", value)
 
     @_builtins.property
     @pulumi.getter(name="imagePullPolicy")
-    def image_pull_policy(self) -> Optional[_builtins.str]:
+    def image_pull_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Image pull policy (Always, IfNotPresent, Never). Supports runtime inputs like <+input>.allowedValues(...).
         """
         return pulumi.get(self, "image_pull_policy")
 
     @image_pull_policy.setter
-    def image_pull_policy(self, value: Optional[_builtins.str]):
+    def image_pull_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "image_pull_policy", value)
 
     @_builtins.property
     @pulumi.getter(name="imagePullSecrets")
-    def image_pull_secrets(self) -> Optional[Sequence[_builtins.str]]:
+    def image_pull_secrets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of image pull secrets for private registries.
         """
         return pulumi.get(self, "image_pull_secrets")
 
     @image_pull_secrets.setter
-    def image_pull_secrets(self, value: Optional[Sequence[_builtins.str]]):
+    def image_pull_secrets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "image_pull_secrets", value)
 
     @_builtins.property
     @pulumi.getter
-    def labels(self) -> Optional[Mapping[str, _builtins.str]]:
+    def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Labels to apply to the container pod.
         """
         return pulumi.get(self, "labels")
 
     @labels.setter
-    def labels(self, value: Optional[Mapping[str, _builtins.str]]):
+    def labels(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "labels", value)
 
     @_builtins.property
     @pulumi.getter
-    def namespace(self) -> Optional[_builtins.str]:
+    def namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Kubernetes namespace for the container.
         """
         return pulumi.get(self, "namespace")
 
     @namespace.setter
-    def namespace(self, value: Optional[_builtins.str]):
+    def namespace(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "namespace", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeSelector")
-    def node_selector(self) -> Optional[Mapping[str, _builtins.str]]:
+    def node_selector(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Node selector for pod scheduling.
         """
         return pulumi.get(self, "node_selector")
 
     @node_selector.setter
-    def node_selector(self, value: Optional[Mapping[str, _builtins.str]]):
+    def node_selector(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "node_selector", value)
 
     @_builtins.property
     @pulumi.getter
-    def resources(self) -> Optional['GetActionTemplateContainerActionResourcesArgs']:
+    def resources(self) -> pulumi.Input[Optional['GetActionTemplateContainerActionResourcesArgs']]:
         """
         Resource requirements for the container.
         """
         return pulumi.get(self, "resources")
 
     @resources.setter
-    def resources(self, value: Optional['GetActionTemplateContainerActionResourcesArgs']):
+    def resources(self, value: pulumi.Input[Optional['GetActionTemplateContainerActionResourcesArgs']]):
         pulumi.set(self, "resources", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceAccountName")
-    def service_account_name(self) -> Optional[_builtins.str]:
+    def service_account_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Kubernetes service account name.
         """
         return pulumi.get(self, "service_account_name")
 
     @service_account_name.setter
-    def service_account_name(self, value: Optional[_builtins.str]):
+    def service_account_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "service_account_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def tolerations(self) -> Optional[Sequence['GetActionTemplateContainerActionTolerationArgs']]:
+    def tolerations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateContainerActionTolerationArgs']]]]:
         """
         Tolerations for pod scheduling on tainted nodes.
         """
         return pulumi.get(self, "tolerations")
 
     @tolerations.setter
-    def tolerations(self, value: Optional[Sequence['GetActionTemplateContainerActionTolerationArgs']]):
+    def tolerations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateContainerActionTolerationArgs']]]]):
         pulumi.set(self, "tolerations", value)
 
     @_builtins.property
     @pulumi.getter(name="volumeMounts")
-    def volume_mounts(self) -> Optional[Sequence['GetActionTemplateContainerActionVolumeMountArgs']]:
+    def volume_mounts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateContainerActionVolumeMountArgs']]]]:
         """
         Volume mounts for the container.
         """
         return pulumi.get(self, "volume_mounts")
 
     @volume_mounts.setter
-    def volume_mounts(self, value: Optional[Sequence['GetActionTemplateContainerActionVolumeMountArgs']]):
+    def volume_mounts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateContainerActionVolumeMountArgs']]]]):
         pulumi.set(self, "volume_mounts", value)
 
     @_builtins.property
     @pulumi.getter
-    def volumes(self) -> Optional[Sequence['GetActionTemplateContainerActionVolumeArgs']]:
+    def volumes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateContainerActionVolumeArgs']]]]:
         """
         Volumes to attach to the pod.
         """
         return pulumi.get(self, "volumes")
 
     @volumes.setter
-    def volumes(self, value: Optional[Sequence['GetActionTemplateContainerActionVolumeArgs']]):
+    def volumes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateContainerActionVolumeArgs']]]]):
         pulumi.set(self, "volumes", value)
 
 
 class GetActionTemplateContainerActionEnvArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Environment variable name.
     """
-    value: NotRequired[_builtins.str]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Environment variable value.
     """
@@ -13530,11 +13530,11 @@ class GetActionTemplateContainerActionEnvArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionTemplateContainerActionEnvArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 value: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: Environment variable name.
-        :param _builtins.str value: Environment variable value.
+        :param pulumi.Input[_builtins.str] name: Environment variable name.
+        :param pulumi.Input[_builtins.str] value: Environment variable value.
         """
         pulumi.set(__self__, "name", name)
         if value is not None:
@@ -13542,35 +13542,35 @@ class GetActionTemplateContainerActionEnvArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Environment variable name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Environment variable value.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: Optional[_builtins.str]):
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
 
 
 class GetActionTemplateContainerActionResourcesArgsDict(TypedDict):
-    limits: NotRequired[Mapping[str, _builtins.str]]
+    limits: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Resource limits.
     """
-    requests: NotRequired[Mapping[str, _builtins.str]]
+    requests: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Resource requests.
     """
@@ -13578,11 +13578,11 @@ class GetActionTemplateContainerActionResourcesArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionTemplateContainerActionResourcesArgs:
     def __init__(__self__, *,
-                 limits: Optional[Mapping[str, _builtins.str]] = None,
-                 requests: Optional[Mapping[str, _builtins.str]] = None):
+                 limits: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 requests: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
-        :param Mapping[str, _builtins.str] limits: Resource limits.
-        :param Mapping[str, _builtins.str] requests: Resource requests.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] limits: Resource limits.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] requests: Resource requests.
         """
         if limits is not None:
             pulumi.set(__self__, "limits", limits)
@@ -13591,47 +13591,47 @@ class GetActionTemplateContainerActionResourcesArgs:
 
     @_builtins.property
     @pulumi.getter
-    def limits(self) -> Optional[Mapping[str, _builtins.str]]:
+    def limits(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Resource limits.
         """
         return pulumi.get(self, "limits")
 
     @limits.setter
-    def limits(self, value: Optional[Mapping[str, _builtins.str]]):
+    def limits(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "limits", value)
 
     @_builtins.property
     @pulumi.getter
-    def requests(self) -> Optional[Mapping[str, _builtins.str]]:
+    def requests(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Resource requests.
         """
         return pulumi.get(self, "requests")
 
     @requests.setter
-    def requests(self, value: Optional[Mapping[str, _builtins.str]]):
+    def requests(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "requests", value)
 
 
 class GetActionTemplateContainerActionTolerationArgsDict(TypedDict):
-    effect: NotRequired[_builtins.str]
+    effect: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Taint effect (NoSchedule, PreferNoSchedule, NoExecute).
     """
-    key: NotRequired[_builtins.str]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Taint key to tolerate.
     """
-    operator: NotRequired[_builtins.str]
+    operator: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Operator (Exists, Equal).
     """
-    toleration_seconds: NotRequired[_builtins.int]
+    toleration_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Toleration seconds for NoExecute effect.
     """
-    value: NotRequired[_builtins.str]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Taint value to tolerate.
     """
@@ -13639,17 +13639,17 @@ class GetActionTemplateContainerActionTolerationArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionTemplateContainerActionTolerationArgs:
     def __init__(__self__, *,
-                 effect: Optional[_builtins.str] = None,
-                 key: Optional[_builtins.str] = None,
-                 operator: Optional[_builtins.str] = None,
-                 toleration_seconds: Optional[_builtins.int] = None,
-                 value: Optional[_builtins.str] = None):
+                 effect: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 operator: pulumi.Input[Optional[_builtins.str]] = None,
+                 toleration_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str effect: Taint effect (NoSchedule, PreferNoSchedule, NoExecute).
-        :param _builtins.str key: Taint key to tolerate.
-        :param _builtins.str operator: Operator (Exists, Equal).
-        :param _builtins.int toleration_seconds: Toleration seconds for NoExecute effect.
-        :param _builtins.str value: Taint value to tolerate.
+        :param pulumi.Input[_builtins.str] effect: Taint effect (NoSchedule, PreferNoSchedule, NoExecute).
+        :param pulumi.Input[_builtins.str] key: Taint key to tolerate.
+        :param pulumi.Input[_builtins.str] operator: Operator (Exists, Equal).
+        :param pulumi.Input[_builtins.int] toleration_seconds: Toleration seconds for NoExecute effect.
+        :param pulumi.Input[_builtins.str] value: Taint value to tolerate.
         """
         if effect is not None:
             pulumi.set(__self__, "effect", effect)
@@ -13664,87 +13664,87 @@ class GetActionTemplateContainerActionTolerationArgs:
 
     @_builtins.property
     @pulumi.getter
-    def effect(self) -> Optional[_builtins.str]:
+    def effect(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Taint effect (NoSchedule, PreferNoSchedule, NoExecute).
         """
         return pulumi.get(self, "effect")
 
     @effect.setter
-    def effect(self, value: Optional[_builtins.str]):
+    def effect(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "effect", value)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Taint key to tolerate.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: Optional[_builtins.str]):
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def operator(self) -> Optional[_builtins.str]:
+    def operator(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Operator (Exists, Equal).
         """
         return pulumi.get(self, "operator")
 
     @operator.setter
-    def operator(self, value: Optional[_builtins.str]):
+    def operator(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "operator", value)
 
     @_builtins.property
     @pulumi.getter(name="tolerationSeconds")
-    def toleration_seconds(self) -> Optional[_builtins.int]:
+    def toleration_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Toleration seconds for NoExecute effect.
         """
         return pulumi.get(self, "toleration_seconds")
 
     @toleration_seconds.setter
-    def toleration_seconds(self, value: Optional[_builtins.int]):
+    def toleration_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "toleration_seconds", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Taint value to tolerate.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: Optional[_builtins.str]):
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
 
 
 class GetActionTemplateContainerActionVolumeArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Volume name.
     """
-    config_map: NotRequired['GetActionTemplateContainerActionVolumeConfigMapArgsDict']
+    config_map: NotRequired[pulumi.Input[Optional['GetActionTemplateContainerActionVolumeConfigMapArgsDict']]]
     """
     ConfigMap volume configuration.
     """
-    empty_dir: NotRequired['GetActionTemplateContainerActionVolumeEmptyDirArgsDict']
+    empty_dir: NotRequired[pulumi.Input[Optional['GetActionTemplateContainerActionVolumeEmptyDirArgsDict']]]
     """
     EmptyDir volume configuration.
     """
-    host_path: NotRequired['GetActionTemplateContainerActionVolumeHostPathArgsDict']
+    host_path: NotRequired[pulumi.Input[Optional['GetActionTemplateContainerActionVolumeHostPathArgsDict']]]
     """
     HostPath volume configuration.
     """
-    persistent_volume_claim: NotRequired['GetActionTemplateContainerActionVolumePersistentVolumeClaimArgsDict']
+    persistent_volume_claim: NotRequired[pulumi.Input[Optional['GetActionTemplateContainerActionVolumePersistentVolumeClaimArgsDict']]]
     """
     PersistentVolumeClaim configuration.
     """
-    secret: NotRequired['GetActionTemplateContainerActionVolumeSecretArgsDict']
+    secret: NotRequired[pulumi.Input[Optional['GetActionTemplateContainerActionVolumeSecretArgsDict']]]
     """
     Secret volume configuration.
     """
@@ -13752,19 +13752,19 @@ class GetActionTemplateContainerActionVolumeArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionTemplateContainerActionVolumeArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 config_map: Optional['GetActionTemplateContainerActionVolumeConfigMapArgs'] = None,
-                 empty_dir: Optional['GetActionTemplateContainerActionVolumeEmptyDirArgs'] = None,
-                 host_path: Optional['GetActionTemplateContainerActionVolumeHostPathArgs'] = None,
-                 persistent_volume_claim: Optional['GetActionTemplateContainerActionVolumePersistentVolumeClaimArgs'] = None,
-                 secret: Optional['GetActionTemplateContainerActionVolumeSecretArgs'] = None):
+                 name: pulumi.Input[_builtins.str],
+                 config_map: pulumi.Input[Optional['GetActionTemplateContainerActionVolumeConfigMapArgs']] = None,
+                 empty_dir: pulumi.Input[Optional['GetActionTemplateContainerActionVolumeEmptyDirArgs']] = None,
+                 host_path: pulumi.Input[Optional['GetActionTemplateContainerActionVolumeHostPathArgs']] = None,
+                 persistent_volume_claim: pulumi.Input[Optional['GetActionTemplateContainerActionVolumePersistentVolumeClaimArgs']] = None,
+                 secret: pulumi.Input[Optional['GetActionTemplateContainerActionVolumeSecretArgs']] = None):
         """
-        :param _builtins.str name: Volume name.
-        :param 'GetActionTemplateContainerActionVolumeConfigMapArgs' config_map: ConfigMap volume configuration.
-        :param 'GetActionTemplateContainerActionVolumeEmptyDirArgs' empty_dir: EmptyDir volume configuration.
-        :param 'GetActionTemplateContainerActionVolumeHostPathArgs' host_path: HostPath volume configuration.
-        :param 'GetActionTemplateContainerActionVolumePersistentVolumeClaimArgs' persistent_volume_claim: PersistentVolumeClaim configuration.
-        :param 'GetActionTemplateContainerActionVolumeSecretArgs' secret: Secret volume configuration.
+        :param pulumi.Input[_builtins.str] name: Volume name.
+        :param pulumi.Input['GetActionTemplateContainerActionVolumeConfigMapArgs'] config_map: ConfigMap volume configuration.
+        :param pulumi.Input['GetActionTemplateContainerActionVolumeEmptyDirArgs'] empty_dir: EmptyDir volume configuration.
+        :param pulumi.Input['GetActionTemplateContainerActionVolumeHostPathArgs'] host_path: HostPath volume configuration.
+        :param pulumi.Input['GetActionTemplateContainerActionVolumePersistentVolumeClaimArgs'] persistent_volume_claim: PersistentVolumeClaim configuration.
+        :param pulumi.Input['GetActionTemplateContainerActionVolumeSecretArgs'] secret: Secret volume configuration.
         """
         pulumi.set(__self__, "name", name)
         if config_map is not None:
@@ -13780,83 +13780,83 @@ class GetActionTemplateContainerActionVolumeArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Volume name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="configMap")
-    def config_map(self) -> Optional['GetActionTemplateContainerActionVolumeConfigMapArgs']:
+    def config_map(self) -> pulumi.Input[Optional['GetActionTemplateContainerActionVolumeConfigMapArgs']]:
         """
         ConfigMap volume configuration.
         """
         return pulumi.get(self, "config_map")
 
     @config_map.setter
-    def config_map(self, value: Optional['GetActionTemplateContainerActionVolumeConfigMapArgs']):
+    def config_map(self, value: pulumi.Input[Optional['GetActionTemplateContainerActionVolumeConfigMapArgs']]):
         pulumi.set(self, "config_map", value)
 
     @_builtins.property
     @pulumi.getter(name="emptyDir")
-    def empty_dir(self) -> Optional['GetActionTemplateContainerActionVolumeEmptyDirArgs']:
+    def empty_dir(self) -> pulumi.Input[Optional['GetActionTemplateContainerActionVolumeEmptyDirArgs']]:
         """
         EmptyDir volume configuration.
         """
         return pulumi.get(self, "empty_dir")
 
     @empty_dir.setter
-    def empty_dir(self, value: Optional['GetActionTemplateContainerActionVolumeEmptyDirArgs']):
+    def empty_dir(self, value: pulumi.Input[Optional['GetActionTemplateContainerActionVolumeEmptyDirArgs']]):
         pulumi.set(self, "empty_dir", value)
 
     @_builtins.property
     @pulumi.getter(name="hostPath")
-    def host_path(self) -> Optional['GetActionTemplateContainerActionVolumeHostPathArgs']:
+    def host_path(self) -> pulumi.Input[Optional['GetActionTemplateContainerActionVolumeHostPathArgs']]:
         """
         HostPath volume configuration.
         """
         return pulumi.get(self, "host_path")
 
     @host_path.setter
-    def host_path(self, value: Optional['GetActionTemplateContainerActionVolumeHostPathArgs']):
+    def host_path(self, value: pulumi.Input[Optional['GetActionTemplateContainerActionVolumeHostPathArgs']]):
         pulumi.set(self, "host_path", value)
 
     @_builtins.property
     @pulumi.getter(name="persistentVolumeClaim")
-    def persistent_volume_claim(self) -> Optional['GetActionTemplateContainerActionVolumePersistentVolumeClaimArgs']:
+    def persistent_volume_claim(self) -> pulumi.Input[Optional['GetActionTemplateContainerActionVolumePersistentVolumeClaimArgs']]:
         """
         PersistentVolumeClaim configuration.
         """
         return pulumi.get(self, "persistent_volume_claim")
 
     @persistent_volume_claim.setter
-    def persistent_volume_claim(self, value: Optional['GetActionTemplateContainerActionVolumePersistentVolumeClaimArgs']):
+    def persistent_volume_claim(self, value: pulumi.Input[Optional['GetActionTemplateContainerActionVolumePersistentVolumeClaimArgs']]):
         pulumi.set(self, "persistent_volume_claim", value)
 
     @_builtins.property
     @pulumi.getter
-    def secret(self) -> Optional['GetActionTemplateContainerActionVolumeSecretArgs']:
+    def secret(self) -> pulumi.Input[Optional['GetActionTemplateContainerActionVolumeSecretArgs']]:
         """
         Secret volume configuration.
         """
         return pulumi.get(self, "secret")
 
     @secret.setter
-    def secret(self, value: Optional['GetActionTemplateContainerActionVolumeSecretArgs']):
+    def secret(self, value: pulumi.Input[Optional['GetActionTemplateContainerActionVolumeSecretArgs']]):
         pulumi.set(self, "secret", value)
 
 
 class GetActionTemplateContainerActionVolumeConfigMapArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     ConfigMap name.
     """
-    optional: NotRequired[_builtins.bool]
+    optional: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether the ConfigMap is optional.
     """
@@ -13864,11 +13864,11 @@ class GetActionTemplateContainerActionVolumeConfigMapArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionTemplateContainerActionVolumeConfigMapArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 optional: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 optional: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: ConfigMap name.
-        :param _builtins.bool optional: Whether the ConfigMap is optional.
+        :param pulumi.Input[_builtins.str] name: ConfigMap name.
+        :param pulumi.Input[_builtins.bool] optional: Whether the ConfigMap is optional.
         """
         pulumi.set(__self__, "name", name)
         if optional is not None:
@@ -13876,35 +13876,35 @@ class GetActionTemplateContainerActionVolumeConfigMapArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         ConfigMap name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def optional(self) -> Optional[_builtins.bool]:
+    def optional(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the ConfigMap is optional.
         """
         return pulumi.get(self, "optional")
 
     @optional.setter
-    def optional(self, value: Optional[_builtins.bool]):
+    def optional(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "optional", value)
 
 
 class GetActionTemplateContainerActionVolumeEmptyDirArgsDict(TypedDict):
-    medium: NotRequired[_builtins.str]
+    medium: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Storage medium (empty string for default, Memory for tmpfs).
     """
-    size_limit: NotRequired[_builtins.str]
+    size_limit: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Size limit (e.g., '1Gi').
     """
@@ -13912,11 +13912,11 @@ class GetActionTemplateContainerActionVolumeEmptyDirArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionTemplateContainerActionVolumeEmptyDirArgs:
     def __init__(__self__, *,
-                 medium: Optional[_builtins.str] = None,
-                 size_limit: Optional[_builtins.str] = None):
+                 medium: pulumi.Input[Optional[_builtins.str]] = None,
+                 size_limit: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str medium: Storage medium (empty string for default, Memory for tmpfs).
-        :param _builtins.str size_limit: Size limit (e.g., '1Gi').
+        :param pulumi.Input[_builtins.str] medium: Storage medium (empty string for default, Memory for tmpfs).
+        :param pulumi.Input[_builtins.str] size_limit: Size limit (e.g., '1Gi').
         """
         if medium is not None:
             pulumi.set(__self__, "medium", medium)
@@ -13925,35 +13925,35 @@ class GetActionTemplateContainerActionVolumeEmptyDirArgs:
 
     @_builtins.property
     @pulumi.getter
-    def medium(self) -> Optional[_builtins.str]:
+    def medium(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Storage medium (empty string for default, Memory for tmpfs).
         """
         return pulumi.get(self, "medium")
 
     @medium.setter
-    def medium(self, value: Optional[_builtins.str]):
+    def medium(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "medium", value)
 
     @_builtins.property
     @pulumi.getter(name="sizeLimit")
-    def size_limit(self) -> Optional[_builtins.str]:
+    def size_limit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Size limit (e.g., '1Gi').
         """
         return pulumi.get(self, "size_limit")
 
     @size_limit.setter
-    def size_limit(self, value: Optional[_builtins.str]):
+    def size_limit(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "size_limit", value)
 
 
 class GetActionTemplateContainerActionVolumeHostPathArgsDict(TypedDict):
-    path: _builtins.str
+    path: pulumi.Input[_builtins.str]
     """
     Host path.
     """
-    type: NotRequired[_builtins.str]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Host path type (Directory, File, etc.).
     """
@@ -13961,11 +13961,11 @@ class GetActionTemplateContainerActionVolumeHostPathArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionTemplateContainerActionVolumeHostPathArgs:
     def __init__(__self__, *,
-                 path: _builtins.str,
-                 type: Optional[_builtins.str] = None):
+                 path: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str path: Host path.
-        :param _builtins.str type: Host path type (Directory, File, etc.).
+        :param pulumi.Input[_builtins.str] path: Host path.
+        :param pulumi.Input[_builtins.str] type: Host path type (Directory, File, etc.).
         """
         pulumi.set(__self__, "path", path)
         if type is not None:
@@ -13973,43 +13973,43 @@ class GetActionTemplateContainerActionVolumeHostPathArgs:
 
     @_builtins.property
     @pulumi.getter
-    def path(self) -> _builtins.str:
+    def path(self) -> pulumi.Input[_builtins.str]:
         """
         Host path.
         """
         return pulumi.get(self, "path")
 
     @path.setter
-    def path(self, value: _builtins.str):
+    def path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "path", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Host path type (Directory, File, etc.).
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[_builtins.str]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
 
 class GetActionTemplateContainerActionVolumeMountArgsDict(TypedDict):
-    mount_path: _builtins.str
+    mount_path: pulumi.Input[_builtins.str]
     """
     Path to mount the volume in the container.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Volume name to mount.
     """
-    read_only: NotRequired[_builtins.bool]
+    read_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Mount as read-only.
     """
-    sub_path: NotRequired[_builtins.str]
+    sub_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Sub-path within the volume.
     """
@@ -14017,15 +14017,15 @@ class GetActionTemplateContainerActionVolumeMountArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionTemplateContainerActionVolumeMountArgs:
     def __init__(__self__, *,
-                 mount_path: _builtins.str,
-                 name: _builtins.str,
-                 read_only: Optional[_builtins.bool] = None,
-                 sub_path: Optional[_builtins.str] = None):
+                 mount_path: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 read_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 sub_path: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str mount_path: Path to mount the volume in the container.
-        :param _builtins.str name: Volume name to mount.
-        :param _builtins.bool read_only: Mount as read-only.
-        :param _builtins.str sub_path: Sub-path within the volume.
+        :param pulumi.Input[_builtins.str] mount_path: Path to mount the volume in the container.
+        :param pulumi.Input[_builtins.str] name: Volume name to mount.
+        :param pulumi.Input[_builtins.bool] read_only: Mount as read-only.
+        :param pulumi.Input[_builtins.str] sub_path: Sub-path within the volume.
         """
         pulumi.set(__self__, "mount_path", mount_path)
         pulumi.set(__self__, "name", name)
@@ -14036,59 +14036,59 @@ class GetActionTemplateContainerActionVolumeMountArgs:
 
     @_builtins.property
     @pulumi.getter(name="mountPath")
-    def mount_path(self) -> _builtins.str:
+    def mount_path(self) -> pulumi.Input[_builtins.str]:
         """
         Path to mount the volume in the container.
         """
         return pulumi.get(self, "mount_path")
 
     @mount_path.setter
-    def mount_path(self, value: _builtins.str):
+    def mount_path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "mount_path", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Volume name to mount.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="readOnly")
-    def read_only(self) -> Optional[_builtins.bool]:
+    def read_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Mount as read-only.
         """
         return pulumi.get(self, "read_only")
 
     @read_only.setter
-    def read_only(self, value: Optional[_builtins.bool]):
+    def read_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "read_only", value)
 
     @_builtins.property
     @pulumi.getter(name="subPath")
-    def sub_path(self) -> Optional[_builtins.str]:
+    def sub_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Sub-path within the volume.
         """
         return pulumi.get(self, "sub_path")
 
     @sub_path.setter
-    def sub_path(self, value: Optional[_builtins.str]):
+    def sub_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sub_path", value)
 
 
 class GetActionTemplateContainerActionVolumePersistentVolumeClaimArgsDict(TypedDict):
-    claim_name: _builtins.str
+    claim_name: pulumi.Input[_builtins.str]
     """
     PVC name.
     """
-    read_only: NotRequired[_builtins.bool]
+    read_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Mount as read-only.
     """
@@ -14096,11 +14096,11 @@ class GetActionTemplateContainerActionVolumePersistentVolumeClaimArgsDict(TypedD
 @pulumi.input_type
 class GetActionTemplateContainerActionVolumePersistentVolumeClaimArgs:
     def __init__(__self__, *,
-                 claim_name: _builtins.str,
-                 read_only: Optional[_builtins.bool] = None):
+                 claim_name: pulumi.Input[_builtins.str],
+                 read_only: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str claim_name: PVC name.
-        :param _builtins.bool read_only: Mount as read-only.
+        :param pulumi.Input[_builtins.str] claim_name: PVC name.
+        :param pulumi.Input[_builtins.bool] read_only: Mount as read-only.
         """
         pulumi.set(__self__, "claim_name", claim_name)
         if read_only is not None:
@@ -14108,35 +14108,35 @@ class GetActionTemplateContainerActionVolumePersistentVolumeClaimArgs:
 
     @_builtins.property
     @pulumi.getter(name="claimName")
-    def claim_name(self) -> _builtins.str:
+    def claim_name(self) -> pulumi.Input[_builtins.str]:
         """
         PVC name.
         """
         return pulumi.get(self, "claim_name")
 
     @claim_name.setter
-    def claim_name(self, value: _builtins.str):
+    def claim_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "claim_name", value)
 
     @_builtins.property
     @pulumi.getter(name="readOnly")
-    def read_only(self) -> Optional[_builtins.bool]:
+    def read_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Mount as read-only.
         """
         return pulumi.get(self, "read_only")
 
     @read_only.setter
-    def read_only(self, value: Optional[_builtins.bool]):
+    def read_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "read_only", value)
 
 
 class GetActionTemplateContainerActionVolumeSecretArgsDict(TypedDict):
-    secret_name: _builtins.str
+    secret_name: pulumi.Input[_builtins.str]
     """
     Secret name.
     """
-    optional: NotRequired[_builtins.bool]
+    optional: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether the Secret is optional.
     """
@@ -14144,11 +14144,11 @@ class GetActionTemplateContainerActionVolumeSecretArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionTemplateContainerActionVolumeSecretArgs:
     def __init__(__self__, *,
-                 secret_name: _builtins.str,
-                 optional: Optional[_builtins.bool] = None):
+                 secret_name: pulumi.Input[_builtins.str],
+                 optional: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str secret_name: Secret name.
-        :param _builtins.bool optional: Whether the Secret is optional.
+        :param pulumi.Input[_builtins.str] secret_name: Secret name.
+        :param pulumi.Input[_builtins.bool] optional: Whether the Secret is optional.
         """
         pulumi.set(__self__, "secret_name", secret_name)
         if optional is not None:
@@ -14156,39 +14156,39 @@ class GetActionTemplateContainerActionVolumeSecretArgs:
 
     @_builtins.property
     @pulumi.getter(name="secretName")
-    def secret_name(self) -> _builtins.str:
+    def secret_name(self) -> pulumi.Input[_builtins.str]:
         """
         Secret name.
         """
         return pulumi.get(self, "secret_name")
 
     @secret_name.setter
-    def secret_name(self, value: _builtins.str):
+    def secret_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def optional(self) -> Optional[_builtins.bool]:
+    def optional(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the Secret is optional.
         """
         return pulumi.get(self, "optional")
 
     @optional.setter
-    def optional(self, value: Optional[_builtins.bool]):
+    def optional(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "optional", value)
 
 
 class GetActionTemplateCustomScriptActionArgsDict(TypedDict):
-    command: _builtins.str
+    command: pulumi.Input[_builtins.str]
     """
     Command to execute (e.g., 'bash', 'python', 'sh').
     """
-    args: NotRequired[Sequence[_builtins.str]]
+    args: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Arguments to pass to the command.
     """
-    envs: NotRequired[Sequence['GetActionTemplateCustomScriptActionEnvArgsDict']]
+    envs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateCustomScriptActionEnvArgsDict']]]]]
     """
     Environment variables for the script.
     """
@@ -14196,13 +14196,13 @@ class GetActionTemplateCustomScriptActionArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionTemplateCustomScriptActionArgs:
     def __init__(__self__, *,
-                 command: _builtins.str,
-                 args: Optional[Sequence[_builtins.str]] = None,
-                 envs: Optional[Sequence['GetActionTemplateCustomScriptActionEnvArgs']] = None):
+                 command: pulumi.Input[_builtins.str],
+                 args: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 envs: pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateCustomScriptActionEnvArgs']]]] = None):
         """
-        :param _builtins.str command: Command to execute (e.g., 'bash', 'python', 'sh').
-        :param Sequence[_builtins.str] args: Arguments to pass to the command.
-        :param Sequence['GetActionTemplateCustomScriptActionEnvArgs'] envs: Environment variables for the script.
+        :param pulumi.Input[_builtins.str] command: Command to execute (e.g., 'bash', 'python', 'sh').
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] args: Arguments to pass to the command.
+        :param pulumi.Input[Sequence[pulumi.Input['GetActionTemplateCustomScriptActionEnvArgs']]] envs: Environment variables for the script.
         """
         pulumi.set(__self__, "command", command)
         if args is not None:
@@ -14212,47 +14212,47 @@ class GetActionTemplateCustomScriptActionArgs:
 
     @_builtins.property
     @pulumi.getter
-    def command(self) -> _builtins.str:
+    def command(self) -> pulumi.Input[_builtins.str]:
         """
         Command to execute (e.g., 'bash', 'python', 'sh').
         """
         return pulumi.get(self, "command")
 
     @command.setter
-    def command(self, value: _builtins.str):
+    def command(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "command", value)
 
     @_builtins.property
     @pulumi.getter
-    def args(self) -> Optional[Sequence[_builtins.str]]:
+    def args(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Arguments to pass to the command.
         """
         return pulumi.get(self, "args")
 
     @args.setter
-    def args(self, value: Optional[Sequence[_builtins.str]]):
+    def args(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "args", value)
 
     @_builtins.property
     @pulumi.getter
-    def envs(self) -> Optional[Sequence['GetActionTemplateCustomScriptActionEnvArgs']]:
+    def envs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateCustomScriptActionEnvArgs']]]]:
         """
         Environment variables for the script.
         """
         return pulumi.get(self, "envs")
 
     @envs.setter
-    def envs(self, value: Optional[Sequence['GetActionTemplateCustomScriptActionEnvArgs']]):
+    def envs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetActionTemplateCustomScriptActionEnvArgs']]]]):
         pulumi.set(self, "envs", value)
 
 
 class GetActionTemplateCustomScriptActionEnvArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Environment variable name.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Environment variable value.
     """
@@ -14260,42 +14260,42 @@ class GetActionTemplateCustomScriptActionEnvArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionTemplateCustomScriptActionEnvArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 value: _builtins.str):
+                 name: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str name: Environment variable name.
-        :param _builtins.str value: Environment variable value.
+        :param pulumi.Input[_builtins.str] name: Environment variable name.
+        :param pulumi.Input[_builtins.str] value: Environment variable value.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Environment variable name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Environment variable value.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetActionTemplateDelayActionArgsDict(TypedDict):
-    duration: _builtins.str
+    duration: pulumi.Input[_builtins.str]
     """
     Duration of the delay (e.g., '30s', '5m', '1h').
     """
@@ -14303,47 +14303,47 @@ class GetActionTemplateDelayActionArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionTemplateDelayActionArgs:
     def __init__(__self__, *,
-                 duration: _builtins.str):
+                 duration: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str duration: Duration of the delay (e.g., '30s', '5m', '1h').
+        :param pulumi.Input[_builtins.str] duration: Duration of the delay (e.g., '30s', '5m', '1h').
         """
         pulumi.set(__self__, "duration", duration)
 
     @_builtins.property
     @pulumi.getter
-    def duration(self) -> _builtins.str:
+    def duration(self) -> pulumi.Input[_builtins.str]:
         """
         Duration of the delay (e.g., '30s', '5m', '1h').
         """
         return pulumi.get(self, "duration")
 
     @duration.setter
-    def duration(self, value: _builtins.str):
+    def duration(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "duration", value)
 
 
 class GetActionTemplateRunPropertiesArgsDict(TypedDict):
-    initial_delay: NotRequired[_builtins.str]
+    initial_delay: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Initial delay before action execution (e.g., '5s', '1m').
     """
-    interval: NotRequired[_builtins.str]
+    interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Interval between retries (e.g., '10s', '30s').
     """
-    max_retries: NotRequired[_builtins.int]
+    max_retries: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Maximum number of retries.
     """
-    stop_on_failure: NotRequired[_builtins.bool]
+    stop_on_failure: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether to stop on failure.
     """
-    timeout: NotRequired[_builtins.str]
+    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Timeout for action execution (e.g., '5m', '10m').
     """
-    verbosity: NotRequired[_builtins.str]
+    verbosity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Verbosity level for logging.
     """
@@ -14351,19 +14351,19 @@ class GetActionTemplateRunPropertiesArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionTemplateRunPropertiesArgs:
     def __init__(__self__, *,
-                 initial_delay: Optional[_builtins.str] = None,
-                 interval: Optional[_builtins.str] = None,
-                 max_retries: Optional[_builtins.int] = None,
-                 stop_on_failure: Optional[_builtins.bool] = None,
-                 timeout: Optional[_builtins.str] = None,
-                 verbosity: Optional[_builtins.str] = None):
+                 initial_delay: pulumi.Input[Optional[_builtins.str]] = None,
+                 interval: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_retries: pulumi.Input[Optional[_builtins.int]] = None,
+                 stop_on_failure: pulumi.Input[Optional[_builtins.bool]] = None,
+                 timeout: pulumi.Input[Optional[_builtins.str]] = None,
+                 verbosity: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str initial_delay: Initial delay before action execution (e.g., '5s', '1m').
-        :param _builtins.str interval: Interval between retries (e.g., '10s', '30s').
-        :param _builtins.int max_retries: Maximum number of retries.
-        :param _builtins.bool stop_on_failure: Whether to stop on failure.
-        :param _builtins.str timeout: Timeout for action execution (e.g., '5m', '10m').
-        :param _builtins.str verbosity: Verbosity level for logging.
+        :param pulumi.Input[_builtins.str] initial_delay: Initial delay before action execution (e.g., '5s', '1m').
+        :param pulumi.Input[_builtins.str] interval: Interval between retries (e.g., '10s', '30s').
+        :param pulumi.Input[_builtins.int] max_retries: Maximum number of retries.
+        :param pulumi.Input[_builtins.bool] stop_on_failure: Whether to stop on failure.
+        :param pulumi.Input[_builtins.str] timeout: Timeout for action execution (e.g., '5m', '10m').
+        :param pulumi.Input[_builtins.str] verbosity: Verbosity level for logging.
         """
         if initial_delay is not None:
             pulumi.set(__self__, "initial_delay", initial_delay)
@@ -14380,95 +14380,95 @@ class GetActionTemplateRunPropertiesArgs:
 
     @_builtins.property
     @pulumi.getter(name="initialDelay")
-    def initial_delay(self) -> Optional[_builtins.str]:
+    def initial_delay(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Initial delay before action execution (e.g., '5s', '1m').
         """
         return pulumi.get(self, "initial_delay")
 
     @initial_delay.setter
-    def initial_delay(self, value: Optional[_builtins.str]):
+    def initial_delay(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "initial_delay", value)
 
     @_builtins.property
     @pulumi.getter
-    def interval(self) -> Optional[_builtins.str]:
+    def interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Interval between retries (e.g., '10s', '30s').
         """
         return pulumi.get(self, "interval")
 
     @interval.setter
-    def interval(self, value: Optional[_builtins.str]):
+    def interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "interval", value)
 
     @_builtins.property
     @pulumi.getter(name="maxRetries")
-    def max_retries(self) -> Optional[_builtins.int]:
+    def max_retries(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum number of retries.
         """
         return pulumi.get(self, "max_retries")
 
     @max_retries.setter
-    def max_retries(self, value: Optional[_builtins.int]):
+    def max_retries(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "max_retries", value)
 
     @_builtins.property
     @pulumi.getter(name="stopOnFailure")
-    def stop_on_failure(self) -> Optional[_builtins.bool]:
+    def stop_on_failure(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to stop on failure.
         """
         return pulumi.get(self, "stop_on_failure")
 
     @stop_on_failure.setter
-    def stop_on_failure(self, value: Optional[_builtins.bool]):
+    def stop_on_failure(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "stop_on_failure", value)
 
     @_builtins.property
     @pulumi.getter
-    def timeout(self) -> Optional[_builtins.str]:
+    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Timeout for action execution (e.g., '5m', '10m').
         """
         return pulumi.get(self, "timeout")
 
     @timeout.setter
-    def timeout(self, value: Optional[_builtins.str]):
+    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "timeout", value)
 
     @_builtins.property
     @pulumi.getter
-    def verbosity(self) -> Optional[_builtins.str]:
+    def verbosity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Verbosity level for logging.
         """
         return pulumi.get(self, "verbosity")
 
     @verbosity.setter
-    def verbosity(self, value: Optional[_builtins.str]):
+    def verbosity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "verbosity", value)
 
 
 class GetActionTemplateVariableArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Variable name.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Variable value.
     """
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Variable description.
     """
-    required: NotRequired[_builtins.bool]
+    required: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether the variable is required.
     """
-    type: NotRequired[_builtins.str]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Variable type (e.g., 'string', 'number', 'boolean').
     """
@@ -14476,17 +14476,17 @@ class GetActionTemplateVariableArgsDict(TypedDict):
 @pulumi.input_type
 class GetActionTemplateVariableArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 value: _builtins.str,
-                 description: Optional[_builtins.str] = None,
-                 required: Optional[_builtins.bool] = None,
-                 type: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 required: pulumi.Input[Optional[_builtins.bool]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: Variable name.
-        :param _builtins.str value: Variable value.
-        :param _builtins.str description: Variable description.
-        :param _builtins.bool required: Whether the variable is required.
-        :param _builtins.str type: Variable type (e.g., 'string', 'number', 'boolean').
+        :param pulumi.Input[_builtins.str] name: Variable name.
+        :param pulumi.Input[_builtins.str] value: Variable value.
+        :param pulumi.Input[_builtins.str] description: Variable description.
+        :param pulumi.Input[_builtins.bool] required: Whether the variable is required.
+        :param pulumi.Input[_builtins.str] type: Variable type (e.g., 'string', 'number', 'boolean').
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
@@ -14499,111 +14499,111 @@ class GetActionTemplateVariableArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Variable name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Variable value.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Variable description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def required(self) -> Optional[_builtins.bool]:
+    def required(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the variable is required.
         """
         return pulumi.get(self, "required")
 
     @required.setter
-    def required(self, value: Optional[_builtins.bool]):
+    def required(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "required", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Variable type (e.g., 'string', 'number', 'boolean').
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[_builtins.str]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
 
 class GetInfrastructureV2ImageRegistryArgsDict(TypedDict):
-    created_at: _builtins.str
+    created_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the registry was created.
     """
-    custom_images: Sequence['GetInfrastructureV2ImageRegistryCustomImageArgsDict']
+    custom_images: pulumi.Input[Sequence[pulumi.Input['GetInfrastructureV2ImageRegistryCustomImageArgsDict']]]
     """
     Custom image configurations. Required when use*custom*images is true.
     """
-    identifiers: Sequence['GetInfrastructureV2ImageRegistryIdentifierArgsDict']
+    identifiers: pulumi.Input[Sequence[pulumi.Input['GetInfrastructureV2ImageRegistryIdentifierArgsDict']]]
     """
     Scoped identifiers for the registry.
     """
-    infra_id: _builtins.str
+    infra_id: pulumi.Input[_builtins.str]
     """
     ID of the infrastructure.
     """
-    is_default: _builtins.bool
+    is_default: pulumi.Input[_builtins.bool]
     """
     Whether this is the default registry.
     """
-    is_override_allowed: _builtins.bool
+    is_override_allowed: pulumi.Input[_builtins.bool]
     """
     Whether override is allowed for this registry.
     """
-    is_private: _builtins.bool
+    is_private: pulumi.Input[_builtins.bool]
     """
     Whether the registry is private.
     """
-    registry_account: _builtins.str
+    registry_account: pulumi.Input[_builtins.str]
     """
     The account name for the container registry.
     """
-    registry_server: _builtins.str
+    registry_server: pulumi.Input[_builtins.str]
     """
     The container image registry server URL (e.g., docker.io, gcr.io).
     """
-    updated_at: _builtins.str
+    updated_at: pulumi.Input[_builtins.str]
     """
     Timestamp when the registry was last updated.
     """
-    use_custom_images: _builtins.bool
+    use_custom_images: pulumi.Input[_builtins.bool]
     """
     Whether to use custom images instead of default ones.
     """
-    secret_name: NotRequired[_builtins.str]
+    secret_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the Kubernetes secret containing registry credentials.
     """
@@ -14611,31 +14611,31 @@ class GetInfrastructureV2ImageRegistryArgsDict(TypedDict):
 @pulumi.input_type
 class GetInfrastructureV2ImageRegistryArgs:
     def __init__(__self__, *,
-                 created_at: _builtins.str,
-                 custom_images: Sequence['GetInfrastructureV2ImageRegistryCustomImageArgs'],
-                 identifiers: Sequence['GetInfrastructureV2ImageRegistryIdentifierArgs'],
-                 infra_id: _builtins.str,
-                 is_default: _builtins.bool,
-                 is_override_allowed: _builtins.bool,
-                 is_private: _builtins.bool,
-                 registry_account: _builtins.str,
-                 registry_server: _builtins.str,
-                 updated_at: _builtins.str,
-                 use_custom_images: _builtins.bool,
-                 secret_name: Optional[_builtins.str] = None):
+                 created_at: pulumi.Input[_builtins.str],
+                 custom_images: pulumi.Input[Sequence[pulumi.Input['GetInfrastructureV2ImageRegistryCustomImageArgs']]],
+                 identifiers: pulumi.Input[Sequence[pulumi.Input['GetInfrastructureV2ImageRegistryIdentifierArgs']]],
+                 infra_id: pulumi.Input[_builtins.str],
+                 is_default: pulumi.Input[_builtins.bool],
+                 is_override_allowed: pulumi.Input[_builtins.bool],
+                 is_private: pulumi.Input[_builtins.bool],
+                 registry_account: pulumi.Input[_builtins.str],
+                 registry_server: pulumi.Input[_builtins.str],
+                 updated_at: pulumi.Input[_builtins.str],
+                 use_custom_images: pulumi.Input[_builtins.bool],
+                 secret_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str created_at: Timestamp when the registry was created.
-        :param Sequence['GetInfrastructureV2ImageRegistryCustomImageArgs'] custom_images: Custom image configurations. Required when use*custom*images is true.
-        :param Sequence['GetInfrastructureV2ImageRegistryIdentifierArgs'] identifiers: Scoped identifiers for the registry.
-        :param _builtins.str infra_id: ID of the infrastructure.
-        :param _builtins.bool is_default: Whether this is the default registry.
-        :param _builtins.bool is_override_allowed: Whether override is allowed for this registry.
-        :param _builtins.bool is_private: Whether the registry is private.
-        :param _builtins.str registry_account: The account name for the container registry.
-        :param _builtins.str registry_server: The container image registry server URL (e.g., docker.io, gcr.io).
-        :param _builtins.str updated_at: Timestamp when the registry was last updated.
-        :param _builtins.bool use_custom_images: Whether to use custom images instead of default ones.
-        :param _builtins.str secret_name: Name of the Kubernetes secret containing registry credentials.
+        :param pulumi.Input[_builtins.str] created_at: Timestamp when the registry was created.
+        :param pulumi.Input[Sequence[pulumi.Input['GetInfrastructureV2ImageRegistryCustomImageArgs']]] custom_images: Custom image configurations. Required when use*custom*images is true.
+        :param pulumi.Input[Sequence[pulumi.Input['GetInfrastructureV2ImageRegistryIdentifierArgs']]] identifiers: Scoped identifiers for the registry.
+        :param pulumi.Input[_builtins.str] infra_id: ID of the infrastructure.
+        :param pulumi.Input[_builtins.bool] is_default: Whether this is the default registry.
+        :param pulumi.Input[_builtins.bool] is_override_allowed: Whether override is allowed for this registry.
+        :param pulumi.Input[_builtins.bool] is_private: Whether the registry is private.
+        :param pulumi.Input[_builtins.str] registry_account: The account name for the container registry.
+        :param pulumi.Input[_builtins.str] registry_server: The container image registry server URL (e.g., docker.io, gcr.io).
+        :param pulumi.Input[_builtins.str] updated_at: Timestamp when the registry was last updated.
+        :param pulumi.Input[_builtins.bool] use_custom_images: Whether to use custom images instead of default ones.
+        :param pulumi.Input[_builtins.str] secret_name: Name of the Kubernetes secret containing registry credentials.
         """
         pulumi.set(__self__, "created_at", created_at)
         pulumi.set(__self__, "custom_images", custom_images)
@@ -14653,163 +14653,163 @@ class GetInfrastructureV2ImageRegistryArgs:
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
-    def created_at(self) -> _builtins.str:
+    def created_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the registry was created.
         """
         return pulumi.get(self, "created_at")
 
     @created_at.setter
-    def created_at(self, value: _builtins.str):
+    def created_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
     @pulumi.getter(name="customImages")
-    def custom_images(self) -> Sequence['GetInfrastructureV2ImageRegistryCustomImageArgs']:
+    def custom_images(self) -> pulumi.Input[Sequence[pulumi.Input['GetInfrastructureV2ImageRegistryCustomImageArgs']]]:
         """
         Custom image configurations. Required when use*custom*images is true.
         """
         return pulumi.get(self, "custom_images")
 
     @custom_images.setter
-    def custom_images(self, value: Sequence['GetInfrastructureV2ImageRegistryCustomImageArgs']):
+    def custom_images(self, value: pulumi.Input[Sequence[pulumi.Input['GetInfrastructureV2ImageRegistryCustomImageArgs']]]):
         pulumi.set(self, "custom_images", value)
 
     @_builtins.property
     @pulumi.getter
-    def identifiers(self) -> Sequence['GetInfrastructureV2ImageRegistryIdentifierArgs']:
+    def identifiers(self) -> pulumi.Input[Sequence[pulumi.Input['GetInfrastructureV2ImageRegistryIdentifierArgs']]]:
         """
         Scoped identifiers for the registry.
         """
         return pulumi.get(self, "identifiers")
 
     @identifiers.setter
-    def identifiers(self, value: Sequence['GetInfrastructureV2ImageRegistryIdentifierArgs']):
+    def identifiers(self, value: pulumi.Input[Sequence[pulumi.Input['GetInfrastructureV2ImageRegistryIdentifierArgs']]]):
         pulumi.set(self, "identifiers", value)
 
     @_builtins.property
     @pulumi.getter(name="infraId")
-    def infra_id(self) -> _builtins.str:
+    def infra_id(self) -> pulumi.Input[_builtins.str]:
         """
         ID of the infrastructure.
         """
         return pulumi.get(self, "infra_id")
 
     @infra_id.setter
-    def infra_id(self, value: _builtins.str):
+    def infra_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "infra_id", value)
 
     @_builtins.property
     @pulumi.getter(name="isDefault")
-    def is_default(self) -> _builtins.bool:
+    def is_default(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether this is the default registry.
         """
         return pulumi.get(self, "is_default")
 
     @is_default.setter
-    def is_default(self, value: _builtins.bool):
+    def is_default(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_default", value)
 
     @_builtins.property
     @pulumi.getter(name="isOverrideAllowed")
-    def is_override_allowed(self) -> _builtins.bool:
+    def is_override_allowed(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether override is allowed for this registry.
         """
         return pulumi.get(self, "is_override_allowed")
 
     @is_override_allowed.setter
-    def is_override_allowed(self, value: _builtins.bool):
+    def is_override_allowed(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_override_allowed", value)
 
     @_builtins.property
     @pulumi.getter(name="isPrivate")
-    def is_private(self) -> _builtins.bool:
+    def is_private(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether the registry is private.
         """
         return pulumi.get(self, "is_private")
 
     @is_private.setter
-    def is_private(self, value: _builtins.bool):
+    def is_private(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_private", value)
 
     @_builtins.property
     @pulumi.getter(name="registryAccount")
-    def registry_account(self) -> _builtins.str:
+    def registry_account(self) -> pulumi.Input[_builtins.str]:
         """
         The account name for the container registry.
         """
         return pulumi.get(self, "registry_account")
 
     @registry_account.setter
-    def registry_account(self, value: _builtins.str):
+    def registry_account(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "registry_account", value)
 
     @_builtins.property
     @pulumi.getter(name="registryServer")
-    def registry_server(self) -> _builtins.str:
+    def registry_server(self) -> pulumi.Input[_builtins.str]:
         """
         The container image registry server URL (e.g., docker.io, gcr.io).
         """
         return pulumi.get(self, "registry_server")
 
     @registry_server.setter
-    def registry_server(self, value: _builtins.str):
+    def registry_server(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "registry_server", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAt")
-    def updated_at(self) -> _builtins.str:
+    def updated_at(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the registry was last updated.
         """
         return pulumi.get(self, "updated_at")
 
     @updated_at.setter
-    def updated_at(self, value: _builtins.str):
+    def updated_at(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "updated_at", value)
 
     @_builtins.property
     @pulumi.getter(name="useCustomImages")
-    def use_custom_images(self) -> _builtins.bool:
+    def use_custom_images(self) -> pulumi.Input[_builtins.bool]:
         """
         Whether to use custom images instead of default ones.
         """
         return pulumi.get(self, "use_custom_images")
 
     @use_custom_images.setter
-    def use_custom_images(self, value: _builtins.bool):
+    def use_custom_images(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "use_custom_images", value)
 
     @_builtins.property
     @pulumi.getter(name="secretName")
-    def secret_name(self) -> Optional[_builtins.str]:
+    def secret_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the Kubernetes secret containing registry credentials.
         """
         return pulumi.get(self, "secret_name")
 
     @secret_name.setter
-    def secret_name(self, value: Optional[_builtins.str]):
+    def secret_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secret_name", value)
 
 
 class GetInfrastructureV2ImageRegistryCustomImageArgsDict(TypedDict):
-    ddcr: _builtins.str
+    ddcr: pulumi.Input[_builtins.str]
     """
     Custom image for ddcr.
     """
-    ddcr_fault: _builtins.str
+    ddcr_fault: pulumi.Input[_builtins.str]
     """
     Custom image for ddcr-fault.
     """
-    ddcr_lib: _builtins.str
+    ddcr_lib: pulumi.Input[_builtins.str]
     """
     Custom image for ddcr-lib.
     """
-    log_watcher: _builtins.str
+    log_watcher: pulumi.Input[_builtins.str]
     """
     Custom image for log-watcher.
     """
@@ -14817,15 +14817,15 @@ class GetInfrastructureV2ImageRegistryCustomImageArgsDict(TypedDict):
 @pulumi.input_type
 class GetInfrastructureV2ImageRegistryCustomImageArgs:
     def __init__(__self__, *,
-                 ddcr: _builtins.str,
-                 ddcr_fault: _builtins.str,
-                 ddcr_lib: _builtins.str,
-                 log_watcher: _builtins.str):
+                 ddcr: pulumi.Input[_builtins.str],
+                 ddcr_fault: pulumi.Input[_builtins.str],
+                 ddcr_lib: pulumi.Input[_builtins.str],
+                 log_watcher: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str ddcr: Custom image for ddcr.
-        :param _builtins.str ddcr_fault: Custom image for ddcr-fault.
-        :param _builtins.str ddcr_lib: Custom image for ddcr-lib.
-        :param _builtins.str log_watcher: Custom image for log-watcher.
+        :param pulumi.Input[_builtins.str] ddcr: Custom image for ddcr.
+        :param pulumi.Input[_builtins.str] ddcr_fault: Custom image for ddcr-fault.
+        :param pulumi.Input[_builtins.str] ddcr_lib: Custom image for ddcr-lib.
+        :param pulumi.Input[_builtins.str] log_watcher: Custom image for log-watcher.
         """
         pulumi.set(__self__, "ddcr", ddcr)
         pulumi.set(__self__, "ddcr_fault", ddcr_fault)
@@ -14834,63 +14834,63 @@ class GetInfrastructureV2ImageRegistryCustomImageArgs:
 
     @_builtins.property
     @pulumi.getter
-    def ddcr(self) -> _builtins.str:
+    def ddcr(self) -> pulumi.Input[_builtins.str]:
         """
         Custom image for ddcr.
         """
         return pulumi.get(self, "ddcr")
 
     @ddcr.setter
-    def ddcr(self, value: _builtins.str):
+    def ddcr(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "ddcr", value)
 
     @_builtins.property
     @pulumi.getter(name="ddcrFault")
-    def ddcr_fault(self) -> _builtins.str:
+    def ddcr_fault(self) -> pulumi.Input[_builtins.str]:
         """
         Custom image for ddcr-fault.
         """
         return pulumi.get(self, "ddcr_fault")
 
     @ddcr_fault.setter
-    def ddcr_fault(self, value: _builtins.str):
+    def ddcr_fault(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "ddcr_fault", value)
 
     @_builtins.property
     @pulumi.getter(name="ddcrLib")
-    def ddcr_lib(self) -> _builtins.str:
+    def ddcr_lib(self) -> pulumi.Input[_builtins.str]:
         """
         Custom image for ddcr-lib.
         """
         return pulumi.get(self, "ddcr_lib")
 
     @ddcr_lib.setter
-    def ddcr_lib(self, value: _builtins.str):
+    def ddcr_lib(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "ddcr_lib", value)
 
     @_builtins.property
     @pulumi.getter(name="logWatcher")
-    def log_watcher(self) -> _builtins.str:
+    def log_watcher(self) -> pulumi.Input[_builtins.str]:
         """
         Custom image for log-watcher.
         """
         return pulumi.get(self, "log_watcher")
 
     @log_watcher.setter
-    def log_watcher(self, value: _builtins.str):
+    def log_watcher(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "log_watcher", value)
 
 
 class GetInfrastructureV2ImageRegistryIdentifierArgsDict(TypedDict):
-    account_identifier: _builtins.str
+    account_identifier: pulumi.Input[_builtins.str]
     """
     Harness account identifier.
     """
-    org_identifier: _builtins.str
+    org_identifier: pulumi.Input[_builtins.str]
     """
     Harness organization identifier.
     """
-    project_identifier: _builtins.str
+    project_identifier: pulumi.Input[_builtins.str]
     """
     Harness project identifier.
     """
@@ -14898,13 +14898,13 @@ class GetInfrastructureV2ImageRegistryIdentifierArgsDict(TypedDict):
 @pulumi.input_type
 class GetInfrastructureV2ImageRegistryIdentifierArgs:
     def __init__(__self__, *,
-                 account_identifier: _builtins.str,
-                 org_identifier: _builtins.str,
-                 project_identifier: _builtins.str):
+                 account_identifier: pulumi.Input[_builtins.str],
+                 org_identifier: pulumi.Input[_builtins.str],
+                 project_identifier: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str account_identifier: Harness account identifier.
-        :param _builtins.str org_identifier: Harness organization identifier.
-        :param _builtins.str project_identifier: Harness project identifier.
+        :param pulumi.Input[_builtins.str] account_identifier: Harness account identifier.
+        :param pulumi.Input[_builtins.str] org_identifier: Harness organization identifier.
+        :param pulumi.Input[_builtins.str] project_identifier: Harness project identifier.
         """
         pulumi.set(__self__, "account_identifier", account_identifier)
         pulumi.set(__self__, "org_identifier", org_identifier)
@@ -14912,55 +14912,55 @@ class GetInfrastructureV2ImageRegistryIdentifierArgs:
 
     @_builtins.property
     @pulumi.getter(name="accountIdentifier")
-    def account_identifier(self) -> _builtins.str:
+    def account_identifier(self) -> pulumi.Input[_builtins.str]:
         """
         Harness account identifier.
         """
         return pulumi.get(self, "account_identifier")
 
     @account_identifier.setter
-    def account_identifier(self, value: _builtins.str):
+    def account_identifier(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "account_identifier", value)
 
     @_builtins.property
     @pulumi.getter(name="orgIdentifier")
-    def org_identifier(self) -> _builtins.str:
+    def org_identifier(self) -> pulumi.Input[_builtins.str]:
         """
         Harness organization identifier.
         """
         return pulumi.get(self, "org_identifier")
 
     @org_identifier.setter
-    def org_identifier(self, value: _builtins.str):
+    def org_identifier(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "org_identifier", value)
 
     @_builtins.property
     @pulumi.getter(name="projectIdentifier")
-    def project_identifier(self) -> _builtins.str:
+    def project_identifier(self) -> pulumi.Input[_builtins.str]:
         """
         Harness project identifier.
         """
         return pulumi.get(self, "project_identifier")
 
     @project_identifier.setter
-    def project_identifier(self, value: _builtins.str):
+    def project_identifier(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "project_identifier", value)
 
 
 class GetInfrastructureV2MtlsArgsDict(TypedDict):
-    cert_path: NotRequired[_builtins.str]
+    cert_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Path to the certificate file for mTLS
     """
-    key_path: NotRequired[_builtins.str]
+    key_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Path to the private key file for mTLS
     """
-    secret_name: NotRequired[_builtins.str]
+    secret_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the Kubernetes secret containing mTLS certificates
     """
-    url: NotRequired[_builtins.str]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     URL for the mTLS endpoint
     """
@@ -14968,15 +14968,15 @@ class GetInfrastructureV2MtlsArgsDict(TypedDict):
 @pulumi.input_type
 class GetInfrastructureV2MtlsArgs:
     def __init__(__self__, *,
-                 cert_path: Optional[_builtins.str] = None,
-                 key_path: Optional[_builtins.str] = None,
-                 secret_name: Optional[_builtins.str] = None,
-                 url: Optional[_builtins.str] = None):
+                 cert_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str cert_path: Path to the certificate file for mTLS
-        :param _builtins.str key_path: Path to the private key file for mTLS
-        :param _builtins.str secret_name: Name of the Kubernetes secret containing mTLS certificates
-        :param _builtins.str url: URL for the mTLS endpoint
+        :param pulumi.Input[_builtins.str] cert_path: Path to the certificate file for mTLS
+        :param pulumi.Input[_builtins.str] key_path: Path to the private key file for mTLS
+        :param pulumi.Input[_builtins.str] secret_name: Name of the Kubernetes secret containing mTLS certificates
+        :param pulumi.Input[_builtins.str] url: URL for the mTLS endpoint
         """
         if cert_path is not None:
             pulumi.set(__self__, "cert_path", cert_path)
@@ -14989,67 +14989,67 @@ class GetInfrastructureV2MtlsArgs:
 
     @_builtins.property
     @pulumi.getter(name="certPath")
-    def cert_path(self) -> Optional[_builtins.str]:
+    def cert_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Path to the certificate file for mTLS
         """
         return pulumi.get(self, "cert_path")
 
     @cert_path.setter
-    def cert_path(self, value: Optional[_builtins.str]):
+    def cert_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cert_path", value)
 
     @_builtins.property
     @pulumi.getter(name="keyPath")
-    def key_path(self) -> Optional[_builtins.str]:
+    def key_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Path to the private key file for mTLS
         """
         return pulumi.get(self, "key_path")
 
     @key_path.setter
-    def key_path(self, value: Optional[_builtins.str]):
+    def key_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key_path", value)
 
     @_builtins.property
     @pulumi.getter(name="secretName")
-    def secret_name(self) -> Optional[_builtins.str]:
+    def secret_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the Kubernetes secret containing mTLS certificates
         """
         return pulumi.get(self, "secret_name")
 
     @secret_name.setter
-    def secret_name(self, value: Optional[_builtins.str]):
+    def secret_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secret_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[_builtins.str]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         URL for the mTLS endpoint
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[_builtins.str]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
 
 class GetInfrastructureV2ProxyArgsDict(TypedDict):
-    url: _builtins.str
+    url: pulumi.Input[_builtins.str]
     """
     Proxy URL.
     """
-    http_proxy: NotRequired[_builtins.str]
+    http_proxy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     HTTP proxy URL.
     """
-    https_proxy: NotRequired[_builtins.str]
+    https_proxy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     HTTPS proxy URL.
     """
-    no_proxy: NotRequired[_builtins.str]
+    no_proxy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     List of hosts that should not use proxy.
     """
@@ -15057,15 +15057,15 @@ class GetInfrastructureV2ProxyArgsDict(TypedDict):
 @pulumi.input_type
 class GetInfrastructureV2ProxyArgs:
     def __init__(__self__, *,
-                 url: _builtins.str,
-                 http_proxy: Optional[_builtins.str] = None,
-                 https_proxy: Optional[_builtins.str] = None,
-                 no_proxy: Optional[_builtins.str] = None):
+                 url: pulumi.Input[_builtins.str],
+                 http_proxy: pulumi.Input[Optional[_builtins.str]] = None,
+                 https_proxy: pulumi.Input[Optional[_builtins.str]] = None,
+                 no_proxy: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str url: Proxy URL.
-        :param _builtins.str http_proxy: HTTP proxy URL.
-        :param _builtins.str https_proxy: HTTPS proxy URL.
-        :param _builtins.str no_proxy: List of hosts that should not use proxy.
+        :param pulumi.Input[_builtins.str] url: Proxy URL.
+        :param pulumi.Input[_builtins.str] http_proxy: HTTP proxy URL.
+        :param pulumi.Input[_builtins.str] https_proxy: HTTPS proxy URL.
+        :param pulumi.Input[_builtins.str] no_proxy: List of hosts that should not use proxy.
         """
         pulumi.set(__self__, "url", url)
         if http_proxy is not None:
@@ -15077,59 +15077,59 @@ class GetInfrastructureV2ProxyArgs:
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> _builtins.str:
+    def url(self) -> pulumi.Input[_builtins.str]:
         """
         Proxy URL.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: _builtins.str):
+    def url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter(name="httpProxy")
-    def http_proxy(self) -> Optional[_builtins.str]:
+    def http_proxy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         HTTP proxy URL.
         """
         return pulumi.get(self, "http_proxy")
 
     @http_proxy.setter
-    def http_proxy(self, value: Optional[_builtins.str]):
+    def http_proxy(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "http_proxy", value)
 
     @_builtins.property
     @pulumi.getter(name="httpsProxy")
-    def https_proxy(self) -> Optional[_builtins.str]:
+    def https_proxy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         HTTPS proxy URL.
         """
         return pulumi.get(self, "https_proxy")
 
     @https_proxy.setter
-    def https_proxy(self, value: Optional[_builtins.str]):
+    def https_proxy(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "https_proxy", value)
 
     @_builtins.property
     @pulumi.getter(name="noProxy")
-    def no_proxy(self) -> Optional[_builtins.str]:
+    def no_proxy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         List of hosts that should not use proxy.
         """
         return pulumi.get(self, "no_proxy")
 
     @no_proxy.setter
-    def no_proxy(self, value: Optional[_builtins.str]):
+    def no_proxy(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "no_proxy", value)
 
 
 class GetInfrastructureV2ResourcesArgsDict(TypedDict):
-    limits: NotRequired['GetInfrastructureV2ResourcesLimitsArgsDict']
+    limits: NotRequired[pulumi.Input[Optional['GetInfrastructureV2ResourcesLimitsArgsDict']]]
     """
     Maximum compute resources allowed for the infrastructure pods.
     """
-    requests: NotRequired['GetInfrastructureV2ResourcesRequestsArgsDict']
+    requests: NotRequired[pulumi.Input[Optional['GetInfrastructureV2ResourcesRequestsArgsDict']]]
     """
     Minimum compute resources requested for the infrastructure pods.
     """
@@ -15137,11 +15137,11 @@ class GetInfrastructureV2ResourcesArgsDict(TypedDict):
 @pulumi.input_type
 class GetInfrastructureV2ResourcesArgs:
     def __init__(__self__, *,
-                 limits: Optional['GetInfrastructureV2ResourcesLimitsArgs'] = None,
-                 requests: Optional['GetInfrastructureV2ResourcesRequestsArgs'] = None):
+                 limits: pulumi.Input[Optional['GetInfrastructureV2ResourcesLimitsArgs']] = None,
+                 requests: pulumi.Input[Optional['GetInfrastructureV2ResourcesRequestsArgs']] = None):
         """
-        :param 'GetInfrastructureV2ResourcesLimitsArgs' limits: Maximum compute resources allowed for the infrastructure pods.
-        :param 'GetInfrastructureV2ResourcesRequestsArgs' requests: Minimum compute resources requested for the infrastructure pods.
+        :param pulumi.Input['GetInfrastructureV2ResourcesLimitsArgs'] limits: Maximum compute resources allowed for the infrastructure pods.
+        :param pulumi.Input['GetInfrastructureV2ResourcesRequestsArgs'] requests: Minimum compute resources requested for the infrastructure pods.
         """
         if limits is not None:
             pulumi.set(__self__, "limits", limits)
@@ -15150,35 +15150,35 @@ class GetInfrastructureV2ResourcesArgs:
 
     @_builtins.property
     @pulumi.getter
-    def limits(self) -> Optional['GetInfrastructureV2ResourcesLimitsArgs']:
+    def limits(self) -> pulumi.Input[Optional['GetInfrastructureV2ResourcesLimitsArgs']]:
         """
         Maximum compute resources allowed for the infrastructure pods.
         """
         return pulumi.get(self, "limits")
 
     @limits.setter
-    def limits(self, value: Optional['GetInfrastructureV2ResourcesLimitsArgs']):
+    def limits(self, value: pulumi.Input[Optional['GetInfrastructureV2ResourcesLimitsArgs']]):
         pulumi.set(self, "limits", value)
 
     @_builtins.property
     @pulumi.getter
-    def requests(self) -> Optional['GetInfrastructureV2ResourcesRequestsArgs']:
+    def requests(self) -> pulumi.Input[Optional['GetInfrastructureV2ResourcesRequestsArgs']]:
         """
         Minimum compute resources requested for the infrastructure pods.
         """
         return pulumi.get(self, "requests")
 
     @requests.setter
-    def requests(self, value: Optional['GetInfrastructureV2ResourcesRequestsArgs']):
+    def requests(self, value: pulumi.Input[Optional['GetInfrastructureV2ResourcesRequestsArgs']]):
         pulumi.set(self, "requests", value)
 
 
 class GetInfrastructureV2ResourcesLimitsArgsDict(TypedDict):
-    cpu: NotRequired[_builtins.str]
+    cpu: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     CPU quantity as a Kubernetes resource string. Example: '250m', '1'.
     """
-    memory: NotRequired[_builtins.str]
+    memory: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Memory quantity as a Kubernetes resource string. Example: '256Mi', '1Gi'.
     """
@@ -15186,11 +15186,11 @@ class GetInfrastructureV2ResourcesLimitsArgsDict(TypedDict):
 @pulumi.input_type
 class GetInfrastructureV2ResourcesLimitsArgs:
     def __init__(__self__, *,
-                 cpu: Optional[_builtins.str] = None,
-                 memory: Optional[_builtins.str] = None):
+                 cpu: pulumi.Input[Optional[_builtins.str]] = None,
+                 memory: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str cpu: CPU quantity as a Kubernetes resource string. Example: '250m', '1'.
-        :param _builtins.str memory: Memory quantity as a Kubernetes resource string. Example: '256Mi', '1Gi'.
+        :param pulumi.Input[_builtins.str] cpu: CPU quantity as a Kubernetes resource string. Example: '250m', '1'.
+        :param pulumi.Input[_builtins.str] memory: Memory quantity as a Kubernetes resource string. Example: '256Mi', '1Gi'.
         """
         if cpu is not None:
             pulumi.set(__self__, "cpu", cpu)
@@ -15199,35 +15199,35 @@ class GetInfrastructureV2ResourcesLimitsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def cpu(self) -> Optional[_builtins.str]:
+    def cpu(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         CPU quantity as a Kubernetes resource string. Example: '250m', '1'.
         """
         return pulumi.get(self, "cpu")
 
     @cpu.setter
-    def cpu(self, value: Optional[_builtins.str]):
+    def cpu(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cpu", value)
 
     @_builtins.property
     @pulumi.getter
-    def memory(self) -> Optional[_builtins.str]:
+    def memory(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Memory quantity as a Kubernetes resource string. Example: '256Mi', '1Gi'.
         """
         return pulumi.get(self, "memory")
 
     @memory.setter
-    def memory(self, value: Optional[_builtins.str]):
+    def memory(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "memory", value)
 
 
 class GetInfrastructureV2ResourcesRequestsArgsDict(TypedDict):
-    cpu: NotRequired[_builtins.str]
+    cpu: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     CPU quantity as a Kubernetes resource string. Example: '250m', '1'.
     """
-    memory: NotRequired[_builtins.str]
+    memory: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Memory quantity as a Kubernetes resource string. Example: '256Mi', '1Gi'.
     """
@@ -15235,11 +15235,11 @@ class GetInfrastructureV2ResourcesRequestsArgsDict(TypedDict):
 @pulumi.input_type
 class GetInfrastructureV2ResourcesRequestsArgs:
     def __init__(__self__, *,
-                 cpu: Optional[_builtins.str] = None,
-                 memory: Optional[_builtins.str] = None):
+                 cpu: pulumi.Input[Optional[_builtins.str]] = None,
+                 memory: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str cpu: CPU quantity as a Kubernetes resource string. Example: '250m', '1'.
-        :param _builtins.str memory: Memory quantity as a Kubernetes resource string. Example: '256Mi', '1Gi'.
+        :param pulumi.Input[_builtins.str] cpu: CPU quantity as a Kubernetes resource string. Example: '250m', '1'.
+        :param pulumi.Input[_builtins.str] memory: Memory quantity as a Kubernetes resource string. Example: '256Mi', '1Gi'.
         """
         if cpu is not None:
             pulumi.set(__self__, "cpu", cpu)
@@ -15248,47 +15248,47 @@ class GetInfrastructureV2ResourcesRequestsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def cpu(self) -> Optional[_builtins.str]:
+    def cpu(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         CPU quantity as a Kubernetes resource string. Example: '250m', '1'.
         """
         return pulumi.get(self, "cpu")
 
     @cpu.setter
-    def cpu(self, value: Optional[_builtins.str]):
+    def cpu(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cpu", value)
 
     @_builtins.property
     @pulumi.getter
-    def memory(self) -> Optional[_builtins.str]:
+    def memory(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Memory quantity as a Kubernetes resource string. Example: '256Mi', '1Gi'.
         """
         return pulumi.get(self, "memory")
 
     @memory.setter
-    def memory(self, value: Optional[_builtins.str]):
+    def memory(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "memory", value)
 
 
 class GetInfrastructureV2TolerationArgsDict(TypedDict):
-    effect: _builtins.str
+    effect: pulumi.Input[_builtins.str]
     """
     Effect indicates the taint effect to match. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
     """
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists.
     """
-    operator: _builtins.str
+    operator: pulumi.Input[_builtins.str]
     """
     Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal.
     """
-    toleration_seconds: NotRequired[_builtins.int]
+    toleration_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system.
     """
-    value: NotRequired[_builtins.str]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string.
     """
@@ -15296,17 +15296,17 @@ class GetInfrastructureV2TolerationArgsDict(TypedDict):
 @pulumi.input_type
 class GetInfrastructureV2TolerationArgs:
     def __init__(__self__, *,
-                 effect: _builtins.str,
-                 key: _builtins.str,
-                 operator: _builtins.str,
-                 toleration_seconds: Optional[_builtins.int] = None,
-                 value: Optional[_builtins.str] = None):
+                 effect: pulumi.Input[_builtins.str],
+                 key: pulumi.Input[_builtins.str],
+                 operator: pulumi.Input[_builtins.str],
+                 toleration_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str effect: Effect indicates the taint effect to match. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
-        :param _builtins.str key: Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists.
-        :param _builtins.str operator: Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal.
-        :param _builtins.int toleration_seconds: TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system.
-        :param _builtins.str value: Value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string.
+        :param pulumi.Input[_builtins.str] effect: Effect indicates the taint effect to match. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
+        :param pulumi.Input[_builtins.str] key: Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists.
+        :param pulumi.Input[_builtins.str] operator: Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal.
+        :param pulumi.Input[_builtins.int] toleration_seconds: TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system.
+        :param pulumi.Input[_builtins.str] value: Value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string.
         """
         pulumi.set(__self__, "effect", effect)
         pulumi.set(__self__, "key", key)
@@ -15318,71 +15318,71 @@ class GetInfrastructureV2TolerationArgs:
 
     @_builtins.property
     @pulumi.getter
-    def effect(self) -> _builtins.str:
+    def effect(self) -> pulumi.Input[_builtins.str]:
         """
         Effect indicates the taint effect to match. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
         """
         return pulumi.get(self, "effect")
 
     @effect.setter
-    def effect(self, value: _builtins.str):
+    def effect(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "effect", value)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def operator(self) -> _builtins.str:
+    def operator(self) -> pulumi.Input[_builtins.str]:
         """
         Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal.
         """
         return pulumi.get(self, "operator")
 
     @operator.setter
-    def operator(self, value: _builtins.str):
+    def operator(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "operator", value)
 
     @_builtins.property
     @pulumi.getter(name="tolerationSeconds")
-    def toleration_seconds(self) -> Optional[_builtins.int]:
+    def toleration_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system.
         """
         return pulumi.get(self, "toleration_seconds")
 
     @toleration_seconds.setter
-    def toleration_seconds(self, value: Optional[_builtins.int]):
+    def toleration_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "toleration_seconds", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: Optional[_builtins.str]):
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
 
 
 class GetInfrastructureV2VolumeArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the volume. Must be a DNS_LABEL and unique within the pod.
     """
-    size_limit: NotRequired[_builtins.str]
+    size_limit: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Size limit of the volume. Example: '10Gi', '100Mi'
     """
@@ -15390,11 +15390,11 @@ class GetInfrastructureV2VolumeArgsDict(TypedDict):
 @pulumi.input_type
 class GetInfrastructureV2VolumeArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 size_limit: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 size_limit: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: Name of the volume. Must be a DNS_LABEL and unique within the pod.
-        :param _builtins.str size_limit: Size limit of the volume. Example: '10Gi', '100Mi'
+        :param pulumi.Input[_builtins.str] name: Name of the volume. Must be a DNS_LABEL and unique within the pod.
+        :param pulumi.Input[_builtins.str] size_limit: Size limit of the volume. Example: '10Gi', '100Mi'
         """
         pulumi.set(__self__, "name", name)
         if size_limit is not None:
@@ -15402,51 +15402,51 @@ class GetInfrastructureV2VolumeArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the volume. Must be a DNS_LABEL and unique within the pod.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="sizeLimit")
-    def size_limit(self) -> Optional[_builtins.str]:
+    def size_limit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Size limit of the volume. Example: '10Gi', '100Mi'
         """
         return pulumi.get(self, "size_limit")
 
     @size_limit.setter
-    def size_limit(self, value: Optional[_builtins.str]):
+    def size_limit(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "size_limit", value)
 
 
 class GetInfrastructureV2VolumeMountArgsDict(TypedDict):
-    mount_path: _builtins.str
+    mount_path: pulumi.Input[_builtins.str]
     """
     Path within the container at which the volume should be mounted. Must not contain ':'.
     """
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     This must match the Name of a Volume.
     """
-    mount_propagation: NotRequired[_builtins.str]
+    mount_propagation: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Determines how mounts are propagated from the host to container and the other way around. When not set, MountPropagationNone is used.
     """
-    read_only: NotRequired[_builtins.bool]
+    read_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Mounted read-only if true, read-write otherwise.
     """
-    sub_path: NotRequired[_builtins.str]
+    sub_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Path within the volume from which the container's volume should be mounted. Mutually exclusive with sub*path*expr.
     """
-    sub_path_expr: NotRequired[_builtins.str]
+    sub_path_expr: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Expanded path within the volume from which the container's volume should be mounted. Behaves similarly to sub*path but environment variable references $(VAR*NAME) are expanded using the container's environment. Mutually exclusive with sub_path.
     """
@@ -15454,19 +15454,19 @@ class GetInfrastructureV2VolumeMountArgsDict(TypedDict):
 @pulumi.input_type
 class GetInfrastructureV2VolumeMountArgs:
     def __init__(__self__, *,
-                 mount_path: _builtins.str,
-                 name: _builtins.str,
-                 mount_propagation: Optional[_builtins.str] = None,
-                 read_only: Optional[_builtins.bool] = None,
-                 sub_path: Optional[_builtins.str] = None,
-                 sub_path_expr: Optional[_builtins.str] = None):
+                 mount_path: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 mount_propagation: pulumi.Input[Optional[_builtins.str]] = None,
+                 read_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 sub_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 sub_path_expr: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str mount_path: Path within the container at which the volume should be mounted. Must not contain ':'.
-        :param _builtins.str name: This must match the Name of a Volume.
-        :param _builtins.str mount_propagation: Determines how mounts are propagated from the host to container and the other way around. When not set, MountPropagationNone is used.
-        :param _builtins.bool read_only: Mounted read-only if true, read-write otherwise.
-        :param _builtins.str sub_path: Path within the volume from which the container's volume should be mounted. Mutually exclusive with sub*path*expr.
-        :param _builtins.str sub_path_expr: Expanded path within the volume from which the container's volume should be mounted. Behaves similarly to sub*path but environment variable references $(VAR*NAME) are expanded using the container's environment. Mutually exclusive with sub_path.
+        :param pulumi.Input[_builtins.str] mount_path: Path within the container at which the volume should be mounted. Must not contain ':'.
+        :param pulumi.Input[_builtins.str] name: This must match the Name of a Volume.
+        :param pulumi.Input[_builtins.str] mount_propagation: Determines how mounts are propagated from the host to container and the other way around. When not set, MountPropagationNone is used.
+        :param pulumi.Input[_builtins.bool] read_only: Mounted read-only if true, read-write otherwise.
+        :param pulumi.Input[_builtins.str] sub_path: Path within the volume from which the container's volume should be mounted. Mutually exclusive with sub*path*expr.
+        :param pulumi.Input[_builtins.str] sub_path_expr: Expanded path within the volume from which the container's volume should be mounted. Behaves similarly to sub*path but environment variable references $(VAR*NAME) are expanded using the container's environment. Mutually exclusive with sub_path.
         """
         pulumi.set(__self__, "mount_path", mount_path)
         pulumi.set(__self__, "name", name)
@@ -15481,111 +15481,111 @@ class GetInfrastructureV2VolumeMountArgs:
 
     @_builtins.property
     @pulumi.getter(name="mountPath")
-    def mount_path(self) -> _builtins.str:
+    def mount_path(self) -> pulumi.Input[_builtins.str]:
         """
         Path within the container at which the volume should be mounted. Must not contain ':'.
         """
         return pulumi.get(self, "mount_path")
 
     @mount_path.setter
-    def mount_path(self, value: _builtins.str):
+    def mount_path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "mount_path", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         This must match the Name of a Volume.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="mountPropagation")
-    def mount_propagation(self) -> Optional[_builtins.str]:
+    def mount_propagation(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Determines how mounts are propagated from the host to container and the other way around. When not set, MountPropagationNone is used.
         """
         return pulumi.get(self, "mount_propagation")
 
     @mount_propagation.setter
-    def mount_propagation(self, value: Optional[_builtins.str]):
+    def mount_propagation(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "mount_propagation", value)
 
     @_builtins.property
     @pulumi.getter(name="readOnly")
-    def read_only(self) -> Optional[_builtins.bool]:
+    def read_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Mounted read-only if true, read-write otherwise.
         """
         return pulumi.get(self, "read_only")
 
     @read_only.setter
-    def read_only(self, value: Optional[_builtins.bool]):
+    def read_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "read_only", value)
 
     @_builtins.property
     @pulumi.getter(name="subPath")
-    def sub_path(self) -> Optional[_builtins.str]:
+    def sub_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Path within the volume from which the container's volume should be mounted. Mutually exclusive with sub*path*expr.
         """
         return pulumi.get(self, "sub_path")
 
     @sub_path.setter
-    def sub_path(self, value: Optional[_builtins.str]):
+    def sub_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sub_path", value)
 
     @_builtins.property
     @pulumi.getter(name="subPathExpr")
-    def sub_path_expr(self) -> Optional[_builtins.str]:
+    def sub_path_expr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Expanded path within the volume from which the container's volume should be mounted. Behaves similarly to sub*path but environment variable references $(VAR*NAME) are expanded using the container's environment. Mutually exclusive with sub_path.
         """
         return pulumi.get(self, "sub_path_expr")
 
     @sub_path_expr.setter
-    def sub_path_expr(self, value: Optional[_builtins.str]):
+    def sub_path_expr(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sub_path_expr", value)
 
 
 class GetProbeTemplateApmProbeArgsDict(TypedDict):
-    apm_type: _builtins.str
+    apm_type: pulumi.Input[_builtins.str]
     """
     APM provider type. Valid values: Prometheus, AppDynamics, SplunkObservability, Dynatrace, NewRelic, Datadog, GCPCloudMonitoring.
     """
-    app_dynamics_inputs: NotRequired['GetProbeTemplateApmProbeAppDynamicsInputsArgsDict']
+    app_dynamics_inputs: NotRequired[pulumi.Input[Optional['GetProbeTemplateApmProbeAppDynamicsInputsArgsDict']]]
     """
     AppDynamics-specific inputs. Required when apm*type is 'AppDynamics'.
     """
-    comparator: NotRequired['GetProbeTemplateApmProbeComparatorArgsDict']
+    comparator: NotRequired[pulumi.Input[Optional['GetProbeTemplateApmProbeComparatorArgsDict']]]
     """
     Comparator for APM metric validation.
     """
-    datadog_inputs: NotRequired['GetProbeTemplateApmProbeDatadogInputsArgsDict']
+    datadog_inputs: NotRequired[pulumi.Input[Optional['GetProbeTemplateApmProbeDatadogInputsArgsDict']]]
     """
     Datadog-specific inputs. Required when apm*type is 'Datadog'.
     """
-    dynatrace_inputs: NotRequired['GetProbeTemplateApmProbeDynatraceInputsArgsDict']
+    dynatrace_inputs: NotRequired[pulumi.Input[Optional['GetProbeTemplateApmProbeDynatraceInputsArgsDict']]]
     """
     Dynatrace-specific inputs. Required when apm*type is 'Dynatrace'.
     """
-    gcp_cloud_monitoring_inputs: NotRequired['GetProbeTemplateApmProbeGcpCloudMonitoringInputsArgsDict']
+    gcp_cloud_monitoring_inputs: NotRequired[pulumi.Input[Optional['GetProbeTemplateApmProbeGcpCloudMonitoringInputsArgsDict']]]
     """
     GCP Cloud Monitoring-specific inputs. Required when apm*type is 'GCPCloudMonitoring'.
     """
-    new_relic_inputs: NotRequired['GetProbeTemplateApmProbeNewRelicInputsArgsDict']
+    new_relic_inputs: NotRequired[pulumi.Input[Optional['GetProbeTemplateApmProbeNewRelicInputsArgsDict']]]
     """
     NewRelic-specific inputs. Required when apm*type is 'NewRelic'.
     """
-    prometheus_inputs: NotRequired['GetProbeTemplateApmProbePrometheusInputsArgsDict']
+    prometheus_inputs: NotRequired[pulumi.Input[Optional['GetProbeTemplateApmProbePrometheusInputsArgsDict']]]
     """
     Prometheus-specific inputs. Required when apm*type is 'Prometheus'.
     """
-    splunk_observability_inputs: NotRequired['GetProbeTemplateApmProbeSplunkObservabilityInputsArgsDict']
+    splunk_observability_inputs: NotRequired[pulumi.Input[Optional['GetProbeTemplateApmProbeSplunkObservabilityInputsArgsDict']]]
     """
     SplunkObservability-specific inputs. Required when apm*type is 'SplunkObservability'.
     """
@@ -15593,25 +15593,25 @@ class GetProbeTemplateApmProbeArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateApmProbeArgs:
     def __init__(__self__, *,
-                 apm_type: _builtins.str,
-                 app_dynamics_inputs: Optional['GetProbeTemplateApmProbeAppDynamicsInputsArgs'] = None,
-                 comparator: Optional['GetProbeTemplateApmProbeComparatorArgs'] = None,
-                 datadog_inputs: Optional['GetProbeTemplateApmProbeDatadogInputsArgs'] = None,
-                 dynatrace_inputs: Optional['GetProbeTemplateApmProbeDynatraceInputsArgs'] = None,
-                 gcp_cloud_monitoring_inputs: Optional['GetProbeTemplateApmProbeGcpCloudMonitoringInputsArgs'] = None,
-                 new_relic_inputs: Optional['GetProbeTemplateApmProbeNewRelicInputsArgs'] = None,
-                 prometheus_inputs: Optional['GetProbeTemplateApmProbePrometheusInputsArgs'] = None,
-                 splunk_observability_inputs: Optional['GetProbeTemplateApmProbeSplunkObservabilityInputsArgs'] = None):
+                 apm_type: pulumi.Input[_builtins.str],
+                 app_dynamics_inputs: pulumi.Input[Optional['GetProbeTemplateApmProbeAppDynamicsInputsArgs']] = None,
+                 comparator: pulumi.Input[Optional['GetProbeTemplateApmProbeComparatorArgs']] = None,
+                 datadog_inputs: pulumi.Input[Optional['GetProbeTemplateApmProbeDatadogInputsArgs']] = None,
+                 dynatrace_inputs: pulumi.Input[Optional['GetProbeTemplateApmProbeDynatraceInputsArgs']] = None,
+                 gcp_cloud_monitoring_inputs: pulumi.Input[Optional['GetProbeTemplateApmProbeGcpCloudMonitoringInputsArgs']] = None,
+                 new_relic_inputs: pulumi.Input[Optional['GetProbeTemplateApmProbeNewRelicInputsArgs']] = None,
+                 prometheus_inputs: pulumi.Input[Optional['GetProbeTemplateApmProbePrometheusInputsArgs']] = None,
+                 splunk_observability_inputs: pulumi.Input[Optional['GetProbeTemplateApmProbeSplunkObservabilityInputsArgs']] = None):
         """
-        :param _builtins.str apm_type: APM provider type. Valid values: Prometheus, AppDynamics, SplunkObservability, Dynatrace, NewRelic, Datadog, GCPCloudMonitoring.
-        :param 'GetProbeTemplateApmProbeAppDynamicsInputsArgs' app_dynamics_inputs: AppDynamics-specific inputs. Required when apm*type is 'AppDynamics'.
-        :param 'GetProbeTemplateApmProbeComparatorArgs' comparator: Comparator for APM metric validation.
-        :param 'GetProbeTemplateApmProbeDatadogInputsArgs' datadog_inputs: Datadog-specific inputs. Required when apm*type is 'Datadog'.
-        :param 'GetProbeTemplateApmProbeDynatraceInputsArgs' dynatrace_inputs: Dynatrace-specific inputs. Required when apm*type is 'Dynatrace'.
-        :param 'GetProbeTemplateApmProbeGcpCloudMonitoringInputsArgs' gcp_cloud_monitoring_inputs: GCP Cloud Monitoring-specific inputs. Required when apm*type is 'GCPCloudMonitoring'.
-        :param 'GetProbeTemplateApmProbeNewRelicInputsArgs' new_relic_inputs: NewRelic-specific inputs. Required when apm*type is 'NewRelic'.
-        :param 'GetProbeTemplateApmProbePrometheusInputsArgs' prometheus_inputs: Prometheus-specific inputs. Required when apm*type is 'Prometheus'.
-        :param 'GetProbeTemplateApmProbeSplunkObservabilityInputsArgs' splunk_observability_inputs: SplunkObservability-specific inputs. Required when apm*type is 'SplunkObservability'.
+        :param pulumi.Input[_builtins.str] apm_type: APM provider type. Valid values: Prometheus, AppDynamics, SplunkObservability, Dynatrace, NewRelic, Datadog, GCPCloudMonitoring.
+        :param pulumi.Input['GetProbeTemplateApmProbeAppDynamicsInputsArgs'] app_dynamics_inputs: AppDynamics-specific inputs. Required when apm*type is 'AppDynamics'.
+        :param pulumi.Input['GetProbeTemplateApmProbeComparatorArgs'] comparator: Comparator for APM metric validation.
+        :param pulumi.Input['GetProbeTemplateApmProbeDatadogInputsArgs'] datadog_inputs: Datadog-specific inputs. Required when apm*type is 'Datadog'.
+        :param pulumi.Input['GetProbeTemplateApmProbeDynatraceInputsArgs'] dynatrace_inputs: Dynatrace-specific inputs. Required when apm*type is 'Dynatrace'.
+        :param pulumi.Input['GetProbeTemplateApmProbeGcpCloudMonitoringInputsArgs'] gcp_cloud_monitoring_inputs: GCP Cloud Monitoring-specific inputs. Required when apm*type is 'GCPCloudMonitoring'.
+        :param pulumi.Input['GetProbeTemplateApmProbeNewRelicInputsArgs'] new_relic_inputs: NewRelic-specific inputs. Required when apm*type is 'NewRelic'.
+        :param pulumi.Input['GetProbeTemplateApmProbePrometheusInputsArgs'] prometheus_inputs: Prometheus-specific inputs. Required when apm*type is 'Prometheus'.
+        :param pulumi.Input['GetProbeTemplateApmProbeSplunkObservabilityInputsArgs'] splunk_observability_inputs: SplunkObservability-specific inputs. Required when apm*type is 'SplunkObservability'.
         """
         pulumi.set(__self__, "apm_type", apm_type)
         if app_dynamics_inputs is not None:
@@ -15633,119 +15633,119 @@ class GetProbeTemplateApmProbeArgs:
 
     @_builtins.property
     @pulumi.getter(name="apmType")
-    def apm_type(self) -> _builtins.str:
+    def apm_type(self) -> pulumi.Input[_builtins.str]:
         """
         APM provider type. Valid values: Prometheus, AppDynamics, SplunkObservability, Dynatrace, NewRelic, Datadog, GCPCloudMonitoring.
         """
         return pulumi.get(self, "apm_type")
 
     @apm_type.setter
-    def apm_type(self, value: _builtins.str):
+    def apm_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "apm_type", value)
 
     @_builtins.property
     @pulumi.getter(name="appDynamicsInputs")
-    def app_dynamics_inputs(self) -> Optional['GetProbeTemplateApmProbeAppDynamicsInputsArgs']:
+    def app_dynamics_inputs(self) -> pulumi.Input[Optional['GetProbeTemplateApmProbeAppDynamicsInputsArgs']]:
         """
         AppDynamics-specific inputs. Required when apm*type is 'AppDynamics'.
         """
         return pulumi.get(self, "app_dynamics_inputs")
 
     @app_dynamics_inputs.setter
-    def app_dynamics_inputs(self, value: Optional['GetProbeTemplateApmProbeAppDynamicsInputsArgs']):
+    def app_dynamics_inputs(self, value: pulumi.Input[Optional['GetProbeTemplateApmProbeAppDynamicsInputsArgs']]):
         pulumi.set(self, "app_dynamics_inputs", value)
 
     @_builtins.property
     @pulumi.getter
-    def comparator(self) -> Optional['GetProbeTemplateApmProbeComparatorArgs']:
+    def comparator(self) -> pulumi.Input[Optional['GetProbeTemplateApmProbeComparatorArgs']]:
         """
         Comparator for APM metric validation.
         """
         return pulumi.get(self, "comparator")
 
     @comparator.setter
-    def comparator(self, value: Optional['GetProbeTemplateApmProbeComparatorArgs']):
+    def comparator(self, value: pulumi.Input[Optional['GetProbeTemplateApmProbeComparatorArgs']]):
         pulumi.set(self, "comparator", value)
 
     @_builtins.property
     @pulumi.getter(name="datadogInputs")
-    def datadog_inputs(self) -> Optional['GetProbeTemplateApmProbeDatadogInputsArgs']:
+    def datadog_inputs(self) -> pulumi.Input[Optional['GetProbeTemplateApmProbeDatadogInputsArgs']]:
         """
         Datadog-specific inputs. Required when apm*type is 'Datadog'.
         """
         return pulumi.get(self, "datadog_inputs")
 
     @datadog_inputs.setter
-    def datadog_inputs(self, value: Optional['GetProbeTemplateApmProbeDatadogInputsArgs']):
+    def datadog_inputs(self, value: pulumi.Input[Optional['GetProbeTemplateApmProbeDatadogInputsArgs']]):
         pulumi.set(self, "datadog_inputs", value)
 
     @_builtins.property
     @pulumi.getter(name="dynatraceInputs")
-    def dynatrace_inputs(self) -> Optional['GetProbeTemplateApmProbeDynatraceInputsArgs']:
+    def dynatrace_inputs(self) -> pulumi.Input[Optional['GetProbeTemplateApmProbeDynatraceInputsArgs']]:
         """
         Dynatrace-specific inputs. Required when apm*type is 'Dynatrace'.
         """
         return pulumi.get(self, "dynatrace_inputs")
 
     @dynatrace_inputs.setter
-    def dynatrace_inputs(self, value: Optional['GetProbeTemplateApmProbeDynatraceInputsArgs']):
+    def dynatrace_inputs(self, value: pulumi.Input[Optional['GetProbeTemplateApmProbeDynatraceInputsArgs']]):
         pulumi.set(self, "dynatrace_inputs", value)
 
     @_builtins.property
     @pulumi.getter(name="gcpCloudMonitoringInputs")
-    def gcp_cloud_monitoring_inputs(self) -> Optional['GetProbeTemplateApmProbeGcpCloudMonitoringInputsArgs']:
+    def gcp_cloud_monitoring_inputs(self) -> pulumi.Input[Optional['GetProbeTemplateApmProbeGcpCloudMonitoringInputsArgs']]:
         """
         GCP Cloud Monitoring-specific inputs. Required when apm*type is 'GCPCloudMonitoring'.
         """
         return pulumi.get(self, "gcp_cloud_monitoring_inputs")
 
     @gcp_cloud_monitoring_inputs.setter
-    def gcp_cloud_monitoring_inputs(self, value: Optional['GetProbeTemplateApmProbeGcpCloudMonitoringInputsArgs']):
+    def gcp_cloud_monitoring_inputs(self, value: pulumi.Input[Optional['GetProbeTemplateApmProbeGcpCloudMonitoringInputsArgs']]):
         pulumi.set(self, "gcp_cloud_monitoring_inputs", value)
 
     @_builtins.property
     @pulumi.getter(name="newRelicInputs")
-    def new_relic_inputs(self) -> Optional['GetProbeTemplateApmProbeNewRelicInputsArgs']:
+    def new_relic_inputs(self) -> pulumi.Input[Optional['GetProbeTemplateApmProbeNewRelicInputsArgs']]:
         """
         NewRelic-specific inputs. Required when apm*type is 'NewRelic'.
         """
         return pulumi.get(self, "new_relic_inputs")
 
     @new_relic_inputs.setter
-    def new_relic_inputs(self, value: Optional['GetProbeTemplateApmProbeNewRelicInputsArgs']):
+    def new_relic_inputs(self, value: pulumi.Input[Optional['GetProbeTemplateApmProbeNewRelicInputsArgs']]):
         pulumi.set(self, "new_relic_inputs", value)
 
     @_builtins.property
     @pulumi.getter(name="prometheusInputs")
-    def prometheus_inputs(self) -> Optional['GetProbeTemplateApmProbePrometheusInputsArgs']:
+    def prometheus_inputs(self) -> pulumi.Input[Optional['GetProbeTemplateApmProbePrometheusInputsArgs']]:
         """
         Prometheus-specific inputs. Required when apm*type is 'Prometheus'.
         """
         return pulumi.get(self, "prometheus_inputs")
 
     @prometheus_inputs.setter
-    def prometheus_inputs(self, value: Optional['GetProbeTemplateApmProbePrometheusInputsArgs']):
+    def prometheus_inputs(self, value: pulumi.Input[Optional['GetProbeTemplateApmProbePrometheusInputsArgs']]):
         pulumi.set(self, "prometheus_inputs", value)
 
     @_builtins.property
     @pulumi.getter(name="splunkObservabilityInputs")
-    def splunk_observability_inputs(self) -> Optional['GetProbeTemplateApmProbeSplunkObservabilityInputsArgs']:
+    def splunk_observability_inputs(self) -> pulumi.Input[Optional['GetProbeTemplateApmProbeSplunkObservabilityInputsArgs']]:
         """
         SplunkObservability-specific inputs. Required when apm*type is 'SplunkObservability'.
         """
         return pulumi.get(self, "splunk_observability_inputs")
 
     @splunk_observability_inputs.setter
-    def splunk_observability_inputs(self, value: Optional['GetProbeTemplateApmProbeSplunkObservabilityInputsArgs']):
+    def splunk_observability_inputs(self, value: pulumi.Input[Optional['GetProbeTemplateApmProbeSplunkObservabilityInputsArgs']]):
         pulumi.set(self, "splunk_observability_inputs", value)
 
 
 class GetProbeTemplateApmProbeAppDynamicsInputsArgsDict(TypedDict):
-    connector_id: _builtins.str
+    connector_id: pulumi.Input[_builtins.str]
     """
     Harness connector ID for AppDynamics.
     """
-    appd_metrics: NotRequired['GetProbeTemplateApmProbeAppDynamicsInputsAppdMetricsArgsDict']
+    appd_metrics: NotRequired[pulumi.Input[Optional['GetProbeTemplateApmProbeAppDynamicsInputsAppdMetricsArgsDict']]]
     """
     AppDynamics metrics configuration.
     """
@@ -15753,11 +15753,11 @@ class GetProbeTemplateApmProbeAppDynamicsInputsArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateApmProbeAppDynamicsInputsArgs:
     def __init__(__self__, *,
-                 connector_id: _builtins.str,
-                 appd_metrics: Optional['GetProbeTemplateApmProbeAppDynamicsInputsAppdMetricsArgs'] = None):
+                 connector_id: pulumi.Input[_builtins.str],
+                 appd_metrics: pulumi.Input[Optional['GetProbeTemplateApmProbeAppDynamicsInputsAppdMetricsArgs']] = None):
         """
-        :param _builtins.str connector_id: Harness connector ID for AppDynamics.
-        :param 'GetProbeTemplateApmProbeAppDynamicsInputsAppdMetricsArgs' appd_metrics: AppDynamics metrics configuration.
+        :param pulumi.Input[_builtins.str] connector_id: Harness connector ID for AppDynamics.
+        :param pulumi.Input['GetProbeTemplateApmProbeAppDynamicsInputsAppdMetricsArgs'] appd_metrics: AppDynamics metrics configuration.
         """
         pulumi.set(__self__, "connector_id", connector_id)
         if appd_metrics is not None:
@@ -15765,39 +15765,39 @@ class GetProbeTemplateApmProbeAppDynamicsInputsArgs:
 
     @_builtins.property
     @pulumi.getter(name="connectorId")
-    def connector_id(self) -> _builtins.str:
+    def connector_id(self) -> pulumi.Input[_builtins.str]:
         """
         Harness connector ID for AppDynamics.
         """
         return pulumi.get(self, "connector_id")
 
     @connector_id.setter
-    def connector_id(self, value: _builtins.str):
+    def connector_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "connector_id", value)
 
     @_builtins.property
     @pulumi.getter(name="appdMetrics")
-    def appd_metrics(self) -> Optional['GetProbeTemplateApmProbeAppDynamicsInputsAppdMetricsArgs']:
+    def appd_metrics(self) -> pulumi.Input[Optional['GetProbeTemplateApmProbeAppDynamicsInputsAppdMetricsArgs']]:
         """
         AppDynamics metrics configuration.
         """
         return pulumi.get(self, "appd_metrics")
 
     @appd_metrics.setter
-    def appd_metrics(self, value: Optional['GetProbeTemplateApmProbeAppDynamicsInputsAppdMetricsArgs']):
+    def appd_metrics(self, value: pulumi.Input[Optional['GetProbeTemplateApmProbeAppDynamicsInputsAppdMetricsArgs']]):
         pulumi.set(self, "appd_metrics", value)
 
 
 class GetProbeTemplateApmProbeAppDynamicsInputsAppdMetricsArgsDict(TypedDict):
-    application_name: NotRequired[_builtins.str]
+    application_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     AppDynamics application name.
     """
-    duration_in_min: NotRequired[_builtins.int]
+    duration_in_min: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Duration in minutes for the AppDynamics query.
     """
-    metrics_full_path: NotRequired[_builtins.str]
+    metrics_full_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Full path to the AppDynamics metric.
     """
@@ -15805,13 +15805,13 @@ class GetProbeTemplateApmProbeAppDynamicsInputsAppdMetricsArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateApmProbeAppDynamicsInputsAppdMetricsArgs:
     def __init__(__self__, *,
-                 application_name: Optional[_builtins.str] = None,
-                 duration_in_min: Optional[_builtins.int] = None,
-                 metrics_full_path: Optional[_builtins.str] = None):
+                 application_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 duration_in_min: pulumi.Input[Optional[_builtins.int]] = None,
+                 metrics_full_path: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str application_name: AppDynamics application name.
-        :param _builtins.int duration_in_min: Duration in minutes for the AppDynamics query.
-        :param _builtins.str metrics_full_path: Full path to the AppDynamics metric.
+        :param pulumi.Input[_builtins.str] application_name: AppDynamics application name.
+        :param pulumi.Input[_builtins.int] duration_in_min: Duration in minutes for the AppDynamics query.
+        :param pulumi.Input[_builtins.str] metrics_full_path: Full path to the AppDynamics metric.
         """
         if application_name is not None:
             pulumi.set(__self__, "application_name", application_name)
@@ -15822,51 +15822,51 @@ class GetProbeTemplateApmProbeAppDynamicsInputsAppdMetricsArgs:
 
     @_builtins.property
     @pulumi.getter(name="applicationName")
-    def application_name(self) -> Optional[_builtins.str]:
+    def application_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         AppDynamics application name.
         """
         return pulumi.get(self, "application_name")
 
     @application_name.setter
-    def application_name(self, value: Optional[_builtins.str]):
+    def application_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_name", value)
 
     @_builtins.property
     @pulumi.getter(name="durationInMin")
-    def duration_in_min(self) -> Optional[_builtins.int]:
+    def duration_in_min(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Duration in minutes for the AppDynamics query.
         """
         return pulumi.get(self, "duration_in_min")
 
     @duration_in_min.setter
-    def duration_in_min(self, value: Optional[_builtins.int]):
+    def duration_in_min(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "duration_in_min", value)
 
     @_builtins.property
     @pulumi.getter(name="metricsFullPath")
-    def metrics_full_path(self) -> Optional[_builtins.str]:
+    def metrics_full_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Full path to the AppDynamics metric.
         """
         return pulumi.get(self, "metrics_full_path")
 
     @metrics_full_path.setter
-    def metrics_full_path(self, value: Optional[_builtins.str]):
+    def metrics_full_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "metrics_full_path", value)
 
 
 class GetProbeTemplateApmProbeComparatorArgsDict(TypedDict):
-    criteria: _builtins.str
+    criteria: pulumi.Input[_builtins.str]
     """
     Comparison criteria (==, !=, <, >, <=, >=, contains, matches, notMatches, oneOf).
     """
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Comparator type (string, int, float).
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Expected value.
     """
@@ -15874,13 +15874,13 @@ class GetProbeTemplateApmProbeComparatorArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateApmProbeComparatorArgs:
     def __init__(__self__, *,
-                 criteria: _builtins.str,
-                 type: _builtins.str,
-                 value: _builtins.str):
+                 criteria: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str criteria: Comparison criteria (==, !=, <, >, <=, >=, contains, matches, notMatches, oneOf).
-        :param _builtins.str type: Comparator type (string, int, float).
-        :param _builtins.str value: Expected value.
+        :param pulumi.Input[_builtins.str] criteria: Comparison criteria (==, !=, <, >, <=, >=, contains, matches, notMatches, oneOf).
+        :param pulumi.Input[_builtins.str] type: Comparator type (string, int, float).
+        :param pulumi.Input[_builtins.str] value: Expected value.
         """
         pulumi.set(__self__, "criteria", criteria)
         pulumi.set(__self__, "type", type)
@@ -15888,55 +15888,55 @@ class GetProbeTemplateApmProbeComparatorArgs:
 
     @_builtins.property
     @pulumi.getter
-    def criteria(self) -> _builtins.str:
+    def criteria(self) -> pulumi.Input[_builtins.str]:
         """
         Comparison criteria (==, !=, <, >, <=, >=, contains, matches, notMatches, oneOf).
         """
         return pulumi.get(self, "criteria")
 
     @criteria.setter
-    def criteria(self, value: _builtins.str):
+    def criteria(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "criteria", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Comparator type (string, int, float).
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Expected value.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetProbeTemplateApmProbeDatadogInputsArgsDict(TypedDict):
-    connector_id: _builtins.str
+    connector_id: pulumi.Input[_builtins.str]
     """
     Harness connector ID for Datadog.
     """
-    duration_in_min: NotRequired[_builtins.int]
+    duration_in_min: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Duration in minutes for the Datadog query.
     """
-    query: NotRequired[_builtins.str]
+    query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Datadog query string.
     """
-    synthetics_test: NotRequired['GetProbeTemplateApmProbeDatadogInputsSyntheticsTestArgsDict']
+    synthetics_test: NotRequired[pulumi.Input[Optional['GetProbeTemplateApmProbeDatadogInputsSyntheticsTestArgsDict']]]
     """
     Datadog Synthetics test configuration.
     """
@@ -15944,15 +15944,15 @@ class GetProbeTemplateApmProbeDatadogInputsArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateApmProbeDatadogInputsArgs:
     def __init__(__self__, *,
-                 connector_id: _builtins.str,
-                 duration_in_min: Optional[_builtins.int] = None,
-                 query: Optional[_builtins.str] = None,
-                 synthetics_test: Optional['GetProbeTemplateApmProbeDatadogInputsSyntheticsTestArgs'] = None):
+                 connector_id: pulumi.Input[_builtins.str],
+                 duration_in_min: pulumi.Input[Optional[_builtins.int]] = None,
+                 query: pulumi.Input[Optional[_builtins.str]] = None,
+                 synthetics_test: pulumi.Input[Optional['GetProbeTemplateApmProbeDatadogInputsSyntheticsTestArgs']] = None):
         """
-        :param _builtins.str connector_id: Harness connector ID for Datadog.
-        :param _builtins.int duration_in_min: Duration in minutes for the Datadog query.
-        :param _builtins.str query: Datadog query string.
-        :param 'GetProbeTemplateApmProbeDatadogInputsSyntheticsTestArgs' synthetics_test: Datadog Synthetics test configuration.
+        :param pulumi.Input[_builtins.str] connector_id: Harness connector ID for Datadog.
+        :param pulumi.Input[_builtins.int] duration_in_min: Duration in minutes for the Datadog query.
+        :param pulumi.Input[_builtins.str] query: Datadog query string.
+        :param pulumi.Input['GetProbeTemplateApmProbeDatadogInputsSyntheticsTestArgs'] synthetics_test: Datadog Synthetics test configuration.
         """
         pulumi.set(__self__, "connector_id", connector_id)
         if duration_in_min is not None:
@@ -15964,59 +15964,59 @@ class GetProbeTemplateApmProbeDatadogInputsArgs:
 
     @_builtins.property
     @pulumi.getter(name="connectorId")
-    def connector_id(self) -> _builtins.str:
+    def connector_id(self) -> pulumi.Input[_builtins.str]:
         """
         Harness connector ID for Datadog.
         """
         return pulumi.get(self, "connector_id")
 
     @connector_id.setter
-    def connector_id(self, value: _builtins.str):
+    def connector_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "connector_id", value)
 
     @_builtins.property
     @pulumi.getter(name="durationInMin")
-    def duration_in_min(self) -> Optional[_builtins.int]:
+    def duration_in_min(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Duration in minutes for the Datadog query.
         """
         return pulumi.get(self, "duration_in_min")
 
     @duration_in_min.setter
-    def duration_in_min(self, value: Optional[_builtins.int]):
+    def duration_in_min(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "duration_in_min", value)
 
     @_builtins.property
     @pulumi.getter
-    def query(self) -> Optional[_builtins.str]:
+    def query(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Datadog query string.
         """
         return pulumi.get(self, "query")
 
     @query.setter
-    def query(self, value: Optional[_builtins.str]):
+    def query(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "query", value)
 
     @_builtins.property
     @pulumi.getter(name="syntheticsTest")
-    def synthetics_test(self) -> Optional['GetProbeTemplateApmProbeDatadogInputsSyntheticsTestArgs']:
+    def synthetics_test(self) -> pulumi.Input[Optional['GetProbeTemplateApmProbeDatadogInputsSyntheticsTestArgs']]:
         """
         Datadog Synthetics test configuration.
         """
         return pulumi.get(self, "synthetics_test")
 
     @synthetics_test.setter
-    def synthetics_test(self, value: Optional['GetProbeTemplateApmProbeDatadogInputsSyntheticsTestArgs']):
+    def synthetics_test(self, value: pulumi.Input[Optional['GetProbeTemplateApmProbeDatadogInputsSyntheticsTestArgs']]):
         pulumi.set(self, "synthetics_test", value)
 
 
 class GetProbeTemplateApmProbeDatadogInputsSyntheticsTestArgsDict(TypedDict):
-    public_id: _builtins.str
+    public_id: pulumi.Input[_builtins.str]
     """
     Public ID of the Datadog Synthetics test.
     """
-    test_type: NotRequired[_builtins.str]
+    test_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Type of Synthetics test (api, browser).
     """
@@ -16024,11 +16024,11 @@ class GetProbeTemplateApmProbeDatadogInputsSyntheticsTestArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateApmProbeDatadogInputsSyntheticsTestArgs:
     def __init__(__self__, *,
-                 public_id: _builtins.str,
-                 test_type: Optional[_builtins.str] = None):
+                 public_id: pulumi.Input[_builtins.str],
+                 test_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str public_id: Public ID of the Datadog Synthetics test.
-        :param _builtins.str test_type: Type of Synthetics test (api, browser).
+        :param pulumi.Input[_builtins.str] public_id: Public ID of the Datadog Synthetics test.
+        :param pulumi.Input[_builtins.str] test_type: Type of Synthetics test (api, browser).
         """
         pulumi.set(__self__, "public_id", public_id)
         if test_type is not None:
@@ -16036,39 +16036,39 @@ class GetProbeTemplateApmProbeDatadogInputsSyntheticsTestArgs:
 
     @_builtins.property
     @pulumi.getter(name="publicId")
-    def public_id(self) -> _builtins.str:
+    def public_id(self) -> pulumi.Input[_builtins.str]:
         """
         Public ID of the Datadog Synthetics test.
         """
         return pulumi.get(self, "public_id")
 
     @public_id.setter
-    def public_id(self, value: _builtins.str):
+    def public_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "public_id", value)
 
     @_builtins.property
     @pulumi.getter(name="testType")
-    def test_type(self) -> Optional[_builtins.str]:
+    def test_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Type of Synthetics test (api, browser).
         """
         return pulumi.get(self, "test_type")
 
     @test_type.setter
-    def test_type(self, value: Optional[_builtins.str]):
+    def test_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "test_type", value)
 
 
 class GetProbeTemplateApmProbeDynatraceInputsArgsDict(TypedDict):
-    connector_id: _builtins.str
+    connector_id: pulumi.Input[_builtins.str]
     """
     Harness connector ID for Dynatrace.
     """
-    duration_in_min: NotRequired[_builtins.int]
+    duration_in_min: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Duration in minutes for the Dynatrace query.
     """
-    metrics: NotRequired['GetProbeTemplateApmProbeDynatraceInputsMetricsArgsDict']
+    metrics: NotRequired[pulumi.Input[Optional['GetProbeTemplateApmProbeDynatraceInputsMetricsArgsDict']]]
     """
     Dynatrace metrics configuration.
     """
@@ -16076,13 +16076,13 @@ class GetProbeTemplateApmProbeDynatraceInputsArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateApmProbeDynatraceInputsArgs:
     def __init__(__self__, *,
-                 connector_id: _builtins.str,
-                 duration_in_min: Optional[_builtins.int] = None,
-                 metrics: Optional['GetProbeTemplateApmProbeDynatraceInputsMetricsArgs'] = None):
+                 connector_id: pulumi.Input[_builtins.str],
+                 duration_in_min: pulumi.Input[Optional[_builtins.int]] = None,
+                 metrics: pulumi.Input[Optional['GetProbeTemplateApmProbeDynatraceInputsMetricsArgs']] = None):
         """
-        :param _builtins.str connector_id: Harness connector ID for Dynatrace.
-        :param _builtins.int duration_in_min: Duration in minutes for the Dynatrace query.
-        :param 'GetProbeTemplateApmProbeDynatraceInputsMetricsArgs' metrics: Dynatrace metrics configuration.
+        :param pulumi.Input[_builtins.str] connector_id: Harness connector ID for Dynatrace.
+        :param pulumi.Input[_builtins.int] duration_in_min: Duration in minutes for the Dynatrace query.
+        :param pulumi.Input['GetProbeTemplateApmProbeDynatraceInputsMetricsArgs'] metrics: Dynatrace metrics configuration.
         """
         pulumi.set(__self__, "connector_id", connector_id)
         if duration_in_min is not None:
@@ -16092,47 +16092,47 @@ class GetProbeTemplateApmProbeDynatraceInputsArgs:
 
     @_builtins.property
     @pulumi.getter(name="connectorId")
-    def connector_id(self) -> _builtins.str:
+    def connector_id(self) -> pulumi.Input[_builtins.str]:
         """
         Harness connector ID for Dynatrace.
         """
         return pulumi.get(self, "connector_id")
 
     @connector_id.setter
-    def connector_id(self, value: _builtins.str):
+    def connector_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "connector_id", value)
 
     @_builtins.property
     @pulumi.getter(name="durationInMin")
-    def duration_in_min(self) -> Optional[_builtins.int]:
+    def duration_in_min(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Duration in minutes for the Dynatrace query.
         """
         return pulumi.get(self, "duration_in_min")
 
     @duration_in_min.setter
-    def duration_in_min(self, value: Optional[_builtins.int]):
+    def duration_in_min(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "duration_in_min", value)
 
     @_builtins.property
     @pulumi.getter
-    def metrics(self) -> Optional['GetProbeTemplateApmProbeDynatraceInputsMetricsArgs']:
+    def metrics(self) -> pulumi.Input[Optional['GetProbeTemplateApmProbeDynatraceInputsMetricsArgs']]:
         """
         Dynatrace metrics configuration.
         """
         return pulumi.get(self, "metrics")
 
     @metrics.setter
-    def metrics(self, value: Optional['GetProbeTemplateApmProbeDynatraceInputsMetricsArgs']):
+    def metrics(self, value: pulumi.Input[Optional['GetProbeTemplateApmProbeDynatraceInputsMetricsArgs']]):
         pulumi.set(self, "metrics", value)
 
 
 class GetProbeTemplateApmProbeDynatraceInputsMetricsArgsDict(TypedDict):
-    entity_selector: NotRequired[_builtins.str]
+    entity_selector: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Dynatrace entity selector.
     """
-    metrics_selector: NotRequired[_builtins.str]
+    metrics_selector: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Dynatrace metrics selector.
     """
@@ -16140,11 +16140,11 @@ class GetProbeTemplateApmProbeDynatraceInputsMetricsArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateApmProbeDynatraceInputsMetricsArgs:
     def __init__(__self__, *,
-                 entity_selector: Optional[_builtins.str] = None,
-                 metrics_selector: Optional[_builtins.str] = None):
+                 entity_selector: pulumi.Input[Optional[_builtins.str]] = None,
+                 metrics_selector: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str entity_selector: Dynatrace entity selector.
-        :param _builtins.str metrics_selector: Dynatrace metrics selector.
+        :param pulumi.Input[_builtins.str] entity_selector: Dynatrace entity selector.
+        :param pulumi.Input[_builtins.str] metrics_selector: Dynatrace metrics selector.
         """
         if entity_selector is not None:
             pulumi.set(__self__, "entity_selector", entity_selector)
@@ -16153,39 +16153,39 @@ class GetProbeTemplateApmProbeDynatraceInputsMetricsArgs:
 
     @_builtins.property
     @pulumi.getter(name="entitySelector")
-    def entity_selector(self) -> Optional[_builtins.str]:
+    def entity_selector(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Dynatrace entity selector.
         """
         return pulumi.get(self, "entity_selector")
 
     @entity_selector.setter
-    def entity_selector(self, value: Optional[_builtins.str]):
+    def entity_selector(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "entity_selector", value)
 
     @_builtins.property
     @pulumi.getter(name="metricsSelector")
-    def metrics_selector(self) -> Optional[_builtins.str]:
+    def metrics_selector(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Dynatrace metrics selector.
         """
         return pulumi.get(self, "metrics_selector")
 
     @metrics_selector.setter
-    def metrics_selector(self, value: Optional[_builtins.str]):
+    def metrics_selector(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "metrics_selector", value)
 
 
 class GetProbeTemplateApmProbeGcpCloudMonitoringInputsArgsDict(TypedDict):
-    project_id: _builtins.str
+    project_id: pulumi.Input[_builtins.str]
     """
     GCP project ID.
     """
-    query: _builtins.str
+    query: pulumi.Input[_builtins.str]
     """
     GCP monitoring query string.
     """
-    service_account_key: _builtins.str
+    service_account_key: pulumi.Input[_builtins.str]
     """
     GCP service account key (JSON).
     """
@@ -16193,13 +16193,13 @@ class GetProbeTemplateApmProbeGcpCloudMonitoringInputsArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateApmProbeGcpCloudMonitoringInputsArgs:
     def __init__(__self__, *,
-                 project_id: _builtins.str,
-                 query: _builtins.str,
-                 service_account_key: _builtins.str):
+                 project_id: pulumi.Input[_builtins.str],
+                 query: pulumi.Input[_builtins.str],
+                 service_account_key: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str project_id: GCP project ID.
-        :param _builtins.str query: GCP monitoring query string.
-        :param _builtins.str service_account_key: GCP service account key (JSON).
+        :param pulumi.Input[_builtins.str] project_id: GCP project ID.
+        :param pulumi.Input[_builtins.str] query: GCP monitoring query string.
+        :param pulumi.Input[_builtins.str] service_account_key: GCP service account key (JSON).
         """
         pulumi.set(__self__, "project_id", project_id)
         pulumi.set(__self__, "query", query)
@@ -16207,47 +16207,47 @@ class GetProbeTemplateApmProbeGcpCloudMonitoringInputsArgs:
 
     @_builtins.property
     @pulumi.getter(name="projectId")
-    def project_id(self) -> _builtins.str:
+    def project_id(self) -> pulumi.Input[_builtins.str]:
         """
         GCP project ID.
         """
         return pulumi.get(self, "project_id")
 
     @project_id.setter
-    def project_id(self, value: _builtins.str):
+    def project_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "project_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def query(self) -> _builtins.str:
+    def query(self) -> pulumi.Input[_builtins.str]:
         """
         GCP monitoring query string.
         """
         return pulumi.get(self, "query")
 
     @query.setter
-    def query(self, value: _builtins.str):
+    def query(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "query", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceAccountKey")
-    def service_account_key(self) -> _builtins.str:
+    def service_account_key(self) -> pulumi.Input[_builtins.str]:
         """
         GCP service account key (JSON).
         """
         return pulumi.get(self, "service_account_key")
 
     @service_account_key.setter
-    def service_account_key(self, value: _builtins.str):
+    def service_account_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "service_account_key", value)
 
 
 class GetProbeTemplateApmProbeNewRelicInputsArgsDict(TypedDict):
-    connector_id: _builtins.str
+    connector_id: pulumi.Input[_builtins.str]
     """
     Harness connector ID for NewRelic.
     """
-    new_relic_metric: NotRequired['GetProbeTemplateApmProbeNewRelicInputsNewRelicMetricArgsDict']
+    new_relic_metric: NotRequired[pulumi.Input[Optional['GetProbeTemplateApmProbeNewRelicInputsNewRelicMetricArgsDict']]]
     """
     NewRelic metric configuration.
     """
@@ -16255,11 +16255,11 @@ class GetProbeTemplateApmProbeNewRelicInputsArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateApmProbeNewRelicInputsArgs:
     def __init__(__self__, *,
-                 connector_id: _builtins.str,
-                 new_relic_metric: Optional['GetProbeTemplateApmProbeNewRelicInputsNewRelicMetricArgs'] = None):
+                 connector_id: pulumi.Input[_builtins.str],
+                 new_relic_metric: pulumi.Input[Optional['GetProbeTemplateApmProbeNewRelicInputsNewRelicMetricArgs']] = None):
         """
-        :param _builtins.str connector_id: Harness connector ID for NewRelic.
-        :param 'GetProbeTemplateApmProbeNewRelicInputsNewRelicMetricArgs' new_relic_metric: NewRelic metric configuration.
+        :param pulumi.Input[_builtins.str] connector_id: Harness connector ID for NewRelic.
+        :param pulumi.Input['GetProbeTemplateApmProbeNewRelicInputsNewRelicMetricArgs'] new_relic_metric: NewRelic metric configuration.
         """
         pulumi.set(__self__, "connector_id", connector_id)
         if new_relic_metric is not None:
@@ -16267,35 +16267,35 @@ class GetProbeTemplateApmProbeNewRelicInputsArgs:
 
     @_builtins.property
     @pulumi.getter(name="connectorId")
-    def connector_id(self) -> _builtins.str:
+    def connector_id(self) -> pulumi.Input[_builtins.str]:
         """
         Harness connector ID for NewRelic.
         """
         return pulumi.get(self, "connector_id")
 
     @connector_id.setter
-    def connector_id(self, value: _builtins.str):
+    def connector_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "connector_id", value)
 
     @_builtins.property
     @pulumi.getter(name="newRelicMetric")
-    def new_relic_metric(self) -> Optional['GetProbeTemplateApmProbeNewRelicInputsNewRelicMetricArgs']:
+    def new_relic_metric(self) -> pulumi.Input[Optional['GetProbeTemplateApmProbeNewRelicInputsNewRelicMetricArgs']]:
         """
         NewRelic metric configuration.
         """
         return pulumi.get(self, "new_relic_metric")
 
     @new_relic_metric.setter
-    def new_relic_metric(self, value: Optional['GetProbeTemplateApmProbeNewRelicInputsNewRelicMetricArgs']):
+    def new_relic_metric(self, value: pulumi.Input[Optional['GetProbeTemplateApmProbeNewRelicInputsNewRelicMetricArgs']]):
         pulumi.set(self, "new_relic_metric", value)
 
 
 class GetProbeTemplateApmProbeNewRelicInputsNewRelicMetricArgsDict(TypedDict):
-    query: NotRequired[_builtins.str]
+    query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     NRQL query string.
     """
-    query_metric: NotRequired[_builtins.str]
+    query_metric: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     NewRelic query metric name.
     """
@@ -16303,11 +16303,11 @@ class GetProbeTemplateApmProbeNewRelicInputsNewRelicMetricArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateApmProbeNewRelicInputsNewRelicMetricArgs:
     def __init__(__self__, *,
-                 query: Optional[_builtins.str] = None,
-                 query_metric: Optional[_builtins.str] = None):
+                 query: pulumi.Input[Optional[_builtins.str]] = None,
+                 query_metric: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str query: NRQL query string.
-        :param _builtins.str query_metric: NewRelic query metric name.
+        :param pulumi.Input[_builtins.str] query: NRQL query string.
+        :param pulumi.Input[_builtins.str] query_metric: NewRelic query metric name.
         """
         if query is not None:
             pulumi.set(__self__, "query", query)
@@ -16316,39 +16316,39 @@ class GetProbeTemplateApmProbeNewRelicInputsNewRelicMetricArgs:
 
     @_builtins.property
     @pulumi.getter
-    def query(self) -> Optional[_builtins.str]:
+    def query(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         NRQL query string.
         """
         return pulumi.get(self, "query")
 
     @query.setter
-    def query(self, value: Optional[_builtins.str]):
+    def query(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "query", value)
 
     @_builtins.property
     @pulumi.getter(name="queryMetric")
-    def query_metric(self) -> Optional[_builtins.str]:
+    def query_metric(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         NewRelic query metric name.
         """
         return pulumi.get(self, "query_metric")
 
     @query_metric.setter
-    def query_metric(self, value: Optional[_builtins.str]):
+    def query_metric(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "query_metric", value)
 
 
 class GetProbeTemplateApmProbePrometheusInputsArgsDict(TypedDict):
-    connector_id: _builtins.str
+    connector_id: pulumi.Input[_builtins.str]
     """
     Harness connector ID for Prometheus.
     """
-    query: _builtins.str
+    query: pulumi.Input[_builtins.str]
     """
     PromQL query string.
     """
-    tls_config: NotRequired['GetProbeTemplateApmProbePrometheusInputsTlsConfigArgsDict']
+    tls_config: NotRequired[pulumi.Input[Optional['GetProbeTemplateApmProbePrometheusInputsTlsConfigArgsDict']]]
     """
     TLS configuration for Prometheus connection.
     """
@@ -16356,13 +16356,13 @@ class GetProbeTemplateApmProbePrometheusInputsArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateApmProbePrometheusInputsArgs:
     def __init__(__self__, *,
-                 connector_id: _builtins.str,
-                 query: _builtins.str,
-                 tls_config: Optional['GetProbeTemplateApmProbePrometheusInputsTlsConfigArgs'] = None):
+                 connector_id: pulumi.Input[_builtins.str],
+                 query: pulumi.Input[_builtins.str],
+                 tls_config: pulumi.Input[Optional['GetProbeTemplateApmProbePrometheusInputsTlsConfigArgs']] = None):
         """
-        :param _builtins.str connector_id: Harness connector ID for Prometheus.
-        :param _builtins.str query: PromQL query string.
-        :param 'GetProbeTemplateApmProbePrometheusInputsTlsConfigArgs' tls_config: TLS configuration for Prometheus connection.
+        :param pulumi.Input[_builtins.str] connector_id: Harness connector ID for Prometheus.
+        :param pulumi.Input[_builtins.str] query: PromQL query string.
+        :param pulumi.Input['GetProbeTemplateApmProbePrometheusInputsTlsConfigArgs'] tls_config: TLS configuration for Prometheus connection.
         """
         pulumi.set(__self__, "connector_id", connector_id)
         pulumi.set(__self__, "query", query)
@@ -16371,55 +16371,55 @@ class GetProbeTemplateApmProbePrometheusInputsArgs:
 
     @_builtins.property
     @pulumi.getter(name="connectorId")
-    def connector_id(self) -> _builtins.str:
+    def connector_id(self) -> pulumi.Input[_builtins.str]:
         """
         Harness connector ID for Prometheus.
         """
         return pulumi.get(self, "connector_id")
 
     @connector_id.setter
-    def connector_id(self, value: _builtins.str):
+    def connector_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "connector_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def query(self) -> _builtins.str:
+    def query(self) -> pulumi.Input[_builtins.str]:
         """
         PromQL query string.
         """
         return pulumi.get(self, "query")
 
     @query.setter
-    def query(self, value: _builtins.str):
+    def query(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "query", value)
 
     @_builtins.property
     @pulumi.getter(name="tlsConfig")
-    def tls_config(self) -> Optional['GetProbeTemplateApmProbePrometheusInputsTlsConfigArgs']:
+    def tls_config(self) -> pulumi.Input[Optional['GetProbeTemplateApmProbePrometheusInputsTlsConfigArgs']]:
         """
         TLS configuration for Prometheus connection.
         """
         return pulumi.get(self, "tls_config")
 
     @tls_config.setter
-    def tls_config(self, value: Optional['GetProbeTemplateApmProbePrometheusInputsTlsConfigArgs']):
+    def tls_config(self, value: pulumi.Input[Optional['GetProbeTemplateApmProbePrometheusInputsTlsConfigArgs']]):
         pulumi.set(self, "tls_config", value)
 
 
 class GetProbeTemplateApmProbePrometheusInputsTlsConfigArgsDict(TypedDict):
-    ca_cert_secret: NotRequired[_builtins.str]
+    ca_cert_secret: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Harness secret identifier for CA certificate.
     """
-    client_cert_secret: NotRequired[_builtins.str]
+    client_cert_secret: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Harness secret identifier for client certificate.
     """
-    client_key_secret: NotRequired[_builtins.str]
+    client_key_secret: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Harness secret identifier for client key.
     """
-    insecure_skip_verify: NotRequired[_builtins.bool]
+    insecure_skip_verify: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Skip TLS certificate verification.
     """
@@ -16427,15 +16427,15 @@ class GetProbeTemplateApmProbePrometheusInputsTlsConfigArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateApmProbePrometheusInputsTlsConfigArgs:
     def __init__(__self__, *,
-                 ca_cert_secret: Optional[_builtins.str] = None,
-                 client_cert_secret: Optional[_builtins.str] = None,
-                 client_key_secret: Optional[_builtins.str] = None,
-                 insecure_skip_verify: Optional[_builtins.bool] = None):
+                 ca_cert_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_cert_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_key_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 insecure_skip_verify: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str ca_cert_secret: Harness secret identifier for CA certificate.
-        :param _builtins.str client_cert_secret: Harness secret identifier for client certificate.
-        :param _builtins.str client_key_secret: Harness secret identifier for client key.
-        :param _builtins.bool insecure_skip_verify: Skip TLS certificate verification.
+        :param pulumi.Input[_builtins.str] ca_cert_secret: Harness secret identifier for CA certificate.
+        :param pulumi.Input[_builtins.str] client_cert_secret: Harness secret identifier for client certificate.
+        :param pulumi.Input[_builtins.str] client_key_secret: Harness secret identifier for client key.
+        :param pulumi.Input[_builtins.bool] insecure_skip_verify: Skip TLS certificate verification.
         """
         if ca_cert_secret is not None:
             pulumi.set(__self__, "ca_cert_secret", ca_cert_secret)
@@ -16448,59 +16448,59 @@ class GetProbeTemplateApmProbePrometheusInputsTlsConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="caCertSecret")
-    def ca_cert_secret(self) -> Optional[_builtins.str]:
+    def ca_cert_secret(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Harness secret identifier for CA certificate.
         """
         return pulumi.get(self, "ca_cert_secret")
 
     @ca_cert_secret.setter
-    def ca_cert_secret(self, value: Optional[_builtins.str]):
+    def ca_cert_secret(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ca_cert_secret", value)
 
     @_builtins.property
     @pulumi.getter(name="clientCertSecret")
-    def client_cert_secret(self) -> Optional[_builtins.str]:
+    def client_cert_secret(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Harness secret identifier for client certificate.
         """
         return pulumi.get(self, "client_cert_secret")
 
     @client_cert_secret.setter
-    def client_cert_secret(self, value: Optional[_builtins.str]):
+    def client_cert_secret(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "client_cert_secret", value)
 
     @_builtins.property
     @pulumi.getter(name="clientKeySecret")
-    def client_key_secret(self) -> Optional[_builtins.str]:
+    def client_key_secret(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Harness secret identifier for client key.
         """
         return pulumi.get(self, "client_key_secret")
 
     @client_key_secret.setter
-    def client_key_secret(self, value: Optional[_builtins.str]):
+    def client_key_secret(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "client_key_secret", value)
 
     @_builtins.property
     @pulumi.getter(name="insecureSkipVerify")
-    def insecure_skip_verify(self) -> Optional[_builtins.bool]:
+    def insecure_skip_verify(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Skip TLS certificate verification.
         """
         return pulumi.get(self, "insecure_skip_verify")
 
     @insecure_skip_verify.setter
-    def insecure_skip_verify(self, value: Optional[_builtins.bool]):
+    def insecure_skip_verify(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "insecure_skip_verify", value)
 
 
 class GetProbeTemplateApmProbeSplunkObservabilityInputsArgsDict(TypedDict):
-    connector_id: _builtins.str
+    connector_id: pulumi.Input[_builtins.str]
     """
     Harness connector ID for Splunk Observability.
     """
-    splunk_observability_metrics: NotRequired['GetProbeTemplateApmProbeSplunkObservabilityInputsSplunkObservabilityMetricsArgsDict']
+    splunk_observability_metrics: NotRequired[pulumi.Input[Optional['GetProbeTemplateApmProbeSplunkObservabilityInputsSplunkObservabilityMetricsArgsDict']]]
     """
     Splunk Observability metrics configuration.
     """
@@ -16508,11 +16508,11 @@ class GetProbeTemplateApmProbeSplunkObservabilityInputsArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateApmProbeSplunkObservabilityInputsArgs:
     def __init__(__self__, *,
-                 connector_id: _builtins.str,
-                 splunk_observability_metrics: Optional['GetProbeTemplateApmProbeSplunkObservabilityInputsSplunkObservabilityMetricsArgs'] = None):
+                 connector_id: pulumi.Input[_builtins.str],
+                 splunk_observability_metrics: pulumi.Input[Optional['GetProbeTemplateApmProbeSplunkObservabilityInputsSplunkObservabilityMetricsArgs']] = None):
         """
-        :param _builtins.str connector_id: Harness connector ID for Splunk Observability.
-        :param 'GetProbeTemplateApmProbeSplunkObservabilityInputsSplunkObservabilityMetricsArgs' splunk_observability_metrics: Splunk Observability metrics configuration.
+        :param pulumi.Input[_builtins.str] connector_id: Harness connector ID for Splunk Observability.
+        :param pulumi.Input['GetProbeTemplateApmProbeSplunkObservabilityInputsSplunkObservabilityMetricsArgs'] splunk_observability_metrics: Splunk Observability metrics configuration.
         """
         pulumi.set(__self__, "connector_id", connector_id)
         if splunk_observability_metrics is not None:
@@ -16520,35 +16520,35 @@ class GetProbeTemplateApmProbeSplunkObservabilityInputsArgs:
 
     @_builtins.property
     @pulumi.getter(name="connectorId")
-    def connector_id(self) -> _builtins.str:
+    def connector_id(self) -> pulumi.Input[_builtins.str]:
         """
         Harness connector ID for Splunk Observability.
         """
         return pulumi.get(self, "connector_id")
 
     @connector_id.setter
-    def connector_id(self, value: _builtins.str):
+    def connector_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "connector_id", value)
 
     @_builtins.property
     @pulumi.getter(name="splunkObservabilityMetrics")
-    def splunk_observability_metrics(self) -> Optional['GetProbeTemplateApmProbeSplunkObservabilityInputsSplunkObservabilityMetricsArgs']:
+    def splunk_observability_metrics(self) -> pulumi.Input[Optional['GetProbeTemplateApmProbeSplunkObservabilityInputsSplunkObservabilityMetricsArgs']]:
         """
         Splunk Observability metrics configuration.
         """
         return pulumi.get(self, "splunk_observability_metrics")
 
     @splunk_observability_metrics.setter
-    def splunk_observability_metrics(self, value: Optional['GetProbeTemplateApmProbeSplunkObservabilityInputsSplunkObservabilityMetricsArgs']):
+    def splunk_observability_metrics(self, value: pulumi.Input[Optional['GetProbeTemplateApmProbeSplunkObservabilityInputsSplunkObservabilityMetricsArgs']]):
         pulumi.set(self, "splunk_observability_metrics", value)
 
 
 class GetProbeTemplateApmProbeSplunkObservabilityInputsSplunkObservabilityMetricsArgsDict(TypedDict):
-    duration_in_min: NotRequired[_builtins.int]
+    duration_in_min: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Duration in minutes for the Splunk query.
     """
-    query: NotRequired[_builtins.str]
+    query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Splunk Observability query string.
     """
@@ -16556,11 +16556,11 @@ class GetProbeTemplateApmProbeSplunkObservabilityInputsSplunkObservabilityMetric
 @pulumi.input_type
 class GetProbeTemplateApmProbeSplunkObservabilityInputsSplunkObservabilityMetricsArgs:
     def __init__(__self__, *,
-                 duration_in_min: Optional[_builtins.int] = None,
-                 query: Optional[_builtins.str] = None):
+                 duration_in_min: pulumi.Input[Optional[_builtins.int]] = None,
+                 query: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int duration_in_min: Duration in minutes for the Splunk query.
-        :param _builtins.str query: Splunk Observability query string.
+        :param pulumi.Input[_builtins.int] duration_in_min: Duration in minutes for the Splunk query.
+        :param pulumi.Input[_builtins.str] query: Splunk Observability query string.
         """
         if duration_in_min is not None:
             pulumi.set(__self__, "duration_in_min", duration_in_min)
@@ -16569,43 +16569,43 @@ class GetProbeTemplateApmProbeSplunkObservabilityInputsSplunkObservabilityMetric
 
     @_builtins.property
     @pulumi.getter(name="durationInMin")
-    def duration_in_min(self) -> Optional[_builtins.int]:
+    def duration_in_min(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Duration in minutes for the Splunk query.
         """
         return pulumi.get(self, "duration_in_min")
 
     @duration_in_min.setter
-    def duration_in_min(self, value: Optional[_builtins.int]):
+    def duration_in_min(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "duration_in_min", value)
 
     @_builtins.property
     @pulumi.getter
-    def query(self) -> Optional[_builtins.str]:
+    def query(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Splunk Observability query string.
         """
         return pulumi.get(self, "query")
 
     @query.setter
-    def query(self, value: Optional[_builtins.str]):
+    def query(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "query", value)
 
 
 class GetProbeTemplateCmdProbeArgsDict(TypedDict):
-    command: _builtins.str
+    command: pulumi.Input[_builtins.str]
     """
     Command to execute.
     """
-    comparators: NotRequired[Sequence['GetProbeTemplateCmdProbeComparatorArgsDict']]
+    comparators: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateCmdProbeComparatorArgsDict']]]]]
     """
     Comparator for command output validation.
     """
-    envs: NotRequired[Sequence['GetProbeTemplateCmdProbeEnvArgsDict']]
+    envs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateCmdProbeEnvArgsDict']]]]]
     """
     Environment variables for the command.
     """
-    source: NotRequired[_builtins.str]
+    source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional source for the command probe. Leave UNSET for inline execution (the command runs inside the experiment pod). If set, it must be a YAML/JSON-encoded SourceDetails object describing an external source pod (e.g. `image`, `command`, `args`, `env`, `imagePullPolicy`, `nodeSelector`). At experiment execution the backend unmarshals this string into a SourceDetails object, so a bare keyword such as "inline", "configMap", or "secret" is INVALID and fails with "cannot unmarshal string into Go value of type v1.SourceDetails". To run inline, omit this field entirely.
     """
@@ -16613,15 +16613,15 @@ class GetProbeTemplateCmdProbeArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateCmdProbeArgs:
     def __init__(__self__, *,
-                 command: _builtins.str,
-                 comparators: Optional[Sequence['GetProbeTemplateCmdProbeComparatorArgs']] = None,
-                 envs: Optional[Sequence['GetProbeTemplateCmdProbeEnvArgs']] = None,
-                 source: Optional[_builtins.str] = None):
+                 command: pulumi.Input[_builtins.str],
+                 comparators: pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateCmdProbeComparatorArgs']]]] = None,
+                 envs: pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateCmdProbeEnvArgs']]]] = None,
+                 source: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str command: Command to execute.
-        :param Sequence['GetProbeTemplateCmdProbeComparatorArgs'] comparators: Comparator for command output validation.
-        :param Sequence['GetProbeTemplateCmdProbeEnvArgs'] envs: Environment variables for the command.
-        :param _builtins.str source: Optional source for the command probe. Leave UNSET for inline execution (the command runs inside the experiment pod). If set, it must be a YAML/JSON-encoded SourceDetails object describing an external source pod (e.g. `image`, `command`, `args`, `env`, `imagePullPolicy`, `nodeSelector`). At experiment execution the backend unmarshals this string into a SourceDetails object, so a bare keyword such as "inline", "configMap", or "secret" is INVALID and fails with "cannot unmarshal string into Go value of type v1.SourceDetails". To run inline, omit this field entirely.
+        :param pulumi.Input[_builtins.str] command: Command to execute.
+        :param pulumi.Input[Sequence[pulumi.Input['GetProbeTemplateCmdProbeComparatorArgs']]] comparators: Comparator for command output validation.
+        :param pulumi.Input[Sequence[pulumi.Input['GetProbeTemplateCmdProbeEnvArgs']]] envs: Environment variables for the command.
+        :param pulumi.Input[_builtins.str] source: Optional source for the command probe. Leave UNSET for inline execution (the command runs inside the experiment pod). If set, it must be a YAML/JSON-encoded SourceDetails object describing an external source pod (e.g. `image`, `command`, `args`, `env`, `imagePullPolicy`, `nodeSelector`). At experiment execution the backend unmarshals this string into a SourceDetails object, so a bare keyword such as "inline", "configMap", or "secret" is INVALID and fails with "cannot unmarshal string into Go value of type v1.SourceDetails". To run inline, omit this field entirely.
         """
         pulumi.set(__self__, "command", command)
         if comparators is not None:
@@ -16633,63 +16633,63 @@ class GetProbeTemplateCmdProbeArgs:
 
     @_builtins.property
     @pulumi.getter
-    def command(self) -> _builtins.str:
+    def command(self) -> pulumi.Input[_builtins.str]:
         """
         Command to execute.
         """
         return pulumi.get(self, "command")
 
     @command.setter
-    def command(self, value: _builtins.str):
+    def command(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "command", value)
 
     @_builtins.property
     @pulumi.getter
-    def comparators(self) -> Optional[Sequence['GetProbeTemplateCmdProbeComparatorArgs']]:
+    def comparators(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateCmdProbeComparatorArgs']]]]:
         """
         Comparator for command output validation.
         """
         return pulumi.get(self, "comparators")
 
     @comparators.setter
-    def comparators(self, value: Optional[Sequence['GetProbeTemplateCmdProbeComparatorArgs']]):
+    def comparators(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateCmdProbeComparatorArgs']]]]):
         pulumi.set(self, "comparators", value)
 
     @_builtins.property
     @pulumi.getter
-    def envs(self) -> Optional[Sequence['GetProbeTemplateCmdProbeEnvArgs']]:
+    def envs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateCmdProbeEnvArgs']]]]:
         """
         Environment variables for the command.
         """
         return pulumi.get(self, "envs")
 
     @envs.setter
-    def envs(self, value: Optional[Sequence['GetProbeTemplateCmdProbeEnvArgs']]):
+    def envs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateCmdProbeEnvArgs']]]]):
         pulumi.set(self, "envs", value)
 
     @_builtins.property
     @pulumi.getter
-    def source(self) -> Optional[_builtins.str]:
+    def source(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional source for the command probe. Leave UNSET for inline execution (the command runs inside the experiment pod). If set, it must be a YAML/JSON-encoded SourceDetails object describing an external source pod (e.g. `image`, `command`, `args`, `env`, `imagePullPolicy`, `nodeSelector`). At experiment execution the backend unmarshals this string into a SourceDetails object, so a bare keyword such as "inline", "configMap", or "secret" is INVALID and fails with "cannot unmarshal string into Go value of type v1.SourceDetails". To run inline, omit this field entirely.
         """
         return pulumi.get(self, "source")
 
     @source.setter
-    def source(self, value: Optional[_builtins.str]):
+    def source(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source", value)
 
 
 class GetProbeTemplateCmdProbeComparatorArgsDict(TypedDict):
-    criteria: _builtins.str
+    criteria: pulumi.Input[_builtins.str]
     """
     Comparison criteria (==, !=, <, >, <=, >=, contains, matches, notMatches, oneOf).
     """
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Comparator type (string, int, float).
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Expected value.
     """
@@ -16697,13 +16697,13 @@ class GetProbeTemplateCmdProbeComparatorArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateCmdProbeComparatorArgs:
     def __init__(__self__, *,
-                 criteria: _builtins.str,
-                 type: _builtins.str,
-                 value: _builtins.str):
+                 criteria: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str criteria: Comparison criteria (==, !=, <, >, <=, >=, contains, matches, notMatches, oneOf).
-        :param _builtins.str type: Comparator type (string, int, float).
-        :param _builtins.str value: Expected value.
+        :param pulumi.Input[_builtins.str] criteria: Comparison criteria (==, !=, <, >, <=, >=, contains, matches, notMatches, oneOf).
+        :param pulumi.Input[_builtins.str] type: Comparator type (string, int, float).
+        :param pulumi.Input[_builtins.str] value: Expected value.
         """
         pulumi.set(__self__, "criteria", criteria)
         pulumi.set(__self__, "type", type)
@@ -16711,47 +16711,47 @@ class GetProbeTemplateCmdProbeComparatorArgs:
 
     @_builtins.property
     @pulumi.getter
-    def criteria(self) -> _builtins.str:
+    def criteria(self) -> pulumi.Input[_builtins.str]:
         """
         Comparison criteria (==, !=, <, >, <=, >=, contains, matches, notMatches, oneOf).
         """
         return pulumi.get(self, "criteria")
 
     @criteria.setter
-    def criteria(self, value: _builtins.str):
+    def criteria(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "criteria", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Comparator type (string, int, float).
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Expected value.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetProbeTemplateCmdProbeEnvArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Environment variable name.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Environment variable value.
     """
@@ -16759,58 +16759,58 @@ class GetProbeTemplateCmdProbeEnvArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateCmdProbeEnvArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 value: _builtins.str):
+                 name: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str name: Environment variable name.
-        :param _builtins.str value: Environment variable value.
+        :param pulumi.Input[_builtins.str] name: Environment variable name.
+        :param pulumi.Input[_builtins.str] value: Environment variable value.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Environment variable name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Environment variable value.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetProbeTemplateHttpProbeArgsDict(TypedDict):
-    url: _builtins.str
+    url: pulumi.Input[_builtins.str]
     """
     URL to probe.
     """
-    auth: NotRequired['GetProbeTemplateHttpProbeAuthArgsDict']
+    auth: NotRequired[pulumi.Input[Optional['GetProbeTemplateHttpProbeAuthArgsDict']]]
     """
     Authentication configuration.
     """
-    headers: NotRequired[Mapping[str, _builtins.str]]
+    headers: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     HTTP headers.
     """
-    methods: NotRequired[Sequence['GetProbeTemplateHttpProbeMethodArgsDict']]
+    methods: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateHttpProbeMethodArgsDict']]]]]
     """
     HTTP method configuration with GET or POST.
     """
-    tls_config: NotRequired['GetProbeTemplateHttpProbeTlsConfigArgsDict']
+    tls_config: NotRequired[pulumi.Input[Optional['GetProbeTemplateHttpProbeTlsConfigArgsDict']]]
     """
     TLS configuration.
     """
@@ -16818,17 +16818,17 @@ class GetProbeTemplateHttpProbeArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateHttpProbeArgs:
     def __init__(__self__, *,
-                 url: _builtins.str,
-                 auth: Optional['GetProbeTemplateHttpProbeAuthArgs'] = None,
-                 headers: Optional[Mapping[str, _builtins.str]] = None,
-                 methods: Optional[Sequence['GetProbeTemplateHttpProbeMethodArgs']] = None,
-                 tls_config: Optional['GetProbeTemplateHttpProbeTlsConfigArgs'] = None):
+                 url: pulumi.Input[_builtins.str],
+                 auth: pulumi.Input[Optional['GetProbeTemplateHttpProbeAuthArgs']] = None,
+                 headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 methods: pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateHttpProbeMethodArgs']]]] = None,
+                 tls_config: pulumi.Input[Optional['GetProbeTemplateHttpProbeTlsConfigArgs']] = None):
         """
-        :param _builtins.str url: URL to probe.
-        :param 'GetProbeTemplateHttpProbeAuthArgs' auth: Authentication configuration.
-        :param Mapping[str, _builtins.str] headers: HTTP headers.
-        :param Sequence['GetProbeTemplateHttpProbeMethodArgs'] methods: HTTP method configuration with GET or POST.
-        :param 'GetProbeTemplateHttpProbeTlsConfigArgs' tls_config: TLS configuration.
+        :param pulumi.Input[_builtins.str] url: URL to probe.
+        :param pulumi.Input['GetProbeTemplateHttpProbeAuthArgs'] auth: Authentication configuration.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: HTTP headers.
+        :param pulumi.Input[Sequence[pulumi.Input['GetProbeTemplateHttpProbeMethodArgs']]] methods: HTTP method configuration with GET or POST.
+        :param pulumi.Input['GetProbeTemplateHttpProbeTlsConfigArgs'] tls_config: TLS configuration.
         """
         pulumi.set(__self__, "url", url)
         if auth is not None:
@@ -16842,79 +16842,79 @@ class GetProbeTemplateHttpProbeArgs:
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> _builtins.str:
+    def url(self) -> pulumi.Input[_builtins.str]:
         """
         URL to probe.
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: _builtins.str):
+    def url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def auth(self) -> Optional['GetProbeTemplateHttpProbeAuthArgs']:
+    def auth(self) -> pulumi.Input[Optional['GetProbeTemplateHttpProbeAuthArgs']]:
         """
         Authentication configuration.
         """
         return pulumi.get(self, "auth")
 
     @auth.setter
-    def auth(self, value: Optional['GetProbeTemplateHttpProbeAuthArgs']):
+    def auth(self, value: pulumi.Input[Optional['GetProbeTemplateHttpProbeAuthArgs']]):
         pulumi.set(self, "auth", value)
 
     @_builtins.property
     @pulumi.getter
-    def headers(self) -> Optional[Mapping[str, _builtins.str]]:
+    def headers(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         HTTP headers.
         """
         return pulumi.get(self, "headers")
 
     @headers.setter
-    def headers(self, value: Optional[Mapping[str, _builtins.str]]):
+    def headers(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "headers", value)
 
     @_builtins.property
     @pulumi.getter
-    def methods(self) -> Optional[Sequence['GetProbeTemplateHttpProbeMethodArgs']]:
+    def methods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateHttpProbeMethodArgs']]]]:
         """
         HTTP method configuration with GET or POST.
         """
         return pulumi.get(self, "methods")
 
     @methods.setter
-    def methods(self, value: Optional[Sequence['GetProbeTemplateHttpProbeMethodArgs']]):
+    def methods(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateHttpProbeMethodArgs']]]]):
         pulumi.set(self, "methods", value)
 
     @_builtins.property
     @pulumi.getter(name="tlsConfig")
-    def tls_config(self) -> Optional['GetProbeTemplateHttpProbeTlsConfigArgs']:
+    def tls_config(self) -> pulumi.Input[Optional['GetProbeTemplateHttpProbeTlsConfigArgs']]:
         """
         TLS configuration.
         """
         return pulumi.get(self, "tls_config")
 
     @tls_config.setter
-    def tls_config(self, value: Optional['GetProbeTemplateHttpProbeTlsConfigArgs']):
+    def tls_config(self, value: pulumi.Input[Optional['GetProbeTemplateHttpProbeTlsConfigArgs']]):
         pulumi.set(self, "tls_config", value)
 
 
 class GetProbeTemplateHttpProbeAuthArgsDict(TypedDict):
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Auth type (basic, bearer, etc.).
     """
-    password: NotRequired[_builtins.str]
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Password for basic auth.
     """
-    token: NotRequired[_builtins.str]
+    token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Token for bearer auth.
     """
-    username: NotRequired[_builtins.str]
+    username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Username for basic auth.
     """
@@ -16922,15 +16922,15 @@ class GetProbeTemplateHttpProbeAuthArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateHttpProbeAuthArgs:
     def __init__(__self__, *,
-                 type: _builtins.str,
-                 password: Optional[_builtins.str] = None,
-                 token: Optional[_builtins.str] = None,
-                 username: Optional[_builtins.str] = None):
+                 type: pulumi.Input[_builtins.str],
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 token: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str type: Auth type (basic, bearer, etc.).
-        :param _builtins.str password: Password for basic auth.
-        :param _builtins.str token: Token for bearer auth.
-        :param _builtins.str username: Username for basic auth.
+        :param pulumi.Input[_builtins.str] type: Auth type (basic, bearer, etc.).
+        :param pulumi.Input[_builtins.str] password: Password for basic auth.
+        :param pulumi.Input[_builtins.str] token: Token for bearer auth.
+        :param pulumi.Input[_builtins.str] username: Username for basic auth.
         """
         pulumi.set(__self__, "type", type)
         if password is not None:
@@ -16942,59 +16942,59 @@ class GetProbeTemplateHttpProbeAuthArgs:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Auth type (basic, bearer, etc.).
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def password(self) -> Optional[_builtins.str]:
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Password for basic auth.
         """
         return pulumi.get(self, "password")
 
     @password.setter
-    def password(self, value: Optional[_builtins.str]):
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
 
     @_builtins.property
     @pulumi.getter
-    def token(self) -> Optional[_builtins.str]:
+    def token(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Token for bearer auth.
         """
         return pulumi.get(self, "token")
 
     @token.setter
-    def token(self, value: Optional[_builtins.str]):
+    def token(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "token", value)
 
     @_builtins.property
     @pulumi.getter
-    def username(self) -> Optional[_builtins.str]:
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Username for basic auth.
         """
         return pulumi.get(self, "username")
 
     @username.setter
-    def username(self, value: Optional[_builtins.str]):
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "username", value)
 
 
 class GetProbeTemplateHttpProbeMethodArgsDict(TypedDict):
-    gets: NotRequired[Sequence['GetProbeTemplateHttpProbeMethodGetArgsDict']]
+    gets: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateHttpProbeMethodGetArgsDict']]]]]
     """
     GET method configuration.
     """
-    posts: NotRequired[Sequence['GetProbeTemplateHttpProbeMethodPostArgsDict']]
+    posts: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateHttpProbeMethodPostArgsDict']]]]]
     """
     POST method configuration.
     """
@@ -17002,11 +17002,11 @@ class GetProbeTemplateHttpProbeMethodArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateHttpProbeMethodArgs:
     def __init__(__self__, *,
-                 gets: Optional[Sequence['GetProbeTemplateHttpProbeMethodGetArgs']] = None,
-                 posts: Optional[Sequence['GetProbeTemplateHttpProbeMethodPostArgs']] = None):
+                 gets: pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateHttpProbeMethodGetArgs']]]] = None,
+                 posts: pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateHttpProbeMethodPostArgs']]]] = None):
         """
-        :param Sequence['GetProbeTemplateHttpProbeMethodGetArgs'] gets: GET method configuration.
-        :param Sequence['GetProbeTemplateHttpProbeMethodPostArgs'] posts: POST method configuration.
+        :param pulumi.Input[Sequence[pulumi.Input['GetProbeTemplateHttpProbeMethodGetArgs']]] gets: GET method configuration.
+        :param pulumi.Input[Sequence[pulumi.Input['GetProbeTemplateHttpProbeMethodPostArgs']]] posts: POST method configuration.
         """
         if gets is not None:
             pulumi.set(__self__, "gets", gets)
@@ -17015,39 +17015,39 @@ class GetProbeTemplateHttpProbeMethodArgs:
 
     @_builtins.property
     @pulumi.getter
-    def gets(self) -> Optional[Sequence['GetProbeTemplateHttpProbeMethodGetArgs']]:
+    def gets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateHttpProbeMethodGetArgs']]]]:
         """
         GET method configuration.
         """
         return pulumi.get(self, "gets")
 
     @gets.setter
-    def gets(self, value: Optional[Sequence['GetProbeTemplateHttpProbeMethodGetArgs']]):
+    def gets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateHttpProbeMethodGetArgs']]]]):
         pulumi.set(self, "gets", value)
 
     @_builtins.property
     @pulumi.getter
-    def posts(self) -> Optional[Sequence['GetProbeTemplateHttpProbeMethodPostArgs']]:
+    def posts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateHttpProbeMethodPostArgs']]]]:
         """
         POST method configuration.
         """
         return pulumi.get(self, "posts")
 
     @posts.setter
-    def posts(self, value: Optional[Sequence['GetProbeTemplateHttpProbeMethodPostArgs']]):
+    def posts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetProbeTemplateHttpProbeMethodPostArgs']]]]):
         pulumi.set(self, "posts", value)
 
 
 class GetProbeTemplateHttpProbeMethodGetArgsDict(TypedDict):
-    criteria: NotRequired[_builtins.str]
+    criteria: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Response criteria (e.g., '==', '!=', 'contains').
     """
-    response_body: NotRequired[_builtins.str]
+    response_body: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Expected response body.
     """
-    response_code: NotRequired[_builtins.str]
+    response_code: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Expected HTTP response code (e.g., '200', '404').
     """
@@ -17055,13 +17055,13 @@ class GetProbeTemplateHttpProbeMethodGetArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateHttpProbeMethodGetArgs:
     def __init__(__self__, *,
-                 criteria: Optional[_builtins.str] = None,
-                 response_body: Optional[_builtins.str] = None,
-                 response_code: Optional[_builtins.str] = None):
+                 criteria: pulumi.Input[Optional[_builtins.str]] = None,
+                 response_body: pulumi.Input[Optional[_builtins.str]] = None,
+                 response_code: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str criteria: Response criteria (e.g., '==', '!=', 'contains').
-        :param _builtins.str response_body: Expected response body.
-        :param _builtins.str response_code: Expected HTTP response code (e.g., '200', '404').
+        :param pulumi.Input[_builtins.str] criteria: Response criteria (e.g., '==', '!=', 'contains').
+        :param pulumi.Input[_builtins.str] response_body: Expected response body.
+        :param pulumi.Input[_builtins.str] response_code: Expected HTTP response code (e.g., '200', '404').
         """
         if criteria is not None:
             pulumi.set(__self__, "criteria", criteria)
@@ -17072,63 +17072,63 @@ class GetProbeTemplateHttpProbeMethodGetArgs:
 
     @_builtins.property
     @pulumi.getter
-    def criteria(self) -> Optional[_builtins.str]:
+    def criteria(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Response criteria (e.g., '==', '!=', 'contains').
         """
         return pulumi.get(self, "criteria")
 
     @criteria.setter
-    def criteria(self, value: Optional[_builtins.str]):
+    def criteria(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "criteria", value)
 
     @_builtins.property
     @pulumi.getter(name="responseBody")
-    def response_body(self) -> Optional[_builtins.str]:
+    def response_body(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Expected response body.
         """
         return pulumi.get(self, "response_body")
 
     @response_body.setter
-    def response_body(self, value: Optional[_builtins.str]):
+    def response_body(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "response_body", value)
 
     @_builtins.property
     @pulumi.getter(name="responseCode")
-    def response_code(self) -> Optional[_builtins.str]:
+    def response_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Expected HTTP response code (e.g., '200', '404').
         """
         return pulumi.get(self, "response_code")
 
     @response_code.setter
-    def response_code(self, value: Optional[_builtins.str]):
+    def response_code(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "response_code", value)
 
 
 class GetProbeTemplateHttpProbeMethodPostArgsDict(TypedDict):
-    body: NotRequired[_builtins.str]
+    body: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     POST request body.
     """
-    body_path: NotRequired[_builtins.str]
+    body_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Path to file containing POST body.
     """
-    content_type: NotRequired[_builtins.str]
+    content_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Content-Type header for POST request.
     """
-    criteria: NotRequired[_builtins.str]
+    criteria: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Response criteria (e.g., '==', '!=', 'contains').
     """
-    response_body: NotRequired[_builtins.str]
+    response_body: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Expected response body.
     """
-    response_code: NotRequired[_builtins.str]
+    response_code: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Expected HTTP response code (e.g., '200', '404').
     """
@@ -17136,19 +17136,19 @@ class GetProbeTemplateHttpProbeMethodPostArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateHttpProbeMethodPostArgs:
     def __init__(__self__, *,
-                 body: Optional[_builtins.str] = None,
-                 body_path: Optional[_builtins.str] = None,
-                 content_type: Optional[_builtins.str] = None,
-                 criteria: Optional[_builtins.str] = None,
-                 response_body: Optional[_builtins.str] = None,
-                 response_code: Optional[_builtins.str] = None):
+                 body: pulumi.Input[Optional[_builtins.str]] = None,
+                 body_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 content_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 criteria: pulumi.Input[Optional[_builtins.str]] = None,
+                 response_body: pulumi.Input[Optional[_builtins.str]] = None,
+                 response_code: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str body: POST request body.
-        :param _builtins.str body_path: Path to file containing POST body.
-        :param _builtins.str content_type: Content-Type header for POST request.
-        :param _builtins.str criteria: Response criteria (e.g., '==', '!=', 'contains').
-        :param _builtins.str response_body: Expected response body.
-        :param _builtins.str response_code: Expected HTTP response code (e.g., '200', '404').
+        :param pulumi.Input[_builtins.str] body: POST request body.
+        :param pulumi.Input[_builtins.str] body_path: Path to file containing POST body.
+        :param pulumi.Input[_builtins.str] content_type: Content-Type header for POST request.
+        :param pulumi.Input[_builtins.str] criteria: Response criteria (e.g., '==', '!=', 'contains').
+        :param pulumi.Input[_builtins.str] response_body: Expected response body.
+        :param pulumi.Input[_builtins.str] response_code: Expected HTTP response code (e.g., '200', '404').
         """
         if body is not None:
             pulumi.set(__self__, "body", body)
@@ -17165,91 +17165,91 @@ class GetProbeTemplateHttpProbeMethodPostArgs:
 
     @_builtins.property
     @pulumi.getter
-    def body(self) -> Optional[_builtins.str]:
+    def body(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         POST request body.
         """
         return pulumi.get(self, "body")
 
     @body.setter
-    def body(self, value: Optional[_builtins.str]):
+    def body(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "body", value)
 
     @_builtins.property
     @pulumi.getter(name="bodyPath")
-    def body_path(self) -> Optional[_builtins.str]:
+    def body_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Path to file containing POST body.
         """
         return pulumi.get(self, "body_path")
 
     @body_path.setter
-    def body_path(self, value: Optional[_builtins.str]):
+    def body_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "body_path", value)
 
     @_builtins.property
     @pulumi.getter(name="contentType")
-    def content_type(self) -> Optional[_builtins.str]:
+    def content_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Content-Type header for POST request.
         """
         return pulumi.get(self, "content_type")
 
     @content_type.setter
-    def content_type(self, value: Optional[_builtins.str]):
+    def content_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "content_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def criteria(self) -> Optional[_builtins.str]:
+    def criteria(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Response criteria (e.g., '==', '!=', 'contains').
         """
         return pulumi.get(self, "criteria")
 
     @criteria.setter
-    def criteria(self, value: Optional[_builtins.str]):
+    def criteria(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "criteria", value)
 
     @_builtins.property
     @pulumi.getter(name="responseBody")
-    def response_body(self) -> Optional[_builtins.str]:
+    def response_body(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Expected response body.
         """
         return pulumi.get(self, "response_body")
 
     @response_body.setter
-    def response_body(self, value: Optional[_builtins.str]):
+    def response_body(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "response_body", value)
 
     @_builtins.property
     @pulumi.getter(name="responseCode")
-    def response_code(self) -> Optional[_builtins.str]:
+    def response_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Expected HTTP response code (e.g., '200', '404').
         """
         return pulumi.get(self, "response_code")
 
     @response_code.setter
-    def response_code(self, value: Optional[_builtins.str]):
+    def response_code(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "response_code", value)
 
 
 class GetProbeTemplateHttpProbeTlsConfigArgsDict(TypedDict):
-    ca_cert: NotRequired[_builtins.str]
+    ca_cert: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     CA certificate.
     """
-    client_cert: NotRequired[_builtins.str]
+    client_cert: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Client certificate.
     """
-    client_key: NotRequired[_builtins.str]
+    client_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Client key.
     """
-    insecure_skip_verify: NotRequired[_builtins.bool]
+    insecure_skip_verify: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Skip TLS certificate verification.
     """
@@ -17257,15 +17257,15 @@ class GetProbeTemplateHttpProbeTlsConfigArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateHttpProbeTlsConfigArgs:
     def __init__(__self__, *,
-                 ca_cert: Optional[_builtins.str] = None,
-                 client_cert: Optional[_builtins.str] = None,
-                 client_key: Optional[_builtins.str] = None,
-                 insecure_skip_verify: Optional[_builtins.bool] = None):
+                 ca_cert: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_cert: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 insecure_skip_verify: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str ca_cert: CA certificate.
-        :param _builtins.str client_cert: Client certificate.
-        :param _builtins.str client_key: Client key.
-        :param _builtins.bool insecure_skip_verify: Skip TLS certificate verification.
+        :param pulumi.Input[_builtins.str] ca_cert: CA certificate.
+        :param pulumi.Input[_builtins.str] client_cert: Client certificate.
+        :param pulumi.Input[_builtins.str] client_key: Client key.
+        :param pulumi.Input[_builtins.bool] insecure_skip_verify: Skip TLS certificate verification.
         """
         if ca_cert is not None:
             pulumi.set(__self__, "ca_cert", ca_cert)
@@ -17278,83 +17278,83 @@ class GetProbeTemplateHttpProbeTlsConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="caCert")
-    def ca_cert(self) -> Optional[_builtins.str]:
+    def ca_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         CA certificate.
         """
         return pulumi.get(self, "ca_cert")
 
     @ca_cert.setter
-    def ca_cert(self, value: Optional[_builtins.str]):
+    def ca_cert(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ca_cert", value)
 
     @_builtins.property
     @pulumi.getter(name="clientCert")
-    def client_cert(self) -> Optional[_builtins.str]:
+    def client_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Client certificate.
         """
         return pulumi.get(self, "client_cert")
 
     @client_cert.setter
-    def client_cert(self, value: Optional[_builtins.str]):
+    def client_cert(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "client_cert", value)
 
     @_builtins.property
     @pulumi.getter(name="clientKey")
-    def client_key(self) -> Optional[_builtins.str]:
+    def client_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Client key.
         """
         return pulumi.get(self, "client_key")
 
     @client_key.setter
-    def client_key(self, value: Optional[_builtins.str]):
+    def client_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "client_key", value)
 
     @_builtins.property
     @pulumi.getter(name="insecureSkipVerify")
-    def insecure_skip_verify(self) -> Optional[_builtins.bool]:
+    def insecure_skip_verify(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Skip TLS certificate verification.
         """
         return pulumi.get(self, "insecure_skip_verify")
 
     @insecure_skip_verify.setter
-    def insecure_skip_verify(self, value: Optional[_builtins.bool]):
+    def insecure_skip_verify(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "insecure_skip_verify", value)
 
 
 class GetProbeTemplateK8sProbeArgsDict(TypedDict):
-    resource: _builtins.str
+    resource: pulumi.Input[_builtins.str]
     """
     Resource type (e.g., 'pods', 'deployments').
     """
-    version: _builtins.str
+    version: pulumi.Input[_builtins.str]
     """
     API version (e.g., 'v1', 'v1beta1').
     """
-    field_selector: NotRequired[_builtins.str]
+    field_selector: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Field selector for filtering resources.
     """
-    group: NotRequired[_builtins.str]
+    group: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     API group (e.g., 'apps', 'batch').
     """
-    label_selector: NotRequired[_builtins.str]
+    label_selector: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Label selector for filtering resources.
     """
-    namespace: NotRequired[_builtins.str]
+    namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Kubernetes namespace.
     """
-    operation: NotRequired[_builtins.str]
+    operation: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Operation to perform (create, delete, present, absent, etc.).
     """
-    resource_names: NotRequired[_builtins.str]
+    resource_names: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Comma-separated list of resource names.
     """
@@ -17362,23 +17362,23 @@ class GetProbeTemplateK8sProbeArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateK8sProbeArgs:
     def __init__(__self__, *,
-                 resource: _builtins.str,
-                 version: _builtins.str,
-                 field_selector: Optional[_builtins.str] = None,
-                 group: Optional[_builtins.str] = None,
-                 label_selector: Optional[_builtins.str] = None,
-                 namespace: Optional[_builtins.str] = None,
-                 operation: Optional[_builtins.str] = None,
-                 resource_names: Optional[_builtins.str] = None):
+                 resource: pulumi.Input[_builtins.str],
+                 version: pulumi.Input[_builtins.str],
+                 field_selector: pulumi.Input[Optional[_builtins.str]] = None,
+                 group: pulumi.Input[Optional[_builtins.str]] = None,
+                 label_selector: pulumi.Input[Optional[_builtins.str]] = None,
+                 namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                 operation: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_names: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str resource: Resource type (e.g., 'pods', 'deployments').
-        :param _builtins.str version: API version (e.g., 'v1', 'v1beta1').
-        :param _builtins.str field_selector: Field selector for filtering resources.
-        :param _builtins.str group: API group (e.g., 'apps', 'batch').
-        :param _builtins.str label_selector: Label selector for filtering resources.
-        :param _builtins.str namespace: Kubernetes namespace.
-        :param _builtins.str operation: Operation to perform (create, delete, present, absent, etc.).
-        :param _builtins.str resource_names: Comma-separated list of resource names.
+        :param pulumi.Input[_builtins.str] resource: Resource type (e.g., 'pods', 'deployments').
+        :param pulumi.Input[_builtins.str] version: API version (e.g., 'v1', 'v1beta1').
+        :param pulumi.Input[_builtins.str] field_selector: Field selector for filtering resources.
+        :param pulumi.Input[_builtins.str] group: API group (e.g., 'apps', 'batch').
+        :param pulumi.Input[_builtins.str] label_selector: Label selector for filtering resources.
+        :param pulumi.Input[_builtins.str] namespace: Kubernetes namespace.
+        :param pulumi.Input[_builtins.str] operation: Operation to perform (create, delete, present, absent, etc.).
+        :param pulumi.Input[_builtins.str] resource_names: Comma-separated list of resource names.
         """
         pulumi.set(__self__, "resource", resource)
         pulumi.set(__self__, "version", version)
@@ -17397,131 +17397,131 @@ class GetProbeTemplateK8sProbeArgs:
 
     @_builtins.property
     @pulumi.getter
-    def resource(self) -> _builtins.str:
+    def resource(self) -> pulumi.Input[_builtins.str]:
         """
         Resource type (e.g., 'pods', 'deployments').
         """
         return pulumi.get(self, "resource")
 
     @resource.setter
-    def resource(self, value: _builtins.str):
+    def resource(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "resource", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> _builtins.str:
+    def version(self) -> pulumi.Input[_builtins.str]:
         """
         API version (e.g., 'v1', 'v1beta1').
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: _builtins.str):
+    def version(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version", value)
 
     @_builtins.property
     @pulumi.getter(name="fieldSelector")
-    def field_selector(self) -> Optional[_builtins.str]:
+    def field_selector(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Field selector for filtering resources.
         """
         return pulumi.get(self, "field_selector")
 
     @field_selector.setter
-    def field_selector(self, value: Optional[_builtins.str]):
+    def field_selector(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "field_selector", value)
 
     @_builtins.property
     @pulumi.getter
-    def group(self) -> Optional[_builtins.str]:
+    def group(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         API group (e.g., 'apps', 'batch').
         """
         return pulumi.get(self, "group")
 
     @group.setter
-    def group(self, value: Optional[_builtins.str]):
+    def group(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "group", value)
 
     @_builtins.property
     @pulumi.getter(name="labelSelector")
-    def label_selector(self) -> Optional[_builtins.str]:
+    def label_selector(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Label selector for filtering resources.
         """
         return pulumi.get(self, "label_selector")
 
     @label_selector.setter
-    def label_selector(self, value: Optional[_builtins.str]):
+    def label_selector(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "label_selector", value)
 
     @_builtins.property
     @pulumi.getter
-    def namespace(self) -> Optional[_builtins.str]:
+    def namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Kubernetes namespace.
         """
         return pulumi.get(self, "namespace")
 
     @namespace.setter
-    def namespace(self, value: Optional[_builtins.str]):
+    def namespace(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "namespace", value)
 
     @_builtins.property
     @pulumi.getter
-    def operation(self) -> Optional[_builtins.str]:
+    def operation(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Operation to perform (create, delete, present, absent, etc.).
         """
         return pulumi.get(self, "operation")
 
     @operation.setter
-    def operation(self, value: Optional[_builtins.str]):
+    def operation(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "operation", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceNames")
-    def resource_names(self) -> Optional[_builtins.str]:
+    def resource_names(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Comma-separated list of resource names.
         """
         return pulumi.get(self, "resource_names")
 
     @resource_names.setter
-    def resource_names(self, value: Optional[_builtins.str]):
+    def resource_names(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "resource_names", value)
 
 
 class GetProbeTemplateRunPropertyArgsDict(TypedDict):
-    attempt: NotRequired[_builtins.int]
+    attempt: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of attempts.
     """
-    initial_delay: NotRequired[_builtins.str]
+    initial_delay: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Initial delay before probe execution (e.g., '5s', '1m').
     """
-    interval: NotRequired[_builtins.str]
+    interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Interval between probe executions (e.g., '10s', '30s').
     """
-    polling_interval: NotRequired[_builtins.str]
+    polling_interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Polling interval for continuous probes (e.g., '2s', '5s').
     """
-    retry: NotRequired[_builtins.int]
+    retry: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Number of retries.
     """
-    stop_on_failure: NotRequired[_builtins.bool]
+    stop_on_failure: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether to stop on failure.
     """
-    timeout: NotRequired[_builtins.str]
+    timeout: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Timeout for probe execution (e.g., '30s', '5m').
     """
-    verbosity: NotRequired[_builtins.str]
+    verbosity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Verbosity level for logging.
     """
@@ -17529,23 +17529,23 @@ class GetProbeTemplateRunPropertyArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateRunPropertyArgs:
     def __init__(__self__, *,
-                 attempt: Optional[_builtins.int] = None,
-                 initial_delay: Optional[_builtins.str] = None,
-                 interval: Optional[_builtins.str] = None,
-                 polling_interval: Optional[_builtins.str] = None,
-                 retry: Optional[_builtins.int] = None,
-                 stop_on_failure: Optional[_builtins.bool] = None,
-                 timeout: Optional[_builtins.str] = None,
-                 verbosity: Optional[_builtins.str] = None):
+                 attempt: pulumi.Input[Optional[_builtins.int]] = None,
+                 initial_delay: pulumi.Input[Optional[_builtins.str]] = None,
+                 interval: pulumi.Input[Optional[_builtins.str]] = None,
+                 polling_interval: pulumi.Input[Optional[_builtins.str]] = None,
+                 retry: pulumi.Input[Optional[_builtins.int]] = None,
+                 stop_on_failure: pulumi.Input[Optional[_builtins.bool]] = None,
+                 timeout: pulumi.Input[Optional[_builtins.str]] = None,
+                 verbosity: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int attempt: Number of attempts.
-        :param _builtins.str initial_delay: Initial delay before probe execution (e.g., '5s', '1m').
-        :param _builtins.str interval: Interval between probe executions (e.g., '10s', '30s').
-        :param _builtins.str polling_interval: Polling interval for continuous probes (e.g., '2s', '5s').
-        :param _builtins.int retry: Number of retries.
-        :param _builtins.bool stop_on_failure: Whether to stop on failure.
-        :param _builtins.str timeout: Timeout for probe execution (e.g., '30s', '5m').
-        :param _builtins.str verbosity: Verbosity level for logging.
+        :param pulumi.Input[_builtins.int] attempt: Number of attempts.
+        :param pulumi.Input[_builtins.str] initial_delay: Initial delay before probe execution (e.g., '5s', '1m').
+        :param pulumi.Input[_builtins.str] interval: Interval between probe executions (e.g., '10s', '30s').
+        :param pulumi.Input[_builtins.str] polling_interval: Polling interval for continuous probes (e.g., '2s', '5s').
+        :param pulumi.Input[_builtins.int] retry: Number of retries.
+        :param pulumi.Input[_builtins.bool] stop_on_failure: Whether to stop on failure.
+        :param pulumi.Input[_builtins.str] timeout: Timeout for probe execution (e.g., '30s', '5m').
+        :param pulumi.Input[_builtins.str] verbosity: Verbosity level for logging.
         """
         if attempt is not None:
             pulumi.set(__self__, "attempt", attempt)
@@ -17566,119 +17566,119 @@ class GetProbeTemplateRunPropertyArgs:
 
     @_builtins.property
     @pulumi.getter
-    def attempt(self) -> Optional[_builtins.int]:
+    def attempt(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of attempts.
         """
         return pulumi.get(self, "attempt")
 
     @attempt.setter
-    def attempt(self, value: Optional[_builtins.int]):
+    def attempt(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "attempt", value)
 
     @_builtins.property
     @pulumi.getter(name="initialDelay")
-    def initial_delay(self) -> Optional[_builtins.str]:
+    def initial_delay(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Initial delay before probe execution (e.g., '5s', '1m').
         """
         return pulumi.get(self, "initial_delay")
 
     @initial_delay.setter
-    def initial_delay(self, value: Optional[_builtins.str]):
+    def initial_delay(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "initial_delay", value)
 
     @_builtins.property
     @pulumi.getter
-    def interval(self) -> Optional[_builtins.str]:
+    def interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Interval between probe executions (e.g., '10s', '30s').
         """
         return pulumi.get(self, "interval")
 
     @interval.setter
-    def interval(self, value: Optional[_builtins.str]):
+    def interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "interval", value)
 
     @_builtins.property
     @pulumi.getter(name="pollingInterval")
-    def polling_interval(self) -> Optional[_builtins.str]:
+    def polling_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Polling interval for continuous probes (e.g., '2s', '5s').
         """
         return pulumi.get(self, "polling_interval")
 
     @polling_interval.setter
-    def polling_interval(self, value: Optional[_builtins.str]):
+    def polling_interval(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "polling_interval", value)
 
     @_builtins.property
     @pulumi.getter
-    def retry(self) -> Optional[_builtins.int]:
+    def retry(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Number of retries.
         """
         return pulumi.get(self, "retry")
 
     @retry.setter
-    def retry(self, value: Optional[_builtins.int]):
+    def retry(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "retry", value)
 
     @_builtins.property
     @pulumi.getter(name="stopOnFailure")
-    def stop_on_failure(self) -> Optional[_builtins.bool]:
+    def stop_on_failure(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to stop on failure.
         """
         return pulumi.get(self, "stop_on_failure")
 
     @stop_on_failure.setter
-    def stop_on_failure(self, value: Optional[_builtins.bool]):
+    def stop_on_failure(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "stop_on_failure", value)
 
     @_builtins.property
     @pulumi.getter
-    def timeout(self) -> Optional[_builtins.str]:
+    def timeout(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Timeout for probe execution (e.g., '30s', '5m').
         """
         return pulumi.get(self, "timeout")
 
     @timeout.setter
-    def timeout(self, value: Optional[_builtins.str]):
+    def timeout(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "timeout", value)
 
     @_builtins.property
     @pulumi.getter
-    def verbosity(self) -> Optional[_builtins.str]:
+    def verbosity(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Verbosity level for logging.
         """
         return pulumi.get(self, "verbosity")
 
     @verbosity.setter
-    def verbosity(self, value: Optional[_builtins.str]):
+    def verbosity(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "verbosity", value)
 
 
 class GetProbeTemplateVariableArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Variable name.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Variable value.
     """
-    description: NotRequired[_builtins.str]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Variable description.
     """
-    required: NotRequired[_builtins.bool]
+    required: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether the variable is required.
     """
-    type: NotRequired[_builtins.str]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Variable type (e.g., 'string', 'number', 'boolean').
     """
@@ -17686,17 +17686,17 @@ class GetProbeTemplateVariableArgsDict(TypedDict):
 @pulumi.input_type
 class GetProbeTemplateVariableArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 value: _builtins.str,
-                 description: Optional[_builtins.str] = None,
-                 required: Optional[_builtins.bool] = None,
-                 type: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 required: pulumi.Input[Optional[_builtins.bool]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str name: Variable name.
-        :param _builtins.str value: Variable value.
-        :param _builtins.str description: Variable description.
-        :param _builtins.bool required: Whether the variable is required.
-        :param _builtins.str type: Variable type (e.g., 'string', 'number', 'boolean').
+        :param pulumi.Input[_builtins.str] name: Variable name.
+        :param pulumi.Input[_builtins.str] value: Variable value.
+        :param pulumi.Input[_builtins.str] description: Variable description.
+        :param pulumi.Input[_builtins.bool] required: Whether the variable is required.
+        :param pulumi.Input[_builtins.str] type: Variable type (e.g., 'string', 'number', 'boolean').
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
@@ -17709,62 +17709,62 @@ class GetProbeTemplateVariableArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Variable name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Variable value.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> Optional[_builtins.str]:
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Variable description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: Optional[_builtins.str]):
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter
-    def required(self) -> Optional[_builtins.bool]:
+    def required(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the variable is required.
         """
         return pulumi.get(self, "required")
 
     @required.setter
-    def required(self, value: Optional[_builtins.bool]):
+    def required(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "required", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Variable type (e.g., 'string', 'number', 'boolean').
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[_builtins.str]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
 

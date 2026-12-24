@@ -483,10 +483,11 @@ def get_idp_integration(identifier: Optional[_builtins.str] = None,
     ```python
     import pulumi
     import pulumi_harness as harness
+    import typing
 
     # Webhook URLs of a Custom integration, to configure in the sending system.
     example = harness.platform.get_idp_integration(identifier="orders_webhook")
-    pulumi.export("webhookUrls", [__item.url for __item in example.endpoints])
+    pulumi.export("webhookUrls", [__item.url for __item in typing.cast(typing.Iterable, example.endpoints)])
     ```
 
 
@@ -541,9 +542,9 @@ def get_idp_integration(identifier: Optional[_builtins.str] = None,
         update_frequency=pulumi.get(__ret__, 'update_frequency'),
         updated=pulumi.get(__ret__, 'updated'))
 def get_idp_integration_output(identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                               name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               name: pulumi.Input[Optional[_builtins.str]] = None,
+                               org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIdpIntegrationResult]:
     """
     Data source for an IDP integration.
@@ -553,10 +554,11 @@ def get_idp_integration_output(identifier: pulumi.Input[Optional[_builtins.str]]
     ```python
     import pulumi
     import pulumi_harness as harness
+    import typing
 
     # Webhook URLs of a Custom integration, to configure in the sending system.
     example = harness.platform.get_idp_integration(identifier="orders_webhook")
-    pulumi.export("webhookUrls", [__item.url for __item in example.endpoints])
+    pulumi.export("webhookUrls", [__item.url for __item in typing.cast(typing.Iterable, example.endpoints)])
     ```
 
 

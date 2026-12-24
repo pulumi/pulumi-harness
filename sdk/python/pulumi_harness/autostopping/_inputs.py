@@ -2038,11 +2038,11 @@ class ScheduleRepeatArgs:
 
 
 class GetAlertRecipientsArgsDict(TypedDict):
-    emails: NotRequired[Sequence[_builtins.str]]
+    emails: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of email addresses.
     """
-    slacks: NotRequired[Sequence[_builtins.str]]
+    slacks: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of Slack webhook URLs or channel identifiers.
     """
@@ -2050,11 +2050,11 @@ class GetAlertRecipientsArgsDict(TypedDict):
 @pulumi.input_type
 class GetAlertRecipientsArgs:
     def __init__(__self__, *,
-                 emails: Optional[Sequence[_builtins.str]] = None,
-                 slacks: Optional[Sequence[_builtins.str]] = None):
+                 emails: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 slacks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param Sequence[_builtins.str] emails: List of email addresses.
-        :param Sequence[_builtins.str] slacks: List of Slack webhook URLs or channel identifiers.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] emails: List of email addresses.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] slacks: List of Slack webhook URLs or channel identifiers.
         """
         if emails is not None:
             pulumi.set(__self__, "emails", emails)
@@ -2063,35 +2063,35 @@ class GetAlertRecipientsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def emails(self) -> Optional[Sequence[_builtins.str]]:
+    def emails(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of email addresses.
         """
         return pulumi.get(self, "emails")
 
     @emails.setter
-    def emails(self, value: Optional[Sequence[_builtins.str]]):
+    def emails(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "emails", value)
 
     @_builtins.property
     @pulumi.getter
-    def slacks(self) -> Optional[Sequence[_builtins.str]]:
+    def slacks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of Slack webhook URLs or channel identifiers.
         """
         return pulumi.get(self, "slacks")
 
     @slacks.setter
-    def slacks(self, value: Optional[Sequence[_builtins.str]]):
+    def slacks(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "slacks", value)
 
 
 class GetAwsProxyCertificatesArgsDict(TypedDict):
-    cert_secret_id: _builtins.str
+    cert_secret_id: pulumi.Input[_builtins.str]
     """
     Certificate secret ID
     """
-    key_secret_id: _builtins.str
+    key_secret_id: pulumi.Input[_builtins.str]
     """
     Private key secret ID
     """
@@ -2099,46 +2099,46 @@ class GetAwsProxyCertificatesArgsDict(TypedDict):
 @pulumi.input_type
 class GetAwsProxyCertificatesArgs:
     def __init__(__self__, *,
-                 cert_secret_id: _builtins.str,
-                 key_secret_id: _builtins.str):
+                 cert_secret_id: pulumi.Input[_builtins.str],
+                 key_secret_id: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str cert_secret_id: Certificate secret ID
-        :param _builtins.str key_secret_id: Private key secret ID
+        :param pulumi.Input[_builtins.str] cert_secret_id: Certificate secret ID
+        :param pulumi.Input[_builtins.str] key_secret_id: Private key secret ID
         """
         pulumi.set(__self__, "cert_secret_id", cert_secret_id)
         pulumi.set(__self__, "key_secret_id", key_secret_id)
 
     @_builtins.property
     @pulumi.getter(name="certSecretId")
-    def cert_secret_id(self) -> _builtins.str:
+    def cert_secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Certificate secret ID
         """
         return pulumi.get(self, "cert_secret_id")
 
     @cert_secret_id.setter
-    def cert_secret_id(self, value: _builtins.str):
+    def cert_secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "cert_secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="keySecretId")
-    def key_secret_id(self) -> _builtins.str:
+    def key_secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Private key secret ID
         """
         return pulumi.get(self, "key_secret_id")
 
     @key_secret_id.setter
-    def key_secret_id(self, value: _builtins.str):
+    def key_secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key_secret_id", value)
 
 
 class GetAzureProxyCertificatesArgsDict(TypedDict):
-    cert_secret_id: _builtins.str
+    cert_secret_id: pulumi.Input[_builtins.str]
     """
     ID of certificate secret uploaded to vault
     """
-    key_secret_id: _builtins.str
+    key_secret_id: pulumi.Input[_builtins.str]
     """
     ID of certificate key uploaded to vault
     """
@@ -2146,46 +2146,46 @@ class GetAzureProxyCertificatesArgsDict(TypedDict):
 @pulumi.input_type
 class GetAzureProxyCertificatesArgs:
     def __init__(__self__, *,
-                 cert_secret_id: _builtins.str,
-                 key_secret_id: _builtins.str):
+                 cert_secret_id: pulumi.Input[_builtins.str],
+                 key_secret_id: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str cert_secret_id: ID of certificate secret uploaded to vault
-        :param _builtins.str key_secret_id: ID of certificate key uploaded to vault
+        :param pulumi.Input[_builtins.str] cert_secret_id: ID of certificate secret uploaded to vault
+        :param pulumi.Input[_builtins.str] key_secret_id: ID of certificate key uploaded to vault
         """
         pulumi.set(__self__, "cert_secret_id", cert_secret_id)
         pulumi.set(__self__, "key_secret_id", key_secret_id)
 
     @_builtins.property
     @pulumi.getter(name="certSecretId")
-    def cert_secret_id(self) -> _builtins.str:
+    def cert_secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         ID of certificate secret uploaded to vault
         """
         return pulumi.get(self, "cert_secret_id")
 
     @cert_secret_id.setter
-    def cert_secret_id(self, value: _builtins.str):
+    def cert_secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "cert_secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="keySecretId")
-    def key_secret_id(self) -> _builtins.str:
+    def key_secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         ID of certificate key uploaded to vault
         """
         return pulumi.get(self, "key_secret_id")
 
     @key_secret_id.setter
-    def key_secret_id(self, value: _builtins.str):
+    def key_secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key_secret_id", value)
 
 
 class GetGcpProxyCertificatesArgsDict(TypedDict):
-    cert_secret_id: _builtins.str
+    cert_secret_id: pulumi.Input[_builtins.str]
     """
     Certificate secret ID
     """
-    key_secret_id: _builtins.str
+    key_secret_id: pulumi.Input[_builtins.str]
     """
     Private key secret ID
     """
@@ -2193,37 +2193,37 @@ class GetGcpProxyCertificatesArgsDict(TypedDict):
 @pulumi.input_type
 class GetGcpProxyCertificatesArgs:
     def __init__(__self__, *,
-                 cert_secret_id: _builtins.str,
-                 key_secret_id: _builtins.str):
+                 cert_secret_id: pulumi.Input[_builtins.str],
+                 key_secret_id: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str cert_secret_id: Certificate secret ID
-        :param _builtins.str key_secret_id: Private key secret ID
+        :param pulumi.Input[_builtins.str] cert_secret_id: Certificate secret ID
+        :param pulumi.Input[_builtins.str] key_secret_id: Private key secret ID
         """
         pulumi.set(__self__, "cert_secret_id", cert_secret_id)
         pulumi.set(__self__, "key_secret_id", key_secret_id)
 
     @_builtins.property
     @pulumi.getter(name="certSecretId")
-    def cert_secret_id(self) -> _builtins.str:
+    def cert_secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Certificate secret ID
         """
         return pulumi.get(self, "cert_secret_id")
 
     @cert_secret_id.setter
-    def cert_secret_id(self, value: _builtins.str):
+    def cert_secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "cert_secret_id", value)
 
     @_builtins.property
     @pulumi.getter(name="keySecretId")
-    def key_secret_id(self) -> _builtins.str:
+    def key_secret_id(self) -> pulumi.Input[_builtins.str]:
         """
         Private key secret ID
         """
         return pulumi.get(self, "key_secret_id")
 
     @key_secret_id.setter
-    def key_secret_id(self, value: _builtins.str):
+    def key_secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key_secret_id", value)
 
 

@@ -147,9 +147,9 @@ def get_dashboard_folder(id: Optional[_builtins.str] = None,
         identifier=pulumi.get(__ret__, 'identifier'),
         name=pulumi.get(__ret__, 'name'),
         tags=pulumi.get(__ret__, 'tags'))
-def get_dashboard_folder_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                identifier: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_dashboard_folder_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                                identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                                name: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDashboardFolderResult]:
     """
     Data source for retrieving a Harness Custom Dashboard Folder by id or name.

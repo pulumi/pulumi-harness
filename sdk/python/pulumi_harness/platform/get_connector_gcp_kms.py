@@ -257,9 +257,9 @@ def get_connector_gcp_kms(identifier: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_connector_gcp_kms_output(identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                                 name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConnectorGcpKmsResult]:
     """
     Datasource for looking up GCP KMS connector.

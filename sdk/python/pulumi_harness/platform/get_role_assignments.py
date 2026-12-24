@@ -200,8 +200,8 @@ def get_role_assignments(identifier: Optional[_builtins.str] = None,
         role_identifier=pulumi.get(__ret__, 'role_identifier'),
         role_references=pulumi.get(__ret__, 'role_references'))
 def get_role_assignments_output(identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                                org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRoleAssignmentsResult]:
     """
     Data source for retrieving role assignment.

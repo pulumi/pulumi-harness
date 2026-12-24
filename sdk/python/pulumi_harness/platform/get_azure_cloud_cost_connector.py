@@ -227,9 +227,9 @@ def get_azure_cloud_cost_connector(identifier: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'),
         tenant_id=pulumi.get(__ret__, 'tenant_id'))
 def get_azure_cloud_cost_connector_output(identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                                          name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                          name: pulumi.Input[Optional[_builtins.str]] = None,
+                                          org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAzureCloudCostConnectorResult]:
     """
     Datasource for looking up an Azure Cloud Cost Connector.

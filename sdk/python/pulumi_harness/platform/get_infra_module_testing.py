@@ -452,16 +452,16 @@ def get_infra_module_testing(module_id: Optional[_builtins.str] = None,
         versions=pulumi.get(__ret__, 'versions'))
 def get_infra_module_testing_output(module_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     org: pulumi.Input[Optional[_builtins.str]] = None,
-                                    pipelines: pulumi.Input[Optional[Sequence[_builtins.str]]] = None,
+                                    pipelines: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                     project: pulumi.Input[Optional[_builtins.str]] = None,
                                     provider_connector: pulumi.Input[Optional[_builtins.str]] = None,
                                     provisioner_type: pulumi.Input[Optional[_builtins.str]] = None,
                                     provisioner_version: pulumi.Input[Optional[_builtins.str]] = None,
-                                    release_pipeline: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    testing_enabled: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                    testing_metadata: pulumi.Input[Optional[Optional[Union['GetInfraModuleTestingTestingMetadataArgs', 'GetInfraModuleTestingTestingMetadataArgsDict', 'outputs.GetInfraModuleTestingTestingMetadataResult']]]] = None,
-                                    updated: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                    versions: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                    release_pipeline: pulumi.Input[Optional[_builtins.str]] = None,
+                                    testing_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                                    testing_metadata: pulumi.Input[Optional[Union['GetInfraModuleTestingTestingMetadataArgs', 'GetInfraModuleTestingTestingMetadataArgsDict', 'outputs.GetInfraModuleTestingTestingMetadataResult']]] = None,
+                                    updated: pulumi.Input[Optional[_builtins.int]] = None,
+                                    versions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInfraModuleTestingResult]:
     """
     Data source for retrieving modules testing metadata from the module registry.

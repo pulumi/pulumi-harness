@@ -622,16 +622,16 @@ def get_infrastructure_v2(environment_id: Optional[_builtins.str] = None,
         volume_mounts=pulumi.get(__ret__, 'volume_mounts'),
         volumes=pulumi.get(__ret__, 'volumes'))
 def get_infrastructure_v2_output(environment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 image_registries: pulumi.Input[Optional[Optional[Sequence[Union['GetInfrastructureV2ImageRegistryArgs', 'GetInfrastructureV2ImageRegistryArgsDict', 'outputs.GetInfrastructureV2ImageRegistryResult']]]]] = None,
+                                 image_registries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInfrastructureV2ImageRegistryArgs', 'GetInfrastructureV2ImageRegistryArgsDict', 'outputs.GetInfrastructureV2ImageRegistryResult']]]]] = None,
                                  infra_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 mtls: pulumi.Input[Optional[Optional[Union['GetInfrastructureV2MtlsArgs', 'GetInfrastructureV2MtlsArgsDict', 'outputs.GetInfrastructureV2MtlsResult']]]] = None,
+                                 mtls: pulumi.Input[Optional[Union['GetInfrastructureV2MtlsArgs', 'GetInfrastructureV2MtlsArgsDict', 'outputs.GetInfrastructureV2MtlsResult']]] = None,
                                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 proxy: pulumi.Input[Optional[Optional[Union['GetInfrastructureV2ProxyArgs', 'GetInfrastructureV2ProxyArgsDict', 'outputs.GetInfrastructureV2ProxyResult']]]] = None,
-                                 resources: pulumi.Input[Optional[Optional[Union['GetInfrastructureV2ResourcesArgs', 'GetInfrastructureV2ResourcesArgsDict', 'outputs.GetInfrastructureV2ResourcesResult']]]] = None,
-                                 tolerations: pulumi.Input[Optional[Optional[Sequence[Union['GetInfrastructureV2TolerationArgs', 'GetInfrastructureV2TolerationArgsDict', 'outputs.GetInfrastructureV2TolerationResult']]]]] = None,
-                                 volume_mounts: pulumi.Input[Optional[Optional[Sequence[Union['GetInfrastructureV2VolumeMountArgs', 'GetInfrastructureV2VolumeMountArgsDict', 'outputs.GetInfrastructureV2VolumeMountResult']]]]] = None,
-                                 volumes: pulumi.Input[Optional[Optional[Sequence[Union['GetInfrastructureV2VolumeArgs', 'GetInfrastructureV2VolumeArgsDict', 'outputs.GetInfrastructureV2VolumeResult']]]]] = None,
+                                 proxy: pulumi.Input[Optional[Union['GetInfrastructureV2ProxyArgs', 'GetInfrastructureV2ProxyArgsDict', 'outputs.GetInfrastructureV2ProxyResult']]] = None,
+                                 resources: pulumi.Input[Optional[Union['GetInfrastructureV2ResourcesArgs', 'GetInfrastructureV2ResourcesArgsDict', 'outputs.GetInfrastructureV2ResourcesResult']]] = None,
+                                 tolerations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInfrastructureV2TolerationArgs', 'GetInfrastructureV2TolerationArgsDict', 'outputs.GetInfrastructureV2TolerationResult']]]]] = None,
+                                 volume_mounts: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInfrastructureV2VolumeMountArgs', 'GetInfrastructureV2VolumeMountArgsDict', 'outputs.GetInfrastructureV2VolumeMountResult']]]]] = None,
+                                 volumes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInfrastructureV2VolumeArgs', 'GetInfrastructureV2VolumeArgsDict', 'outputs.GetInfrastructureV2VolumeResult']]]]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInfrastructureV2Result]:
     """
     Data source for retrieving a Harness Chaos Infrastructure V2.

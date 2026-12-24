@@ -201,9 +201,9 @@ def get_secret_sshkey(identifier: Optional[_builtins.str] = None,
         sshes=pulumi.get(__ret__, 'sshes'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_secret_sshkey_output(identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                             name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             name: pulumi.Input[Optional[_builtins.str]] = None,
+                             org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             project_id: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecretSshkeyResult]:
     """
     Resource for looking up an SSH Key type secret.

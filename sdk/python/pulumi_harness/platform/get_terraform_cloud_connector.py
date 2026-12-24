@@ -201,9 +201,9 @@ def get_terraform_cloud_connector(identifier: Optional[_builtins.str] = None,
         tags=pulumi.get(__ret__, 'tags'),
         url=pulumi.get(__ret__, 'url'))
 def get_terraform_cloud_connector_output(identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                                         name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         name: pulumi.Input[Optional[_builtins.str]] = None,
+                                         org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                         project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTerraformCloudConnectorResult]:
     """
     Resource for looking up a Terraform Cloud connector.

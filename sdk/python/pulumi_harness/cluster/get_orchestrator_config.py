@@ -184,13 +184,13 @@ def get_orchestrator_config(binpacking: Optional[Union['GetOrchestratorConfigBin
         node_preferences=pulumi.get(__ret__, 'node_preferences'),
         orchestrator_id=pulumi.get(__ret__, 'orchestrator_id'),
         replacement_schedule=pulumi.get(__ret__, 'replacement_schedule'))
-def get_orchestrator_config_output(binpacking: pulumi.Input[Optional[Optional[Union['GetOrchestratorConfigBinpackingArgs', 'GetOrchestratorConfigBinpackingArgsDict', 'outputs.GetOrchestratorConfigBinpackingResult']]]] = None,
-                                   commitment_integration: pulumi.Input[Optional[Optional[Union['GetOrchestratorConfigCommitmentIntegrationArgs', 'GetOrchestratorConfigCommitmentIntegrationArgsDict', 'outputs.GetOrchestratorConfigCommitmentIntegrationResult']]]] = None,
-                                   disabled: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                   distribution: pulumi.Input[Optional[Optional[Union['GetOrchestratorConfigDistributionArgs', 'GetOrchestratorConfigDistributionArgsDict', 'outputs.GetOrchestratorConfigDistributionResult']]]] = None,
-                                   node_preferences: pulumi.Input[Optional[Optional[Union['GetOrchestratorConfigNodePreferencesArgs', 'GetOrchestratorConfigNodePreferencesArgsDict', 'outputs.GetOrchestratorConfigNodePreferencesResult']]]] = None,
+def get_orchestrator_config_output(binpacking: pulumi.Input[Optional[Union['GetOrchestratorConfigBinpackingArgs', 'GetOrchestratorConfigBinpackingArgsDict', 'outputs.GetOrchestratorConfigBinpackingResult']]] = None,
+                                   commitment_integration: pulumi.Input[Optional[Union['GetOrchestratorConfigCommitmentIntegrationArgs', 'GetOrchestratorConfigCommitmentIntegrationArgsDict', 'outputs.GetOrchestratorConfigCommitmentIntegrationResult']]] = None,
+                                   disabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                                   distribution: pulumi.Input[Optional[Union['GetOrchestratorConfigDistributionArgs', 'GetOrchestratorConfigDistributionArgsDict', 'outputs.GetOrchestratorConfigDistributionResult']]] = None,
+                                   node_preferences: pulumi.Input[Optional[Union['GetOrchestratorConfigNodePreferencesArgs', 'GetOrchestratorConfigNodePreferencesArgsDict', 'outputs.GetOrchestratorConfigNodePreferencesResult']]] = None,
                                    orchestrator_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   replacement_schedule: pulumi.Input[Optional[Optional[Union['GetOrchestratorConfigReplacementScheduleArgs', 'GetOrchestratorConfigReplacementScheduleArgsDict', 'outputs.GetOrchestratorConfigReplacementScheduleResult']]]] = None,
+                                   replacement_schedule: pulumi.Input[Optional[Union['GetOrchestratorConfigReplacementScheduleArgs', 'GetOrchestratorConfigReplacementScheduleArgsDict', 'outputs.GetOrchestratorConfigReplacementScheduleResult']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrchestratorConfigResult]:
     """
     Data Source for retrieving Harness CCM ClusterOrchestrator Config.

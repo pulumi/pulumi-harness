@@ -3598,15 +3598,15 @@ class UserGroupSamlSettingsArgs:
 
 
 class GetEncryptedTextUsageScopeArgsDict(TypedDict):
-    application_id: NotRequired[_builtins.str]
+    application_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Id of the application to scope to. If empty then this scope applies to all applications.
     """
-    environment_filter_type: NotRequired[_builtins.str]
+    environment_filter_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Type of environment filter applied. Cannot be used with `environment_id`. Valid options are NON*PRODUCTION*ENVIRONMENTS, PRODUCTION_ENVIRONMENTS.
     """
-    environment_id: NotRequired[_builtins.str]
+    environment_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Id of the id of the specific environment to scope to. Cannot be used with `environment_filter_type`.
     """
@@ -3614,13 +3614,13 @@ class GetEncryptedTextUsageScopeArgsDict(TypedDict):
 @pulumi.input_type
 class GetEncryptedTextUsageScopeArgs:
     def __init__(__self__, *,
-                 application_id: Optional[_builtins.str] = None,
-                 environment_filter_type: Optional[_builtins.str] = None,
-                 environment_id: Optional[_builtins.str] = None):
+                 application_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 environment_filter_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 environment_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str application_id: Id of the application to scope to. If empty then this scope applies to all applications.
-        :param _builtins.str environment_filter_type: Type of environment filter applied. Cannot be used with `environment_id`. Valid options are NON*PRODUCTION*ENVIRONMENTS, PRODUCTION_ENVIRONMENTS.
-        :param _builtins.str environment_id: Id of the id of the specific environment to scope to. Cannot be used with `environment_filter_type`.
+        :param pulumi.Input[_builtins.str] application_id: Id of the application to scope to. If empty then this scope applies to all applications.
+        :param pulumi.Input[_builtins.str] environment_filter_type: Type of environment filter applied. Cannot be used with `environment_id`. Valid options are NON*PRODUCTION*ENVIRONMENTS, PRODUCTION_ENVIRONMENTS.
+        :param pulumi.Input[_builtins.str] environment_id: Id of the id of the specific environment to scope to. Cannot be used with `environment_filter_type`.
         """
         if application_id is not None:
             pulumi.set(__self__, "application_id", application_id)
@@ -3631,55 +3631,55 @@ class GetEncryptedTextUsageScopeArgs:
 
     @_builtins.property
     @pulumi.getter(name="applicationId")
-    def application_id(self) -> Optional[_builtins.str]:
+    def application_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Id of the application to scope to. If empty then this scope applies to all applications.
         """
         return pulumi.get(self, "application_id")
 
     @application_id.setter
-    def application_id(self, value: Optional[_builtins.str]):
+    def application_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_id", value)
 
     @_builtins.property
     @pulumi.getter(name="environmentFilterType")
-    def environment_filter_type(self) -> Optional[_builtins.str]:
+    def environment_filter_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Type of environment filter applied. Cannot be used with `environment_id`. Valid options are NON*PRODUCTION*ENVIRONMENTS, PRODUCTION_ENVIRONMENTS.
         """
         return pulumi.get(self, "environment_filter_type")
 
     @environment_filter_type.setter
-    def environment_filter_type(self, value: Optional[_builtins.str]):
+    def environment_filter_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment_filter_type", value)
 
     @_builtins.property
     @pulumi.getter(name="environmentId")
-    def environment_id(self) -> Optional[_builtins.str]:
+    def environment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Id of the id of the specific environment to scope to. Cannot be used with `environment_filter_type`.
         """
         return pulumi.get(self, "environment_id")
 
     @environment_id.setter
-    def environment_id(self, value: Optional[_builtins.str]):
+    def environment_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment_id", value)
 
 
 class GetEnvironmentVariableOverrideArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the variable
     """
-    service_name: _builtins.str
+    service_name: pulumi.Input[_builtins.str]
     """
     The name of the service
     """
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     The type of the service variable. Valid values are `TEXT` and `ENCRYPTED_TEXT`
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     The value of the service variable
     """
@@ -3687,15 +3687,15 @@ class GetEnvironmentVariableOverrideArgsDict(TypedDict):
 @pulumi.input_type
 class GetEnvironmentVariableOverrideArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 service_name: _builtins.str,
-                 type: _builtins.str,
-                 value: _builtins.str):
+                 name: pulumi.Input[_builtins.str],
+                 service_name: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str name: The name of the variable
-        :param _builtins.str service_name: The name of the service
-        :param _builtins.str type: The type of the service variable. Valid values are `TEXT` and `ENCRYPTED_TEXT`
-        :param _builtins.str value: The value of the service variable
+        :param pulumi.Input[_builtins.str] name: The name of the variable
+        :param pulumi.Input[_builtins.str] service_name: The name of the service
+        :param pulumi.Input[_builtins.str] type: The type of the service variable. Valid values are `TEXT` and `ENCRYPTED_TEXT`
+        :param pulumi.Input[_builtins.str] value: The value of the service variable
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "service_name", service_name)
@@ -3704,63 +3704,63 @@ class GetEnvironmentVariableOverrideArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the variable
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceName")
-    def service_name(self) -> _builtins.str:
+    def service_name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the service
         """
         return pulumi.get(self, "service_name")
 
     @service_name.setter
-    def service_name(self, value: _builtins.str):
+    def service_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "service_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         The type of the service variable. Valid values are `TEXT` and `ENCRYPTED_TEXT`
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         The value of the service variable
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetSecretManagerUsageScopeArgsDict(TypedDict):
-    application_id: NotRequired[_builtins.str]
+    application_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Id of the application to scope to. If empty then this scope applies to all applications.
     """
-    environment_filter_type: NotRequired[_builtins.str]
+    environment_filter_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Type of environment filter applied. Cannot be used with `environment_id`. Valid options are NON*PRODUCTION*ENVIRONMENTS, PRODUCTION_ENVIRONMENTS.
     """
-    environment_id: NotRequired[_builtins.str]
+    environment_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Id of the id of the specific environment to scope to. Cannot be used with `environment_filter_type`.
     """
@@ -3768,13 +3768,13 @@ class GetSecretManagerUsageScopeArgsDict(TypedDict):
 @pulumi.input_type
 class GetSecretManagerUsageScopeArgs:
     def __init__(__self__, *,
-                 application_id: Optional[_builtins.str] = None,
-                 environment_filter_type: Optional[_builtins.str] = None,
-                 environment_id: Optional[_builtins.str] = None):
+                 application_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 environment_filter_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 environment_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str application_id: Id of the application to scope to. If empty then this scope applies to all applications.
-        :param _builtins.str environment_filter_type: Type of environment filter applied. Cannot be used with `environment_id`. Valid options are NON*PRODUCTION*ENVIRONMENTS, PRODUCTION_ENVIRONMENTS.
-        :param _builtins.str environment_id: Id of the id of the specific environment to scope to. Cannot be used with `environment_filter_type`.
+        :param pulumi.Input[_builtins.str] application_id: Id of the application to scope to. If empty then this scope applies to all applications.
+        :param pulumi.Input[_builtins.str] environment_filter_type: Type of environment filter applied. Cannot be used with `environment_id`. Valid options are NON*PRODUCTION*ENVIRONMENTS, PRODUCTION_ENVIRONMENTS.
+        :param pulumi.Input[_builtins.str] environment_id: Id of the id of the specific environment to scope to. Cannot be used with `environment_filter_type`.
         """
         if application_id is not None:
             pulumi.set(__self__, "application_id", application_id)
@@ -3785,51 +3785,51 @@ class GetSecretManagerUsageScopeArgs:
 
     @_builtins.property
     @pulumi.getter(name="applicationId")
-    def application_id(self) -> Optional[_builtins.str]:
+    def application_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Id of the application to scope to. If empty then this scope applies to all applications.
         """
         return pulumi.get(self, "application_id")
 
     @application_id.setter
-    def application_id(self, value: Optional[_builtins.str]):
+    def application_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_id", value)
 
     @_builtins.property
     @pulumi.getter(name="environmentFilterType")
-    def environment_filter_type(self) -> Optional[_builtins.str]:
+    def environment_filter_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Type of environment filter applied. Cannot be used with `environment_id`. Valid options are NON*PRODUCTION*ENVIRONMENTS, PRODUCTION_ENVIRONMENTS.
         """
         return pulumi.get(self, "environment_filter_type")
 
     @environment_filter_type.setter
-    def environment_filter_type(self, value: Optional[_builtins.str]):
+    def environment_filter_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment_filter_type", value)
 
     @_builtins.property
     @pulumi.getter(name="environmentId")
-    def environment_id(self) -> Optional[_builtins.str]:
+    def environment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Id of the id of the specific environment to scope to. Cannot be used with `environment_filter_type`.
         """
         return pulumi.get(self, "environment_id")
 
     @environment_id.setter
-    def environment_id(self, value: Optional[_builtins.str]):
+    def environment_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment_id", value)
 
 
 class GetSshCredentialUsageScopeArgsDict(TypedDict):
-    application_id: NotRequired[_builtins.str]
+    application_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Id of the application to scope to. If empty then this scope applies to all applications.
     """
-    environment_filter_type: NotRequired[_builtins.str]
+    environment_filter_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Type of environment filter applied. Cannot be used with `environment_id`. Valid options are NON*PRODUCTION*ENVIRONMENTS, PRODUCTION_ENVIRONMENTS.
     """
-    environment_id: NotRequired[_builtins.str]
+    environment_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Id of the id of the specific environment to scope to. Cannot be used with `environment_filter_type`.
     """
@@ -3837,13 +3837,13 @@ class GetSshCredentialUsageScopeArgsDict(TypedDict):
 @pulumi.input_type
 class GetSshCredentialUsageScopeArgs:
     def __init__(__self__, *,
-                 application_id: Optional[_builtins.str] = None,
-                 environment_filter_type: Optional[_builtins.str] = None,
-                 environment_id: Optional[_builtins.str] = None):
+                 application_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 environment_filter_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 environment_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str application_id: Id of the application to scope to. If empty then this scope applies to all applications.
-        :param _builtins.str environment_filter_type: Type of environment filter applied. Cannot be used with `environment_id`. Valid options are NON*PRODUCTION*ENVIRONMENTS, PRODUCTION_ENVIRONMENTS.
-        :param _builtins.str environment_id: Id of the id of the specific environment to scope to. Cannot be used with `environment_filter_type`.
+        :param pulumi.Input[_builtins.str] application_id: Id of the application to scope to. If empty then this scope applies to all applications.
+        :param pulumi.Input[_builtins.str] environment_filter_type: Type of environment filter applied. Cannot be used with `environment_id`. Valid options are NON*PRODUCTION*ENVIRONMENTS, PRODUCTION_ENVIRONMENTS.
+        :param pulumi.Input[_builtins.str] environment_id: Id of the id of the specific environment to scope to. Cannot be used with `environment_filter_type`.
         """
         if application_id is not None:
             pulumi.set(__self__, "application_id", application_id)
@@ -3854,38 +3854,38 @@ class GetSshCredentialUsageScopeArgs:
 
     @_builtins.property
     @pulumi.getter(name="applicationId")
-    def application_id(self) -> Optional[_builtins.str]:
+    def application_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Id of the application to scope to. If empty then this scope applies to all applications.
         """
         return pulumi.get(self, "application_id")
 
     @application_id.setter
-    def application_id(self, value: Optional[_builtins.str]):
+    def application_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_id", value)
 
     @_builtins.property
     @pulumi.getter(name="environmentFilterType")
-    def environment_filter_type(self) -> Optional[_builtins.str]:
+    def environment_filter_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Type of environment filter applied. Cannot be used with `environment_id`. Valid options are NON*PRODUCTION*ENVIRONMENTS, PRODUCTION_ENVIRONMENTS.
         """
         return pulumi.get(self, "environment_filter_type")
 
     @environment_filter_type.setter
-    def environment_filter_type(self, value: Optional[_builtins.str]):
+    def environment_filter_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment_filter_type", value)
 
     @_builtins.property
     @pulumi.getter(name="environmentId")
-    def environment_id(self) -> Optional[_builtins.str]:
+    def environment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Id of the id of the specific environment to scope to. Cannot be used with `environment_filter_type`.
         """
         return pulumi.get(self, "environment_id")
 
     @environment_id.setter
-    def environment_id(self, value: Optional[_builtins.str]):
+    def environment_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "environment_id", value)
 
 

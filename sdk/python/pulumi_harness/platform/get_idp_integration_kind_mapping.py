@@ -282,8 +282,8 @@ def get_idp_integration_kind_mapping(integration_id: Optional[_builtins.str] = N
         updated=pulumi.get(__ret__, 'updated'))
 def get_idp_integration_kind_mapping_output(integration_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             kind: pulumi.Input[Optional[_builtins.str]] = None,
-                                            org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIdpIntegrationKindMappingResult]:
     """
     Data source for the mapping of one kind of an IDP integration.

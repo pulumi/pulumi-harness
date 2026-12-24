@@ -253,9 +253,9 @@ def get_aws_kms_connector(identifier: Optional[_builtins.str] = None,
         region=pulumi.get(__ret__, 'region'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_aws_kms_connector_output(identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                                 name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAwsKmsConnectorResult]:
     """
     Datasource for looking up an AWS KMS connector.

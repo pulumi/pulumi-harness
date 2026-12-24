@@ -275,15 +275,15 @@ def get_repo_rule_branch(bypasses: Optional[Sequence[Union['GetRepoRuleBranchByp
         state=pulumi.get(__ret__, 'state'),
         updated=pulumi.get(__ret__, 'updated'),
         updated_by=pulumi.get(__ret__, 'updated_by'))
-def get_repo_rule_branch_output(bypasses: pulumi.Input[Optional[Sequence[Union['GetRepoRuleBranchBypassArgs', 'GetRepoRuleBranchBypassArgsDict', 'outputs.GetRepoRuleBranchBypassResult']]]] = None,
-                                description: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_repo_rule_branch_output(bypasses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRepoRuleBranchBypassArgs', 'GetRepoRuleBranchBypassArgsDict', 'outputs.GetRepoRuleBranchBypassResult']]]]] = None,
+                                description: pulumi.Input[Optional[_builtins.str]] = None,
                                 identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                                org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                patterns: pulumi.Input[Optional[Optional[Sequence[Union['GetRepoRuleBranchPatternArgs', 'GetRepoRuleBranchPatternArgsDict', 'outputs.GetRepoRuleBranchPatternResult']]]]] = None,
-                                policies: pulumi.Input[Optional[Sequence[Union['GetRepoRuleBranchPolicyArgs', 'GetRepoRuleBranchPolicyArgsDict', 'outputs.GetRepoRuleBranchPolicyResult']]]] = None,
-                                project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                repo_identifier: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                repo_target: pulumi.Input[Optional[Optional[Union['GetRepoRuleBranchRepoTargetArgs', 'GetRepoRuleBranchRepoTargetArgsDict', 'outputs.GetRepoRuleBranchRepoTargetResult']]]] = None,
+                                org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                patterns: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRepoRuleBranchPatternArgs', 'GetRepoRuleBranchPatternArgsDict', 'outputs.GetRepoRuleBranchPatternResult']]]]] = None,
+                                policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRepoRuleBranchPolicyArgs', 'GetRepoRuleBranchPolicyArgsDict', 'outputs.GetRepoRuleBranchPolicyResult']]]]] = None,
+                                project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                repo_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                                repo_target: pulumi.Input[Optional[Union['GetRepoRuleBranchRepoTargetArgs', 'GetRepoRuleBranchRepoTargetArgsDict', 'outputs.GetRepoRuleBranchRepoTargetResult']]] = None,
                                 state: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRepoRuleBranchResult]:
     """

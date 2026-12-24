@@ -198,9 +198,9 @@ def get_input_set(git_details: Optional[Union['GetInputSetGitDetailsArgs', 'GetI
         project_id=pulumi.get(__ret__, 'project_id'),
         tags=pulumi.get(__ret__, 'tags'),
         yaml=pulumi.get(__ret__, 'yaml'))
-def get_input_set_output(git_details: pulumi.Input[Optional[Optional[Union['GetInputSetGitDetailsArgs', 'GetInputSetGitDetailsArgsDict', 'outputs.GetInputSetGitDetailsResult']]]] = None,
-                         identifier: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_input_set_output(git_details: pulumi.Input[Optional[Union['GetInputSetGitDetailsArgs', 'GetInputSetGitDetailsArgsDict', 'outputs.GetInputSetGitDetailsResult']]] = None,
+                         identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                         name: pulumi.Input[Optional[_builtins.str]] = None,
                          org_id: pulumi.Input[Optional[_builtins.str]] = None,
                          pipeline_id: pulumi.Input[Optional[_builtins.str]] = None,
                          project_id: pulumi.Input[Optional[_builtins.str]] = None,
