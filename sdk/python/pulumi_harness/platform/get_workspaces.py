@@ -148,7 +148,7 @@ def get_workspaces(org_id: Optional[_builtins.str] = None,
         workspaces=pulumi.get(__ret__, 'workspaces'))
 def get_workspaces_output(org_id: pulumi.Input[Optional[_builtins.str]] = None,
                           project_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          search_term: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          search_term: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspacesResult]:
     """
     Data source for listing workspaces.

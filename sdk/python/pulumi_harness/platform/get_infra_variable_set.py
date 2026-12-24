@@ -260,9 +260,9 @@ def get_infra_variable_set(identifier: Optional[_builtins.str] = None,
         terraform_variable_files=pulumi.get(__ret__, 'terraform_variable_files'),
         terraform_variables=pulumi.get(__ret__, 'terraform_variables'))
 def get_infra_variable_set_output(identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                                  name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInfraVariableSetResult]:
     """
     Data source for retrieving Variable Sets.

@@ -161,9 +161,9 @@ def get_workspace(name: Optional[_builtins.str] = None,
         requires_title_and_comments=pulumi.get(__ret__, 'requires_title_and_comments'),
         type=pulumi.get(__ret__, 'type'),
         workspace_id=pulumi.get(__ret__, 'workspace_id'))
-def get_workspace_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_workspace_output(name: pulumi.Input[Optional[_builtins.str]] = None,
+                         org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                         project_id: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspaceResult]:
     """
     Look up a Harness FME (Split) workspace by exact workspace name, or by Harness organization and project identifiers. Specify either `name` or both `org_id` and `project_id` (not both).

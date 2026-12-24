@@ -214,9 +214,9 @@ def get_docker_connector(identifier: Optional[_builtins.str] = None,
         type=pulumi.get(__ret__, 'type'),
         url=pulumi.get(__ret__, 'url'))
 def get_docker_connector_output(identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                                name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                name: pulumi.Input[Optional[_builtins.str]] = None,
+                                org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDockerConnectorResult]:
     """
     Datasource for looking up a Datadog connector.

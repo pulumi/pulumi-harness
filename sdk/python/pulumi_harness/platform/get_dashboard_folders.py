@@ -99,7 +99,7 @@ def get_dashboard_folders(name: Optional[_builtins.str] = None,
         folders=pulumi.get(__ret__, 'folders'),
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'))
-def get_dashboard_folders_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_dashboard_folders_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDashboardFoldersResult]:
     """
     Data source for retrieving a list of Harness Custom Dashboard Folders.

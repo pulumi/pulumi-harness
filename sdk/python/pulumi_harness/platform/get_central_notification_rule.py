@@ -212,14 +212,14 @@ def get_central_notification_rule(custom_notification_template_ref: Optional[Uni
         org=pulumi.get(__ret__, 'org'),
         project=pulumi.get(__ret__, 'project'),
         status=pulumi.get(__ret__, 'status'))
-def get_central_notification_rule_output(custom_notification_template_ref: pulumi.Input[Optional[Optional[Union['GetCentralNotificationRuleCustomNotificationTemplateRefArgs', 'GetCentralNotificationRuleCustomNotificationTemplateRefArgsDict', 'outputs.GetCentralNotificationRuleCustomNotificationTemplateRefResult']]]] = None,
+def get_central_notification_rule_output(custom_notification_template_ref: pulumi.Input[Optional[Union['GetCentralNotificationRuleCustomNotificationTemplateRefArgs', 'GetCentralNotificationRuleCustomNotificationTemplateRefArgsDict', 'outputs.GetCentralNotificationRuleCustomNotificationTemplateRefResult']]] = None,
                                          identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                                         name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         notification_channel_refs: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                         notification_conditions: pulumi.Input[Optional[Optional[Sequence[Union['GetCentralNotificationRuleNotificationConditionArgs', 'GetCentralNotificationRuleNotificationConditionArgsDict', 'outputs.GetCentralNotificationRuleNotificationConditionResult']]]]] = None,
-                                         org: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         project: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         name: pulumi.Input[Optional[_builtins.str]] = None,
+                                         notification_channel_refs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                         notification_conditions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCentralNotificationRuleNotificationConditionArgs', 'GetCentralNotificationRuleNotificationConditionArgsDict', 'outputs.GetCentralNotificationRuleNotificationConditionResult']]]]] = None,
+                                         org: pulumi.Input[Optional[_builtins.str]] = None,
+                                         project: pulumi.Input[Optional[_builtins.str]] = None,
+                                         status: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCentralNotificationRuleResult]:
     """
     > Deprecated: Please use `data.harness_platform_pipeline_central_notification_rule`. See the pipeline-specific data source docs.

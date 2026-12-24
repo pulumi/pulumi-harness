@@ -252,8 +252,8 @@ def get_load_test_template(hub_identity: Optional[_builtins.str] = None,
         variables=pulumi.get(__ret__, 'variables'))
 def get_load_test_template_output(hub_identity: pulumi.Input[Optional[_builtins.str]] = None,
                                   identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                                  org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLoadTestTemplateResult]:
     """
     Data source for a Harness load test hub template. Reads the latest revision. Leave `org_id` and `project_id` empty for an account hub, or set only `org_id` for an organization hub.

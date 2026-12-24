@@ -214,9 +214,9 @@ def get_gcp_cloud_cost_connector(identifier: Optional[_builtins.str] = None,
         service_account_email=pulumi.get(__ret__, 'service_account_email'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_gcp_cloud_cost_connector_output(identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                                        name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        name: pulumi.Input[Optional[_builtins.str]] = None,
+                                        org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                        project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGcpCloudCostConnectorResult]:
     """
     Datasource for looking up a GCP Cloud Cost Connector.

@@ -238,11 +238,11 @@ def get_infrastructure(env_id: Optional[_builtins.str] = None,
         type=pulumi.get(__ret__, 'type'),
         yaml=pulumi.get(__ret__, 'yaml'))
 def get_infrastructure_output(env_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              git_details: pulumi.Input[Optional[Optional[Union['GetInfrastructureGitDetailsArgs', 'GetInfrastructureGitDetailsArgsDict', 'outputs.GetInfrastructureGitDetailsResult']]]] = None,
+                              git_details: pulumi.Input[Optional[Union['GetInfrastructureGitDetailsArgs', 'GetInfrastructureGitDetailsArgsDict', 'outputs.GetInfrastructureGitDetailsResult']]] = None,
                               identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                              name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              name: pulumi.Input[Optional[_builtins.str]] = None,
+                              org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              project_id: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInfrastructureResult]:
     """
     Data source for retrieving a Harness Infrastructure.

@@ -19,7 +19,7 @@ import * as utilities from "../utilities";
  * const example = harness.platform.getIdpIntegration({
  *     identifier: "orders_webhook",
  * });
- * export const webhookUrls = example.then(example => example.endpoints.map(__item => __item.url));
+ * export const webhookUrls = example.then(example => example.endpoints!.map(__item => __item.url));
  * ```
  */
 export function getIdpIntegration(args: GetIdpIntegrationArgs, opts?: pulumi.InvokeOptions): Promise<GetIdpIntegrationResult> {
@@ -216,7 +216,7 @@ export interface GetIdpIntegrationResult {
  * const example = harness.platform.getIdpIntegration({
  *     identifier: "orders_webhook",
  * });
- * export const webhookUrls = example.then(example => example.endpoints.map(__item => __item.url));
+ * export const webhookUrls = example.then(example => example.endpoints!.map(__item => __item.url));
  * ```
  */
 export function getIdpIntegrationOutput(args: GetIdpIntegrationOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetIdpIntegrationResult> {

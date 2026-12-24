@@ -450,11 +450,11 @@ def get_fault_template(hub_identity: Optional[_builtins.str] = None,
         updated_by=pulumi.get(__ret__, 'updated_by'),
         variables=pulumi.get(__ret__, 'variables'))
 def get_fault_template_output(hub_identity: pulumi.Input[Optional[_builtins.str]] = None,
-                              identity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              revision: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              identity: pulumi.Input[Optional[_builtins.str]] = None,
+                              name: pulumi.Input[Optional[_builtins.str]] = None,
+                              org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              revision: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFaultTemplateResult]:
     """
     Data source for retrieving a Harness Chaos Fault Template. Supports lookup by identity (recommended) or name.

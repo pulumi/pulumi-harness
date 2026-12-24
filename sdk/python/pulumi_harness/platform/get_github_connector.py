@@ -253,9 +253,9 @@ def get_github_connector(identifier: Optional[_builtins.str] = None,
         url=pulumi.get(__ret__, 'url'),
         validation_repo=pulumi.get(__ret__, 'validation_repo'))
 def get_github_connector_output(identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                                name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                name: pulumi.Input[Optional[_builtins.str]] = None,
+                                org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGithubConnectorResult]:
     """
     Datasource for looking up a Github connector.

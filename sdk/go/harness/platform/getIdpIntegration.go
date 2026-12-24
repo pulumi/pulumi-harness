@@ -33,7 +33,7 @@ import (
 // if err != nil {
 // return err
 // }
-// ctx.Export("webhookUrls", pulumi.StringArray(%!v(PANIC=Format method: fatal: A failure has occurred: unlowered splat expression @ example.pp:6,11-35)))
+// ctx.Export("webhookUrls", pulumi.Array(%!v(PANIC=Format method: fatal: A failure has occurred: unlowered splat expression @ example.pp:6,11-35)))
 // return nil
 // })
 // }

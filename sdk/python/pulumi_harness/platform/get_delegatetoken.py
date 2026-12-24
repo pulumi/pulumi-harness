@@ -215,9 +215,9 @@ def get_delegatetoken(account_id: Optional[_builtins.str] = None,
         value=pulumi.get(__ret__, 'value'))
 def get_delegatetoken_output(account_id: pulumi.Input[Optional[_builtins.str]] = None,
                              name: pulumi.Input[Optional[_builtins.str]] = None,
-                             org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             token_status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             token_status: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDelegatetokenResult]:
     """
     Data source for retrieving a Harness delegate Token.

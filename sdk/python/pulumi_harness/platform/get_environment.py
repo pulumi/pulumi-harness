@@ -219,11 +219,11 @@ def get_environment(git_details: Optional[Union['GetEnvironmentGitDetailsArgs', 
         tags=pulumi.get(__ret__, 'tags'),
         type=pulumi.get(__ret__, 'type'),
         yaml=pulumi.get(__ret__, 'yaml'))
-def get_environment_output(git_details: pulumi.Input[Optional[Optional[Union['GetEnvironmentGitDetailsArgs', 'GetEnvironmentGitDetailsArgsDict', 'outputs.GetEnvironmentGitDetailsResult']]]] = None,
+def get_environment_output(git_details: pulumi.Input[Optional[Union['GetEnvironmentGitDetailsArgs', 'GetEnvironmentGitDetailsArgsDict', 'outputs.GetEnvironmentGitDetailsResult']]] = None,
                            identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                           name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           name: pulumi.Input[Optional[_builtins.str]] = None,
+                           org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           project_id: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEnvironmentResult]:
     """
     Data source for retrieving a Harness environment.

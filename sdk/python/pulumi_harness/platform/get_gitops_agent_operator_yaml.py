@@ -217,14 +217,14 @@ def get_gitops_agent_operator_yaml(ca_data: Optional[_builtins.str] = None,
         proxies=pulumi.get(__ret__, 'proxies'),
         skip_crds=pulumi.get(__ret__, 'skip_crds'),
         yaml=pulumi.get(__ret__, 'yaml'))
-def get_gitops_agent_operator_yaml_output(ca_data: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_gitops_agent_operator_yaml_output(ca_data: pulumi.Input[Optional[_builtins.str]] = None,
                                           identifier: pulumi.Input[Optional[_builtins.str]] = None,
                                           namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                                          org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          private_key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          proxies: pulumi.Input[Optional[Optional[Sequence[Union['GetGitopsAgentOperatorYamlProxyArgs', 'GetGitopsAgentOperatorYamlProxyArgsDict', 'outputs.GetGitopsAgentOperatorYamlProxyResult']]]]] = None,
-                                          skip_crds: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                                          org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          private_key: pulumi.Input[Optional[_builtins.str]] = None,
+                                          project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          proxies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGitopsAgentOperatorYamlProxyArgs', 'GetGitopsAgentOperatorYamlProxyArgsDict', 'outputs.GetGitopsAgentOperatorYamlProxyResult']]]]] = None,
+                                          skip_crds: pulumi.Input[Optional[_builtins.bool]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGitopsAgentOperatorYamlResult]:
     """
     Datasource for fetching a Harness Gitops Agent operator manifest YAML.

@@ -216,10 +216,10 @@ def get_service_overrides_v2(git_details: Optional[Union['GetServiceOverridesV2G
         service_id=pulumi.get(__ret__, 'service_id'),
         type=pulumi.get(__ret__, 'type'),
         yaml=pulumi.get(__ret__, 'yaml'))
-def get_service_overrides_v2_output(git_details: pulumi.Input[Optional[Optional[Union['GetServiceOverridesV2GitDetailsArgs', 'GetServiceOverridesV2GitDetailsArgsDict', 'outputs.GetServiceOverridesV2GitDetailsResult']]]] = None,
+def get_service_overrides_v2_output(git_details: pulumi.Input[Optional[Union['GetServiceOverridesV2GitDetailsArgs', 'GetServiceOverridesV2GitDetailsArgsDict', 'outputs.GetServiceOverridesV2GitDetailsResult']]] = None,
                                     identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                                    org_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                    project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServiceOverridesV2Result]:
     """
     Data source for Harness service overrides V2.

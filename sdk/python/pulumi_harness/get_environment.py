@@ -154,9 +154,9 @@ def get_environment(app_id: Optional[_builtins.str] = None,
         type=pulumi.get(__ret__, 'type'),
         variable_overrides=pulumi.get(__ret__, 'variable_overrides'))
 def get_environment_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           environment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           variable_overrides: pulumi.Input[Optional[Optional[Sequence[Union['GetEnvironmentVariableOverrideArgs', 'GetEnvironmentVariableOverrideArgsDict', 'outputs.GetEnvironmentVariableOverrideResult']]]]] = None,
+                           environment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           name: pulumi.Input[Optional[_builtins.str]] = None,
+                           variable_overrides: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetEnvironmentVariableOverrideArgs', 'GetEnvironmentVariableOverrideArgsDict', 'outputs.GetEnvironmentVariableOverrideResult']]]]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEnvironmentResult]:
     """
     Data source for retrieving a Harness service

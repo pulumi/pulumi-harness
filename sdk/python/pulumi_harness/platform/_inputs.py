@@ -156272,47 +156272,47 @@ class WorkspaceTerraformVariableFileArgs:
 
 
 class GetCentralNotificationChannelChannelArgsDict(TypedDict):
-    headers: Sequence['GetCentralNotificationChannelChannelHeaderArgsDict']
+    headers: pulumi.Input[Sequence[pulumi.Input['GetCentralNotificationChannelChannelHeaderArgsDict']]]
     """
     Custom HTTP headers to include in webhook requests.
     """
-    api_key: NotRequired[_builtins.str]
+    api_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     API key for the webhook or integration.
     """
-    datadog_urls: NotRequired[Sequence[_builtins.str]]
+    datadog_urls: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of Datadog webhook URLs.
     """
-    delegate_selectors: NotRequired[Sequence[_builtins.str]]
+    delegate_selectors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of delegate selectors to use for sending notifications.
     """
-    email_ids: NotRequired[Sequence[_builtins.str]]
+    email_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of email addresses to notify.
     """
-    execute_on_delegate: NotRequired[_builtins.bool]
+    execute_on_delegate: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether to execute the notification logic on delegate.
     """
-    ms_team_keys: NotRequired[Sequence[_builtins.str]]
+    ms_team_keys: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of Microsoft Teams integration keys.
     """
-    pager_duty_integration_keys: NotRequired[Sequence[_builtins.str]]
+    pager_duty_integration_keys: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of PagerDuty integration keys.
     """
-    slack_webhook_urls: NotRequired[Sequence[_builtins.str]]
+    slack_webhook_urls: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of Slack webhook URLs to send notifications to.
     """
-    user_groups: NotRequired[Sequence['GetCentralNotificationChannelChannelUserGroupArgsDict']]
+    user_groups: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetCentralNotificationChannelChannelUserGroupArgsDict']]]]]
     """
     List of user groups to notify.
     """
-    webhook_urls: NotRequired[Sequence[_builtins.str]]
+    webhook_urls: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of generic webhook URLs.
     """
@@ -156320,29 +156320,29 @@ class GetCentralNotificationChannelChannelArgsDict(TypedDict):
 @pulumi.input_type
 class GetCentralNotificationChannelChannelArgs:
     def __init__(__self__, *,
-                 headers: Sequence['GetCentralNotificationChannelChannelHeaderArgs'],
-                 api_key: Optional[_builtins.str] = None,
-                 datadog_urls: Optional[Sequence[_builtins.str]] = None,
-                 delegate_selectors: Optional[Sequence[_builtins.str]] = None,
-                 email_ids: Optional[Sequence[_builtins.str]] = None,
-                 execute_on_delegate: Optional[_builtins.bool] = None,
-                 ms_team_keys: Optional[Sequence[_builtins.str]] = None,
-                 pager_duty_integration_keys: Optional[Sequence[_builtins.str]] = None,
-                 slack_webhook_urls: Optional[Sequence[_builtins.str]] = None,
-                 user_groups: Optional[Sequence['GetCentralNotificationChannelChannelUserGroupArgs']] = None,
-                 webhook_urls: Optional[Sequence[_builtins.str]] = None):
+                 headers: pulumi.Input[Sequence[pulumi.Input['GetCentralNotificationChannelChannelHeaderArgs']]],
+                 api_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 datadog_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 delegate_selectors: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 email_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 execute_on_delegate: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ms_team_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 pager_duty_integration_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 slack_webhook_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 user_groups: pulumi.Input[Optional[Sequence[pulumi.Input['GetCentralNotificationChannelChannelUserGroupArgs']]]] = None,
+                 webhook_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param Sequence['GetCentralNotificationChannelChannelHeaderArgs'] headers: Custom HTTP headers to include in webhook requests.
-        :param _builtins.str api_key: API key for the webhook or integration.
-        :param Sequence[_builtins.str] datadog_urls: List of Datadog webhook URLs.
-        :param Sequence[_builtins.str] delegate_selectors: List of delegate selectors to use for sending notifications.
-        :param Sequence[_builtins.str] email_ids: List of email addresses to notify.
-        :param _builtins.bool execute_on_delegate: Whether to execute the notification logic on delegate.
-        :param Sequence[_builtins.str] ms_team_keys: List of Microsoft Teams integration keys.
-        :param Sequence[_builtins.str] pager_duty_integration_keys: List of PagerDuty integration keys.
-        :param Sequence[_builtins.str] slack_webhook_urls: List of Slack webhook URLs to send notifications to.
-        :param Sequence['GetCentralNotificationChannelChannelUserGroupArgs'] user_groups: List of user groups to notify.
-        :param Sequence[_builtins.str] webhook_urls: List of generic webhook URLs.
+        :param pulumi.Input[Sequence[pulumi.Input['GetCentralNotificationChannelChannelHeaderArgs']]] headers: Custom HTTP headers to include in webhook requests.
+        :param pulumi.Input[_builtins.str] api_key: API key for the webhook or integration.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] datadog_urls: List of Datadog webhook URLs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] delegate_selectors: List of delegate selectors to use for sending notifications.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] email_ids: List of email addresses to notify.
+        :param pulumi.Input[_builtins.bool] execute_on_delegate: Whether to execute the notification logic on delegate.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ms_team_keys: List of Microsoft Teams integration keys.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pager_duty_integration_keys: List of PagerDuty integration keys.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] slack_webhook_urls: List of Slack webhook URLs to send notifications to.
+        :param pulumi.Input[Sequence[pulumi.Input['GetCentralNotificationChannelChannelUserGroupArgs']]] user_groups: List of user groups to notify.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] webhook_urls: List of generic webhook URLs.
         """
         pulumi.set(__self__, "headers", headers)
         if api_key is not None:
@@ -156368,143 +156368,143 @@ class GetCentralNotificationChannelChannelArgs:
 
     @_builtins.property
     @pulumi.getter
-    def headers(self) -> Sequence['GetCentralNotificationChannelChannelHeaderArgs']:
+    def headers(self) -> pulumi.Input[Sequence[pulumi.Input['GetCentralNotificationChannelChannelHeaderArgs']]]:
         """
         Custom HTTP headers to include in webhook requests.
         """
         return pulumi.get(self, "headers")
 
     @headers.setter
-    def headers(self, value: Sequence['GetCentralNotificationChannelChannelHeaderArgs']):
+    def headers(self, value: pulumi.Input[Sequence[pulumi.Input['GetCentralNotificationChannelChannelHeaderArgs']]]):
         pulumi.set(self, "headers", value)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
-    def api_key(self) -> Optional[_builtins.str]:
+    def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         API key for the webhook or integration.
         """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
-    def api_key(self, value: Optional[_builtins.str]):
+    def api_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "api_key", value)
 
     @_builtins.property
     @pulumi.getter(name="datadogUrls")
-    def datadog_urls(self) -> Optional[Sequence[_builtins.str]]:
+    def datadog_urls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of Datadog webhook URLs.
         """
         return pulumi.get(self, "datadog_urls")
 
     @datadog_urls.setter
-    def datadog_urls(self, value: Optional[Sequence[_builtins.str]]):
+    def datadog_urls(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "datadog_urls", value)
 
     @_builtins.property
     @pulumi.getter(name="delegateSelectors")
-    def delegate_selectors(self) -> Optional[Sequence[_builtins.str]]:
+    def delegate_selectors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of delegate selectors to use for sending notifications.
         """
         return pulumi.get(self, "delegate_selectors")
 
     @delegate_selectors.setter
-    def delegate_selectors(self, value: Optional[Sequence[_builtins.str]]):
+    def delegate_selectors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "delegate_selectors", value)
 
     @_builtins.property
     @pulumi.getter(name="emailIds")
-    def email_ids(self) -> Optional[Sequence[_builtins.str]]:
+    def email_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of email addresses to notify.
         """
         return pulumi.get(self, "email_ids")
 
     @email_ids.setter
-    def email_ids(self, value: Optional[Sequence[_builtins.str]]):
+    def email_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "email_ids", value)
 
     @_builtins.property
     @pulumi.getter(name="executeOnDelegate")
-    def execute_on_delegate(self) -> Optional[_builtins.bool]:
+    def execute_on_delegate(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to execute the notification logic on delegate.
         """
         return pulumi.get(self, "execute_on_delegate")
 
     @execute_on_delegate.setter
-    def execute_on_delegate(self, value: Optional[_builtins.bool]):
+    def execute_on_delegate(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "execute_on_delegate", value)
 
     @_builtins.property
     @pulumi.getter(name="msTeamKeys")
-    def ms_team_keys(self) -> Optional[Sequence[_builtins.str]]:
+    def ms_team_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of Microsoft Teams integration keys.
         """
         return pulumi.get(self, "ms_team_keys")
 
     @ms_team_keys.setter
-    def ms_team_keys(self, value: Optional[Sequence[_builtins.str]]):
+    def ms_team_keys(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "ms_team_keys", value)
 
     @_builtins.property
     @pulumi.getter(name="pagerDutyIntegrationKeys")
-    def pager_duty_integration_keys(self) -> Optional[Sequence[_builtins.str]]:
+    def pager_duty_integration_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of PagerDuty integration keys.
         """
         return pulumi.get(self, "pager_duty_integration_keys")
 
     @pager_duty_integration_keys.setter
-    def pager_duty_integration_keys(self, value: Optional[Sequence[_builtins.str]]):
+    def pager_duty_integration_keys(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "pager_duty_integration_keys", value)
 
     @_builtins.property
     @pulumi.getter(name="slackWebhookUrls")
-    def slack_webhook_urls(self) -> Optional[Sequence[_builtins.str]]:
+    def slack_webhook_urls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of Slack webhook URLs to send notifications to.
         """
         return pulumi.get(self, "slack_webhook_urls")
 
     @slack_webhook_urls.setter
-    def slack_webhook_urls(self, value: Optional[Sequence[_builtins.str]]):
+    def slack_webhook_urls(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "slack_webhook_urls", value)
 
     @_builtins.property
     @pulumi.getter(name="userGroups")
-    def user_groups(self) -> Optional[Sequence['GetCentralNotificationChannelChannelUserGroupArgs']]:
+    def user_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetCentralNotificationChannelChannelUserGroupArgs']]]]:
         """
         List of user groups to notify.
         """
         return pulumi.get(self, "user_groups")
 
     @user_groups.setter
-    def user_groups(self, value: Optional[Sequence['GetCentralNotificationChannelChannelUserGroupArgs']]):
+    def user_groups(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetCentralNotificationChannelChannelUserGroupArgs']]]]):
         pulumi.set(self, "user_groups", value)
 
     @_builtins.property
     @pulumi.getter(name="webhookUrls")
-    def webhook_urls(self) -> Optional[Sequence[_builtins.str]]:
+    def webhook_urls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of generic webhook URLs.
         """
         return pulumi.get(self, "webhook_urls")
 
     @webhook_urls.setter
-    def webhook_urls(self, value: Optional[Sequence[_builtins.str]]):
+    def webhook_urls(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "webhook_urls", value)
 
 
 class GetCentralNotificationChannelChannelHeaderArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Header key name.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Header value.
     """
@@ -156512,42 +156512,42 @@ class GetCentralNotificationChannelChannelHeaderArgsDict(TypedDict):
 @pulumi.input_type
 class GetCentralNotificationChannelChannelHeaderArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 value: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Header key name.
-        :param _builtins.str value: Header value.
+        :param pulumi.Input[_builtins.str] key: Header key name.
+        :param pulumi.Input[_builtins.str] value: Header value.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Header key name.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Header value.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetCentralNotificationChannelChannelUserGroupArgsDict(TypedDict):
-    identifier: NotRequired[_builtins.str]
+    identifier: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Identifier of the user group.
     """
@@ -156555,37 +156555,37 @@ class GetCentralNotificationChannelChannelUserGroupArgsDict(TypedDict):
 @pulumi.input_type
 class GetCentralNotificationChannelChannelUserGroupArgs:
     def __init__(__self__, *,
-                 identifier: Optional[_builtins.str] = None):
+                 identifier: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str identifier: Identifier of the user group.
+        :param pulumi.Input[_builtins.str] identifier: Identifier of the user group.
         """
         if identifier is not None:
             pulumi.set(__self__, "identifier", identifier)
 
     @_builtins.property
     @pulumi.getter
-    def identifier(self) -> Optional[_builtins.str]:
+    def identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Identifier of the user group.
         """
         return pulumi.get(self, "identifier")
 
     @identifier.setter
-    def identifier(self, value: Optional[_builtins.str]):
+    def identifier(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "identifier", value)
 
 
 class GetCentralNotificationRuleCustomNotificationTemplateRefArgsDict(TypedDict):
-    template_ref: _builtins.str
-    version_label: _builtins.str
-    variables: NotRequired[Sequence['GetCentralNotificationRuleCustomNotificationTemplateRefVariableArgsDict']]
+    template_ref: pulumi.Input[_builtins.str]
+    version_label: pulumi.Input[_builtins.str]
+    variables: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetCentralNotificationRuleCustomNotificationTemplateRefVariableArgsDict']]]]]
 
 @pulumi.input_type
 class GetCentralNotificationRuleCustomNotificationTemplateRefArgs:
     def __init__(__self__, *,
-                 template_ref: _builtins.str,
-                 version_label: _builtins.str,
-                 variables: Optional[Sequence['GetCentralNotificationRuleCustomNotificationTemplateRefVariableArgs']] = None):
+                 template_ref: pulumi.Input[_builtins.str],
+                 version_label: pulumi.Input[_builtins.str],
+                 variables: pulumi.Input[Optional[Sequence[pulumi.Input['GetCentralNotificationRuleCustomNotificationTemplateRefVariableArgs']]]] = None):
         pulumi.set(__self__, "template_ref", template_ref)
         pulumi.set(__self__, "version_label", version_label)
         if variables is not None:
@@ -156593,43 +156593,43 @@ class GetCentralNotificationRuleCustomNotificationTemplateRefArgs:
 
     @_builtins.property
     @pulumi.getter(name="templateRef")
-    def template_ref(self) -> _builtins.str:
+    def template_ref(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "template_ref")
 
     @template_ref.setter
-    def template_ref(self, value: _builtins.str):
+    def template_ref(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "template_ref", value)
 
     @_builtins.property
     @pulumi.getter(name="versionLabel")
-    def version_label(self) -> _builtins.str:
+    def version_label(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "version_label")
 
     @version_label.setter
-    def version_label(self, value: _builtins.str):
+    def version_label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_label", value)
 
     @_builtins.property
     @pulumi.getter
-    def variables(self) -> Optional[Sequence['GetCentralNotificationRuleCustomNotificationTemplateRefVariableArgs']]:
+    def variables(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetCentralNotificationRuleCustomNotificationTemplateRefVariableArgs']]]]:
         return pulumi.get(self, "variables")
 
     @variables.setter
-    def variables(self, value: Optional[Sequence['GetCentralNotificationRuleCustomNotificationTemplateRefVariableArgs']]):
+    def variables(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetCentralNotificationRuleCustomNotificationTemplateRefVariableArgs']]]]):
         pulumi.set(self, "variables", value)
 
 
 class GetCentralNotificationRuleCustomNotificationTemplateRefVariableArgsDict(TypedDict):
-    name: _builtins.str
-    value: _builtins.str
-    type: NotRequired[_builtins.str]
+    name: pulumi.Input[_builtins.str]
+    value: pulumi.Input[_builtins.str]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetCentralNotificationRuleCustomNotificationTemplateRefVariableArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 value: _builtins.str,
-                 type: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
         if type is not None:
@@ -156637,76 +156637,76 @@ class GetCentralNotificationRuleCustomNotificationTemplateRefVariableArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[_builtins.str]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
 
 class GetCentralNotificationRuleNotificationConditionArgsDict(TypedDict):
-    condition_name: _builtins.str
-    notification_event_configs: Sequence['GetCentralNotificationRuleNotificationConditionNotificationEventConfigArgsDict']
+    condition_name: pulumi.Input[_builtins.str]
+    notification_event_configs: pulumi.Input[Sequence[pulumi.Input['GetCentralNotificationRuleNotificationConditionNotificationEventConfigArgsDict']]]
 
 @pulumi.input_type
 class GetCentralNotificationRuleNotificationConditionArgs:
     def __init__(__self__, *,
-                 condition_name: _builtins.str,
-                 notification_event_configs: Sequence['GetCentralNotificationRuleNotificationConditionNotificationEventConfigArgs']):
+                 condition_name: pulumi.Input[_builtins.str],
+                 notification_event_configs: pulumi.Input[Sequence[pulumi.Input['GetCentralNotificationRuleNotificationConditionNotificationEventConfigArgs']]]):
         pulumi.set(__self__, "condition_name", condition_name)
         pulumi.set(__self__, "notification_event_configs", notification_event_configs)
 
     @_builtins.property
     @pulumi.getter(name="conditionName")
-    def condition_name(self) -> _builtins.str:
+    def condition_name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "condition_name")
 
     @condition_name.setter
-    def condition_name(self, value: _builtins.str):
+    def condition_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "condition_name", value)
 
     @_builtins.property
     @pulumi.getter(name="notificationEventConfigs")
-    def notification_event_configs(self) -> Sequence['GetCentralNotificationRuleNotificationConditionNotificationEventConfigArgs']:
+    def notification_event_configs(self) -> pulumi.Input[Sequence[pulumi.Input['GetCentralNotificationRuleNotificationConditionNotificationEventConfigArgs']]]:
         return pulumi.get(self, "notification_event_configs")
 
     @notification_event_configs.setter
-    def notification_event_configs(self, value: Sequence['GetCentralNotificationRuleNotificationConditionNotificationEventConfigArgs']):
+    def notification_event_configs(self, value: pulumi.Input[Sequence[pulumi.Input['GetCentralNotificationRuleNotificationConditionNotificationEventConfigArgs']]]):
         pulumi.set(self, "notification_event_configs", value)
 
 
 class GetCentralNotificationRuleNotificationConditionNotificationEventConfigArgsDict(TypedDict):
-    notification_entity: _builtins.str
-    notification_event: _builtins.str
-    entity_identifiers: NotRequired[Sequence[_builtins.str]]
-    notification_event_data: NotRequired[Mapping[str, _builtins.str]]
+    notification_entity: pulumi.Input[_builtins.str]
+    notification_event: pulumi.Input[_builtins.str]
+    entity_identifiers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    notification_event_data: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
 
 @pulumi.input_type
 class GetCentralNotificationRuleNotificationConditionNotificationEventConfigArgs:
     def __init__(__self__, *,
-                 notification_entity: _builtins.str,
-                 notification_event: _builtins.str,
-                 entity_identifiers: Optional[Sequence[_builtins.str]] = None,
-                 notification_event_data: Optional[Mapping[str, _builtins.str]] = None):
+                 notification_entity: pulumi.Input[_builtins.str],
+                 notification_event: pulumi.Input[_builtins.str],
+                 entity_identifiers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 notification_event_data: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         pulumi.set(__self__, "notification_entity", notification_entity)
         pulumi.set(__self__, "notification_event", notification_event)
         if entity_identifiers is not None:
@@ -156716,47 +156716,47 @@ class GetCentralNotificationRuleNotificationConditionNotificationEventConfigArgs
 
     @_builtins.property
     @pulumi.getter(name="notificationEntity")
-    def notification_entity(self) -> _builtins.str:
+    def notification_entity(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "notification_entity")
 
     @notification_entity.setter
-    def notification_entity(self, value: _builtins.str):
+    def notification_entity(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "notification_entity", value)
 
     @_builtins.property
     @pulumi.getter(name="notificationEvent")
-    def notification_event(self) -> _builtins.str:
+    def notification_event(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "notification_event")
 
     @notification_event.setter
-    def notification_event(self, value: _builtins.str):
+    def notification_event(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "notification_event", value)
 
     @_builtins.property
     @pulumi.getter(name="entityIdentifiers")
-    def entity_identifiers(self) -> Optional[Sequence[_builtins.str]]:
+    def entity_identifiers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "entity_identifiers")
 
     @entity_identifiers.setter
-    def entity_identifiers(self, value: Optional[Sequence[_builtins.str]]):
+    def entity_identifiers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "entity_identifiers", value)
 
     @_builtins.property
     @pulumi.getter(name="notificationEventData")
-    def notification_event_data(self) -> Optional[Mapping[str, _builtins.str]]:
+    def notification_event_data(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "notification_event_data")
 
     @notification_event_data.setter
-    def notification_event_data(self, value: Optional[Mapping[str, _builtins.str]]):
+    def notification_event_data(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "notification_event_data", value)
 
 
 class GetConnectorRancherBearerTokenArgsDict(TypedDict):
-    password_ref: _builtins.str
+    password_ref: pulumi.Input[_builtins.str]
     """
     Reference to the secret containing the bearer token for the rancher cluster. To reference a secret at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a secret at the account scope, prefix 'account` to the expression: account.{identifier}.
     """
-    rancher_url: _builtins.str
+    rancher_url: pulumi.Input[_builtins.str]
     """
     The URL of the Rancher cluster.
     """
@@ -156764,46 +156764,46 @@ class GetConnectorRancherBearerTokenArgsDict(TypedDict):
 @pulumi.input_type
 class GetConnectorRancherBearerTokenArgs:
     def __init__(__self__, *,
-                 password_ref: _builtins.str,
-                 rancher_url: _builtins.str):
+                 password_ref: pulumi.Input[_builtins.str],
+                 rancher_url: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str password_ref: Reference to the secret containing the bearer token for the rancher cluster. To reference a secret at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a secret at the account scope, prefix 'account` to the expression: account.{identifier}.
-        :param _builtins.str rancher_url: The URL of the Rancher cluster.
+        :param pulumi.Input[_builtins.str] password_ref: Reference to the secret containing the bearer token for the rancher cluster. To reference a secret at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a secret at the account scope, prefix 'account` to the expression: account.{identifier}.
+        :param pulumi.Input[_builtins.str] rancher_url: The URL of the Rancher cluster.
         """
         pulumi.set(__self__, "password_ref", password_ref)
         pulumi.set(__self__, "rancher_url", rancher_url)
 
     @_builtins.property
     @pulumi.getter(name="passwordRef")
-    def password_ref(self) -> _builtins.str:
+    def password_ref(self) -> pulumi.Input[_builtins.str]:
         """
         Reference to the secret containing the bearer token for the rancher cluster. To reference a secret at the organization scope, prefix 'org' to the expression: org.{identifier}. To reference a secret at the account scope, prefix 'account` to the expression: account.{identifier}.
         """
         return pulumi.get(self, "password_ref")
 
     @password_ref.setter
-    def password_ref(self, value: _builtins.str):
+    def password_ref(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "password_ref", value)
 
     @_builtins.property
     @pulumi.getter(name="rancherUrl")
-    def rancher_url(self) -> _builtins.str:
+    def rancher_url(self) -> pulumi.Input[_builtins.str]:
         """
         The URL of the Rancher cluster.
         """
         return pulumi.get(self, "rancher_url")
 
     @rancher_url.setter
-    def rancher_url(self, value: _builtins.str):
+    def rancher_url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "rancher_url", value)
 
 
 class GetDefaultNotificationTemplateSetEventTemplateConfigurationSetArgsDict(TypedDict):
-    notification_events: Sequence[_builtins.str]
+    notification_events: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     List of notification events like PIPELINE_START
     """
-    template: 'GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateArgsDict'
+    template: pulumi.Input['GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateArgsDict']
     """
     Template reference configuration
     """
@@ -156811,44 +156811,44 @@ class GetDefaultNotificationTemplateSetEventTemplateConfigurationSetArgsDict(Typ
 @pulumi.input_type
 class GetDefaultNotificationTemplateSetEventTemplateConfigurationSetArgs:
     def __init__(__self__, *,
-                 notification_events: Sequence[_builtins.str],
-                 template: 'GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateArgs'):
+                 notification_events: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 template: pulumi.Input['GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateArgs']):
         """
-        :param Sequence[_builtins.str] notification_events: List of notification events like PIPELINE_START
-        :param 'GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateArgs' template: Template reference configuration
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] notification_events: List of notification events like PIPELINE_START
+        :param pulumi.Input['GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateArgs'] template: Template reference configuration
         """
         pulumi.set(__self__, "notification_events", notification_events)
         pulumi.set(__self__, "template", template)
 
     @_builtins.property
     @pulumi.getter(name="notificationEvents")
-    def notification_events(self) -> Sequence[_builtins.str]:
+    def notification_events(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         List of notification events like PIPELINE_START
         """
         return pulumi.get(self, "notification_events")
 
     @notification_events.setter
-    def notification_events(self, value: Sequence[_builtins.str]):
+    def notification_events(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "notification_events", value)
 
     @_builtins.property
     @pulumi.getter
-    def template(self) -> 'GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateArgs':
+    def template(self) -> pulumi.Input['GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateArgs']:
         """
         Template reference configuration
         """
         return pulumi.get(self, "template")
 
     @template.setter
-    def template(self, value: 'GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateArgs'):
+    def template(self, value: pulumi.Input['GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateArgs']):
         pulumi.set(self, "template", value)
 
 
 class GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateArgsDict(TypedDict):
-    template_ref: _builtins.str
-    version_label: _builtins.str
-    variables: NotRequired[Sequence['GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateVariableArgsDict']]
+    template_ref: pulumi.Input[_builtins.str]
+    version_label: pulumi.Input[_builtins.str]
+    variables: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateVariableArgsDict']]]]]
     """
     List of variables passed to the template
     """
@@ -156856,11 +156856,11 @@ class GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateArgs
 @pulumi.input_type
 class GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateArgs:
     def __init__(__self__, *,
-                 template_ref: _builtins.str,
-                 version_label: _builtins.str,
-                 variables: Optional[Sequence['GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateVariableArgs']] = None):
+                 template_ref: pulumi.Input[_builtins.str],
+                 version_label: pulumi.Input[_builtins.str],
+                 variables: pulumi.Input[Optional[Sequence[pulumi.Input['GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateVariableArgs']]]] = None):
         """
-        :param Sequence['GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateVariableArgs'] variables: List of variables passed to the template
+        :param pulumi.Input[Sequence[pulumi.Input['GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateVariableArgs']]] variables: List of variables passed to the template
         """
         pulumi.set(__self__, "template_ref", template_ref)
         pulumi.set(__self__, "version_label", version_label)
@@ -156869,92 +156869,92 @@ class GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateArgs
 
     @_builtins.property
     @pulumi.getter(name="templateRef")
-    def template_ref(self) -> _builtins.str:
+    def template_ref(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "template_ref")
 
     @template_ref.setter
-    def template_ref(self, value: _builtins.str):
+    def template_ref(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "template_ref", value)
 
     @_builtins.property
     @pulumi.getter(name="versionLabel")
-    def version_label(self) -> _builtins.str:
+    def version_label(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "version_label")
 
     @version_label.setter
-    def version_label(self, value: _builtins.str):
+    def version_label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_label", value)
 
     @_builtins.property
     @pulumi.getter
-    def variables(self) -> Optional[Sequence['GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateVariableArgs']]:
+    def variables(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateVariableArgs']]]]:
         """
         List of variables passed to the template
         """
         return pulumi.get(self, "variables")
 
     @variables.setter
-    def variables(self, value: Optional[Sequence['GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateVariableArgs']]):
+    def variables(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateVariableArgs']]]]):
         pulumi.set(self, "variables", value)
 
 
 class GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateVariableArgsDict(TypedDict):
-    name: _builtins.str
-    type: _builtins.str
-    value: _builtins.str
+    name: pulumi.Input[_builtins.str]
+    type: pulumi.Input[_builtins.str]
+    value: pulumi.Input[_builtins.str]
 
 @pulumi.input_type
 class GetDefaultNotificationTemplateSetEventTemplateConfigurationSetTemplateVariableArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 type: _builtins.str,
-                 value: _builtins.str):
+                 name: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetEnvironmentClustersMappingClusterArgsDict(TypedDict):
-    agent_identifier: NotRequired[_builtins.str]
+    agent_identifier: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     agent identifier of the cluster (include scope prefix)
     """
-    identifier: NotRequired[_builtins.str]
+    identifier: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     identifier of the cluster
     """
-    name: NotRequired[_builtins.str]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     name of the cluster
     """
-    scope: NotRequired[_builtins.str]
+    scope: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     scope at which the cluster exists in harness gitops, one of "ACCOUNT", "ORGANIZATION", "PROJECT". Scope of environment to which clusters are being mapped must be lower or equal to in hierarchy than the scope of the cluster
     """
@@ -156962,15 +156962,15 @@ class GetEnvironmentClustersMappingClusterArgsDict(TypedDict):
 @pulumi.input_type
 class GetEnvironmentClustersMappingClusterArgs:
     def __init__(__self__, *,
-                 agent_identifier: Optional[_builtins.str] = None,
-                 identifier: Optional[_builtins.str] = None,
-                 name: Optional[_builtins.str] = None,
-                 scope: Optional[_builtins.str] = None):
+                 agent_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scope: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str agent_identifier: agent identifier of the cluster (include scope prefix)
-        :param _builtins.str identifier: identifier of the cluster
-        :param _builtins.str name: name of the cluster
-        :param _builtins.str scope: scope at which the cluster exists in harness gitops, one of "ACCOUNT", "ORGANIZATION", "PROJECT". Scope of environment to which clusters are being mapped must be lower or equal to in hierarchy than the scope of the cluster
+        :param pulumi.Input[_builtins.str] agent_identifier: agent identifier of the cluster (include scope prefix)
+        :param pulumi.Input[_builtins.str] identifier: identifier of the cluster
+        :param pulumi.Input[_builtins.str] name: name of the cluster
+        :param pulumi.Input[_builtins.str] scope: scope at which the cluster exists in harness gitops, one of "ACCOUNT", "ORGANIZATION", "PROJECT". Scope of environment to which clusters are being mapped must be lower or equal to in hierarchy than the scope of the cluster
         """
         if agent_identifier is not None:
             pulumi.set(__self__, "agent_identifier", agent_identifier)
@@ -156983,63 +156983,63 @@ class GetEnvironmentClustersMappingClusterArgs:
 
     @_builtins.property
     @pulumi.getter(name="agentIdentifier")
-    def agent_identifier(self) -> Optional[_builtins.str]:
+    def agent_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         agent identifier of the cluster (include scope prefix)
         """
         return pulumi.get(self, "agent_identifier")
 
     @agent_identifier.setter
-    def agent_identifier(self, value: Optional[_builtins.str]):
+    def agent_identifier(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "agent_identifier", value)
 
     @_builtins.property
     @pulumi.getter
-    def identifier(self) -> Optional[_builtins.str]:
+    def identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         identifier of the cluster
         """
         return pulumi.get(self, "identifier")
 
     @identifier.setter
-    def identifier(self, value: Optional[_builtins.str]):
+    def identifier(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "identifier", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> Optional[_builtins.str]:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         name of the cluster
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: Optional[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def scope(self) -> Optional[_builtins.str]:
+    def scope(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         scope at which the cluster exists in harness gitops, one of "ACCOUNT", "ORGANIZATION", "PROJECT". Scope of environment to which clusters are being mapped must be lower or equal to in hierarchy than the scope of the cluster
         """
         return pulumi.get(self, "scope")
 
     @scope.setter
-    def scope(self, value: Optional[_builtins.str]):
+    def scope(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "scope", value)
 
 
 class GetEnvironmentGitDetailsArgsDict(TypedDict):
-    branch: _builtins.str
+    branch: pulumi.Input[_builtins.str]
     """
     Name of the branch.
     """
-    load_from_fallback_branch: _builtins.bool
+    load_from_fallback_branch: pulumi.Input[_builtins.bool]
     """
     Load environment yaml from fallback branch
     """
-    repo_name: _builtins.str
+    repo_name: pulumi.Input[_builtins.str]
     """
     Repo name of remote environment
     """
@@ -157047,13 +157047,13 @@ class GetEnvironmentGitDetailsArgsDict(TypedDict):
 @pulumi.input_type
 class GetEnvironmentGitDetailsArgs:
     def __init__(__self__, *,
-                 branch: _builtins.str,
-                 load_from_fallback_branch: _builtins.bool,
-                 repo_name: _builtins.str):
+                 branch: pulumi.Input[_builtins.str],
+                 load_from_fallback_branch: pulumi.Input[_builtins.bool],
+                 repo_name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str branch: Name of the branch.
-        :param _builtins.bool load_from_fallback_branch: Load environment yaml from fallback branch
-        :param _builtins.str repo_name: Repo name of remote environment
+        :param pulumi.Input[_builtins.str] branch: Name of the branch.
+        :param pulumi.Input[_builtins.bool] load_from_fallback_branch: Load environment yaml from fallback branch
+        :param pulumi.Input[_builtins.str] repo_name: Repo name of remote environment
         """
         pulumi.set(__self__, "branch", branch)
         pulumi.set(__self__, "load_from_fallback_branch", load_from_fallback_branch)
@@ -157061,47 +157061,47 @@ class GetEnvironmentGitDetailsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def branch(self) -> _builtins.str:
+    def branch(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the branch.
         """
         return pulumi.get(self, "branch")
 
     @branch.setter
-    def branch(self, value: _builtins.str):
+    def branch(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "branch", value)
 
     @_builtins.property
     @pulumi.getter(name="loadFromFallbackBranch")
-    def load_from_fallback_branch(self) -> _builtins.bool:
+    def load_from_fallback_branch(self) -> pulumi.Input[_builtins.bool]:
         """
         Load environment yaml from fallback branch
         """
         return pulumi.get(self, "load_from_fallback_branch")
 
     @load_from_fallback_branch.setter
-    def load_from_fallback_branch(self, value: _builtins.bool):
+    def load_from_fallback_branch(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "load_from_fallback_branch", value)
 
     @_builtins.property
     @pulumi.getter(name="repoName")
-    def repo_name(self) -> _builtins.str:
+    def repo_name(self) -> pulumi.Input[_builtins.str]:
         """
         Repo name of remote environment
         """
         return pulumi.get(self, "repo_name")
 
     @repo_name.setter
-    def repo_name(self, value: _builtins.str):
+    def repo_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "repo_name", value)
 
 
 class GetGitopsAgentDeployYamlArgocdSettingsArgsDict(TypedDict):
-    application_namespaces: NotRequired[_builtins.str]
+    application_namespaces: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Comma-separated list of namespaces where Application CRs are permitted to reside. Use "*" for all namespaces.
     """
-    enable_helm_path_traversal: NotRequired[_builtins.bool]
+    enable_helm_path_traversal: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Controls the Environment variable HELM*SECRETS*VALUES*ALLOW*PATH_TRAVERSAL to allow or deny dot-dot-slash values file paths. Disabled by default for security reasons. This config is pushed as an env variable to the repo-server.
     """
@@ -157109,11 +157109,11 @@ class GetGitopsAgentDeployYamlArgocdSettingsArgsDict(TypedDict):
 @pulumi.input_type
 class GetGitopsAgentDeployYamlArgocdSettingsArgs:
     def __init__(__self__, *,
-                 application_namespaces: Optional[_builtins.str] = None,
-                 enable_helm_path_traversal: Optional[_builtins.bool] = None):
+                 application_namespaces: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable_helm_path_traversal: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str application_namespaces: Comma-separated list of namespaces where Application CRs are permitted to reside. Use "*" for all namespaces.
-        :param _builtins.bool enable_helm_path_traversal: Controls the Environment variable HELM*SECRETS*VALUES*ALLOW*PATH_TRAVERSAL to allow or deny dot-dot-slash values file paths. Disabled by default for security reasons. This config is pushed as an env variable to the repo-server.
+        :param pulumi.Input[_builtins.str] application_namespaces: Comma-separated list of namespaces where Application CRs are permitted to reside. Use "*" for all namespaces.
+        :param pulumi.Input[_builtins.bool] enable_helm_path_traversal: Controls the Environment variable HELM*SECRETS*VALUES*ALLOW*PATH_TRAVERSAL to allow or deny dot-dot-slash values file paths. Disabled by default for security reasons. This config is pushed as an env variable to the repo-server.
         """
         if application_namespaces is not None:
             pulumi.set(__self__, "application_namespaces", application_namespaces)
@@ -157122,43 +157122,43 @@ class GetGitopsAgentDeployYamlArgocdSettingsArgs:
 
     @_builtins.property
     @pulumi.getter(name="applicationNamespaces")
-    def application_namespaces(self) -> Optional[_builtins.str]:
+    def application_namespaces(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Comma-separated list of namespaces where Application CRs are permitted to reside. Use "*" for all namespaces.
         """
         return pulumi.get(self, "application_namespaces")
 
     @application_namespaces.setter
-    def application_namespaces(self, value: Optional[_builtins.str]):
+    def application_namespaces(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_namespaces", value)
 
     @_builtins.property
     @pulumi.getter(name="enableHelmPathTraversal")
-    def enable_helm_path_traversal(self) -> Optional[_builtins.bool]:
+    def enable_helm_path_traversal(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Controls the Environment variable HELM*SECRETS*VALUES*ALLOW*PATH_TRAVERSAL to allow or deny dot-dot-slash values file paths. Disabled by default for security reasons. This config is pushed as an env variable to the repo-server.
         """
         return pulumi.get(self, "enable_helm_path_traversal")
 
     @enable_helm_path_traversal.setter
-    def enable_helm_path_traversal(self, value: Optional[_builtins.bool]):
+    def enable_helm_path_traversal(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enable_helm_path_traversal", value)
 
 
 class GetGitopsAgentDeployYamlProxyArgsDict(TypedDict):
-    http: NotRequired[_builtins.str]
+    http: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     HTTP proxy settings for the GitOps agent.
     """
-    https: NotRequired[_builtins.str]
+    https: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     HTTPS proxy settings for the GitOps agent.
     """
-    password: NotRequired[_builtins.str]
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Password for the proxy.
     """
-    username: NotRequired[_builtins.str]
+    username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Username for the proxy.
     """
@@ -157166,15 +157166,15 @@ class GetGitopsAgentDeployYamlProxyArgsDict(TypedDict):
 @pulumi.input_type
 class GetGitopsAgentDeployYamlProxyArgs:
     def __init__(__self__, *,
-                 http: Optional[_builtins.str] = None,
-                 https: Optional[_builtins.str] = None,
-                 password: Optional[_builtins.str] = None,
-                 username: Optional[_builtins.str] = None):
+                 http: pulumi.Input[Optional[_builtins.str]] = None,
+                 https: pulumi.Input[Optional[_builtins.str]] = None,
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str http: HTTP proxy settings for the GitOps agent.
-        :param _builtins.str https: HTTPS proxy settings for the GitOps agent.
-        :param _builtins.str password: Password for the proxy.
-        :param _builtins.str username: Username for the proxy.
+        :param pulumi.Input[_builtins.str] http: HTTP proxy settings for the GitOps agent.
+        :param pulumi.Input[_builtins.str] https: HTTPS proxy settings for the GitOps agent.
+        :param pulumi.Input[_builtins.str] password: Password for the proxy.
+        :param pulumi.Input[_builtins.str] username: Username for the proxy.
         """
         if http is not None:
             pulumi.set(__self__, "http", http)
@@ -157187,67 +157187,67 @@ class GetGitopsAgentDeployYamlProxyArgs:
 
     @_builtins.property
     @pulumi.getter
-    def http(self) -> Optional[_builtins.str]:
+    def http(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         HTTP proxy settings for the GitOps agent.
         """
         return pulumi.get(self, "http")
 
     @http.setter
-    def http(self, value: Optional[_builtins.str]):
+    def http(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "http", value)
 
     @_builtins.property
     @pulumi.getter
-    def https(self) -> Optional[_builtins.str]:
+    def https(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         HTTPS proxy settings for the GitOps agent.
         """
         return pulumi.get(self, "https")
 
     @https.setter
-    def https(self, value: Optional[_builtins.str]):
+    def https(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "https", value)
 
     @_builtins.property
     @pulumi.getter
-    def password(self) -> Optional[_builtins.str]:
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Password for the proxy.
         """
         return pulumi.get(self, "password")
 
     @password.setter
-    def password(self, value: Optional[_builtins.str]):
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
 
     @_builtins.property
     @pulumi.getter
-    def username(self) -> Optional[_builtins.str]:
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Username for the proxy.
         """
         return pulumi.get(self, "username")
 
     @username.setter
-    def username(self, value: Optional[_builtins.str]):
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "username", value)
 
 
 class GetGitopsAgentOperatorYamlProxyArgsDict(TypedDict):
-    http: NotRequired[_builtins.str]
+    http: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     HTTP proxy settings for the GitOps agent.
     """
-    https: NotRequired[_builtins.str]
+    https: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     HTTPS proxy settings for the GitOps agent.
     """
-    password: NotRequired[_builtins.str]
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Password for the proxy.
     """
-    username: NotRequired[_builtins.str]
+    username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Username for the proxy.
     """
@@ -157255,15 +157255,15 @@ class GetGitopsAgentOperatorYamlProxyArgsDict(TypedDict):
 @pulumi.input_type
 class GetGitopsAgentOperatorYamlProxyArgs:
     def __init__(__self__, *,
-                 http: Optional[_builtins.str] = None,
-                 https: Optional[_builtins.str] = None,
-                 password: Optional[_builtins.str] = None,
-                 username: Optional[_builtins.str] = None):
+                 http: pulumi.Input[Optional[_builtins.str]] = None,
+                 https: pulumi.Input[Optional[_builtins.str]] = None,
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str http: HTTP proxy settings for the GitOps agent.
-        :param _builtins.str https: HTTPS proxy settings for the GitOps agent.
-        :param _builtins.str password: Password for the proxy.
-        :param _builtins.str username: Username for the proxy.
+        :param pulumi.Input[_builtins.str] http: HTTP proxy settings for the GitOps agent.
+        :param pulumi.Input[_builtins.str] https: HTTPS proxy settings for the GitOps agent.
+        :param pulumi.Input[_builtins.str] password: Password for the proxy.
+        :param pulumi.Input[_builtins.str] username: Username for the proxy.
         """
         if http is not None:
             pulumi.set(__self__, "http", http)
@@ -157276,59 +157276,59 @@ class GetGitopsAgentOperatorYamlProxyArgs:
 
     @_builtins.property
     @pulumi.getter
-    def http(self) -> Optional[_builtins.str]:
+    def http(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         HTTP proxy settings for the GitOps agent.
         """
         return pulumi.get(self, "http")
 
     @http.setter
-    def http(self, value: Optional[_builtins.str]):
+    def http(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "http", value)
 
     @_builtins.property
     @pulumi.getter
-    def https(self) -> Optional[_builtins.str]:
+    def https(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         HTTPS proxy settings for the GitOps agent.
         """
         return pulumi.get(self, "https")
 
     @https.setter
-    def https(self, value: Optional[_builtins.str]):
+    def https(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "https", value)
 
     @_builtins.property
     @pulumi.getter
-    def password(self) -> Optional[_builtins.str]:
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Password for the proxy.
         """
         return pulumi.get(self, "password")
 
     @password.setter
-    def password(self, value: Optional[_builtins.str]):
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
 
     @_builtins.property
     @pulumi.getter
-    def username(self) -> Optional[_builtins.str]:
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Username for the proxy.
         """
         return pulumi.get(self, "username")
 
     @username.setter
-    def username(self, value: Optional[_builtins.str]):
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "username", value)
 
 
 class GetGitopsGnupgRequestArgsDict(TypedDict):
-    publickeys: NotRequired[Sequence['GetGitopsGnupgRequestPublickeyArgsDict']]
+    publickeys: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetGitopsGnupgRequestPublickeyArgsDict']]]]]
     """
     Public key details.
     """
-    upsert: NotRequired[_builtins.bool]
+    upsert: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the GnuPG Key should be inserted if not present or updated if present.
     """
@@ -157336,11 +157336,11 @@ class GetGitopsGnupgRequestArgsDict(TypedDict):
 @pulumi.input_type
 class GetGitopsGnupgRequestArgs:
     def __init__(__self__, *,
-                 publickeys: Optional[Sequence['GetGitopsGnupgRequestPublickeyArgs']] = None,
-                 upsert: Optional[_builtins.bool] = None):
+                 publickeys: pulumi.Input[Optional[Sequence[pulumi.Input['GetGitopsGnupgRequestPublickeyArgs']]]] = None,
+                 upsert: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param Sequence['GetGitopsGnupgRequestPublickeyArgs'] publickeys: Public key details.
-        :param _builtins.bool upsert: Indicates if the GnuPG Key should be inserted if not present or updated if present.
+        :param pulumi.Input[Sequence[pulumi.Input['GetGitopsGnupgRequestPublickeyArgs']]] publickeys: Public key details.
+        :param pulumi.Input[_builtins.bool] upsert: Indicates if the GnuPG Key should be inserted if not present or updated if present.
         """
         if publickeys is not None:
             pulumi.set(__self__, "publickeys", publickeys)
@@ -157349,51 +157349,51 @@ class GetGitopsGnupgRequestArgs:
 
     @_builtins.property
     @pulumi.getter
-    def publickeys(self) -> Optional[Sequence['GetGitopsGnupgRequestPublickeyArgs']]:
+    def publickeys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetGitopsGnupgRequestPublickeyArgs']]]]:
         """
         Public key details.
         """
         return pulumi.get(self, "publickeys")
 
     @publickeys.setter
-    def publickeys(self, value: Optional[Sequence['GetGitopsGnupgRequestPublickeyArgs']]):
+    def publickeys(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetGitopsGnupgRequestPublickeyArgs']]]]):
         pulumi.set(self, "publickeys", value)
 
     @_builtins.property
     @pulumi.getter
-    def upsert(self) -> Optional[_builtins.bool]:
+    def upsert(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Indicates if the GnuPG Key should be inserted if not present or updated if present.
         """
         return pulumi.get(self, "upsert")
 
     @upsert.setter
-    def upsert(self, value: Optional[_builtins.bool]):
+    def upsert(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "upsert", value)
 
 
 class GetGitopsGnupgRequestPublickeyArgsDict(TypedDict):
-    fingerprint: NotRequired[_builtins.str]
+    fingerprint: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Fingerprint is the fingerprint of the key
     """
-    key_data: NotRequired[_builtins.str]
+    key_data: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     KeyData holds the raw key data, in base64 encoded format.
     """
-    key_id: NotRequired[_builtins.str]
+    key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     KeyID specifies the key ID, in hexadecimal string format.
     """
-    owner: NotRequired[_builtins.str]
+    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Owner holds the owner identification, e.g. a name and e-mail address
     """
-    sub_type: NotRequired[_builtins.str]
+    sub_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     SubType holds the key's sub type
     """
-    trust: NotRequired[_builtins.str]
+    trust: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Trust holds the level of trust assigned to this key
     """
@@ -157401,19 +157401,19 @@ class GetGitopsGnupgRequestPublickeyArgsDict(TypedDict):
 @pulumi.input_type
 class GetGitopsGnupgRequestPublickeyArgs:
     def __init__(__self__, *,
-                 fingerprint: Optional[_builtins.str] = None,
-                 key_data: Optional[_builtins.str] = None,
-                 key_id: Optional[_builtins.str] = None,
-                 owner: Optional[_builtins.str] = None,
-                 sub_type: Optional[_builtins.str] = None,
-                 trust: Optional[_builtins.str] = None):
+                 fingerprint: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_data: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner: pulumi.Input[Optional[_builtins.str]] = None,
+                 sub_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 trust: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str fingerprint: Fingerprint is the fingerprint of the key
-        :param _builtins.str key_data: KeyData holds the raw key data, in base64 encoded format.
-        :param _builtins.str key_id: KeyID specifies the key ID, in hexadecimal string format.
-        :param _builtins.str owner: Owner holds the owner identification, e.g. a name and e-mail address
-        :param _builtins.str sub_type: SubType holds the key's sub type
-        :param _builtins.str trust: Trust holds the level of trust assigned to this key
+        :param pulumi.Input[_builtins.str] fingerprint: Fingerprint is the fingerprint of the key
+        :param pulumi.Input[_builtins.str] key_data: KeyData holds the raw key data, in base64 encoded format.
+        :param pulumi.Input[_builtins.str] key_id: KeyID specifies the key ID, in hexadecimal string format.
+        :param pulumi.Input[_builtins.str] owner: Owner holds the owner identification, e.g. a name and e-mail address
+        :param pulumi.Input[_builtins.str] sub_type: SubType holds the key's sub type
+        :param pulumi.Input[_builtins.str] trust: Trust holds the level of trust assigned to this key
         """
         if fingerprint is not None:
             pulumi.set(__self__, "fingerprint", fingerprint)
@@ -157430,123 +157430,123 @@ class GetGitopsGnupgRequestPublickeyArgs:
 
     @_builtins.property
     @pulumi.getter
-    def fingerprint(self) -> Optional[_builtins.str]:
+    def fingerprint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Fingerprint is the fingerprint of the key
         """
         return pulumi.get(self, "fingerprint")
 
     @fingerprint.setter
-    def fingerprint(self, value: Optional[_builtins.str]):
+    def fingerprint(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "fingerprint", value)
 
     @_builtins.property
     @pulumi.getter(name="keyData")
-    def key_data(self) -> Optional[_builtins.str]:
+    def key_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         KeyData holds the raw key data, in base64 encoded format.
         """
         return pulumi.get(self, "key_data")
 
     @key_data.setter
-    def key_data(self, value: Optional[_builtins.str]):
+    def key_data(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key_data", value)
 
     @_builtins.property
     @pulumi.getter(name="keyId")
-    def key_id(self) -> Optional[_builtins.str]:
+    def key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         KeyID specifies the key ID, in hexadecimal string format.
         """
         return pulumi.get(self, "key_id")
 
     @key_id.setter
-    def key_id(self, value: Optional[_builtins.str]):
+    def key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "key_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def owner(self) -> Optional[_builtins.str]:
+    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Owner holds the owner identification, e.g. a name and e-mail address
         """
         return pulumi.get(self, "owner")
 
     @owner.setter
-    def owner(self, value: Optional[_builtins.str]):
+    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "owner", value)
 
     @_builtins.property
     @pulumi.getter(name="subType")
-    def sub_type(self) -> Optional[_builtins.str]:
+    def sub_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         SubType holds the key's sub type
         """
         return pulumi.get(self, "sub_type")
 
     @sub_type.setter
-    def sub_type(self, value: Optional[_builtins.str]):
+    def sub_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "sub_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def trust(self) -> Optional[_builtins.str]:
+    def trust(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Trust holds the level of trust assigned to this key
         """
         return pulumi.get(self, "trust")
 
     @trust.setter
-    def trust(self, value: Optional[_builtins.str]):
+    def trust(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "trust", value)
 
 
 class GetGitopsRepoCredCredArgsDict(TypedDict):
-    enable_oci: _builtins.bool
+    enable_oci: pulumi.Input[_builtins.bool]
     """
     Specifies whether helm-oci support should be enabled for this repo.
     """
-    github_app_enterprise_base_url: _builtins.str
+    github_app_enterprise_base_url: pulumi.Input[_builtins.str]
     """
     Specifies the GitHub API URL for GitHub app authentication.
     """
-    github_app_id: _builtins.str
+    github_app_id: pulumi.Input[_builtins.str]
     """
     Specifies the Github App ID of the app used to access the repo for GitHub app authentication.
     """
-    github_app_installation_id: _builtins.str
+    github_app_installation_id: pulumi.Input[_builtins.str]
     """
     Specifies the ID of the installed GitHub App for GitHub app authentication.
     """
-    github_app_private_key: _builtins.str
+    github_app_private_key: pulumi.Input[_builtins.str]
     """
     github*app*private_key specifies the private key PEM data for authentication via GitHub app.
     """
-    password: _builtins.str
+    password: pulumi.Input[_builtins.str]
     """
     Password or PAT to be used for authenticating the remote repository.
     """
-    ssh_private_key: _builtins.str
+    ssh_private_key: pulumi.Input[_builtins.str]
     """
     SSH Key in PEM format for authenticating the repository. Used only for Git repository.
     """
-    tls_client_cert_data: _builtins.str
+    tls_client_cert_data: pulumi.Input[_builtins.str]
     """
     Certificate in PEM format for authenticating at the repo server. This is used for mTLS.
     """
-    tls_client_cert_key: _builtins.str
+    tls_client_cert_key: pulumi.Input[_builtins.str]
     """
     Private key in PEM format for authenticating at the repo server. This is used for mTLS.
     """
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Type specifies the type of the repoCreds.Can be either 'git' or 'helm. 'git' is assumed if empty or absent
     """
-    url: _builtins.str
+    url: pulumi.Input[_builtins.str]
     """
     URL of the remote repository. Make sure you pass at least an org, this will not work if you just provide the host, for eg. "https://github.com"
     """
-    username: _builtins.str
+    username: pulumi.Input[_builtins.str]
     """
     Username to be used for authenticating the remote repository.
     """
@@ -157554,31 +157554,31 @@ class GetGitopsRepoCredCredArgsDict(TypedDict):
 @pulumi.input_type
 class GetGitopsRepoCredCredArgs:
     def __init__(__self__, *,
-                 enable_oci: _builtins.bool,
-                 github_app_enterprise_base_url: _builtins.str,
-                 github_app_id: _builtins.str,
-                 github_app_installation_id: _builtins.str,
-                 github_app_private_key: _builtins.str,
-                 password: _builtins.str,
-                 ssh_private_key: _builtins.str,
-                 tls_client_cert_data: _builtins.str,
-                 tls_client_cert_key: _builtins.str,
-                 type: _builtins.str,
-                 url: _builtins.str,
-                 username: _builtins.str):
+                 enable_oci: pulumi.Input[_builtins.bool],
+                 github_app_enterprise_base_url: pulumi.Input[_builtins.str],
+                 github_app_id: pulumi.Input[_builtins.str],
+                 github_app_installation_id: pulumi.Input[_builtins.str],
+                 github_app_private_key: pulumi.Input[_builtins.str],
+                 password: pulumi.Input[_builtins.str],
+                 ssh_private_key: pulumi.Input[_builtins.str],
+                 tls_client_cert_data: pulumi.Input[_builtins.str],
+                 tls_client_cert_key: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 url: pulumi.Input[_builtins.str],
+                 username: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.bool enable_oci: Specifies whether helm-oci support should be enabled for this repo.
-        :param _builtins.str github_app_enterprise_base_url: Specifies the GitHub API URL for GitHub app authentication.
-        :param _builtins.str github_app_id: Specifies the Github App ID of the app used to access the repo for GitHub app authentication.
-        :param _builtins.str github_app_installation_id: Specifies the ID of the installed GitHub App for GitHub app authentication.
-        :param _builtins.str github_app_private_key: github*app*private_key specifies the private key PEM data for authentication via GitHub app.
-        :param _builtins.str password: Password or PAT to be used for authenticating the remote repository.
-        :param _builtins.str ssh_private_key: SSH Key in PEM format for authenticating the repository. Used only for Git repository.
-        :param _builtins.str tls_client_cert_data: Certificate in PEM format for authenticating at the repo server. This is used for mTLS.
-        :param _builtins.str tls_client_cert_key: Private key in PEM format for authenticating at the repo server. This is used for mTLS.
-        :param _builtins.str type: Type specifies the type of the repoCreds.Can be either 'git' or 'helm. 'git' is assumed if empty or absent
-        :param _builtins.str url: URL of the remote repository. Make sure you pass at least an org, this will not work if you just provide the host, for eg. "https://github.com"
-        :param _builtins.str username: Username to be used for authenticating the remote repository.
+        :param pulumi.Input[_builtins.bool] enable_oci: Specifies whether helm-oci support should be enabled for this repo.
+        :param pulumi.Input[_builtins.str] github_app_enterprise_base_url: Specifies the GitHub API URL for GitHub app authentication.
+        :param pulumi.Input[_builtins.str] github_app_id: Specifies the Github App ID of the app used to access the repo for GitHub app authentication.
+        :param pulumi.Input[_builtins.str] github_app_installation_id: Specifies the ID of the installed GitHub App for GitHub app authentication.
+        :param pulumi.Input[_builtins.str] github_app_private_key: github*app*private_key specifies the private key PEM data for authentication via GitHub app.
+        :param pulumi.Input[_builtins.str] password: Password or PAT to be used for authenticating the remote repository.
+        :param pulumi.Input[_builtins.str] ssh_private_key: SSH Key in PEM format for authenticating the repository. Used only for Git repository.
+        :param pulumi.Input[_builtins.str] tls_client_cert_data: Certificate in PEM format for authenticating at the repo server. This is used for mTLS.
+        :param pulumi.Input[_builtins.str] tls_client_cert_key: Private key in PEM format for authenticating at the repo server. This is used for mTLS.
+        :param pulumi.Input[_builtins.str] type: Type specifies the type of the repoCreds.Can be either 'git' or 'helm. 'git' is assumed if empty or absent
+        :param pulumi.Input[_builtins.str] url: URL of the remote repository. Make sure you pass at least an org, this will not work if you just provide the host, for eg. "https://github.com"
+        :param pulumi.Input[_builtins.str] username: Username to be used for authenticating the remote repository.
         """
         pulumi.set(__self__, "enable_oci", enable_oci)
         pulumi.set(__self__, "github_app_enterprise_base_url", github_app_enterprise_base_url)
@@ -157595,191 +157595,191 @@ class GetGitopsRepoCredCredArgs:
 
     @_builtins.property
     @pulumi.getter(name="enableOci")
-    def enable_oci(self) -> _builtins.bool:
+    def enable_oci(self) -> pulumi.Input[_builtins.bool]:
         """
         Specifies whether helm-oci support should be enabled for this repo.
         """
         return pulumi.get(self, "enable_oci")
 
     @enable_oci.setter
-    def enable_oci(self, value: _builtins.bool):
+    def enable_oci(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "enable_oci", value)
 
     @_builtins.property
     @pulumi.getter(name="githubAppEnterpriseBaseUrl")
-    def github_app_enterprise_base_url(self) -> _builtins.str:
+    def github_app_enterprise_base_url(self) -> pulumi.Input[_builtins.str]:
         """
         Specifies the GitHub API URL for GitHub app authentication.
         """
         return pulumi.get(self, "github_app_enterprise_base_url")
 
     @github_app_enterprise_base_url.setter
-    def github_app_enterprise_base_url(self, value: _builtins.str):
+    def github_app_enterprise_base_url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "github_app_enterprise_base_url", value)
 
     @_builtins.property
     @pulumi.getter(name="githubAppId")
-    def github_app_id(self) -> _builtins.str:
+    def github_app_id(self) -> pulumi.Input[_builtins.str]:
         """
         Specifies the Github App ID of the app used to access the repo for GitHub app authentication.
         """
         return pulumi.get(self, "github_app_id")
 
     @github_app_id.setter
-    def github_app_id(self, value: _builtins.str):
+    def github_app_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "github_app_id", value)
 
     @_builtins.property
     @pulumi.getter(name="githubAppInstallationId")
-    def github_app_installation_id(self) -> _builtins.str:
+    def github_app_installation_id(self) -> pulumi.Input[_builtins.str]:
         """
         Specifies the ID of the installed GitHub App for GitHub app authentication.
         """
         return pulumi.get(self, "github_app_installation_id")
 
     @github_app_installation_id.setter
-    def github_app_installation_id(self, value: _builtins.str):
+    def github_app_installation_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "github_app_installation_id", value)
 
     @_builtins.property
     @pulumi.getter(name="githubAppPrivateKey")
-    def github_app_private_key(self) -> _builtins.str:
+    def github_app_private_key(self) -> pulumi.Input[_builtins.str]:
         """
         github*app*private_key specifies the private key PEM data for authentication via GitHub app.
         """
         return pulumi.get(self, "github_app_private_key")
 
     @github_app_private_key.setter
-    def github_app_private_key(self, value: _builtins.str):
+    def github_app_private_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "github_app_private_key", value)
 
     @_builtins.property
     @pulumi.getter
-    def password(self) -> _builtins.str:
+    def password(self) -> pulumi.Input[_builtins.str]:
         """
         Password or PAT to be used for authenticating the remote repository.
         """
         return pulumi.get(self, "password")
 
     @password.setter
-    def password(self, value: _builtins.str):
+    def password(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "password", value)
 
     @_builtins.property
     @pulumi.getter(name="sshPrivateKey")
-    def ssh_private_key(self) -> _builtins.str:
+    def ssh_private_key(self) -> pulumi.Input[_builtins.str]:
         """
         SSH Key in PEM format for authenticating the repository. Used only for Git repository.
         """
         return pulumi.get(self, "ssh_private_key")
 
     @ssh_private_key.setter
-    def ssh_private_key(self, value: _builtins.str):
+    def ssh_private_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "ssh_private_key", value)
 
     @_builtins.property
     @pulumi.getter(name="tlsClientCertData")
-    def tls_client_cert_data(self) -> _builtins.str:
+    def tls_client_cert_data(self) -> pulumi.Input[_builtins.str]:
         """
         Certificate in PEM format for authenticating at the repo server. This is used for mTLS.
         """
         return pulumi.get(self, "tls_client_cert_data")
 
     @tls_client_cert_data.setter
-    def tls_client_cert_data(self, value: _builtins.str):
+    def tls_client_cert_data(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tls_client_cert_data", value)
 
     @_builtins.property
     @pulumi.getter(name="tlsClientCertKey")
-    def tls_client_cert_key(self) -> _builtins.str:
+    def tls_client_cert_key(self) -> pulumi.Input[_builtins.str]:
         """
         Private key in PEM format for authenticating at the repo server. This is used for mTLS.
         """
         return pulumi.get(self, "tls_client_cert_key")
 
     @tls_client_cert_key.setter
-    def tls_client_cert_key(self, value: _builtins.str):
+    def tls_client_cert_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "tls_client_cert_key", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Type specifies the type of the repoCreds.Can be either 'git' or 'helm. 'git' is assumed if empty or absent
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> _builtins.str:
+    def url(self) -> pulumi.Input[_builtins.str]:
         """
         URL of the remote repository. Make sure you pass at least an org, this will not work if you just provide the host, for eg. "https://github.com"
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: _builtins.str):
+    def url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "url", value)
 
     @_builtins.property
     @pulumi.getter
-    def username(self) -> _builtins.str:
+    def username(self) -> pulumi.Input[_builtins.str]:
         """
         Username to be used for authenticating the remote repository.
         """
         return pulumi.get(self, "username")
 
     @username.setter
-    def username(self, value: _builtins.str):
+    def username(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "username", value)
 
 
 class GetHarRegistryConfigArgsDict(TypedDict):
-    firewall_mode: _builtins.str
+    firewall_mode: pulumi.Input[_builtins.str]
     """
     Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
     """
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Type of registry (VIRTUAL or UPSTREAM)
     """
-    auth_type: NotRequired[_builtins.str]
+    auth_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Type of authentication for UPSTREAM registry type (UserPassword, Anonymous, AccessKeySecretKey)
     """
-    auths: NotRequired[Sequence['GetHarRegistryConfigAuthArgsDict']]
+    auths: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetHarRegistryConfigAuthArgsDict']]]]]
     """
     Authentication configuration for UPSTREAM registry type
     """
-    debian_config: NotRequired['GetHarRegistryConfigDebianConfigArgsDict']
+    debian_config: NotRequired[pulumi.Input[Optional['GetHarRegistryConfigDebianConfigArgsDict']]]
     """
     Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
     """
-    metadata_cache_ttl: NotRequired[_builtins.int]
+    metadata_cache_ttl: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Time-to-live in seconds for cached FOUND metadata entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
     """
-    negative_cache_ttl: NotRequired[_builtins.int]
+    negative_cache_ttl: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Time-to-live in seconds for cached NOT_FOUND entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
     """
-    remote_url_suffix: NotRequired[_builtins.str]
+    remote_url_suffix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
     """
-    source: NotRequired[_builtins.str]
+    source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Upstream source. Every package type accepts `Custom` (which requires `config.url`). Package types with a built-in default source, which resolves the remote URL for you: `ALPINE` → `Alpine`, `CARGO` → `Crates`, `COMPOSER` → `Packagist`, `CONAN` → `ConanCenter`, `CONDA` → `Anaconda`, `CRAN` → `CRAN`, `DART` → `Pubdev`, `DOCKER` → `Dockerhub` or `AwsEcr`, `GO` → `GoProxy`, `HELM_HTTP` → `HelmChartRepo`, `MAVEN` → `MavenCentral`, `NPM` → `NpmJs`, `NUGET` → `NugetOrg`, `PUPPET` → `PuppetForge`, `PYTHON` → `PyPi`, `RUBY` → `RubyGems`, `TERRAFORM` → `TerraformRegistry`, `WOLFI` → `Wolfi`. `APM`, `DEBIAN`, `GENERIC`, `HELM`, `HUGGINGFACE`, `RAW`, `RPM` and `SWIFT` support `Custom` only, and `TERRAFORM_BACKEND` does not support UPSTREAM registries.
     """
-    upstream_proxies: NotRequired[Sequence[_builtins.str]]
+    upstream_proxies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of upstream proxies for VIRTUAL registry type
     """
-    url: NotRequired[_builtins.str]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     URL of the upstream (required if type=UPSTREAM & package_type=HELM)
     """
@@ -157787,29 +157787,29 @@ class GetHarRegistryConfigArgsDict(TypedDict):
 @pulumi.input_type
 class GetHarRegistryConfigArgs:
     def __init__(__self__, *,
-                 firewall_mode: _builtins.str,
-                 type: _builtins.str,
-                 auth_type: Optional[_builtins.str] = None,
-                 auths: Optional[Sequence['GetHarRegistryConfigAuthArgs']] = None,
-                 debian_config: Optional['GetHarRegistryConfigDebianConfigArgs'] = None,
-                 metadata_cache_ttl: Optional[_builtins.int] = None,
-                 negative_cache_ttl: Optional[_builtins.int] = None,
-                 remote_url_suffix: Optional[_builtins.str] = None,
-                 source: Optional[_builtins.str] = None,
-                 upstream_proxies: Optional[Sequence[_builtins.str]] = None,
-                 url: Optional[_builtins.str] = None):
+                 firewall_mode: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 auth_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 auths: pulumi.Input[Optional[Sequence[pulumi.Input['GetHarRegistryConfigAuthArgs']]]] = None,
+                 debian_config: pulumi.Input[Optional['GetHarRegistryConfigDebianConfigArgs']] = None,
+                 metadata_cache_ttl: pulumi.Input[Optional[_builtins.int]] = None,
+                 negative_cache_ttl: pulumi.Input[Optional[_builtins.int]] = None,
+                 remote_url_suffix: pulumi.Input[Optional[_builtins.str]] = None,
+                 source: pulumi.Input[Optional[_builtins.str]] = None,
+                 upstream_proxies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str firewall_mode: Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
-        :param _builtins.str type: Type of registry (VIRTUAL or UPSTREAM)
-        :param _builtins.str auth_type: Type of authentication for UPSTREAM registry type (UserPassword, Anonymous, AccessKeySecretKey)
-        :param Sequence['GetHarRegistryConfigAuthArgs'] auths: Authentication configuration for UPSTREAM registry type
-        :param 'GetHarRegistryConfigDebianConfigArgs' debian_config: Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
-        :param _builtins.int metadata_cache_ttl: Time-to-live in seconds for cached FOUND metadata entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
-        :param _builtins.int negative_cache_ttl: Time-to-live in seconds for cached NOT_FOUND entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
-        :param _builtins.str remote_url_suffix: Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
-        :param _builtins.str source: Upstream source. Every package type accepts `Custom` (which requires `config.url`). Package types with a built-in default source, which resolves the remote URL for you: `ALPINE` → `Alpine`, `CARGO` → `Crates`, `COMPOSER` → `Packagist`, `CONAN` → `ConanCenter`, `CONDA` → `Anaconda`, `CRAN` → `CRAN`, `DART` → `Pubdev`, `DOCKER` → `Dockerhub` or `AwsEcr`, `GO` → `GoProxy`, `HELM_HTTP` → `HelmChartRepo`, `MAVEN` → `MavenCentral`, `NPM` → `NpmJs`, `NUGET` → `NugetOrg`, `PUPPET` → `PuppetForge`, `PYTHON` → `PyPi`, `RUBY` → `RubyGems`, `TERRAFORM` → `TerraformRegistry`, `WOLFI` → `Wolfi`. `APM`, `DEBIAN`, `GENERIC`, `HELM`, `HUGGINGFACE`, `RAW`, `RPM` and `SWIFT` support `Custom` only, and `TERRAFORM_BACKEND` does not support UPSTREAM registries.
-        :param Sequence[_builtins.str] upstream_proxies: List of upstream proxies for VIRTUAL registry type
-        :param _builtins.str url: URL of the upstream (required if type=UPSTREAM & package_type=HELM)
+        :param pulumi.Input[_builtins.str] firewall_mode: Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
+        :param pulumi.Input[_builtins.str] type: Type of registry (VIRTUAL or UPSTREAM)
+        :param pulumi.Input[_builtins.str] auth_type: Type of authentication for UPSTREAM registry type (UserPassword, Anonymous, AccessKeySecretKey)
+        :param pulumi.Input[Sequence[pulumi.Input['GetHarRegistryConfigAuthArgs']]] auths: Authentication configuration for UPSTREAM registry type
+        :param pulumi.Input['GetHarRegistryConfigDebianConfigArgs'] debian_config: Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
+        :param pulumi.Input[_builtins.int] metadata_cache_ttl: Time-to-live in seconds for cached FOUND metadata entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
+        :param pulumi.Input[_builtins.int] negative_cache_ttl: Time-to-live in seconds for cached NOT_FOUND entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
+        :param pulumi.Input[_builtins.str] remote_url_suffix: Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
+        :param pulumi.Input[_builtins.str] source: Upstream source. Every package type accepts `Custom` (which requires `config.url`). Package types with a built-in default source, which resolves the remote URL for you: `ALPINE` → `Alpine`, `CARGO` → `Crates`, `COMPOSER` → `Packagist`, `CONAN` → `ConanCenter`, `CONDA` → `Anaconda`, `CRAN` → `CRAN`, `DART` → `Pubdev`, `DOCKER` → `Dockerhub` or `AwsEcr`, `GO` → `GoProxy`, `HELM_HTTP` → `HelmChartRepo`, `MAVEN` → `MavenCentral`, `NPM` → `NpmJs`, `NUGET` → `NugetOrg`, `PUPPET` → `PuppetForge`, `PYTHON` → `PyPi`, `RUBY` → `RubyGems`, `TERRAFORM` → `TerraformRegistry`, `WOLFI` → `Wolfi`. `APM`, `DEBIAN`, `GENERIC`, `HELM`, `HUGGINGFACE`, `RAW`, `RPM` and `SWIFT` support `Custom` only, and `TERRAFORM_BACKEND` does not support UPSTREAM registries.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] upstream_proxies: List of upstream proxies for VIRTUAL registry type
+        :param pulumi.Input[_builtins.str] url: URL of the upstream (required if type=UPSTREAM & package_type=HELM)
         """
         pulumi.set(__self__, "firewall_mode", firewall_mode)
         pulumi.set(__self__, "type", type)
@@ -157834,156 +157834,156 @@ class GetHarRegistryConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="firewallMode")
-    def firewall_mode(self) -> _builtins.str:
+    def firewall_mode(self) -> pulumi.Input[_builtins.str]:
         """
         Dependency firewall mode for UPSTREAM registry type. Controls how artifact downloads are handled by the firewall. ALLOW: no policy evaluation, artifacts always allowed (default). ENABLED: firewall is active, artifacts are scanned against policies. QUARANTINE: firewall blocks/quarantines artifacts that fail policy evaluation.
         """
         return pulumi.get(self, "firewall_mode")
 
     @firewall_mode.setter
-    def firewall_mode(self, value: _builtins.str):
+    def firewall_mode(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "firewall_mode", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Type of registry (VIRTUAL or UPSTREAM)
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter(name="authType")
-    def auth_type(self) -> Optional[_builtins.str]:
+    def auth_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Type of authentication for UPSTREAM registry type (UserPassword, Anonymous, AccessKeySecretKey)
         """
         return pulumi.get(self, "auth_type")
 
     @auth_type.setter
-    def auth_type(self, value: Optional[_builtins.str]):
+    def auth_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "auth_type", value)
 
     @_builtins.property
     @pulumi.getter
-    def auths(self) -> Optional[Sequence['GetHarRegistryConfigAuthArgs']]:
+    def auths(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetHarRegistryConfigAuthArgs']]]]:
         """
         Authentication configuration for UPSTREAM registry type
         """
         return pulumi.get(self, "auths")
 
     @auths.setter
-    def auths(self, value: Optional[Sequence['GetHarRegistryConfigAuthArgs']]):
+    def auths(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetHarRegistryConfigAuthArgs']]]]):
         pulumi.set(self, "auths", value)
 
     @_builtins.property
     @pulumi.getter(name="debianConfig")
-    def debian_config(self) -> Optional['GetHarRegistryConfigDebianConfigArgs']:
+    def debian_config(self) -> pulumi.Input[Optional['GetHarRegistryConfigDebianConfigArgs']]:
         """
         Debian-specific configuration, applicable only when package*type is DEBIAN and config.type is VIRTUAL
         """
         return pulumi.get(self, "debian_config")
 
     @debian_config.setter
-    def debian_config(self, value: Optional['GetHarRegistryConfigDebianConfigArgs']):
+    def debian_config(self, value: pulumi.Input[Optional['GetHarRegistryConfigDebianConfigArgs']]):
         pulumi.set(self, "debian_config", value)
 
     @_builtins.property
     @pulumi.getter(name="metadataCacheTtl")
-    def metadata_cache_ttl(self) -> Optional[_builtins.int]:
+    def metadata_cache_ttl(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Time-to-live in seconds for cached FOUND metadata entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
         """
         return pulumi.get(self, "metadata_cache_ttl")
 
     @metadata_cache_ttl.setter
-    def metadata_cache_ttl(self, value: Optional[_builtins.int]):
+    def metadata_cache_ttl(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "metadata_cache_ttl", value)
 
     @_builtins.property
     @pulumi.getter(name="negativeCacheTtl")
-    def negative_cache_ttl(self) -> Optional[_builtins.int]:
+    def negative_cache_ttl(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Time-to-live in seconds for cached NOT_FOUND entries in UPSTREAM registry type. Honored only for UPSTREAM registries of package types that support the resource cache (currently Maven). Must be between 0 and 604800 (7 days). Rejected for unsupported package types.
         """
         return pulumi.get(self, "negative_cache_ttl")
 
     @negative_cache_ttl.setter
-    def negative_cache_ttl(self, value: Optional[_builtins.int]):
+    def negative_cache_ttl(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "negative_cache_ttl", value)
 
     @_builtins.property
     @pulumi.getter(name="remoteUrlSuffix")
-    def remote_url_suffix(self) -> Optional[_builtins.str]:
+    def remote_url_suffix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Optional path suffix for Python UPSTREAM registries with Custom source. Overrides the default `simple` path segment used for PyPI-compatible indexes. Requires `config.url` when source is Custom. Not supported for non-PYTHON package types. Leading and trailing slashes are normalized.
         """
         return pulumi.get(self, "remote_url_suffix")
 
     @remote_url_suffix.setter
-    def remote_url_suffix(self, value: Optional[_builtins.str]):
+    def remote_url_suffix(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "remote_url_suffix", value)
 
     @_builtins.property
     @pulumi.getter
-    def source(self) -> Optional[_builtins.str]:
+    def source(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Upstream source. Every package type accepts `Custom` (which requires `config.url`). Package types with a built-in default source, which resolves the remote URL for you: `ALPINE` → `Alpine`, `CARGO` → `Crates`, `COMPOSER` → `Packagist`, `CONAN` → `ConanCenter`, `CONDA` → `Anaconda`, `CRAN` → `CRAN`, `DART` → `Pubdev`, `DOCKER` → `Dockerhub` or `AwsEcr`, `GO` → `GoProxy`, `HELM_HTTP` → `HelmChartRepo`, `MAVEN` → `MavenCentral`, `NPM` → `NpmJs`, `NUGET` → `NugetOrg`, `PUPPET` → `PuppetForge`, `PYTHON` → `PyPi`, `RUBY` → `RubyGems`, `TERRAFORM` → `TerraformRegistry`, `WOLFI` → `Wolfi`. `APM`, `DEBIAN`, `GENERIC`, `HELM`, `HUGGINGFACE`, `RAW`, `RPM` and `SWIFT` support `Custom` only, and `TERRAFORM_BACKEND` does not support UPSTREAM registries.
         """
         return pulumi.get(self, "source")
 
     @source.setter
-    def source(self, value: Optional[_builtins.str]):
+    def source(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source", value)
 
     @_builtins.property
     @pulumi.getter(name="upstreamProxies")
-    def upstream_proxies(self) -> Optional[Sequence[_builtins.str]]:
+    def upstream_proxies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of upstream proxies for VIRTUAL registry type
         """
         return pulumi.get(self, "upstream_proxies")
 
     @upstream_proxies.setter
-    def upstream_proxies(self, value: Optional[Sequence[_builtins.str]]):
+    def upstream_proxies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "upstream_proxies", value)
 
     @_builtins.property
     @pulumi.getter
-    def url(self) -> Optional[_builtins.str]:
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         URL of the upstream (required if type=UPSTREAM & package_type=HELM)
         """
         return pulumi.get(self, "url")
 
     @url.setter
-    def url(self, value: Optional[_builtins.str]):
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url", value)
 
 
 class GetHarRegistryConfigAuthArgsDict(TypedDict):
-    auth_type: _builtins.str
+    auth_type: pulumi.Input[_builtins.str]
     """
     Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
     """
-    access_key: NotRequired[_builtins.str]
-    access_key_identifier: NotRequired[_builtins.str]
-    access_key_secret_path: NotRequired[_builtins.str]
-    secret_identifier: NotRequired[_builtins.str]
+    access_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    access_key_identifier: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    access_key_secret_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    secret_identifier: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
     """
-    secret_key_identifier: NotRequired[_builtins.str]
-    secret_key_secret_path: NotRequired[_builtins.str]
-    secret_space_path: NotRequired[_builtins.str]
+    secret_key_identifier: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    secret_key_secret_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    secret_space_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Secret space path for UserPassword auth type
     """
-    user_name: NotRequired[_builtins.str]
+    user_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     User name for UserPassword auth type
     """
@@ -157991,20 +157991,20 @@ class GetHarRegistryConfigAuthArgsDict(TypedDict):
 @pulumi.input_type
 class GetHarRegistryConfigAuthArgs:
     def __init__(__self__, *,
-                 auth_type: _builtins.str,
-                 access_key: Optional[_builtins.str] = None,
-                 access_key_identifier: Optional[_builtins.str] = None,
-                 access_key_secret_path: Optional[_builtins.str] = None,
-                 secret_identifier: Optional[_builtins.str] = None,
-                 secret_key_identifier: Optional[_builtins.str] = None,
-                 secret_key_secret_path: Optional[_builtins.str] = None,
-                 secret_space_path: Optional[_builtins.str] = None,
-                 user_name: Optional[_builtins.str] = None):
+                 auth_type: pulumi.Input[_builtins.str],
+                 access_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 access_key_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 access_key_secret_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_key_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_key_secret_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_space_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str auth_type: Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
-        :param _builtins.str secret_identifier: Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
-        :param _builtins.str secret_space_path: Secret space path for UserPassword auth type
-        :param _builtins.str user_name: User name for UserPassword auth type
+        :param pulumi.Input[_builtins.str] auth_type: Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
+        :param pulumi.Input[_builtins.str] secret_identifier: Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
+        :param pulumi.Input[_builtins.str] secret_space_path: Secret space path for UserPassword auth type
+        :param pulumi.Input[_builtins.str] user_name: User name for UserPassword auth type
         """
         pulumi.set(__self__, "auth_type", auth_type)
         if access_key is not None:
@@ -158026,104 +158026,104 @@ class GetHarRegistryConfigAuthArgs:
 
     @_builtins.property
     @pulumi.getter(name="authType")
-    def auth_type(self) -> _builtins.str:
+    def auth_type(self) -> pulumi.Input[_builtins.str]:
         """
         Type of authentication (UserPassword, Anonymous, AccessKeySecretKey).
         """
         return pulumi.get(self, "auth_type")
 
     @auth_type.setter
-    def auth_type(self, value: _builtins.str):
+    def auth_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "auth_type", value)
 
     @_builtins.property
     @pulumi.getter(name="accessKey")
-    def access_key(self) -> Optional[_builtins.str]:
+    def access_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "access_key")
 
     @access_key.setter
-    def access_key(self, value: Optional[_builtins.str]):
+    def access_key(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "access_key", value)
 
     @_builtins.property
     @pulumi.getter(name="accessKeyIdentifier")
-    def access_key_identifier(self) -> Optional[_builtins.str]:
+    def access_key_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "access_key_identifier")
 
     @access_key_identifier.setter
-    def access_key_identifier(self, value: Optional[_builtins.str]):
+    def access_key_identifier(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "access_key_identifier", value)
 
     @_builtins.property
     @pulumi.getter(name="accessKeySecretPath")
-    def access_key_secret_path(self) -> Optional[_builtins.str]:
+    def access_key_secret_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "access_key_secret_path")
 
     @access_key_secret_path.setter
-    def access_key_secret_path(self, value: Optional[_builtins.str]):
+    def access_key_secret_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "access_key_secret_path", value)
 
     @_builtins.property
     @pulumi.getter(name="secretIdentifier")
-    def secret_identifier(self) -> Optional[_builtins.str]:
+    def secret_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Secret identifier for UserPassword auth type. The secret must be stored in Harness Secret Manager.
         """
         return pulumi.get(self, "secret_identifier")
 
     @secret_identifier.setter
-    def secret_identifier(self, value: Optional[_builtins.str]):
+    def secret_identifier(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secret_identifier", value)
 
     @_builtins.property
     @pulumi.getter(name="secretKeyIdentifier")
-    def secret_key_identifier(self) -> Optional[_builtins.str]:
+    def secret_key_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "secret_key_identifier")
 
     @secret_key_identifier.setter
-    def secret_key_identifier(self, value: Optional[_builtins.str]):
+    def secret_key_identifier(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secret_key_identifier", value)
 
     @_builtins.property
     @pulumi.getter(name="secretKeySecretPath")
-    def secret_key_secret_path(self) -> Optional[_builtins.str]:
+    def secret_key_secret_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "secret_key_secret_path")
 
     @secret_key_secret_path.setter
-    def secret_key_secret_path(self, value: Optional[_builtins.str]):
+    def secret_key_secret_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secret_key_secret_path", value)
 
     @_builtins.property
     @pulumi.getter(name="secretSpacePath")
-    def secret_space_path(self) -> Optional[_builtins.str]:
+    def secret_space_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Secret space path for UserPassword auth type
         """
         return pulumi.get(self, "secret_space_path")
 
     @secret_space_path.setter
-    def secret_space_path(self, value: Optional[_builtins.str]):
+    def secret_space_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secret_space_path", value)
 
     @_builtins.property
     @pulumi.getter(name="userName")
-    def user_name(self) -> Optional[_builtins.str]:
+    def user_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         User name for UserPassword auth type
         """
         return pulumi.get(self, "user_name")
 
     @user_name.setter
-    def user_name(self, value: Optional[_builtins.str]):
+    def user_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_name", value)
 
 
 class GetHarRegistryConfigDebianConfigArgsDict(TypedDict):
-    optional_index_compression_formats: NotRequired[Sequence[_builtins.str]]
+    optional_index_compression_formats: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Optional additional compression formats to generate for index/metadata files
     """
-    remote_indexed_architectures: NotRequired[Sequence[_builtins.str]]
+    remote_indexed_architectures: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Architectures to index when building metadata from linked remote (upstream) registries. Defaults to amd64, i386, arm64
     """
@@ -158131,11 +158131,11 @@ class GetHarRegistryConfigDebianConfigArgsDict(TypedDict):
 @pulumi.input_type
 class GetHarRegistryConfigDebianConfigArgs:
     def __init__(__self__, *,
-                 optional_index_compression_formats: Optional[Sequence[_builtins.str]] = None,
-                 remote_indexed_architectures: Optional[Sequence[_builtins.str]] = None):
+                 optional_index_compression_formats: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 remote_indexed_architectures: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param Sequence[_builtins.str] optional_index_compression_formats: Optional additional compression formats to generate for index/metadata files
-        :param Sequence[_builtins.str] remote_indexed_architectures: Architectures to index when building metadata from linked remote (upstream) registries. Defaults to amd64, i386, arm64
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] optional_index_compression_formats: Optional additional compression formats to generate for index/metadata files
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] remote_indexed_architectures: Architectures to index when building metadata from linked remote (upstream) registries. Defaults to amd64, i386, arm64
         """
         if optional_index_compression_formats is not None:
             pulumi.set(__self__, "optional_index_compression_formats", optional_index_compression_formats)
@@ -158144,51 +158144,51 @@ class GetHarRegistryConfigDebianConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="optionalIndexCompressionFormats")
-    def optional_index_compression_formats(self) -> Optional[Sequence[_builtins.str]]:
+    def optional_index_compression_formats(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Optional additional compression formats to generate for index/metadata files
         """
         return pulumi.get(self, "optional_index_compression_formats")
 
     @optional_index_compression_formats.setter
-    def optional_index_compression_formats(self, value: Optional[Sequence[_builtins.str]]):
+    def optional_index_compression_formats(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "optional_index_compression_formats", value)
 
     @_builtins.property
     @pulumi.getter(name="remoteIndexedArchitectures")
-    def remote_indexed_architectures(self) -> Optional[Sequence[_builtins.str]]:
+    def remote_indexed_architectures(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Architectures to index when building metadata from linked remote (upstream) registries. Defaults to amd64, i386, arm64
         """
         return pulumi.get(self, "remote_indexed_architectures")
 
     @remote_indexed_architectures.setter
-    def remote_indexed_architectures(self, value: Optional[Sequence[_builtins.str]]):
+    def remote_indexed_architectures(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "remote_indexed_architectures", value)
 
 
 class GetInfraModuleTestingMetadataArgsDict(TypedDict):
-    account: _builtins.str
+    account: pulumi.Input[_builtins.str]
     """
     Account is the internal customer account ID
     """
-    pipelines: Sequence[_builtins.str]
+    pipelines: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Pipelines where the testing is enabled
     """
-    provider_connector: _builtins.str
+    provider_connector: pulumi.Input[_builtins.str]
     """
     Provider connector for testing purposes
     """
-    provisioner_type: _builtins.str
+    provisioner_type: pulumi.Input[_builtins.str]
     """
     Provisioner type for testing purposes
     """
-    provisioner_version: _builtins.str
+    provisioner_version: pulumi.Input[_builtins.str]
     """
     Provisioner version for testing purposes
     """
-    release_pipeline: _builtins.str
+    release_pipeline: pulumi.Input[_builtins.str]
     """
     Release pipeline
     """
@@ -158196,19 +158196,19 @@ class GetInfraModuleTestingMetadataArgsDict(TypedDict):
 @pulumi.input_type
 class GetInfraModuleTestingMetadataArgs:
     def __init__(__self__, *,
-                 account: _builtins.str,
-                 pipelines: Sequence[_builtins.str],
-                 provider_connector: _builtins.str,
-                 provisioner_type: _builtins.str,
-                 provisioner_version: _builtins.str,
-                 release_pipeline: _builtins.str):
+                 account: pulumi.Input[_builtins.str],
+                 pipelines: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 provider_connector: pulumi.Input[_builtins.str],
+                 provisioner_type: pulumi.Input[_builtins.str],
+                 provisioner_version: pulumi.Input[_builtins.str],
+                 release_pipeline: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str account: Account is the internal customer account ID
-        :param Sequence[_builtins.str] pipelines: Pipelines where the testing is enabled
-        :param _builtins.str provider_connector: Provider connector for testing purposes
-        :param _builtins.str provisioner_type: Provisioner type for testing purposes
-        :param _builtins.str provisioner_version: Provisioner version for testing purposes
-        :param _builtins.str release_pipeline: Release pipeline
+        :param pulumi.Input[_builtins.str] account: Account is the internal customer account ID
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pipelines: Pipelines where the testing is enabled
+        :param pulumi.Input[_builtins.str] provider_connector: Provider connector for testing purposes
+        :param pulumi.Input[_builtins.str] provisioner_type: Provisioner type for testing purposes
+        :param pulumi.Input[_builtins.str] provisioner_version: Provisioner version for testing purposes
+        :param pulumi.Input[_builtins.str] release_pipeline: Release pipeline
         """
         pulumi.set(__self__, "account", account)
         pulumi.set(__self__, "pipelines", pipelines)
@@ -158219,107 +158219,107 @@ class GetInfraModuleTestingMetadataArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> _builtins.str:
+    def account(self) -> pulumi.Input[_builtins.str]:
         """
         Account is the internal customer account ID
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: _builtins.str):
+    def account(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def pipelines(self) -> Sequence[_builtins.str]:
+    def pipelines(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Pipelines where the testing is enabled
         """
         return pulumi.get(self, "pipelines")
 
     @pipelines.setter
-    def pipelines(self, value: Sequence[_builtins.str]):
+    def pipelines(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "pipelines", value)
 
     @_builtins.property
     @pulumi.getter(name="providerConnector")
-    def provider_connector(self) -> _builtins.str:
+    def provider_connector(self) -> pulumi.Input[_builtins.str]:
         """
         Provider connector for testing purposes
         """
         return pulumi.get(self, "provider_connector")
 
     @provider_connector.setter
-    def provider_connector(self, value: _builtins.str):
+    def provider_connector(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "provider_connector", value)
 
     @_builtins.property
     @pulumi.getter(name="provisionerType")
-    def provisioner_type(self) -> _builtins.str:
+    def provisioner_type(self) -> pulumi.Input[_builtins.str]:
         """
         Provisioner type for testing purposes
         """
         return pulumi.get(self, "provisioner_type")
 
     @provisioner_type.setter
-    def provisioner_type(self, value: _builtins.str):
+    def provisioner_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "provisioner_type", value)
 
     @_builtins.property
     @pulumi.getter(name="provisionerVersion")
-    def provisioner_version(self) -> _builtins.str:
+    def provisioner_version(self) -> pulumi.Input[_builtins.str]:
         """
         Provisioner version for testing purposes
         """
         return pulumi.get(self, "provisioner_version")
 
     @provisioner_version.setter
-    def provisioner_version(self, value: _builtins.str):
+    def provisioner_version(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "provisioner_version", value)
 
     @_builtins.property
     @pulumi.getter(name="releasePipeline")
-    def release_pipeline(self) -> _builtins.str:
+    def release_pipeline(self) -> pulumi.Input[_builtins.str]:
         """
         Release pipeline
         """
         return pulumi.get(self, "release_pipeline")
 
     @release_pipeline.setter
-    def release_pipeline(self, value: _builtins.str):
+    def release_pipeline(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "release_pipeline", value)
 
 
 class GetInfraModuleTestingTestingMetadataArgsDict(TypedDict):
-    account: _builtins.str
+    account: pulumi.Input[_builtins.str]
     """
     Account is the internal customer account ID
     """
-    org: _builtins.str
+    org: pulumi.Input[_builtins.str]
     """
     Organization identifier
     """
-    pipelines: Sequence[_builtins.str]
+    pipelines: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Pipelines where the testing is enabled
     """
-    project: _builtins.str
+    project: pulumi.Input[_builtins.str]
     """
     Project identifier
     """
-    provider_connector: _builtins.str
+    provider_connector: pulumi.Input[_builtins.str]
     """
     Provider connector for testing purposes
     """
-    provisioner_type: _builtins.str
+    provisioner_type: pulumi.Input[_builtins.str]
     """
     Provisioner type for testing purposes
     """
-    provisioner_version: _builtins.str
+    provisioner_version: pulumi.Input[_builtins.str]
     """
     Provisioner version for testing purposes
     """
-    release_pipeline: _builtins.str
+    release_pipeline: pulumi.Input[_builtins.str]
     """
     Release pipeline
     """
@@ -158327,23 +158327,23 @@ class GetInfraModuleTestingTestingMetadataArgsDict(TypedDict):
 @pulumi.input_type
 class GetInfraModuleTestingTestingMetadataArgs:
     def __init__(__self__, *,
-                 account: _builtins.str,
-                 org: _builtins.str,
-                 pipelines: Sequence[_builtins.str],
-                 project: _builtins.str,
-                 provider_connector: _builtins.str,
-                 provisioner_type: _builtins.str,
-                 provisioner_version: _builtins.str,
-                 release_pipeline: _builtins.str):
+                 account: pulumi.Input[_builtins.str],
+                 org: pulumi.Input[_builtins.str],
+                 pipelines: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 project: pulumi.Input[_builtins.str],
+                 provider_connector: pulumi.Input[_builtins.str],
+                 provisioner_type: pulumi.Input[_builtins.str],
+                 provisioner_version: pulumi.Input[_builtins.str],
+                 release_pipeline: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str account: Account is the internal customer account ID
-        :param _builtins.str org: Organization identifier
-        :param Sequence[_builtins.str] pipelines: Pipelines where the testing is enabled
-        :param _builtins.str project: Project identifier
-        :param _builtins.str provider_connector: Provider connector for testing purposes
-        :param _builtins.str provisioner_type: Provisioner type for testing purposes
-        :param _builtins.str provisioner_version: Provisioner version for testing purposes
-        :param _builtins.str release_pipeline: Release pipeline
+        :param pulumi.Input[_builtins.str] account: Account is the internal customer account ID
+        :param pulumi.Input[_builtins.str] org: Organization identifier
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pipelines: Pipelines where the testing is enabled
+        :param pulumi.Input[_builtins.str] project: Project identifier
+        :param pulumi.Input[_builtins.str] provider_connector: Provider connector for testing purposes
+        :param pulumi.Input[_builtins.str] provisioner_type: Provisioner type for testing purposes
+        :param pulumi.Input[_builtins.str] provisioner_version: Provisioner version for testing purposes
+        :param pulumi.Input[_builtins.str] release_pipeline: Release pipeline
         """
         pulumi.set(__self__, "account", account)
         pulumi.set(__self__, "org", org)
@@ -158356,115 +158356,115 @@ class GetInfraModuleTestingTestingMetadataArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> _builtins.str:
+    def account(self) -> pulumi.Input[_builtins.str]:
         """
         Account is the internal customer account ID
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: _builtins.str):
+    def account(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def org(self) -> _builtins.str:
+    def org(self) -> pulumi.Input[_builtins.str]:
         """
         Organization identifier
         """
         return pulumi.get(self, "org")
 
     @org.setter
-    def org(self, value: _builtins.str):
+    def org(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "org", value)
 
     @_builtins.property
     @pulumi.getter
-    def pipelines(self) -> Sequence[_builtins.str]:
+    def pipelines(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Pipelines where the testing is enabled
         """
         return pulumi.get(self, "pipelines")
 
     @pipelines.setter
-    def pipelines(self, value: Sequence[_builtins.str]):
+    def pipelines(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "pipelines", value)
 
     @_builtins.property
     @pulumi.getter
-    def project(self) -> _builtins.str:
+    def project(self) -> pulumi.Input[_builtins.str]:
         """
         Project identifier
         """
         return pulumi.get(self, "project")
 
     @project.setter
-    def project(self, value: _builtins.str):
+    def project(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "project", value)
 
     @_builtins.property
     @pulumi.getter(name="providerConnector")
-    def provider_connector(self) -> _builtins.str:
+    def provider_connector(self) -> pulumi.Input[_builtins.str]:
         """
         Provider connector for testing purposes
         """
         return pulumi.get(self, "provider_connector")
 
     @provider_connector.setter
-    def provider_connector(self, value: _builtins.str):
+    def provider_connector(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "provider_connector", value)
 
     @_builtins.property
     @pulumi.getter(name="provisionerType")
-    def provisioner_type(self) -> _builtins.str:
+    def provisioner_type(self) -> pulumi.Input[_builtins.str]:
         """
         Provisioner type for testing purposes
         """
         return pulumi.get(self, "provisioner_type")
 
     @provisioner_type.setter
-    def provisioner_type(self, value: _builtins.str):
+    def provisioner_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "provisioner_type", value)
 
     @_builtins.property
     @pulumi.getter(name="provisionerVersion")
-    def provisioner_version(self) -> _builtins.str:
+    def provisioner_version(self) -> pulumi.Input[_builtins.str]:
         """
         Provisioner version for testing purposes
         """
         return pulumi.get(self, "provisioner_version")
 
     @provisioner_version.setter
-    def provisioner_version(self, value: _builtins.str):
+    def provisioner_version(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "provisioner_version", value)
 
     @_builtins.property
     @pulumi.getter(name="releasePipeline")
-    def release_pipeline(self) -> _builtins.str:
+    def release_pipeline(self) -> pulumi.Input[_builtins.str]:
         """
         Release pipeline
         """
         return pulumi.get(self, "release_pipeline")
 
     @release_pipeline.setter
-    def release_pipeline(self, value: _builtins.str):
+    def release_pipeline(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "release_pipeline", value)
 
 
 class GetInfrastructureGitDetailsArgsDict(TypedDict):
-    branch: _builtins.str
+    branch: pulumi.Input[_builtins.str]
     """
     Name of the branch.
     """
-    load_from_cache: _builtins.str
+    load_from_cache: pulumi.Input[_builtins.str]
     """
     If the Entity is to be fetched from cache
     """
-    load_from_fallback_branch: _builtins.bool
+    load_from_fallback_branch: pulumi.Input[_builtins.bool]
     """
     Load Infrastructure yaml from fallback branch
     """
-    repo_name: _builtins.str
+    repo_name: pulumi.Input[_builtins.str]
     """
     Repo name of remote Infrastructure
     """
@@ -158472,15 +158472,15 @@ class GetInfrastructureGitDetailsArgsDict(TypedDict):
 @pulumi.input_type
 class GetInfrastructureGitDetailsArgs:
     def __init__(__self__, *,
-                 branch: _builtins.str,
-                 load_from_cache: _builtins.str,
-                 load_from_fallback_branch: _builtins.bool,
-                 repo_name: _builtins.str):
+                 branch: pulumi.Input[_builtins.str],
+                 load_from_cache: pulumi.Input[_builtins.str],
+                 load_from_fallback_branch: pulumi.Input[_builtins.bool],
+                 repo_name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str branch: Name of the branch.
-        :param _builtins.str load_from_cache: If the Entity is to be fetched from cache
-        :param _builtins.bool load_from_fallback_branch: Load Infrastructure yaml from fallback branch
-        :param _builtins.str repo_name: Repo name of remote Infrastructure
+        :param pulumi.Input[_builtins.str] branch: Name of the branch.
+        :param pulumi.Input[_builtins.str] load_from_cache: If the Entity is to be fetched from cache
+        :param pulumi.Input[_builtins.bool] load_from_fallback_branch: Load Infrastructure yaml from fallback branch
+        :param pulumi.Input[_builtins.str] repo_name: Repo name of remote Infrastructure
         """
         pulumi.set(__self__, "branch", branch)
         pulumi.set(__self__, "load_from_cache", load_from_cache)
@@ -158489,95 +158489,95 @@ class GetInfrastructureGitDetailsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def branch(self) -> _builtins.str:
+    def branch(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the branch.
         """
         return pulumi.get(self, "branch")
 
     @branch.setter
-    def branch(self, value: _builtins.str):
+    def branch(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "branch", value)
 
     @_builtins.property
     @pulumi.getter(name="loadFromCache")
-    def load_from_cache(self) -> _builtins.str:
+    def load_from_cache(self) -> pulumi.Input[_builtins.str]:
         """
         If the Entity is to be fetched from cache
         """
         return pulumi.get(self, "load_from_cache")
 
     @load_from_cache.setter
-    def load_from_cache(self, value: _builtins.str):
+    def load_from_cache(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "load_from_cache", value)
 
     @_builtins.property
     @pulumi.getter(name="loadFromFallbackBranch")
-    def load_from_fallback_branch(self) -> _builtins.bool:
+    def load_from_fallback_branch(self) -> pulumi.Input[_builtins.bool]:
         """
         Load Infrastructure yaml from fallback branch
         """
         return pulumi.get(self, "load_from_fallback_branch")
 
     @load_from_fallback_branch.setter
-    def load_from_fallback_branch(self, value: _builtins.bool):
+    def load_from_fallback_branch(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "load_from_fallback_branch", value)
 
     @_builtins.property
     @pulumi.getter(name="repoName")
-    def repo_name(self) -> _builtins.str:
+    def repo_name(self) -> pulumi.Input[_builtins.str]:
         """
         Repo name of remote Infrastructure
         """
         return pulumi.get(self, "repo_name")
 
     @repo_name.setter
-    def repo_name(self, value: _builtins.str):
+    def repo_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "repo_name", value)
 
 
 class GetInputSetGitDetailsArgsDict(TypedDict):
-    base_branch: _builtins.str
+    base_branch: pulumi.Input[_builtins.str]
     """
     Name of the default branch (this checks out a new branch titled by branch_name).
     """
-    branch_name: _builtins.str
+    branch_name: pulumi.Input[_builtins.str]
     """
     Name of the branch.
     """
-    commit_message: _builtins.str
+    commit_message: pulumi.Input[_builtins.str]
     """
     Commit message used for the merge commit.
     """
-    connector_ref: _builtins.str
+    connector_ref: pulumi.Input[_builtins.str]
     """
     Identifier of the Harness Connector used for CRUD operations on the Entity.
     """
-    file_path: _builtins.str
+    file_path: pulumi.Input[_builtins.str]
     """
     File path of the Entity in the repository.
     """
-    last_commit_id: _builtins.str
+    last_commit_id: pulumi.Input[_builtins.str]
     """
     Last commit identifier (for Git Repositories other than Github). To be provided only when updating Pipeline.
     """
-    last_object_id: _builtins.str
+    last_object_id: pulumi.Input[_builtins.str]
     """
     Last object identifier (for Github). To be provided only when updating Pipeline.
     """
-    parent_entity_connector_ref: _builtins.str
+    parent_entity_connector_ref: pulumi.Input[_builtins.str]
     """
     Connector reference for Parent Entity (Pipeline).
     """
-    parent_entity_repo_name: _builtins.str
+    parent_entity_repo_name: pulumi.Input[_builtins.str]
     """
     Repository name for Parent Entity (Pipeline).
     """
-    repo_name: _builtins.str
+    repo_name: pulumi.Input[_builtins.str]
     """
     Name of the repository.
     """
-    store_type: _builtins.str
+    store_type: pulumi.Input[_builtins.str]
     """
     Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
     """
@@ -158585,29 +158585,29 @@ class GetInputSetGitDetailsArgsDict(TypedDict):
 @pulumi.input_type
 class GetInputSetGitDetailsArgs:
     def __init__(__self__, *,
-                 base_branch: _builtins.str,
-                 branch_name: _builtins.str,
-                 commit_message: _builtins.str,
-                 connector_ref: _builtins.str,
-                 file_path: _builtins.str,
-                 last_commit_id: _builtins.str,
-                 last_object_id: _builtins.str,
-                 parent_entity_connector_ref: _builtins.str,
-                 parent_entity_repo_name: _builtins.str,
-                 repo_name: _builtins.str,
-                 store_type: _builtins.str):
+                 base_branch: pulumi.Input[_builtins.str],
+                 branch_name: pulumi.Input[_builtins.str],
+                 commit_message: pulumi.Input[_builtins.str],
+                 connector_ref: pulumi.Input[_builtins.str],
+                 file_path: pulumi.Input[_builtins.str],
+                 last_commit_id: pulumi.Input[_builtins.str],
+                 last_object_id: pulumi.Input[_builtins.str],
+                 parent_entity_connector_ref: pulumi.Input[_builtins.str],
+                 parent_entity_repo_name: pulumi.Input[_builtins.str],
+                 repo_name: pulumi.Input[_builtins.str],
+                 store_type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str base_branch: Name of the default branch (this checks out a new branch titled by branch_name).
-        :param _builtins.str branch_name: Name of the branch.
-        :param _builtins.str commit_message: Commit message used for the merge commit.
-        :param _builtins.str connector_ref: Identifier of the Harness Connector used for CRUD operations on the Entity.
-        :param _builtins.str file_path: File path of the Entity in the repository.
-        :param _builtins.str last_commit_id: Last commit identifier (for Git Repositories other than Github). To be provided only when updating Pipeline.
-        :param _builtins.str last_object_id: Last object identifier (for Github). To be provided only when updating Pipeline.
-        :param _builtins.str parent_entity_connector_ref: Connector reference for Parent Entity (Pipeline).
-        :param _builtins.str parent_entity_repo_name: Repository name for Parent Entity (Pipeline).
-        :param _builtins.str repo_name: Name of the repository.
-        :param _builtins.str store_type: Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
+        :param pulumi.Input[_builtins.str] base_branch: Name of the default branch (this checks out a new branch titled by branch_name).
+        :param pulumi.Input[_builtins.str] branch_name: Name of the branch.
+        :param pulumi.Input[_builtins.str] commit_message: Commit message used for the merge commit.
+        :param pulumi.Input[_builtins.str] connector_ref: Identifier of the Harness Connector used for CRUD operations on the Entity.
+        :param pulumi.Input[_builtins.str] file_path: File path of the Entity in the repository.
+        :param pulumi.Input[_builtins.str] last_commit_id: Last commit identifier (for Git Repositories other than Github). To be provided only when updating Pipeline.
+        :param pulumi.Input[_builtins.str] last_object_id: Last object identifier (for Github). To be provided only when updating Pipeline.
+        :param pulumi.Input[_builtins.str] parent_entity_connector_ref: Connector reference for Parent Entity (Pipeline).
+        :param pulumi.Input[_builtins.str] parent_entity_repo_name: Repository name for Parent Entity (Pipeline).
+        :param pulumi.Input[_builtins.str] repo_name: Name of the repository.
+        :param pulumi.Input[_builtins.str] store_type: Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
         """
         pulumi.set(__self__, "base_branch", base_branch)
         pulumi.set(__self__, "branch_name", branch_name)
@@ -158623,151 +158623,151 @@ class GetInputSetGitDetailsArgs:
 
     @_builtins.property
     @pulumi.getter(name="baseBranch")
-    def base_branch(self) -> _builtins.str:
+    def base_branch(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the default branch (this checks out a new branch titled by branch_name).
         """
         return pulumi.get(self, "base_branch")
 
     @base_branch.setter
-    def base_branch(self, value: _builtins.str):
+    def base_branch(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "base_branch", value)
 
     @_builtins.property
     @pulumi.getter(name="branchName")
-    def branch_name(self) -> _builtins.str:
+    def branch_name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the branch.
         """
         return pulumi.get(self, "branch_name")
 
     @branch_name.setter
-    def branch_name(self, value: _builtins.str):
+    def branch_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "branch_name", value)
 
     @_builtins.property
     @pulumi.getter(name="commitMessage")
-    def commit_message(self) -> _builtins.str:
+    def commit_message(self) -> pulumi.Input[_builtins.str]:
         """
         Commit message used for the merge commit.
         """
         return pulumi.get(self, "commit_message")
 
     @commit_message.setter
-    def commit_message(self, value: _builtins.str):
+    def commit_message(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "commit_message", value)
 
     @_builtins.property
     @pulumi.getter(name="connectorRef")
-    def connector_ref(self) -> _builtins.str:
+    def connector_ref(self) -> pulumi.Input[_builtins.str]:
         """
         Identifier of the Harness Connector used for CRUD operations on the Entity.
         """
         return pulumi.get(self, "connector_ref")
 
     @connector_ref.setter
-    def connector_ref(self, value: _builtins.str):
+    def connector_ref(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "connector_ref", value)
 
     @_builtins.property
     @pulumi.getter(name="filePath")
-    def file_path(self) -> _builtins.str:
+    def file_path(self) -> pulumi.Input[_builtins.str]:
         """
         File path of the Entity in the repository.
         """
         return pulumi.get(self, "file_path")
 
     @file_path.setter
-    def file_path(self, value: _builtins.str):
+    def file_path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "file_path", value)
 
     @_builtins.property
     @pulumi.getter(name="lastCommitId")
-    def last_commit_id(self) -> _builtins.str:
+    def last_commit_id(self) -> pulumi.Input[_builtins.str]:
         """
         Last commit identifier (for Git Repositories other than Github). To be provided only when updating Pipeline.
         """
         return pulumi.get(self, "last_commit_id")
 
     @last_commit_id.setter
-    def last_commit_id(self, value: _builtins.str):
+    def last_commit_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "last_commit_id", value)
 
     @_builtins.property
     @pulumi.getter(name="lastObjectId")
-    def last_object_id(self) -> _builtins.str:
+    def last_object_id(self) -> pulumi.Input[_builtins.str]:
         """
         Last object identifier (for Github). To be provided only when updating Pipeline.
         """
         return pulumi.get(self, "last_object_id")
 
     @last_object_id.setter
-    def last_object_id(self, value: _builtins.str):
+    def last_object_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "last_object_id", value)
 
     @_builtins.property
     @pulumi.getter(name="parentEntityConnectorRef")
-    def parent_entity_connector_ref(self) -> _builtins.str:
+    def parent_entity_connector_ref(self) -> pulumi.Input[_builtins.str]:
         """
         Connector reference for Parent Entity (Pipeline).
         """
         return pulumi.get(self, "parent_entity_connector_ref")
 
     @parent_entity_connector_ref.setter
-    def parent_entity_connector_ref(self, value: _builtins.str):
+    def parent_entity_connector_ref(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "parent_entity_connector_ref", value)
 
     @_builtins.property
     @pulumi.getter(name="parentEntityRepoName")
-    def parent_entity_repo_name(self) -> _builtins.str:
+    def parent_entity_repo_name(self) -> pulumi.Input[_builtins.str]:
         """
         Repository name for Parent Entity (Pipeline).
         """
         return pulumi.get(self, "parent_entity_repo_name")
 
     @parent_entity_repo_name.setter
-    def parent_entity_repo_name(self, value: _builtins.str):
+    def parent_entity_repo_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "parent_entity_repo_name", value)
 
     @_builtins.property
     @pulumi.getter(name="repoName")
-    def repo_name(self) -> _builtins.str:
+    def repo_name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the repository.
         """
         return pulumi.get(self, "repo_name")
 
     @repo_name.setter
-    def repo_name(self, value: _builtins.str):
+    def repo_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "repo_name", value)
 
     @_builtins.property
     @pulumi.getter(name="storeType")
-    def store_type(self) -> _builtins.str:
+    def store_type(self) -> pulumi.Input[_builtins.str]:
         """
         Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE.
         """
         return pulumi.get(self, "store_type")
 
     @store_type.setter
-    def store_type(self, value: _builtins.str):
+    def store_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "store_type", value)
 
 
 class GetOverridesGitDetailsArgsDict(TypedDict):
-    branch: _builtins.str
+    branch: pulumi.Input[_builtins.str]
     """
     Name of the branch.
     """
-    load_from_cache: _builtins.bool
+    load_from_cache: pulumi.Input[_builtins.bool]
     """
     Load service yaml from fallback branch
     """
-    load_from_fallback_branch: _builtins.bool
+    load_from_fallback_branch: pulumi.Input[_builtins.bool]
     """
     Load service yaml from fallback branch
     """
-    repo_name: _builtins.str
+    repo_name: pulumi.Input[_builtins.str]
     """
     Repo name of remote service override
     """
@@ -158775,15 +158775,15 @@ class GetOverridesGitDetailsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOverridesGitDetailsArgs:
     def __init__(__self__, *,
-                 branch: _builtins.str,
-                 load_from_cache: _builtins.bool,
-                 load_from_fallback_branch: _builtins.bool,
-                 repo_name: _builtins.str):
+                 branch: pulumi.Input[_builtins.str],
+                 load_from_cache: pulumi.Input[_builtins.bool],
+                 load_from_fallback_branch: pulumi.Input[_builtins.bool],
+                 repo_name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str branch: Name of the branch.
-        :param _builtins.bool load_from_cache: Load service yaml from fallback branch
-        :param _builtins.bool load_from_fallback_branch: Load service yaml from fallback branch
-        :param _builtins.str repo_name: Repo name of remote service override
+        :param pulumi.Input[_builtins.str] branch: Name of the branch.
+        :param pulumi.Input[_builtins.bool] load_from_cache: Load service yaml from fallback branch
+        :param pulumi.Input[_builtins.bool] load_from_fallback_branch: Load service yaml from fallback branch
+        :param pulumi.Input[_builtins.str] repo_name: Repo name of remote service override
         """
         pulumi.set(__self__, "branch", branch)
         pulumi.set(__self__, "load_from_cache", load_from_cache)
@@ -158792,64 +158792,64 @@ class GetOverridesGitDetailsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def branch(self) -> _builtins.str:
+    def branch(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the branch.
         """
         return pulumi.get(self, "branch")
 
     @branch.setter
-    def branch(self, value: _builtins.str):
+    def branch(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "branch", value)
 
     @_builtins.property
     @pulumi.getter(name="loadFromCache")
-    def load_from_cache(self) -> _builtins.bool:
+    def load_from_cache(self) -> pulumi.Input[_builtins.bool]:
         """
         Load service yaml from fallback branch
         """
         return pulumi.get(self, "load_from_cache")
 
     @load_from_cache.setter
-    def load_from_cache(self, value: _builtins.bool):
+    def load_from_cache(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "load_from_cache", value)
 
     @_builtins.property
     @pulumi.getter(name="loadFromFallbackBranch")
-    def load_from_fallback_branch(self) -> _builtins.bool:
+    def load_from_fallback_branch(self) -> pulumi.Input[_builtins.bool]:
         """
         Load service yaml from fallback branch
         """
         return pulumi.get(self, "load_from_fallback_branch")
 
     @load_from_fallback_branch.setter
-    def load_from_fallback_branch(self, value: _builtins.bool):
+    def load_from_fallback_branch(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "load_from_fallback_branch", value)
 
     @_builtins.property
     @pulumi.getter(name="repoName")
-    def repo_name(self) -> _builtins.str:
+    def repo_name(self) -> pulumi.Input[_builtins.str]:
         """
         Repo name of remote service override
         """
         return pulumi.get(self, "repo_name")
 
     @repo_name.setter
-    def repo_name(self, value: _builtins.str):
+    def repo_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "repo_name", value)
 
 
 class GetPipelineCentralNotificationRuleCustomNotificationTemplateRefArgsDict(TypedDict):
-    template_ref: _builtins.str
-    version_label: _builtins.str
-    variables: NotRequired[Sequence['GetPipelineCentralNotificationRuleCustomNotificationTemplateRefVariableArgsDict']]
+    template_ref: pulumi.Input[_builtins.str]
+    version_label: pulumi.Input[_builtins.str]
+    variables: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetPipelineCentralNotificationRuleCustomNotificationTemplateRefVariableArgsDict']]]]]
 
 @pulumi.input_type
 class GetPipelineCentralNotificationRuleCustomNotificationTemplateRefArgs:
     def __init__(__self__, *,
-                 template_ref: _builtins.str,
-                 version_label: _builtins.str,
-                 variables: Optional[Sequence['GetPipelineCentralNotificationRuleCustomNotificationTemplateRefVariableArgs']] = None):
+                 template_ref: pulumi.Input[_builtins.str],
+                 version_label: pulumi.Input[_builtins.str],
+                 variables: pulumi.Input[Optional[Sequence[pulumi.Input['GetPipelineCentralNotificationRuleCustomNotificationTemplateRefVariableArgs']]]] = None):
         pulumi.set(__self__, "template_ref", template_ref)
         pulumi.set(__self__, "version_label", version_label)
         if variables is not None:
@@ -158857,43 +158857,43 @@ class GetPipelineCentralNotificationRuleCustomNotificationTemplateRefArgs:
 
     @_builtins.property
     @pulumi.getter(name="templateRef")
-    def template_ref(self) -> _builtins.str:
+    def template_ref(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "template_ref")
 
     @template_ref.setter
-    def template_ref(self, value: _builtins.str):
+    def template_ref(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "template_ref", value)
 
     @_builtins.property
     @pulumi.getter(name="versionLabel")
-    def version_label(self) -> _builtins.str:
+    def version_label(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "version_label")
 
     @version_label.setter
-    def version_label(self, value: _builtins.str):
+    def version_label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "version_label", value)
 
     @_builtins.property
     @pulumi.getter
-    def variables(self) -> Optional[Sequence['GetPipelineCentralNotificationRuleCustomNotificationTemplateRefVariableArgs']]:
+    def variables(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetPipelineCentralNotificationRuleCustomNotificationTemplateRefVariableArgs']]]]:
         return pulumi.get(self, "variables")
 
     @variables.setter
-    def variables(self, value: Optional[Sequence['GetPipelineCentralNotificationRuleCustomNotificationTemplateRefVariableArgs']]):
+    def variables(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetPipelineCentralNotificationRuleCustomNotificationTemplateRefVariableArgs']]]]):
         pulumi.set(self, "variables", value)
 
 
 class GetPipelineCentralNotificationRuleCustomNotificationTemplateRefVariableArgsDict(TypedDict):
-    name: _builtins.str
-    value: _builtins.str
-    type: NotRequired[_builtins.str]
+    name: pulumi.Input[_builtins.str]
+    value: pulumi.Input[_builtins.str]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetPipelineCentralNotificationRuleCustomNotificationTemplateRefVariableArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 value: _builtins.str,
-                 type: Optional[_builtins.str] = None):
+                 name: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
         if type is not None:
@@ -158901,81 +158901,81 @@ class GetPipelineCentralNotificationRuleCustomNotificationTemplateRefVariableArg
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[_builtins.str]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
 
 class GetPipelineCentralNotificationRuleNotificationConditionArgsDict(TypedDict):
-    condition_name: _builtins.str
-    notification_event_configs: Sequence['GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigArgsDict']
+    condition_name: pulumi.Input[_builtins.str]
+    notification_event_configs: pulumi.Input[Sequence[pulumi.Input['GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigArgsDict']]]
 
 @pulumi.input_type
 class GetPipelineCentralNotificationRuleNotificationConditionArgs:
     def __init__(__self__, *,
-                 condition_name: _builtins.str,
-                 notification_event_configs: Sequence['GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigArgs']):
+                 condition_name: pulumi.Input[_builtins.str],
+                 notification_event_configs: pulumi.Input[Sequence[pulumi.Input['GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigArgs']]]):
         pulumi.set(__self__, "condition_name", condition_name)
         pulumi.set(__self__, "notification_event_configs", notification_event_configs)
 
     @_builtins.property
     @pulumi.getter(name="conditionName")
-    def condition_name(self) -> _builtins.str:
+    def condition_name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "condition_name")
 
     @condition_name.setter
-    def condition_name(self, value: _builtins.str):
+    def condition_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "condition_name", value)
 
     @_builtins.property
     @pulumi.getter(name="notificationEventConfigs")
-    def notification_event_configs(self) -> Sequence['GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigArgs']:
+    def notification_event_configs(self) -> pulumi.Input[Sequence[pulumi.Input['GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigArgs']]]:
         return pulumi.get(self, "notification_event_configs")
 
     @notification_event_configs.setter
-    def notification_event_configs(self, value: Sequence['GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigArgs']):
+    def notification_event_configs(self, value: pulumi.Input[Sequence[pulumi.Input['GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigArgs']]]):
         pulumi.set(self, "notification_event_configs", value)
 
 
 class GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigArgsDict(TypedDict):
-    notification_entity: _builtins.str
-    notification_event: _builtins.str
+    notification_entity: pulumi.Input[_builtins.str]
+    notification_event: pulumi.Input[_builtins.str]
     """
     The pipeline event that triggers the notification. Supported values: `PIPELINE_START`, `PIPELINE_SUCCESS`, `PIPELINE_FAILED`, `STAGE_START`, `STAGE_SUCCESS`, `STAGE_FAILED`.
     """
-    entity_identifiers: NotRequired[Sequence[_builtins.str]]
-    notification_event_datas: NotRequired[Sequence['GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigNotificationEventDataArgsDict']]
+    entity_identifiers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    notification_event_datas: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigNotificationEventDataArgsDict']]]]]
 
 @pulumi.input_type
 class GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigArgs:
     def __init__(__self__, *,
-                 notification_entity: _builtins.str,
-                 notification_event: _builtins.str,
-                 entity_identifiers: Optional[Sequence[_builtins.str]] = None,
-                 notification_event_datas: Optional[Sequence['GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigNotificationEventDataArgs']] = None):
+                 notification_entity: pulumi.Input[_builtins.str],
+                 notification_event: pulumi.Input[_builtins.str],
+                 entity_identifiers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 notification_event_datas: pulumi.Input[Optional[Sequence[pulumi.Input['GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigNotificationEventDataArgs']]]] = None):
         """
-        :param _builtins.str notification_event: The pipeline event that triggers the notification. Supported values: `PIPELINE_START`, `PIPELINE_SUCCESS`, `PIPELINE_FAILED`, `STAGE_START`, `STAGE_SUCCESS`, `STAGE_FAILED`.
+        :param pulumi.Input[_builtins.str] notification_event: The pipeline event that triggers the notification. Supported values: `PIPELINE_START`, `PIPELINE_SUCCESS`, `PIPELINE_FAILED`, `STAGE_START`, `STAGE_SUCCESS`, `STAGE_FAILED`.
         """
         pulumi.set(__self__, "notification_entity", notification_entity)
         pulumi.set(__self__, "notification_event", notification_event)
@@ -158986,53 +158986,53 @@ class GetPipelineCentralNotificationRuleNotificationConditionNotificationEventCo
 
     @_builtins.property
     @pulumi.getter(name="notificationEntity")
-    def notification_entity(self) -> _builtins.str:
+    def notification_entity(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "notification_entity")
 
     @notification_entity.setter
-    def notification_entity(self, value: _builtins.str):
+    def notification_entity(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "notification_entity", value)
 
     @_builtins.property
     @pulumi.getter(name="notificationEvent")
-    def notification_event(self) -> _builtins.str:
+    def notification_event(self) -> pulumi.Input[_builtins.str]:
         """
         The pipeline event that triggers the notification. Supported values: `PIPELINE_START`, `PIPELINE_SUCCESS`, `PIPELINE_FAILED`, `STAGE_START`, `STAGE_SUCCESS`, `STAGE_FAILED`.
         """
         return pulumi.get(self, "notification_event")
 
     @notification_event.setter
-    def notification_event(self, value: _builtins.str):
+    def notification_event(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "notification_event", value)
 
     @_builtins.property
     @pulumi.getter(name="entityIdentifiers")
-    def entity_identifiers(self) -> Optional[Sequence[_builtins.str]]:
+    def entity_identifiers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "entity_identifiers")
 
     @entity_identifiers.setter
-    def entity_identifiers(self, value: Optional[Sequence[_builtins.str]]):
+    def entity_identifiers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "entity_identifiers", value)
 
     @_builtins.property
     @pulumi.getter(name="notificationEventDatas")
-    def notification_event_datas(self) -> Optional[Sequence['GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigNotificationEventDataArgs']]:
+    def notification_event_datas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigNotificationEventDataArgs']]]]:
         return pulumi.get(self, "notification_event_datas")
 
     @notification_event_datas.setter
-    def notification_event_datas(self, value: Optional[Sequence['GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigNotificationEventDataArgs']]):
+    def notification_event_datas(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigNotificationEventDataArgs']]]]):
         pulumi.set(self, "notification_event_datas", value)
 
 
 class GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigNotificationEventDataArgsDict(TypedDict):
-    scope_identifiers: NotRequired[Sequence[_builtins.str]]
-    type: NotRequired[_builtins.str]
+    scope_identifiers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class GetPipelineCentralNotificationRuleNotificationConditionNotificationEventConfigNotificationEventDataArgs:
     def __init__(__self__, *,
-                 scope_identifiers: Optional[Sequence[_builtins.str]] = None,
-                 type: Optional[_builtins.str] = None):
+                 scope_identifiers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
         if scope_identifiers is not None:
             pulumi.set(__self__, "scope_identifiers", scope_identifiers)
         if type is not None:
@@ -159040,61 +159040,61 @@ class GetPipelineCentralNotificationRuleNotificationConditionNotificationEventCo
 
     @_builtins.property
     @pulumi.getter(name="scopeIdentifiers")
-    def scope_identifiers(self) -> Optional[Sequence[_builtins.str]]:
+    def scope_identifiers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         return pulumi.get(self, "scope_identifiers")
 
     @scope_identifiers.setter
-    def scope_identifiers(self, value: Optional[Sequence[_builtins.str]]):
+    def scope_identifiers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "scope_identifiers", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[_builtins.str]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
 
 class GetPipelineGitDetailsArgsDict(TypedDict):
-    base_branch: _builtins.str
+    base_branch: pulumi.Input[_builtins.str]
     """
     Name of the default branch (this checks out a new branch titled by branch_name).
     """
-    branch_name: _builtins.str
+    branch_name: pulumi.Input[_builtins.str]
     """
     Name of the branch. Set this to read a remote pipeline from a branch other than the repository default branch.
     """
-    commit_message: _builtins.str
+    commit_message: pulumi.Input[_builtins.str]
     """
     Commit message used for the merge commit.
     """
-    connector_ref: _builtins.str
+    connector_ref: pulumi.Input[_builtins.str]
     """
     Identifier of the Harness Connector used for CRUD operations on the Entity. Set this when reading a remote pipeline.
     """
-    file_path: _builtins.str
+    file_path: pulumi.Input[_builtins.str]
     """
     File path of the Entity in the repository.
     """
-    is_harness_code_repo: _builtins.bool
+    is_harness_code_repo: pulumi.Input[_builtins.bool]
     """
     If the repo is harness code.
     """
-    last_commit_id: _builtins.str
+    last_commit_id: pulumi.Input[_builtins.str]
     """
     Last commit identifier (for Git Repositories other than Github). To be provided only when updating Pipeline.
     """
-    last_object_id: _builtins.str
+    last_object_id: pulumi.Input[_builtins.str]
     """
     Last object identifier (for Github). To be provided only when updating Pipeline.
     """
-    repo_name: _builtins.str
+    repo_name: pulumi.Input[_builtins.str]
     """
     Name of the repository. Set this when reading a remote pipeline.
     """
-    store_type: _builtins.str
+    store_type: pulumi.Input[_builtins.str]
     """
     Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level store_type attribute; kept here for backward compatibility.
     """
@@ -159102,27 +159102,27 @@ class GetPipelineGitDetailsArgsDict(TypedDict):
 @pulumi.input_type
 class GetPipelineGitDetailsArgs:
     def __init__(__self__, *,
-                 base_branch: _builtins.str,
-                 branch_name: _builtins.str,
-                 commit_message: _builtins.str,
-                 connector_ref: _builtins.str,
-                 file_path: _builtins.str,
-                 is_harness_code_repo: _builtins.bool,
-                 last_commit_id: _builtins.str,
-                 last_object_id: _builtins.str,
-                 repo_name: _builtins.str,
-                 store_type: _builtins.str):
+                 base_branch: pulumi.Input[_builtins.str],
+                 branch_name: pulumi.Input[_builtins.str],
+                 commit_message: pulumi.Input[_builtins.str],
+                 connector_ref: pulumi.Input[_builtins.str],
+                 file_path: pulumi.Input[_builtins.str],
+                 is_harness_code_repo: pulumi.Input[_builtins.bool],
+                 last_commit_id: pulumi.Input[_builtins.str],
+                 last_object_id: pulumi.Input[_builtins.str],
+                 repo_name: pulumi.Input[_builtins.str],
+                 store_type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str base_branch: Name of the default branch (this checks out a new branch titled by branch_name).
-        :param _builtins.str branch_name: Name of the branch. Set this to read a remote pipeline from a branch other than the repository default branch.
-        :param _builtins.str commit_message: Commit message used for the merge commit.
-        :param _builtins.str connector_ref: Identifier of the Harness Connector used for CRUD operations on the Entity. Set this when reading a remote pipeline.
-        :param _builtins.str file_path: File path of the Entity in the repository.
-        :param _builtins.bool is_harness_code_repo: If the repo is harness code.
-        :param _builtins.str last_commit_id: Last commit identifier (for Git Repositories other than Github). To be provided only when updating Pipeline.
-        :param _builtins.str last_object_id: Last object identifier (for Github). To be provided only when updating Pipeline.
-        :param _builtins.str repo_name: Name of the repository. Set this when reading a remote pipeline.
-        :param _builtins.str store_type: Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level store_type attribute; kept here for backward compatibility.
+        :param pulumi.Input[_builtins.str] base_branch: Name of the default branch (this checks out a new branch titled by branch_name).
+        :param pulumi.Input[_builtins.str] branch_name: Name of the branch. Set this to read a remote pipeline from a branch other than the repository default branch.
+        :param pulumi.Input[_builtins.str] commit_message: Commit message used for the merge commit.
+        :param pulumi.Input[_builtins.str] connector_ref: Identifier of the Harness Connector used for CRUD operations on the Entity. Set this when reading a remote pipeline.
+        :param pulumi.Input[_builtins.str] file_path: File path of the Entity in the repository.
+        :param pulumi.Input[_builtins.bool] is_harness_code_repo: If the repo is harness code.
+        :param pulumi.Input[_builtins.str] last_commit_id: Last commit identifier (for Git Repositories other than Github). To be provided only when updating Pipeline.
+        :param pulumi.Input[_builtins.str] last_object_id: Last object identifier (for Github). To be provided only when updating Pipeline.
+        :param pulumi.Input[_builtins.str] repo_name: Name of the repository. Set this when reading a remote pipeline.
+        :param pulumi.Input[_builtins.str] store_type: Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level store_type attribute; kept here for backward compatibility.
         """
         pulumi.set(__self__, "base_branch", base_branch)
         pulumi.set(__self__, "branch_name", branch_name)
@@ -159137,131 +159137,131 @@ class GetPipelineGitDetailsArgs:
 
     @_builtins.property
     @pulumi.getter(name="baseBranch")
-    def base_branch(self) -> _builtins.str:
+    def base_branch(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the default branch (this checks out a new branch titled by branch_name).
         """
         return pulumi.get(self, "base_branch")
 
     @base_branch.setter
-    def base_branch(self, value: _builtins.str):
+    def base_branch(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "base_branch", value)
 
     @_builtins.property
     @pulumi.getter(name="branchName")
-    def branch_name(self) -> _builtins.str:
+    def branch_name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the branch. Set this to read a remote pipeline from a branch other than the repository default branch.
         """
         return pulumi.get(self, "branch_name")
 
     @branch_name.setter
-    def branch_name(self, value: _builtins.str):
+    def branch_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "branch_name", value)
 
     @_builtins.property
     @pulumi.getter(name="commitMessage")
-    def commit_message(self) -> _builtins.str:
+    def commit_message(self) -> pulumi.Input[_builtins.str]:
         """
         Commit message used for the merge commit.
         """
         return pulumi.get(self, "commit_message")
 
     @commit_message.setter
-    def commit_message(self, value: _builtins.str):
+    def commit_message(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "commit_message", value)
 
     @_builtins.property
     @pulumi.getter(name="connectorRef")
-    def connector_ref(self) -> _builtins.str:
+    def connector_ref(self) -> pulumi.Input[_builtins.str]:
         """
         Identifier of the Harness Connector used for CRUD operations on the Entity. Set this when reading a remote pipeline.
         """
         return pulumi.get(self, "connector_ref")
 
     @connector_ref.setter
-    def connector_ref(self, value: _builtins.str):
+    def connector_ref(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "connector_ref", value)
 
     @_builtins.property
     @pulumi.getter(name="filePath")
-    def file_path(self) -> _builtins.str:
+    def file_path(self) -> pulumi.Input[_builtins.str]:
         """
         File path of the Entity in the repository.
         """
         return pulumi.get(self, "file_path")
 
     @file_path.setter
-    def file_path(self, value: _builtins.str):
+    def file_path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "file_path", value)
 
     @_builtins.property
     @pulumi.getter(name="isHarnessCodeRepo")
-    def is_harness_code_repo(self) -> _builtins.bool:
+    def is_harness_code_repo(self) -> pulumi.Input[_builtins.bool]:
         """
         If the repo is harness code.
         """
         return pulumi.get(self, "is_harness_code_repo")
 
     @is_harness_code_repo.setter
-    def is_harness_code_repo(self, value: _builtins.bool):
+    def is_harness_code_repo(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_harness_code_repo", value)
 
     @_builtins.property
     @pulumi.getter(name="lastCommitId")
-    def last_commit_id(self) -> _builtins.str:
+    def last_commit_id(self) -> pulumi.Input[_builtins.str]:
         """
         Last commit identifier (for Git Repositories other than Github). To be provided only when updating Pipeline.
         """
         return pulumi.get(self, "last_commit_id")
 
     @last_commit_id.setter
-    def last_commit_id(self, value: _builtins.str):
+    def last_commit_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "last_commit_id", value)
 
     @_builtins.property
     @pulumi.getter(name="lastObjectId")
-    def last_object_id(self) -> _builtins.str:
+    def last_object_id(self) -> pulumi.Input[_builtins.str]:
         """
         Last object identifier (for Github). To be provided only when updating Pipeline.
         """
         return pulumi.get(self, "last_object_id")
 
     @last_object_id.setter
-    def last_object_id(self, value: _builtins.str):
+    def last_object_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "last_object_id", value)
 
     @_builtins.property
     @pulumi.getter(name="repoName")
-    def repo_name(self) -> _builtins.str:
+    def repo_name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the repository. Set this when reading a remote pipeline.
         """
         return pulumi.get(self, "repo_name")
 
     @repo_name.setter
-    def repo_name(self, value: _builtins.str):
+    def repo_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "repo_name", value)
 
     @_builtins.property
     @pulumi.getter(name="storeType")
-    def store_type(self) -> _builtins.str:
+    def store_type(self) -> pulumi.Input[_builtins.str]:
         """
         Specifies whether the Entity is to be stored in Git or not. Possible values: INLINE, REMOTE. Prefer the top-level store_type attribute; kept here for backward compatibility.
         """
         return pulumi.get(self, "store_type")
 
     @store_type.setter
-    def store_type(self, value: _builtins.str):
+    def store_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "store_type", value)
 
 
 class GetPolicySetPolicyArgsDict(TypedDict):
-    identifier: _builtins.str
+    identifier: pulumi.Input[_builtins.str]
     """
     Identifier of the policy. Policies at a broader scope than the policyset are returned with a scope-qualified identifier (e.g. 'account.my*policy' or 'org.my*policy').
     """
-    severity: _builtins.str
+    severity: pulumi.Input[_builtins.str]
     """
     Policy failure response - 'warning' for continuation, 'error' for exit
     """
@@ -159269,46 +159269,46 @@ class GetPolicySetPolicyArgsDict(TypedDict):
 @pulumi.input_type
 class GetPolicySetPolicyArgs:
     def __init__(__self__, *,
-                 identifier: _builtins.str,
-                 severity: _builtins.str):
+                 identifier: pulumi.Input[_builtins.str],
+                 severity: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str identifier: Identifier of the policy. Policies at a broader scope than the policyset are returned with a scope-qualified identifier (e.g. 'account.my*policy' or 'org.my*policy').
-        :param _builtins.str severity: Policy failure response - 'warning' for continuation, 'error' for exit
+        :param pulumi.Input[_builtins.str] identifier: Identifier of the policy. Policies at a broader scope than the policyset are returned with a scope-qualified identifier (e.g. 'account.my*policy' or 'org.my*policy').
+        :param pulumi.Input[_builtins.str] severity: Policy failure response - 'warning' for continuation, 'error' for exit
         """
         pulumi.set(__self__, "identifier", identifier)
         pulumi.set(__self__, "severity", severity)
 
     @_builtins.property
     @pulumi.getter
-    def identifier(self) -> _builtins.str:
+    def identifier(self) -> pulumi.Input[_builtins.str]:
         """
         Identifier of the policy. Policies at a broader scope than the policyset are returned with a scope-qualified identifier (e.g. 'account.my*policy' or 'org.my*policy').
         """
         return pulumi.get(self, "identifier")
 
     @identifier.setter
-    def identifier(self, value: _builtins.str):
+    def identifier(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "identifier", value)
 
     @_builtins.property
     @pulumi.getter
-    def severity(self) -> _builtins.str:
+    def severity(self) -> pulumi.Input[_builtins.str]:
         """
         Policy failure response - 'warning' for continuation, 'error' for exit
         """
         return pulumi.get(self, "severity")
 
     @severity.setter
-    def severity(self, value: _builtins.str):
+    def severity(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "severity", value)
 
 
 class GetPolicySetPolicyReferenceArgsDict(TypedDict):
-    identifier: _builtins.str
+    identifier: pulumi.Input[_builtins.str]
     """
     Identifier of the policy. Policies at a broader scope than the policyset are returned with a scope-qualified identifier (e.g. 'account.my*policy' or 'org.my*policy').
     """
-    severity: _builtins.str
+    severity: pulumi.Input[_builtins.str]
     """
     Policy failure response - 'warning' for continuation, 'error' for exit
     """
@@ -159316,46 +159316,46 @@ class GetPolicySetPolicyReferenceArgsDict(TypedDict):
 @pulumi.input_type
 class GetPolicySetPolicyReferenceArgs:
     def __init__(__self__, *,
-                 identifier: _builtins.str,
-                 severity: _builtins.str):
+                 identifier: pulumi.Input[_builtins.str],
+                 severity: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str identifier: Identifier of the policy. Policies at a broader scope than the policyset are returned with a scope-qualified identifier (e.g. 'account.my*policy' or 'org.my*policy').
-        :param _builtins.str severity: Policy failure response - 'warning' for continuation, 'error' for exit
+        :param pulumi.Input[_builtins.str] identifier: Identifier of the policy. Policies at a broader scope than the policyset are returned with a scope-qualified identifier (e.g. 'account.my*policy' or 'org.my*policy').
+        :param pulumi.Input[_builtins.str] severity: Policy failure response - 'warning' for continuation, 'error' for exit
         """
         pulumi.set(__self__, "identifier", identifier)
         pulumi.set(__self__, "severity", severity)
 
     @_builtins.property
     @pulumi.getter
-    def identifier(self) -> _builtins.str:
+    def identifier(self) -> pulumi.Input[_builtins.str]:
         """
         Identifier of the policy. Policies at a broader scope than the policyset are returned with a scope-qualified identifier (e.g. 'account.my*policy' or 'org.my*policy').
         """
         return pulumi.get(self, "identifier")
 
     @identifier.setter
-    def identifier(self, value: _builtins.str):
+    def identifier(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "identifier", value)
 
     @_builtins.property
     @pulumi.getter
-    def severity(self) -> _builtins.str:
+    def severity(self) -> pulumi.Input[_builtins.str]:
         """
         Policy failure response - 'warning' for continuation, 'error' for exit
         """
         return pulumi.get(self, "severity")
 
     @severity.setter
-    def severity(self, value: _builtins.str):
+    def severity(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "severity", value)
 
 
 class GetRepoRuleBranchBypassArgsDict(TypedDict):
-    repo_owners: NotRequired[_builtins.bool]
+    repo_owners: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Allow users with repository edit permission to bypass.
     """
-    user_ids: NotRequired[Sequence[_builtins.str]]
+    user_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     List of user ids with who can bypass.
     """
@@ -159363,11 +159363,11 @@ class GetRepoRuleBranchBypassArgsDict(TypedDict):
 @pulumi.input_type
 class GetRepoRuleBranchBypassArgs:
     def __init__(__self__, *,
-                 repo_owners: Optional[_builtins.bool] = None,
-                 user_ids: Optional[Sequence[_builtins.str]] = None):
+                 repo_owners: pulumi.Input[Optional[_builtins.bool]] = None,
+                 user_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.bool repo_owners: Allow users with repository edit permission to bypass.
-        :param Sequence[_builtins.str] user_ids: List of user ids with who can bypass.
+        :param pulumi.Input[_builtins.bool] repo_owners: Allow users with repository edit permission to bypass.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_ids: List of user ids with who can bypass.
         """
         if repo_owners is not None:
             pulumi.set(__self__, "repo_owners", repo_owners)
@@ -159376,39 +159376,39 @@ class GetRepoRuleBranchBypassArgs:
 
     @_builtins.property
     @pulumi.getter(name="repoOwners")
-    def repo_owners(self) -> Optional[_builtins.bool]:
+    def repo_owners(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Allow users with repository edit permission to bypass.
         """
         return pulumi.get(self, "repo_owners")
 
     @repo_owners.setter
-    def repo_owners(self, value: Optional[_builtins.bool]):
+    def repo_owners(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "repo_owners", value)
 
     @_builtins.property
     @pulumi.getter(name="userIds")
-    def user_ids(self) -> Optional[Sequence[_builtins.str]]:
+    def user_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         List of user ids with who can bypass.
         """
         return pulumi.get(self, "user_ids")
 
     @user_ids.setter
-    def user_ids(self, value: Optional[Sequence[_builtins.str]]):
+    def user_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "user_ids", value)
 
 
 class GetRepoRuleBranchPatternArgsDict(TypedDict):
-    default_branch: NotRequired[_builtins.bool]
+    default_branch: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Should rule apply to default branch of the repository.
     """
-    excludes: NotRequired[Sequence[_builtins.str]]
+    excludes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Globstar branch patterns on which rules will NOT be applied.
     """
-    includes: NotRequired[Sequence[_builtins.str]]
+    includes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Globstar branch patterns on which rules will be applied.
     """
@@ -159416,13 +159416,13 @@ class GetRepoRuleBranchPatternArgsDict(TypedDict):
 @pulumi.input_type
 class GetRepoRuleBranchPatternArgs:
     def __init__(__self__, *,
-                 default_branch: Optional[_builtins.bool] = None,
-                 excludes: Optional[Sequence[_builtins.str]] = None,
-                 includes: Optional[Sequence[_builtins.str]] = None):
+                 default_branch: pulumi.Input[Optional[_builtins.bool]] = None,
+                 excludes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 includes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.bool default_branch: Should rule apply to default branch of the repository.
-        :param Sequence[_builtins.str] excludes: Globstar branch patterns on which rules will NOT be applied.
-        :param Sequence[_builtins.str] includes: Globstar branch patterns on which rules will be applied.
+        :param pulumi.Input[_builtins.bool] default_branch: Should rule apply to default branch of the repository.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excludes: Globstar branch patterns on which rules will NOT be applied.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] includes: Globstar branch patterns on which rules will be applied.
         """
         if default_branch is not None:
             pulumi.set(__self__, "default_branch", default_branch)
@@ -159433,83 +159433,83 @@ class GetRepoRuleBranchPatternArgs:
 
     @_builtins.property
     @pulumi.getter(name="defaultBranch")
-    def default_branch(self) -> Optional[_builtins.bool]:
+    def default_branch(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Should rule apply to default branch of the repository.
         """
         return pulumi.get(self, "default_branch")
 
     @default_branch.setter
-    def default_branch(self, value: Optional[_builtins.bool]):
+    def default_branch(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "default_branch", value)
 
     @_builtins.property
     @pulumi.getter
-    def excludes(self) -> Optional[Sequence[_builtins.str]]:
+    def excludes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Globstar branch patterns on which rules will NOT be applied.
         """
         return pulumi.get(self, "excludes")
 
     @excludes.setter
-    def excludes(self, value: Optional[Sequence[_builtins.str]]):
+    def excludes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "excludes", value)
 
     @_builtins.property
     @pulumi.getter
-    def includes(self) -> Optional[Sequence[_builtins.str]]:
+    def includes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Globstar branch patterns on which rules will be applied.
         """
         return pulumi.get(self, "includes")
 
     @includes.setter
-    def includes(self, value: Optional[Sequence[_builtins.str]]):
+    def includes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "includes", value)
 
 
 class GetRepoRuleBranchPolicyArgsDict(TypedDict):
-    allow_merge_strategies: NotRequired[Sequence[_builtins.str]]
+    allow_merge_strategies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Limit which merge strategies are available to merge a pull request(Any of squash, rebase, merge).
     """
-    block_branch_creation: NotRequired[_builtins.bool]
+    block_branch_creation: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Only allow users with bypass permission to create matching branches.
     """
-    block_branch_deletion: NotRequired[_builtins.bool]
+    block_branch_deletion: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Only allow users with bypass permission to delete matching branches.
     """
-    delete_branch_on_merge: NotRequired[_builtins.bool]
+    delete_branch_on_merge: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Automatically delete the source branch of a pull request after it is merged.
     """
-    require_code_owners: NotRequired[_builtins.bool]
+    require_code_owners: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Require approval on pull requests from one reviewer for each codeowner rule.
     """
-    require_latest_commit_approval: NotRequired[_builtins.bool]
+    require_latest_commit_approval: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Require re-approval when there are new changes in the pull request.
     """
-    require_minimum_approval_count: NotRequired[_builtins.int]
+    require_minimum_approval_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Require approval on pull requests from a minimum number of reviewers.
     """
-    require_no_change_request: NotRequired[_builtins.bool]
+    require_no_change_request: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Require all request for changes have been resolved.
     """
-    require_pull_request: NotRequired[_builtins.bool]
+    require_pull_request: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Do not allow any changes to matching branches without a pull request.
     """
-    require_resolve_all_comments: NotRequired[_builtins.bool]
+    require_resolve_all_comments: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     All comments on a pull request must be resolved before it can be merged.
     """
-    require_status_checks: NotRequired[Sequence[_builtins.str]]
+    require_status_checks: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Selected status checks must pass before a pull request can be merged.
     """
@@ -159517,29 +159517,29 @@ class GetRepoRuleBranchPolicyArgsDict(TypedDict):
 @pulumi.input_type
 class GetRepoRuleBranchPolicyArgs:
     def __init__(__self__, *,
-                 allow_merge_strategies: Optional[Sequence[_builtins.str]] = None,
-                 block_branch_creation: Optional[_builtins.bool] = None,
-                 block_branch_deletion: Optional[_builtins.bool] = None,
-                 delete_branch_on_merge: Optional[_builtins.bool] = None,
-                 require_code_owners: Optional[_builtins.bool] = None,
-                 require_latest_commit_approval: Optional[_builtins.bool] = None,
-                 require_minimum_approval_count: Optional[_builtins.int] = None,
-                 require_no_change_request: Optional[_builtins.bool] = None,
-                 require_pull_request: Optional[_builtins.bool] = None,
-                 require_resolve_all_comments: Optional[_builtins.bool] = None,
-                 require_status_checks: Optional[Sequence[_builtins.str]] = None):
+                 allow_merge_strategies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 block_branch_creation: pulumi.Input[Optional[_builtins.bool]] = None,
+                 block_branch_deletion: pulumi.Input[Optional[_builtins.bool]] = None,
+                 delete_branch_on_merge: pulumi.Input[Optional[_builtins.bool]] = None,
+                 require_code_owners: pulumi.Input[Optional[_builtins.bool]] = None,
+                 require_latest_commit_approval: pulumi.Input[Optional[_builtins.bool]] = None,
+                 require_minimum_approval_count: pulumi.Input[Optional[_builtins.int]] = None,
+                 require_no_change_request: pulumi.Input[Optional[_builtins.bool]] = None,
+                 require_pull_request: pulumi.Input[Optional[_builtins.bool]] = None,
+                 require_resolve_all_comments: pulumi.Input[Optional[_builtins.bool]] = None,
+                 require_status_checks: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param Sequence[_builtins.str] allow_merge_strategies: Limit which merge strategies are available to merge a pull request(Any of squash, rebase, merge).
-        :param _builtins.bool block_branch_creation: Only allow users with bypass permission to create matching branches.
-        :param _builtins.bool block_branch_deletion: Only allow users with bypass permission to delete matching branches.
-        :param _builtins.bool delete_branch_on_merge: Automatically delete the source branch of a pull request after it is merged.
-        :param _builtins.bool require_code_owners: Require approval on pull requests from one reviewer for each codeowner rule.
-        :param _builtins.bool require_latest_commit_approval: Require re-approval when there are new changes in the pull request.
-        :param _builtins.int require_minimum_approval_count: Require approval on pull requests from a minimum number of reviewers.
-        :param _builtins.bool require_no_change_request: Require all request for changes have been resolved.
-        :param _builtins.bool require_pull_request: Do not allow any changes to matching branches without a pull request.
-        :param _builtins.bool require_resolve_all_comments: All comments on a pull request must be resolved before it can be merged.
-        :param Sequence[_builtins.str] require_status_checks: Selected status checks must pass before a pull request can be merged.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allow_merge_strategies: Limit which merge strategies are available to merge a pull request(Any of squash, rebase, merge).
+        :param pulumi.Input[_builtins.bool] block_branch_creation: Only allow users with bypass permission to create matching branches.
+        :param pulumi.Input[_builtins.bool] block_branch_deletion: Only allow users with bypass permission to delete matching branches.
+        :param pulumi.Input[_builtins.bool] delete_branch_on_merge: Automatically delete the source branch of a pull request after it is merged.
+        :param pulumi.Input[_builtins.bool] require_code_owners: Require approval on pull requests from one reviewer for each codeowner rule.
+        :param pulumi.Input[_builtins.bool] require_latest_commit_approval: Require re-approval when there are new changes in the pull request.
+        :param pulumi.Input[_builtins.int] require_minimum_approval_count: Require approval on pull requests from a minimum number of reviewers.
+        :param pulumi.Input[_builtins.bool] require_no_change_request: Require all request for changes have been resolved.
+        :param pulumi.Input[_builtins.bool] require_pull_request: Do not allow any changes to matching branches without a pull request.
+        :param pulumi.Input[_builtins.bool] require_resolve_all_comments: All comments on a pull request must be resolved before it can be merged.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] require_status_checks: Selected status checks must pass before a pull request can be merged.
         """
         if allow_merge_strategies is not None:
             pulumi.set(__self__, "allow_merge_strategies", allow_merge_strategies)
@@ -159566,143 +159566,143 @@ class GetRepoRuleBranchPolicyArgs:
 
     @_builtins.property
     @pulumi.getter(name="allowMergeStrategies")
-    def allow_merge_strategies(self) -> Optional[Sequence[_builtins.str]]:
+    def allow_merge_strategies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Limit which merge strategies are available to merge a pull request(Any of squash, rebase, merge).
         """
         return pulumi.get(self, "allow_merge_strategies")
 
     @allow_merge_strategies.setter
-    def allow_merge_strategies(self, value: Optional[Sequence[_builtins.str]]):
+    def allow_merge_strategies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "allow_merge_strategies", value)
 
     @_builtins.property
     @pulumi.getter(name="blockBranchCreation")
-    def block_branch_creation(self) -> Optional[_builtins.bool]:
+    def block_branch_creation(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Only allow users with bypass permission to create matching branches.
         """
         return pulumi.get(self, "block_branch_creation")
 
     @block_branch_creation.setter
-    def block_branch_creation(self, value: Optional[_builtins.bool]):
+    def block_branch_creation(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "block_branch_creation", value)
 
     @_builtins.property
     @pulumi.getter(name="blockBranchDeletion")
-    def block_branch_deletion(self) -> Optional[_builtins.bool]:
+    def block_branch_deletion(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Only allow users with bypass permission to delete matching branches.
         """
         return pulumi.get(self, "block_branch_deletion")
 
     @block_branch_deletion.setter
-    def block_branch_deletion(self, value: Optional[_builtins.bool]):
+    def block_branch_deletion(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "block_branch_deletion", value)
 
     @_builtins.property
     @pulumi.getter(name="deleteBranchOnMerge")
-    def delete_branch_on_merge(self) -> Optional[_builtins.bool]:
+    def delete_branch_on_merge(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Automatically delete the source branch of a pull request after it is merged.
         """
         return pulumi.get(self, "delete_branch_on_merge")
 
     @delete_branch_on_merge.setter
-    def delete_branch_on_merge(self, value: Optional[_builtins.bool]):
+    def delete_branch_on_merge(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "delete_branch_on_merge", value)
 
     @_builtins.property
     @pulumi.getter(name="requireCodeOwners")
-    def require_code_owners(self) -> Optional[_builtins.bool]:
+    def require_code_owners(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Require approval on pull requests from one reviewer for each codeowner rule.
         """
         return pulumi.get(self, "require_code_owners")
 
     @require_code_owners.setter
-    def require_code_owners(self, value: Optional[_builtins.bool]):
+    def require_code_owners(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "require_code_owners", value)
 
     @_builtins.property
     @pulumi.getter(name="requireLatestCommitApproval")
-    def require_latest_commit_approval(self) -> Optional[_builtins.bool]:
+    def require_latest_commit_approval(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Require re-approval when there are new changes in the pull request.
         """
         return pulumi.get(self, "require_latest_commit_approval")
 
     @require_latest_commit_approval.setter
-    def require_latest_commit_approval(self, value: Optional[_builtins.bool]):
+    def require_latest_commit_approval(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "require_latest_commit_approval", value)
 
     @_builtins.property
     @pulumi.getter(name="requireMinimumApprovalCount")
-    def require_minimum_approval_count(self) -> Optional[_builtins.int]:
+    def require_minimum_approval_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Require approval on pull requests from a minimum number of reviewers.
         """
         return pulumi.get(self, "require_minimum_approval_count")
 
     @require_minimum_approval_count.setter
-    def require_minimum_approval_count(self, value: Optional[_builtins.int]):
+    def require_minimum_approval_count(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "require_minimum_approval_count", value)
 
     @_builtins.property
     @pulumi.getter(name="requireNoChangeRequest")
-    def require_no_change_request(self) -> Optional[_builtins.bool]:
+    def require_no_change_request(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Require all request for changes have been resolved.
         """
         return pulumi.get(self, "require_no_change_request")
 
     @require_no_change_request.setter
-    def require_no_change_request(self, value: Optional[_builtins.bool]):
+    def require_no_change_request(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "require_no_change_request", value)
 
     @_builtins.property
     @pulumi.getter(name="requirePullRequest")
-    def require_pull_request(self) -> Optional[_builtins.bool]:
+    def require_pull_request(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Do not allow any changes to matching branches without a pull request.
         """
         return pulumi.get(self, "require_pull_request")
 
     @require_pull_request.setter
-    def require_pull_request(self, value: Optional[_builtins.bool]):
+    def require_pull_request(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "require_pull_request", value)
 
     @_builtins.property
     @pulumi.getter(name="requireResolveAllComments")
-    def require_resolve_all_comments(self) -> Optional[_builtins.bool]:
+    def require_resolve_all_comments(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         All comments on a pull request must be resolved before it can be merged.
         """
         return pulumi.get(self, "require_resolve_all_comments")
 
     @require_resolve_all_comments.setter
-    def require_resolve_all_comments(self, value: Optional[_builtins.bool]):
+    def require_resolve_all_comments(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "require_resolve_all_comments", value)
 
     @_builtins.property
     @pulumi.getter(name="requireStatusChecks")
-    def require_status_checks(self) -> Optional[Sequence[_builtins.str]]:
+    def require_status_checks(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Selected status checks must pass before a pull request can be merged.
         """
         return pulumi.get(self, "require_status_checks")
 
     @require_status_checks.setter
-    def require_status_checks(self, value: Optional[Sequence[_builtins.str]]):
+    def require_status_checks(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "require_status_checks", value)
 
 
 class GetRepoRuleBranchRepoTargetArgsDict(TypedDict):
-    exclude: NotRequired['GetRepoRuleBranchRepoTargetExcludeArgsDict']
+    exclude: NotRequired[pulumi.Input[Optional['GetRepoRuleBranchRepoTargetExcludeArgsDict']]]
     """
     Repositories to exclude from the rule.
     """
-    include: NotRequired['GetRepoRuleBranchRepoTargetIncludeArgsDict']
+    include: NotRequired[pulumi.Input[Optional['GetRepoRuleBranchRepoTargetIncludeArgsDict']]]
     """
     Repositories to include in the rule.
     """
@@ -159710,11 +159710,11 @@ class GetRepoRuleBranchRepoTargetArgsDict(TypedDict):
 @pulumi.input_type
 class GetRepoRuleBranchRepoTargetArgs:
     def __init__(__self__, *,
-                 exclude: Optional['GetRepoRuleBranchRepoTargetExcludeArgs'] = None,
-                 include: Optional['GetRepoRuleBranchRepoTargetIncludeArgs'] = None):
+                 exclude: pulumi.Input[Optional['GetRepoRuleBranchRepoTargetExcludeArgs']] = None,
+                 include: pulumi.Input[Optional['GetRepoRuleBranchRepoTargetIncludeArgs']] = None):
         """
-        :param 'GetRepoRuleBranchRepoTargetExcludeArgs' exclude: Repositories to exclude from the rule.
-        :param 'GetRepoRuleBranchRepoTargetIncludeArgs' include: Repositories to include in the rule.
+        :param pulumi.Input['GetRepoRuleBranchRepoTargetExcludeArgs'] exclude: Repositories to exclude from the rule.
+        :param pulumi.Input['GetRepoRuleBranchRepoTargetIncludeArgs'] include: Repositories to include in the rule.
         """
         if exclude is not None:
             pulumi.set(__self__, "exclude", exclude)
@@ -159723,35 +159723,35 @@ class GetRepoRuleBranchRepoTargetArgs:
 
     @_builtins.property
     @pulumi.getter
-    def exclude(self) -> Optional['GetRepoRuleBranchRepoTargetExcludeArgs']:
+    def exclude(self) -> pulumi.Input[Optional['GetRepoRuleBranchRepoTargetExcludeArgs']]:
         """
         Repositories to exclude from the rule.
         """
         return pulumi.get(self, "exclude")
 
     @exclude.setter
-    def exclude(self, value: Optional['GetRepoRuleBranchRepoTargetExcludeArgs']):
+    def exclude(self, value: pulumi.Input[Optional['GetRepoRuleBranchRepoTargetExcludeArgs']]):
         pulumi.set(self, "exclude", value)
 
     @_builtins.property
     @pulumi.getter
-    def include(self) -> Optional['GetRepoRuleBranchRepoTargetIncludeArgs']:
+    def include(self) -> pulumi.Input[Optional['GetRepoRuleBranchRepoTargetIncludeArgs']]:
         """
         Repositories to include in the rule.
         """
         return pulumi.get(self, "include")
 
     @include.setter
-    def include(self, value: Optional['GetRepoRuleBranchRepoTargetIncludeArgs']):
+    def include(self, value: pulumi.Input[Optional['GetRepoRuleBranchRepoTargetIncludeArgs']]):
         pulumi.set(self, "include", value)
 
 
 class GetRepoRuleBranchRepoTargetExcludeArgsDict(TypedDict):
-    ids: NotRequired[Sequence[_builtins.int]]
+    ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
     """
     Numeric repository IDs.
     """
-    patterns: NotRequired[Sequence[_builtins.str]]
+    patterns: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Globstar repository name patterns.
     """
@@ -159759,11 +159759,11 @@ class GetRepoRuleBranchRepoTargetExcludeArgsDict(TypedDict):
 @pulumi.input_type
 class GetRepoRuleBranchRepoTargetExcludeArgs:
     def __init__(__self__, *,
-                 ids: Optional[Sequence[_builtins.int]] = None,
-                 patterns: Optional[Sequence[_builtins.str]] = None):
+                 ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 patterns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param Sequence[_builtins.int] ids: Numeric repository IDs.
-        :param Sequence[_builtins.str] patterns: Globstar repository name patterns.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] ids: Numeric repository IDs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] patterns: Globstar repository name patterns.
         """
         if ids is not None:
             pulumi.set(__self__, "ids", ids)
@@ -159772,35 +159772,35 @@ class GetRepoRuleBranchRepoTargetExcludeArgs:
 
     @_builtins.property
     @pulumi.getter
-    def ids(self) -> Optional[Sequence[_builtins.int]]:
+    def ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
         Numeric repository IDs.
         """
         return pulumi.get(self, "ids")
 
     @ids.setter
-    def ids(self, value: Optional[Sequence[_builtins.int]]):
+    def ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
         pulumi.set(self, "ids", value)
 
     @_builtins.property
     @pulumi.getter
-    def patterns(self) -> Optional[Sequence[_builtins.str]]:
+    def patterns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Globstar repository name patterns.
         """
         return pulumi.get(self, "patterns")
 
     @patterns.setter
-    def patterns(self, value: Optional[Sequence[_builtins.str]]):
+    def patterns(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "patterns", value)
 
 
 class GetRepoRuleBranchRepoTargetIncludeArgsDict(TypedDict):
-    ids: NotRequired[Sequence[_builtins.int]]
+    ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
     """
     Numeric repository IDs.
     """
-    patterns: NotRequired[Sequence[_builtins.str]]
+    patterns: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Globstar repository name patterns.
     """
@@ -159808,11 +159808,11 @@ class GetRepoRuleBranchRepoTargetIncludeArgsDict(TypedDict):
 @pulumi.input_type
 class GetRepoRuleBranchRepoTargetIncludeArgs:
     def __init__(__self__, *,
-                 ids: Optional[Sequence[_builtins.int]] = None,
-                 patterns: Optional[Sequence[_builtins.str]] = None):
+                 ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 patterns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param Sequence[_builtins.int] ids: Numeric repository IDs.
-        :param Sequence[_builtins.str] patterns: Globstar repository name patterns.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] ids: Numeric repository IDs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] patterns: Globstar repository name patterns.
         """
         if ids is not None:
             pulumi.set(__self__, "ids", ids)
@@ -159821,47 +159821,47 @@ class GetRepoRuleBranchRepoTargetIncludeArgs:
 
     @_builtins.property
     @pulumi.getter
-    def ids(self) -> Optional[Sequence[_builtins.int]]:
+    def ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
         """
         Numeric repository IDs.
         """
         return pulumi.get(self, "ids")
 
     @ids.setter
-    def ids(self, value: Optional[Sequence[_builtins.int]]):
+    def ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
         pulumi.set(self, "ids", value)
 
     @_builtins.property
     @pulumi.getter
-    def patterns(self) -> Optional[Sequence[_builtins.str]]:
+    def patterns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Globstar repository name patterns.
         """
         return pulumi.get(self, "patterns")
 
     @patterns.setter
-    def patterns(self, value: Optional[Sequence[_builtins.str]]):
+    def patterns(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "patterns", value)
 
 
 class GetRepoSourceArgsDict(TypedDict):
-    host: NotRequired[_builtins.str]
+    host: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The host URL for the import source.
     """
-    password: NotRequired[_builtins.str]
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The password for authentication when importing.
     """
-    repo: NotRequired[_builtins.str]
+    repo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The full identifier of the repository on the SCM provider's platform.
     """
-    type: NotRequired[_builtins.str]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The type of SCM provider (github, gitlab, bitbucket, stash, gitea, gogs) when importing.
     """
-    username: NotRequired[_builtins.str]
+    username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The username for authentication when importing.
     """
@@ -159869,17 +159869,17 @@ class GetRepoSourceArgsDict(TypedDict):
 @pulumi.input_type
 class GetRepoSourceArgs:
     def __init__(__self__, *,
-                 host: Optional[_builtins.str] = None,
-                 password: Optional[_builtins.str] = None,
-                 repo: Optional[_builtins.str] = None,
-                 type: Optional[_builtins.str] = None,
-                 username: Optional[_builtins.str] = None):
+                 host: pulumi.Input[Optional[_builtins.str]] = None,
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 repo: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str host: The host URL for the import source.
-        :param _builtins.str password: The password for authentication when importing.
-        :param _builtins.str repo: The full identifier of the repository on the SCM provider's platform.
-        :param _builtins.str type: The type of SCM provider (github, gitlab, bitbucket, stash, gitea, gogs) when importing.
-        :param _builtins.str username: The username for authentication when importing.
+        :param pulumi.Input[_builtins.str] host: The host URL for the import source.
+        :param pulumi.Input[_builtins.str] password: The password for authentication when importing.
+        :param pulumi.Input[_builtins.str] repo: The full identifier of the repository on the SCM provider's platform.
+        :param pulumi.Input[_builtins.str] type: The type of SCM provider (github, gitlab, bitbucket, stash, gitea, gogs) when importing.
+        :param pulumi.Input[_builtins.str] username: The username for authentication when importing.
         """
         if host is not None:
             pulumi.set(__self__, "host", host)
@@ -159894,99 +159894,99 @@ class GetRepoSourceArgs:
 
     @_builtins.property
     @pulumi.getter
-    def host(self) -> Optional[_builtins.str]:
+    def host(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The host URL for the import source.
         """
         return pulumi.get(self, "host")
 
     @host.setter
-    def host(self, value: Optional[_builtins.str]):
+    def host(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "host", value)
 
     @_builtins.property
     @pulumi.getter
-    def password(self) -> Optional[_builtins.str]:
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The password for authentication when importing.
         """
         return pulumi.get(self, "password")
 
     @password.setter
-    def password(self, value: Optional[_builtins.str]):
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
 
     @_builtins.property
     @pulumi.getter
-    def repo(self) -> Optional[_builtins.str]:
+    def repo(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The full identifier of the repository on the SCM provider's platform.
         """
         return pulumi.get(self, "repo")
 
     @repo.setter
-    def repo(self, value: Optional[_builtins.str]):
+    def repo(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repo", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> Optional[_builtins.str]:
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The type of SCM provider (github, gitlab, bitbucket, stash, gitea, gogs) when importing.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: Optional[_builtins.str]):
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
-    def username(self) -> Optional[_builtins.str]:
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The username for authentication when importing.
         """
         return pulumi.get(self, "username")
 
     @username.setter
-    def username(self, value: Optional[_builtins.str]):
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "username", value)
 
 
 class GetSecretFileAdditionalMetadataArgsDict(TypedDict):
-    values: NotRequired[Sequence['GetSecretFileAdditionalMetadataValueArgsDict']]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetSecretFileAdditionalMetadataValueArgsDict']]]]]
 
 @pulumi.input_type
 class GetSecretFileAdditionalMetadataArgs:
     def __init__(__self__, *,
-                 values: Optional[Sequence['GetSecretFileAdditionalMetadataValueArgs']] = None):
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input['GetSecretFileAdditionalMetadataValueArgs']]]] = None):
         if values is not None:
             pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence['GetSecretFileAdditionalMetadataValueArgs']]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetSecretFileAdditionalMetadataValueArgs']]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence['GetSecretFileAdditionalMetadataValueArgs']]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetSecretFileAdditionalMetadataValueArgs']]]]):
         pulumi.set(self, "values", value)
 
 
 class GetSecretFileAdditionalMetadataValueArgsDict(TypedDict):
-    gcp_project_id: NotRequired[_builtins.str]
+    gcp_project_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     GCP Project ID (for GCP Secret Manager)
     """
-    kms_key_id: NotRequired[_builtins.str]
+    kms_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     KMS Key ID (for AWS Secret Manager)
     """
-    regions: NotRequired[_builtins.str]
+    regions: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     GCP region for the secret (for GCP Secret Manager)
     """
-    version: NotRequired[_builtins.str]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Version of the secret (for AWS/Azure Secret Manager)
     """
@@ -159994,15 +159994,15 @@ class GetSecretFileAdditionalMetadataValueArgsDict(TypedDict):
 @pulumi.input_type
 class GetSecretFileAdditionalMetadataValueArgs:
     def __init__(__self__, *,
-                 gcp_project_id: Optional[_builtins.str] = None,
-                 kms_key_id: Optional[_builtins.str] = None,
-                 regions: Optional[_builtins.str] = None,
-                 version: Optional[_builtins.str] = None):
+                 gcp_project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 regions: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str gcp_project_id: GCP Project ID (for GCP Secret Manager)
-        :param _builtins.str kms_key_id: KMS Key ID (for AWS Secret Manager)
-        :param _builtins.str regions: GCP region for the secret (for GCP Secret Manager)
-        :param _builtins.str version: Version of the secret (for AWS/Azure Secret Manager)
+        :param pulumi.Input[_builtins.str] gcp_project_id: GCP Project ID (for GCP Secret Manager)
+        :param pulumi.Input[_builtins.str] kms_key_id: KMS Key ID (for AWS Secret Manager)
+        :param pulumi.Input[_builtins.str] regions: GCP region for the secret (for GCP Secret Manager)
+        :param pulumi.Input[_builtins.str] version: Version of the secret (for AWS/Azure Secret Manager)
         """
         if gcp_project_id is not None:
             pulumi.set(__self__, "gcp_project_id", gcp_project_id)
@@ -160015,87 +160015,87 @@ class GetSecretFileAdditionalMetadataValueArgs:
 
     @_builtins.property
     @pulumi.getter(name="gcpProjectId")
-    def gcp_project_id(self) -> Optional[_builtins.str]:
+    def gcp_project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         GCP Project ID (for GCP Secret Manager)
         """
         return pulumi.get(self, "gcp_project_id")
 
     @gcp_project_id.setter
-    def gcp_project_id(self, value: Optional[_builtins.str]):
+    def gcp_project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "gcp_project_id", value)
 
     @_builtins.property
     @pulumi.getter(name="kmsKeyId")
-    def kms_key_id(self) -> Optional[_builtins.str]:
+    def kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         KMS Key ID (for AWS Secret Manager)
         """
         return pulumi.get(self, "kms_key_id")
 
     @kms_key_id.setter
-    def kms_key_id(self, value: Optional[_builtins.str]):
+    def kms_key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "kms_key_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def regions(self) -> Optional[_builtins.str]:
+    def regions(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         GCP region for the secret (for GCP Secret Manager)
         """
         return pulumi.get(self, "regions")
 
     @regions.setter
-    def regions(self, value: Optional[_builtins.str]):
+    def regions(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "regions", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[_builtins.str]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Version of the secret (for AWS/Azure Secret Manager)
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[_builtins.str]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
 class GetSecretTextAdditionalMetadataArgsDict(TypedDict):
-    values: NotRequired[Sequence['GetSecretTextAdditionalMetadataValueArgsDict']]
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetSecretTextAdditionalMetadataValueArgsDict']]]]]
 
 @pulumi.input_type
 class GetSecretTextAdditionalMetadataArgs:
     def __init__(__self__, *,
-                 values: Optional[Sequence['GetSecretTextAdditionalMetadataValueArgs']] = None):
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input['GetSecretTextAdditionalMetadataValueArgs']]]] = None):
         if values is not None:
             pulumi.set(__self__, "values", values)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Optional[Sequence['GetSecretTextAdditionalMetadataValueArgs']]:
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetSecretTextAdditionalMetadataValueArgs']]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Optional[Sequence['GetSecretTextAdditionalMetadataValueArgs']]):
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetSecretTextAdditionalMetadataValueArgs']]]]):
         pulumi.set(self, "values", value)
 
 
 class GetSecretTextAdditionalMetadataValueArgsDict(TypedDict):
-    gcp_project_id: NotRequired[_builtins.str]
+    gcp_project_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     GCP Project ID (for GCP Secret Manager)
     """
-    kms_key_id: NotRequired[_builtins.str]
+    kms_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     KMS Key ID (for AWS Secret Manager)
     """
-    regions: NotRequired[_builtins.str]
+    regions: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     GCP region for the secret (for GCP Secret Manager)
     """
-    version: NotRequired[_builtins.str]
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Version of the secret (for AWS/Azure Secret Manager)
     """
@@ -160103,15 +160103,15 @@ class GetSecretTextAdditionalMetadataValueArgsDict(TypedDict):
 @pulumi.input_type
 class GetSecretTextAdditionalMetadataValueArgs:
     def __init__(__self__, *,
-                 gcp_project_id: Optional[_builtins.str] = None,
-                 kms_key_id: Optional[_builtins.str] = None,
-                 regions: Optional[_builtins.str] = None,
-                 version: Optional[_builtins.str] = None):
+                 gcp_project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 regions: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str gcp_project_id: GCP Project ID (for GCP Secret Manager)
-        :param _builtins.str kms_key_id: KMS Key ID (for AWS Secret Manager)
-        :param _builtins.str regions: GCP region for the secret (for GCP Secret Manager)
-        :param _builtins.str version: Version of the secret (for AWS/Azure Secret Manager)
+        :param pulumi.Input[_builtins.str] gcp_project_id: GCP Project ID (for GCP Secret Manager)
+        :param pulumi.Input[_builtins.str] kms_key_id: KMS Key ID (for AWS Secret Manager)
+        :param pulumi.Input[_builtins.str] regions: GCP region for the secret (for GCP Secret Manager)
+        :param pulumi.Input[_builtins.str] version: Version of the secret (for AWS/Azure Secret Manager)
         """
         if gcp_project_id is not None:
             pulumi.set(__self__, "gcp_project_id", gcp_project_id)
@@ -160124,63 +160124,63 @@ class GetSecretTextAdditionalMetadataValueArgs:
 
     @_builtins.property
     @pulumi.getter(name="gcpProjectId")
-    def gcp_project_id(self) -> Optional[_builtins.str]:
+    def gcp_project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         GCP Project ID (for GCP Secret Manager)
         """
         return pulumi.get(self, "gcp_project_id")
 
     @gcp_project_id.setter
-    def gcp_project_id(self, value: Optional[_builtins.str]):
+    def gcp_project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "gcp_project_id", value)
 
     @_builtins.property
     @pulumi.getter(name="kmsKeyId")
-    def kms_key_id(self) -> Optional[_builtins.str]:
+    def kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         KMS Key ID (for AWS Secret Manager)
         """
         return pulumi.get(self, "kms_key_id")
 
     @kms_key_id.setter
-    def kms_key_id(self, value: Optional[_builtins.str]):
+    def kms_key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "kms_key_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def regions(self) -> Optional[_builtins.str]:
+    def regions(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         GCP region for the secret (for GCP Secret Manager)
         """
         return pulumi.get(self, "regions")
 
     @regions.setter
-    def regions(self, value: Optional[_builtins.str]):
+    def regions(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "regions", value)
 
     @_builtins.property
     @pulumi.getter
-    def version(self) -> Optional[_builtins.str]:
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Version of the secret (for AWS/Azure Secret Manager)
         """
         return pulumi.get(self, "version")
 
     @version.setter
-    def version(self, value: Optional[_builtins.str]):
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version", value)
 
 
 class GetServiceGitDetailsArgsDict(TypedDict):
-    branch: _builtins.str
+    branch: pulumi.Input[_builtins.str]
     """
     Name of the branch.
     """
-    load_from_fallback_branch: _builtins.bool
+    load_from_fallback_branch: pulumi.Input[_builtins.bool]
     """
     Load service yaml from fallback branch
     """
-    repo_name: _builtins.str
+    repo_name: pulumi.Input[_builtins.str]
     """
     Repo name of remote service
     """
@@ -160188,13 +160188,13 @@ class GetServiceGitDetailsArgsDict(TypedDict):
 @pulumi.input_type
 class GetServiceGitDetailsArgs:
     def __init__(__self__, *,
-                 branch: _builtins.str,
-                 load_from_fallback_branch: _builtins.bool,
-                 repo_name: _builtins.str):
+                 branch: pulumi.Input[_builtins.str],
+                 load_from_fallback_branch: pulumi.Input[_builtins.bool],
+                 repo_name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str branch: Name of the branch.
-        :param _builtins.bool load_from_fallback_branch: Load service yaml from fallback branch
-        :param _builtins.str repo_name: Repo name of remote service
+        :param pulumi.Input[_builtins.str] branch: Name of the branch.
+        :param pulumi.Input[_builtins.bool] load_from_fallback_branch: Load service yaml from fallback branch
+        :param pulumi.Input[_builtins.str] repo_name: Repo name of remote service
         """
         pulumi.set(__self__, "branch", branch)
         pulumi.set(__self__, "load_from_fallback_branch", load_from_fallback_branch)
@@ -160202,55 +160202,55 @@ class GetServiceGitDetailsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def branch(self) -> _builtins.str:
+    def branch(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the branch.
         """
         return pulumi.get(self, "branch")
 
     @branch.setter
-    def branch(self, value: _builtins.str):
+    def branch(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "branch", value)
 
     @_builtins.property
     @pulumi.getter(name="loadFromFallbackBranch")
-    def load_from_fallback_branch(self) -> _builtins.bool:
+    def load_from_fallback_branch(self) -> pulumi.Input[_builtins.bool]:
         """
         Load service yaml from fallback branch
         """
         return pulumi.get(self, "load_from_fallback_branch")
 
     @load_from_fallback_branch.setter
-    def load_from_fallback_branch(self, value: _builtins.bool):
+    def load_from_fallback_branch(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "load_from_fallback_branch", value)
 
     @_builtins.property
     @pulumi.getter(name="repoName")
-    def repo_name(self) -> _builtins.str:
+    def repo_name(self) -> pulumi.Input[_builtins.str]:
         """
         Repo name of remote service
         """
         return pulumi.get(self, "repo_name")
 
     @repo_name.setter
-    def repo_name(self, value: _builtins.str):
+    def repo_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "repo_name", value)
 
 
 class GetServiceOverridesV2GitDetailsArgsDict(TypedDict):
-    branch: _builtins.str
+    branch: pulumi.Input[_builtins.str]
     """
     Name of the branch.
     """
-    load_from_cache: _builtins.bool
+    load_from_cache: pulumi.Input[_builtins.bool]
     """
     Load service yaml from fallback branch
     """
-    load_from_fallback_branch: _builtins.bool
+    load_from_fallback_branch: pulumi.Input[_builtins.bool]
     """
     Load service yaml from fallback branch
     """
-    repo_name: _builtins.str
+    repo_name: pulumi.Input[_builtins.str]
     """
     Repo name of remote service override
     """
@@ -160258,15 +160258,15 @@ class GetServiceOverridesV2GitDetailsArgsDict(TypedDict):
 @pulumi.input_type
 class GetServiceOverridesV2GitDetailsArgs:
     def __init__(__self__, *,
-                 branch: _builtins.str,
-                 load_from_cache: _builtins.bool,
-                 load_from_fallback_branch: _builtins.bool,
-                 repo_name: _builtins.str):
+                 branch: pulumi.Input[_builtins.str],
+                 load_from_cache: pulumi.Input[_builtins.bool],
+                 load_from_fallback_branch: pulumi.Input[_builtins.bool],
+                 repo_name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str branch: Name of the branch.
-        :param _builtins.bool load_from_cache: Load service yaml from fallback branch
-        :param _builtins.bool load_from_fallback_branch: Load service yaml from fallback branch
-        :param _builtins.str repo_name: Repo name of remote service override
+        :param pulumi.Input[_builtins.str] branch: Name of the branch.
+        :param pulumi.Input[_builtins.bool] load_from_cache: Load service yaml from fallback branch
+        :param pulumi.Input[_builtins.bool] load_from_fallback_branch: Load service yaml from fallback branch
+        :param pulumi.Input[_builtins.str] repo_name: Repo name of remote service override
         """
         pulumi.set(__self__, "branch", branch)
         pulumi.set(__self__, "load_from_cache", load_from_cache)
@@ -160275,79 +160275,79 @@ class GetServiceOverridesV2GitDetailsArgs:
 
     @_builtins.property
     @pulumi.getter
-    def branch(self) -> _builtins.str:
+    def branch(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the branch.
         """
         return pulumi.get(self, "branch")
 
     @branch.setter
-    def branch(self, value: _builtins.str):
+    def branch(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "branch", value)
 
     @_builtins.property
     @pulumi.getter(name="loadFromCache")
-    def load_from_cache(self) -> _builtins.bool:
+    def load_from_cache(self) -> pulumi.Input[_builtins.bool]:
         """
         Load service yaml from fallback branch
         """
         return pulumi.get(self, "load_from_cache")
 
     @load_from_cache.setter
-    def load_from_cache(self, value: _builtins.bool):
+    def load_from_cache(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "load_from_cache", value)
 
     @_builtins.property
     @pulumi.getter(name="loadFromFallbackBranch")
-    def load_from_fallback_branch(self) -> _builtins.bool:
+    def load_from_fallback_branch(self) -> pulumi.Input[_builtins.bool]:
         """
         Load service yaml from fallback branch
         """
         return pulumi.get(self, "load_from_fallback_branch")
 
     @load_from_fallback_branch.setter
-    def load_from_fallback_branch(self, value: _builtins.bool):
+    def load_from_fallback_branch(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "load_from_fallback_branch", value)
 
     @_builtins.property
     @pulumi.getter(name="repoName")
-    def repo_name(self) -> _builtins.str:
+    def repo_name(self) -> pulumi.Input[_builtins.str]:
         """
         Repo name of remote service override
         """
         return pulumi.get(self, "repo_name")
 
     @repo_name.setter
-    def repo_name(self, value: _builtins.str):
+    def repo_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "repo_name", value)
 
 
 class GetTemplateGitDetailsArgsDict(TypedDict):
-    last_commit_id: _builtins.str
+    last_commit_id: pulumi.Input[_builtins.str]
     """
     Last commit identifier (for Git Repositories other than Github). To be provided only when updating Pipeline.
     """
-    last_object_id: _builtins.str
+    last_object_id: pulumi.Input[_builtins.str]
     """
     Last object identifier (for Github). To be provided only when updating Pipeline.
     """
-    branch_name: NotRequired[_builtins.str]
+    branch_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the branch.
     """
-    file_path: NotRequired[_builtins.str]
+    file_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     File path of the Entity in the repository.
     """
-    file_url: NotRequired[_builtins.str]
+    file_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     File url of the Entity in the repository.
     """
-    repo_name: NotRequired[_builtins.str]
+    repo_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of the repository.
     """
-    repo_url: NotRequired[_builtins.str]
+    repo_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Repo url of the Entity in the repository.
     """
@@ -160355,21 +160355,21 @@ class GetTemplateGitDetailsArgsDict(TypedDict):
 @pulumi.input_type
 class GetTemplateGitDetailsArgs:
     def __init__(__self__, *,
-                 last_commit_id: _builtins.str,
-                 last_object_id: _builtins.str,
-                 branch_name: Optional[_builtins.str] = None,
-                 file_path: Optional[_builtins.str] = None,
-                 file_url: Optional[_builtins.str] = None,
-                 repo_name: Optional[_builtins.str] = None,
-                 repo_url: Optional[_builtins.str] = None):
+                 last_commit_id: pulumi.Input[_builtins.str],
+                 last_object_id: pulumi.Input[_builtins.str],
+                 branch_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 file_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 file_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 repo_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 repo_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str last_commit_id: Last commit identifier (for Git Repositories other than Github). To be provided only when updating Pipeline.
-        :param _builtins.str last_object_id: Last object identifier (for Github). To be provided only when updating Pipeline.
-        :param _builtins.str branch_name: Name of the branch.
-        :param _builtins.str file_path: File path of the Entity in the repository.
-        :param _builtins.str file_url: File url of the Entity in the repository.
-        :param _builtins.str repo_name: Name of the repository.
-        :param _builtins.str repo_url: Repo url of the Entity in the repository.
+        :param pulumi.Input[_builtins.str] last_commit_id: Last commit identifier (for Git Repositories other than Github). To be provided only when updating Pipeline.
+        :param pulumi.Input[_builtins.str] last_object_id: Last object identifier (for Github). To be provided only when updating Pipeline.
+        :param pulumi.Input[_builtins.str] branch_name: Name of the branch.
+        :param pulumi.Input[_builtins.str] file_path: File path of the Entity in the repository.
+        :param pulumi.Input[_builtins.str] file_url: File url of the Entity in the repository.
+        :param pulumi.Input[_builtins.str] repo_name: Name of the repository.
+        :param pulumi.Input[_builtins.str] repo_url: Repo url of the Entity in the repository.
         """
         pulumi.set(__self__, "last_commit_id", last_commit_id)
         pulumi.set(__self__, "last_object_id", last_object_id)
@@ -160386,111 +160386,111 @@ class GetTemplateGitDetailsArgs:
 
     @_builtins.property
     @pulumi.getter(name="lastCommitId")
-    def last_commit_id(self) -> _builtins.str:
+    def last_commit_id(self) -> pulumi.Input[_builtins.str]:
         """
         Last commit identifier (for Git Repositories other than Github). To be provided only when updating Pipeline.
         """
         return pulumi.get(self, "last_commit_id")
 
     @last_commit_id.setter
-    def last_commit_id(self, value: _builtins.str):
+    def last_commit_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "last_commit_id", value)
 
     @_builtins.property
     @pulumi.getter(name="lastObjectId")
-    def last_object_id(self) -> _builtins.str:
+    def last_object_id(self) -> pulumi.Input[_builtins.str]:
         """
         Last object identifier (for Github). To be provided only when updating Pipeline.
         """
         return pulumi.get(self, "last_object_id")
 
     @last_object_id.setter
-    def last_object_id(self, value: _builtins.str):
+    def last_object_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "last_object_id", value)
 
     @_builtins.property
     @pulumi.getter(name="branchName")
-    def branch_name(self) -> Optional[_builtins.str]:
+    def branch_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the branch.
         """
         return pulumi.get(self, "branch_name")
 
     @branch_name.setter
-    def branch_name(self, value: Optional[_builtins.str]):
+    def branch_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "branch_name", value)
 
     @_builtins.property
     @pulumi.getter(name="filePath")
-    def file_path(self) -> Optional[_builtins.str]:
+    def file_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         File path of the Entity in the repository.
         """
         return pulumi.get(self, "file_path")
 
     @file_path.setter
-    def file_path(self, value: Optional[_builtins.str]):
+    def file_path(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "file_path", value)
 
     @_builtins.property
     @pulumi.getter(name="fileUrl")
-    def file_url(self) -> Optional[_builtins.str]:
+    def file_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         File url of the Entity in the repository.
         """
         return pulumi.get(self, "file_url")
 
     @file_url.setter
-    def file_url(self, value: Optional[_builtins.str]):
+    def file_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "file_url", value)
 
     @_builtins.property
     @pulumi.getter(name="repoName")
-    def repo_name(self) -> Optional[_builtins.str]:
+    def repo_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of the repository.
         """
         return pulumi.get(self, "repo_name")
 
     @repo_name.setter
-    def repo_name(self, value: Optional[_builtins.str]):
+    def repo_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repo_name", value)
 
     @_builtins.property
     @pulumi.getter(name="repoUrl")
-    def repo_url(self) -> Optional[_builtins.str]:
+    def repo_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Repo url of the Entity in the repository.
         """
         return pulumi.get(self, "repo_url")
 
     @repo_url.setter
-    def repo_url(self, value: Optional[_builtins.str]):
+    def repo_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "repo_url", value)
 
 
 class GetUsergroupNotificationConfigArgsDict(TypedDict):
-    group_email: _builtins.str
+    group_email: pulumi.Input[_builtins.str]
     """
     Group email.
     """
-    microsoft_teams_webhook_url: _builtins.str
+    microsoft_teams_webhook_url: pulumi.Input[_builtins.str]
     """
     Url of Microsoft teams webhook.
     """
-    pager_duty_key: _builtins.str
+    pager_duty_key: pulumi.Input[_builtins.str]
     """
     Pager duty key.
     """
-    send_email_to_all_users: _builtins.bool
+    send_email_to_all_users: pulumi.Input[_builtins.bool]
     """
     Send email to all the group members.
     """
-    slack_webhook_url: _builtins.str
+    slack_webhook_url: pulumi.Input[_builtins.str]
     """
     Url of slack webhook.
     """
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Can be one of EMAIL, SLACK, PAGERDUTY, MSTEAMS.
     """
@@ -160498,19 +160498,19 @@ class GetUsergroupNotificationConfigArgsDict(TypedDict):
 @pulumi.input_type
 class GetUsergroupNotificationConfigArgs:
     def __init__(__self__, *,
-                 group_email: _builtins.str,
-                 microsoft_teams_webhook_url: _builtins.str,
-                 pager_duty_key: _builtins.str,
-                 send_email_to_all_users: _builtins.bool,
-                 slack_webhook_url: _builtins.str,
-                 type: _builtins.str):
+                 group_email: pulumi.Input[_builtins.str],
+                 microsoft_teams_webhook_url: pulumi.Input[_builtins.str],
+                 pager_duty_key: pulumi.Input[_builtins.str],
+                 send_email_to_all_users: pulumi.Input[_builtins.bool],
+                 slack_webhook_url: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str group_email: Group email.
-        :param _builtins.str microsoft_teams_webhook_url: Url of Microsoft teams webhook.
-        :param _builtins.str pager_duty_key: Pager duty key.
-        :param _builtins.bool send_email_to_all_users: Send email to all the group members.
-        :param _builtins.str slack_webhook_url: Url of slack webhook.
-        :param _builtins.str type: Can be one of EMAIL, SLACK, PAGERDUTY, MSTEAMS.
+        :param pulumi.Input[_builtins.str] group_email: Group email.
+        :param pulumi.Input[_builtins.str] microsoft_teams_webhook_url: Url of Microsoft teams webhook.
+        :param pulumi.Input[_builtins.str] pager_duty_key: Pager duty key.
+        :param pulumi.Input[_builtins.bool] send_email_to_all_users: Send email to all the group members.
+        :param pulumi.Input[_builtins.str] slack_webhook_url: Url of slack webhook.
+        :param pulumi.Input[_builtins.str] type: Can be one of EMAIL, SLACK, PAGERDUTY, MSTEAMS.
         """
         pulumi.set(__self__, "group_email", group_email)
         pulumi.set(__self__, "microsoft_teams_webhook_url", microsoft_teams_webhook_url)
@@ -160521,83 +160521,83 @@ class GetUsergroupNotificationConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="groupEmail")
-    def group_email(self) -> _builtins.str:
+    def group_email(self) -> pulumi.Input[_builtins.str]:
         """
         Group email.
         """
         return pulumi.get(self, "group_email")
 
     @group_email.setter
-    def group_email(self, value: _builtins.str):
+    def group_email(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "group_email", value)
 
     @_builtins.property
     @pulumi.getter(name="microsoftTeamsWebhookUrl")
-    def microsoft_teams_webhook_url(self) -> _builtins.str:
+    def microsoft_teams_webhook_url(self) -> pulumi.Input[_builtins.str]:
         """
         Url of Microsoft teams webhook.
         """
         return pulumi.get(self, "microsoft_teams_webhook_url")
 
     @microsoft_teams_webhook_url.setter
-    def microsoft_teams_webhook_url(self, value: _builtins.str):
+    def microsoft_teams_webhook_url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "microsoft_teams_webhook_url", value)
 
     @_builtins.property
     @pulumi.getter(name="pagerDutyKey")
-    def pager_duty_key(self) -> _builtins.str:
+    def pager_duty_key(self) -> pulumi.Input[_builtins.str]:
         """
         Pager duty key.
         """
         return pulumi.get(self, "pager_duty_key")
 
     @pager_duty_key.setter
-    def pager_duty_key(self, value: _builtins.str):
+    def pager_duty_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "pager_duty_key", value)
 
     @_builtins.property
     @pulumi.getter(name="sendEmailToAllUsers")
-    def send_email_to_all_users(self) -> _builtins.bool:
+    def send_email_to_all_users(self) -> pulumi.Input[_builtins.bool]:
         """
         Send email to all the group members.
         """
         return pulumi.get(self, "send_email_to_all_users")
 
     @send_email_to_all_users.setter
-    def send_email_to_all_users(self, value: _builtins.bool):
+    def send_email_to_all_users(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "send_email_to_all_users", value)
 
     @_builtins.property
     @pulumi.getter(name="slackWebhookUrl")
-    def slack_webhook_url(self) -> _builtins.str:
+    def slack_webhook_url(self) -> pulumi.Input[_builtins.str]:
         """
         Url of slack webhook.
         """
         return pulumi.get(self, "slack_webhook_url")
 
     @slack_webhook_url.setter
-    def slack_webhook_url(self, value: _builtins.str):
+    def slack_webhook_url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "slack_webhook_url", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Can be one of EMAIL, SLACK, PAGERDUTY, MSTEAMS.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
 
 class GetWorkspaceConnectorArgsDict(TypedDict):
-    connector_ref: _builtins.str
+    connector_ref: pulumi.Input[_builtins.str]
     """
     Connector Ref is the reference to the connector
     """
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Type is the connector type of the connector. Supported types: aws, azure, gcp
     """
@@ -160605,50 +160605,50 @@ class GetWorkspaceConnectorArgsDict(TypedDict):
 @pulumi.input_type
 class GetWorkspaceConnectorArgs:
     def __init__(__self__, *,
-                 connector_ref: _builtins.str,
-                 type: _builtins.str):
+                 connector_ref: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str connector_ref: Connector Ref is the reference to the connector
-        :param _builtins.str type: Type is the connector type of the connector. Supported types: aws, azure, gcp
+        :param pulumi.Input[_builtins.str] connector_ref: Connector Ref is the reference to the connector
+        :param pulumi.Input[_builtins.str] type: Type is the connector type of the connector. Supported types: aws, azure, gcp
         """
         pulumi.set(__self__, "connector_ref", connector_ref)
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter(name="connectorRef")
-    def connector_ref(self) -> _builtins.str:
+    def connector_ref(self) -> pulumi.Input[_builtins.str]:
         """
         Connector Ref is the reference to the connector
         """
         return pulumi.get(self, "connector_ref")
 
     @connector_ref.setter
-    def connector_ref(self, value: _builtins.str):
+    def connector_ref(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "connector_ref", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Type is the connector type of the connector. Supported types: aws, azure, gcp
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
 
 class GetWorkspaceEnvironmentVariableArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Key is the identifier for the variable`
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     value is the value of the variable
     """
-    value_type: _builtins.str
+    value_type: pulumi.Input[_builtins.str]
     """
     Value type indicates the value type of the variable, text or secret
     """
@@ -160656,13 +160656,13 @@ class GetWorkspaceEnvironmentVariableArgsDict(TypedDict):
 @pulumi.input_type
 class GetWorkspaceEnvironmentVariableArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 value: _builtins.str,
-                 value_type: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 value_type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Key is the identifier for the variable`
-        :param _builtins.str value: value is the value of the variable
-        :param _builtins.str value_type: Value type indicates the value type of the variable, text or secret
+        :param pulumi.Input[_builtins.str] key: Key is the identifier for the variable`
+        :param pulumi.Input[_builtins.str] value: value is the value of the variable
+        :param pulumi.Input[_builtins.str] value_type: Value type indicates the value type of the variable, text or secret
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
@@ -160670,51 +160670,51 @@ class GetWorkspaceEnvironmentVariableArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Key is the identifier for the variable`
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         value is the value of the variable
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
     @_builtins.property
     @pulumi.getter(name="valueType")
-    def value_type(self) -> _builtins.str:
+    def value_type(self) -> pulumi.Input[_builtins.str]:
         """
         Value type indicates the value type of the variable, text or secret
         """
         return pulumi.get(self, "value_type")
 
     @value_type.setter
-    def value_type(self, value: _builtins.str):
+    def value_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value_type", value)
 
 
 class GetWorkspaceTerraformVariableArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Key is the identifier for the variable`
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     value is the value of the variable
     """
-    value_type: _builtins.str
+    value_type: pulumi.Input[_builtins.str]
     """
     Value type indicates the value type of the variable, text or secret
     """
@@ -160722,13 +160722,13 @@ class GetWorkspaceTerraformVariableArgsDict(TypedDict):
 @pulumi.input_type
 class GetWorkspaceTerraformVariableArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 value: _builtins.str,
-                 value_type: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str],
+                 value_type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Key is the identifier for the variable`
-        :param _builtins.str value: value is the value of the variable
-        :param _builtins.str value_type: Value type indicates the value type of the variable, text or secret
+        :param pulumi.Input[_builtins.str] key: Key is the identifier for the variable`
+        :param pulumi.Input[_builtins.str] value: value is the value of the variable
+        :param pulumi.Input[_builtins.str] value_type: Value type indicates the value type of the variable, text or secret
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
@@ -160736,63 +160736,63 @@ class GetWorkspaceTerraformVariableArgs:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Key is the identifier for the variable`
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         value is the value of the variable
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
     @_builtins.property
     @pulumi.getter(name="valueType")
-    def value_type(self) -> _builtins.str:
+    def value_type(self) -> pulumi.Input[_builtins.str]:
         """
         Value type indicates the value type of the variable, text or secret
         """
         return pulumi.get(self, "value_type")
 
     @value_type.setter
-    def value_type(self, value: _builtins.str):
+    def value_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value_type", value)
 
 
 class GetWorkspaceTerraformVariableFileArgsDict(TypedDict):
-    repository: _builtins.str
+    repository: pulumi.Input[_builtins.str]
     """
     Repository is the name of the repository to fetch the code from.
     """
-    repository_branch: _builtins.str
+    repository_branch: pulumi.Input[_builtins.str]
     """
     Repository branch is the name of the branch to fetch the variables from. This cannot be set if repository commit or sha is set
     """
-    repository_commit: _builtins.str
+    repository_commit: pulumi.Input[_builtins.str]
     """
     Repository commit is tag to fetch the variables from. This cannot be set if repository branch or sha is set.
     """
-    repository_connector: _builtins.str
+    repository_connector: pulumi.Input[_builtins.str]
     """
     Repository connector is the reference to the connector used to fetch the variables.
     """
-    repository_path: _builtins.str
+    repository_path: pulumi.Input[_builtins.str]
     """
     Repository path is the path in which the variables reside.
     """
-    repository_sha: _builtins.str
+    repository_sha: pulumi.Input[_builtins.str]
     """
     Repository commit is SHA to fetch the variables from. This cannot be set if repository branch or commit is set.
     """
@@ -160800,19 +160800,19 @@ class GetWorkspaceTerraformVariableFileArgsDict(TypedDict):
 @pulumi.input_type
 class GetWorkspaceTerraformVariableFileArgs:
     def __init__(__self__, *,
-                 repository: _builtins.str,
-                 repository_branch: _builtins.str,
-                 repository_commit: _builtins.str,
-                 repository_connector: _builtins.str,
-                 repository_path: _builtins.str,
-                 repository_sha: _builtins.str):
+                 repository: pulumi.Input[_builtins.str],
+                 repository_branch: pulumi.Input[_builtins.str],
+                 repository_commit: pulumi.Input[_builtins.str],
+                 repository_connector: pulumi.Input[_builtins.str],
+                 repository_path: pulumi.Input[_builtins.str],
+                 repository_sha: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str repository: Repository is the name of the repository to fetch the code from.
-        :param _builtins.str repository_branch: Repository branch is the name of the branch to fetch the variables from. This cannot be set if repository commit or sha is set
-        :param _builtins.str repository_commit: Repository commit is tag to fetch the variables from. This cannot be set if repository branch or sha is set.
-        :param _builtins.str repository_connector: Repository connector is the reference to the connector used to fetch the variables.
-        :param _builtins.str repository_path: Repository path is the path in which the variables reside.
-        :param _builtins.str repository_sha: Repository commit is SHA to fetch the variables from. This cannot be set if repository branch or commit is set.
+        :param pulumi.Input[_builtins.str] repository: Repository is the name of the repository to fetch the code from.
+        :param pulumi.Input[_builtins.str] repository_branch: Repository branch is the name of the branch to fetch the variables from. This cannot be set if repository commit or sha is set
+        :param pulumi.Input[_builtins.str] repository_commit: Repository commit is tag to fetch the variables from. This cannot be set if repository branch or sha is set.
+        :param pulumi.Input[_builtins.str] repository_connector: Repository connector is the reference to the connector used to fetch the variables.
+        :param pulumi.Input[_builtins.str] repository_path: Repository path is the path in which the variables reside.
+        :param pulumi.Input[_builtins.str] repository_sha: Repository commit is SHA to fetch the variables from. This cannot be set if repository branch or commit is set.
         """
         pulumi.set(__self__, "repository", repository)
         pulumi.set(__self__, "repository_branch", repository_branch)
@@ -160823,74 +160823,74 @@ class GetWorkspaceTerraformVariableFileArgs:
 
     @_builtins.property
     @pulumi.getter
-    def repository(self) -> _builtins.str:
+    def repository(self) -> pulumi.Input[_builtins.str]:
         """
         Repository is the name of the repository to fetch the code from.
         """
         return pulumi.get(self, "repository")
 
     @repository.setter
-    def repository(self, value: _builtins.str):
+    def repository(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "repository", value)
 
     @_builtins.property
     @pulumi.getter(name="repositoryBranch")
-    def repository_branch(self) -> _builtins.str:
+    def repository_branch(self) -> pulumi.Input[_builtins.str]:
         """
         Repository branch is the name of the branch to fetch the variables from. This cannot be set if repository commit or sha is set
         """
         return pulumi.get(self, "repository_branch")
 
     @repository_branch.setter
-    def repository_branch(self, value: _builtins.str):
+    def repository_branch(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "repository_branch", value)
 
     @_builtins.property
     @pulumi.getter(name="repositoryCommit")
-    def repository_commit(self) -> _builtins.str:
+    def repository_commit(self) -> pulumi.Input[_builtins.str]:
         """
         Repository commit is tag to fetch the variables from. This cannot be set if repository branch or sha is set.
         """
         return pulumi.get(self, "repository_commit")
 
     @repository_commit.setter
-    def repository_commit(self, value: _builtins.str):
+    def repository_commit(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "repository_commit", value)
 
     @_builtins.property
     @pulumi.getter(name="repositoryConnector")
-    def repository_connector(self) -> _builtins.str:
+    def repository_connector(self) -> pulumi.Input[_builtins.str]:
         """
         Repository connector is the reference to the connector used to fetch the variables.
         """
         return pulumi.get(self, "repository_connector")
 
     @repository_connector.setter
-    def repository_connector(self, value: _builtins.str):
+    def repository_connector(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "repository_connector", value)
 
     @_builtins.property
     @pulumi.getter(name="repositoryPath")
-    def repository_path(self) -> _builtins.str:
+    def repository_path(self) -> pulumi.Input[_builtins.str]:
         """
         Repository path is the path in which the variables reside.
         """
         return pulumi.get(self, "repository_path")
 
     @repository_path.setter
-    def repository_path(self, value: _builtins.str):
+    def repository_path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "repository_path", value)
 
     @_builtins.property
     @pulumi.getter(name="repositorySha")
-    def repository_sha(self) -> _builtins.str:
+    def repository_sha(self) -> pulumi.Input[_builtins.str]:
         """
         Repository commit is SHA to fetch the variables from. This cannot be set if repository branch or commit is set.
         """
         return pulumi.get(self, "repository_sha")
 
     @repository_sha.setter
-    def repository_sha(self, value: _builtins.str):
+    def repository_sha(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "repository_sha", value)
 
 
